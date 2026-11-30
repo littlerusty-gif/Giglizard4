@@ -63,6 +63,7 @@ export interface SupabaseProfile {
   has_lighting?: boolean | null;
   is_premium?: boolean;
   is_paid?: boolean;
+  access_expires_at?: string | null;
   password?: string;
   plan?: string;
   status?: string;
@@ -120,7 +121,7 @@ export async function fetchProfiles(): Promise<SupabaseProfile[]> {
         type: d.role,
         contact_email: d.email,
         website: d.primary_link,
-        city: d.state && d.city && !d.city.includes(",") ? `${d.city}, ${d.state}` : (d.city || "Seattle, WA")
+        city: d.state && d.city && !d.city.includes(",") ? `${d.city}, ${d.state}` : (d.city || d.state || "")
       }));
       setCachedProfiles(normalized);
       return normalized;
@@ -391,24 +392,43 @@ export function profileToSubscriber(p: SupabaseProfile): SubscriberMember {
     (p.role === "Sound Engineer" || p.type === "Sound Engineer" ? "Sound Engineer" : "Band")
   ) as "Band" | "Venue" | "Sound Engineer";
 
-  const loc = p.state && p.city && !p.city.includes(",")
-    ? `${p.city}, ${p.state}`
-    : (p.city || "Seattle, WA");
+  const cityClean = (p.city || "").trim();
+  const stateClean = (p.state || "").trim();
+  const loc = cityClean && stateClean && !cityClean.includes(",")
+    ? `${cityClean}, ${stateClean}`
+    : (cityClean || stateClean || "Not set");
+
+  const expiresAtMs = p.access_expires_at ? new Date(p.access_expires_at).getTime() : NaN;
+  const hasActivePaidPass = Boolean(
+    (p.is_paid || p.is_premium) &&
+    (!p.access_expires_at || Number.isNaN(expiresAtMs) || expiresAtMs > Date.now())
+  );
 
   return {
     id: p.id || `sub-supa-${Date.now()}`,
-    name: p.name || "Community Member",
+    name: p.name || email.split("@")[0] || "Registered Member",
     contactEmail: email,
     type: roleType,
     city: loc,
-    isPaid: isOwner,
-    plan: isOwner ? "30-Day All-Access Pass ($9.99/mo)" : "Free Community Member",
-    signupDate: p.created_at ? p.created_at.split("T")[0] : new Date().toISOString().split("T")[0],
-    renewalDate: isOwner ? "Never Expires (Auto-Renews Every 30 Days Forever)" : undefined,
+    isPaid: isOwner || hasActivePaidPass,
+    isOwner,
+    plan: isOwner
+      ? "Owner (Perpetual VIP)"
+      : hasActivePaidPass
+      ? "30-Day All-Access Pass ($9.99)"
+      : "Free Tier",
+    signupDate: p.created_at ? p.created_at.split("T")[0] : "",
+    renewalDate: isOwner
+      ? "Never Expires"
+      : p.access_expires_at
+      ? p.access_expires_at.split("T")[0]
+      : undefined,
+    freeUnlocks: typeof p.free_unlocks === "number" ? p.free_unlocks : undefined,
+    unlockedBandsCount: Array.isArray(p.unlocked_band_ids) ? p.unlocked_band_ids.length : undefined,
     experienceLevel: (p.experience_level as any) || "Local",
-    status: isOwner ? "Active" : "Free Tier",
+    status: isOwner || hasActivePaidPass ? "Active" : "Free Tier",
     notes: isOwner
-      ? "Platform Owner & Artist (Dr Hadit) • Auto-Renews Every 30 Days Forever (Never Expires)"
+      ? "Platform Owner"
       : (p.bio || undefined)
   };
 }

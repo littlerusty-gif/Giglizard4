@@ -1,14 +1,11 @@
 import React, { useState, useEffect, useMemo } from "react";
 import { UserAccount } from "../types";
-import { 
-  getAnalyticsData, 
-  getAllSubscribers, 
-  generateSubscribersCSV, 
+import {
+  generateEmptyRecentMetrics,
+  generateSubscribersCSV,
   SubscriberMember,
   DailyMetric
 } from "../utils/analyticsStore";
-import { MUSIC_VENUES } from "../data/venues";
-import { getAllReviews } from "../utils/reviewsManager";
 import { getAccessStatusDetails } from "../utils/accessControl";
 import { 
   ResponsiveContainer, 
@@ -39,7 +36,7 @@ import ExportDirectoryModal from "./ExportDirectoryModal";
 import CalendarIngestModal from "./CalendarIngestModal";
 import { getMergedBandsList, getMergedVenuesList } from "../utils/directoryStore";
 import { downloadSubscribersExcel, downloadMasterContactsCSV } from "../utils/exportSpreadsheet";
-import { fetchProfiles, profileToSubscriber } from "../lib/supabase";
+import { supabase } from "../lib/supabase";
 import { 
   syncLocalBandsAndVenuesToSupabase, 
   downloadEmbeddedBandsAndVenuesCSV,
@@ -58,19 +55,93 @@ interface AdminDashboardProps {
 
 const AUTHORIZED_OWNER_EMAIL = "littlerusty@gmail.com";
 
+interface AdminMetricsResponse {
+  success: boolean;
+  generatedAt: string;
+  timeZone: string;
+  kpis: {
+    visitsToday: number;
+    visitsYesterday: number;
+    visits30d: number;
+    pageViewsToday: number;
+    pageViewsYesterday: number;
+    pageViews30d: number;
+    signupsToday: number;
+    signupsYesterday: number;
+    signups30d: number;
+    conversionRateToday: number;
+    conversionRate30d: number;
+    totalUsers: number;
+    paidSubscribersCount: number;
+    mrr: number;
+    peakTrafficDay: {
+      date: string;
+      label: string;
+      visits: number;
+      pageViews: number;
+      signups: number;
+    } | null;
+  };
+  dailySeries: DailyMetric[];
+  subscribers: SubscriberMember[];
+  features: {
+    tourPlans: number;
+    posters: number;
+    stagePlots: number;
+    reviewsCount: number;
+    reviewsAvgRating: number | null;
+  };
+  directory: {
+    bandsCount: number;
+    venuesCount: number;
+    topMusicHubs: Array<{
+      rank: number;
+      name: string;
+      count: number;
+      percent: number;
+    }>;
+  };
+  security: {
+    blockedScrapers: number;
+    rateLimitHits: number;
+    honeypotTriggers: number;
+    verifiedCaptchas: number;
+    startTime: number;
+  };
+  sources: {
+    ga4: {
+      status: "connected" | "not_configured" | "error";
+      message: string;
+      propertyIdConfigured: boolean;
+    };
+    supabase: {
+      status: "connected" | "anon_fallback";
+      serviceRoleConfigured: boolean;
+      authUsersCount: number;
+      profilesCount: number;
+    };
+  };
+}
+
 export default function AdminDashboard({ currentAccount, onSwitchAccount }: AdminDashboardProps) {
   // Authentication & Access state
   const isOwnerLoggedIn = currentAccount?.contactEmail?.trim().toLowerCase() === AUTHORIZED_OWNER_EMAIL;
   const [adminUnlockPassword, setAdminUnlockPassword] = useState("");
   const [unlockError, setUnlockError] = useState("");
   const [unlockSuccess, setUnlockSuccess] = useState(false);
+  const [isAuthenticatingOwner, setIsAuthenticatingOwner] = useState(false);
 
   // Time Range selector: 7, 14, 30 days
   const [timeRangeDays, setTimeRangeDays] = useState<number>(30);
   const [chartViewMode, setChartViewMode] = useState<"combined" | "visits" | "signups" | "conversion">("combined");
   const [dashboardTab, setDashboardTab] = useState<"analytics" | "bands" | "venues">("analytics");
 
-  // Subscribers management state
+  // Live metrics & subscribers state (100% live from /api/admin/metrics)
+  const [liveData, setLiveData] = useState<AdminMetricsResponse | null>(null);
+  const [isLoadingMetrics, setIsLoadingMetrics] = useState<boolean>(false);
+  const [metricsError, setMetricsError] = useState<string | null>(null);
+  const [needsSupabaseSession, setNeedsSupabaseSession] = useState<boolean>(false);
+
   const [subscribers, setSubscribers] = useState<SubscriberMember[]>([]);
   const [subscriberFilter, setSubscriberFilter] = useState<"all" | "paid" | "bands" | "venues" | "free">("all");
   const [searchSubscriber, setSearchSubscriber] = useState("");
@@ -80,12 +151,12 @@ export default function AdminDashboard({ currentAccount, onSwitchAccount }: Admi
   // Email Broadcast Composer state
   const [broadcastSubject, setBroadcastSubject] = useState("GigLizard Tour Updates & Venue Booking Opportunities");
   const [broadcastBody, setBroadcastBody] = useState(
-    `Hey GigLizard Artist / Venue Partner,\n\nWe have just deployed brand new tools to GigLizard including the AI Tour Routing Planner and 5-Star Community Ratings!\n\nCheck out the updated directory and submit your dates for the upcoming tour season:\nhttps://giglizard.com\n\nRock on,\nRusty & The GigLizard Team`
+    `Hey GigLizard Artist / Venue Partner,\n\nWe have just deployed brand new tools to GigLizard including the AI Tour Routing Planner and 5-Star Community Ratings!\n\nCheck out the updated directory and submit your dates for the upcoming tour season:\nhttps://www.giglizard.us\n\nRock on,\nRusty & The GigLizard Team`
   );
   const [broadcastRecipientTarget, setBroadcastRecipientTarget] = useState<"all" | "paid" | "bands" | "venues">("all");
 
-  // Raw metrics state
-  const [metrics, setMetrics] = useState<DailyMetric[]>([]);
+  // Raw metrics state (initialized to real empty 30-day calendar dates, never fake Aug 2026 numbers)
+  const [metrics, setMetrics] = useState<DailyMetric[]>(() => generateEmptyRecentMetrics(30));
   const [refreshKey, setRefreshKey] = useState(0);
   const [showExportModal, setShowExportModal] = useState(false);
 
@@ -104,44 +175,85 @@ export default function AdminDashboard({ currentAccount, onSwitchAccount }: Admi
   const allBands = useMemo(() => getMergedBandsList(), [refreshKey]);
   const allVenues = useMemo(() => getMergedVenuesList(), [refreshKey]);
 
-  // Load analytics & subscribers data - strictly when authorized as owner
+  // Load 100% live GA4 + Supabase metrics strictly when authorized as owner
   useEffect(() => {
     if (!isOwnerLoggedIn && !unlockSuccess) {
-      setMetrics([]);
+      setMetrics(generateEmptyRecentMetrics(30));
       setSubscribers([]);
+      setLiveData(null);
       return;
     }
 
     let isMounted = true;
 
-    const loadSubscribersData = async () => {
-      const rawData = getAnalyticsData();
-      if (isMounted) setMetrics(rawData);
+    const loadLiveAdminMetrics = async () => {
+      if (isMounted) {
+        setIsLoadingMetrics(true);
+        setMetricsError(null);
+      }
 
-      // 1. Load initial combined subscribers list
-      const initialSubs = getAllSubscribers();
-      if (isMounted) setSubscribers(initialSubs);
-
-      // 2. Query live database records directly from Supabase profiles table
       try {
-        const liveProfiles = await fetchProfiles();
-        if (liveProfiles && liveProfiles.length > 0 && isMounted) {
-          const liveSubs = liveProfiles.map(profileToSubscriber);
-          const merged = [
-            ...liveSubs,
-            ...initialSubs.filter(s => !liveSubs.some(ls => ls.contactEmail.toLowerCase() === s.contactEmail.toLowerCase()))
-          ];
-          setSubscribers(merged);
+        const { data: sessionData } = await supabase.auth.getSession();
+        const accessToken = sessionData?.session?.access_token;
+        const sessionEmail = sessionData?.session?.user?.email?.trim().toLowerCase();
+
+        if (!accessToken || sessionEmail !== AUTHORIZED_OWNER_EMAIL) {
+          if (isMounted) {
+            setNeedsSupabaseSession(true);
+            setIsLoadingMetrics(false);
+          }
+          return;
         }
-      } catch (err) {
-        console.warn("Could not query live Supabase subscriber profiles:", err);
+
+        if (isMounted) setNeedsSupabaseSession(false);
+
+        const response = await fetch("/api/admin/metrics", {
+          method: "GET",
+          headers: {
+            Authorization: `Bearer ${accessToken}`,
+            Accept: "application/json"
+          },
+          cache: "no-store"
+        });
+
+        const payload = await response.json().catch(() => null);
+
+        if (response.status === 401 || response.status === 403) {
+          if (isMounted) {
+            setNeedsSupabaseSession(true);
+            setMetricsError(payload?.error || "Please sign in with your owner Supabase account to load live metrics.");
+            setIsLoadingMetrics(false);
+          }
+          return;
+        }
+
+        if (!response.ok || !payload?.success) {
+          throw new Error(payload?.error || `Failed to load metrics (HTTP ${response.status})`);
+        }
+
+        if (isMounted) {
+          setLiveData(payload as AdminMetricsResponse);
+          setMetrics(Array.isArray(payload.dailySeries) && payload.dailySeries.length > 0
+            ? payload.dailySeries
+            : generateEmptyRecentMetrics(30));
+          setSubscribers(Array.isArray(payload.subscribers) ? payload.subscribers : []);
+          setMetricsError(null);
+        }
+      } catch (err: any) {
+        if (isMounted) {
+          setMetricsError(err?.message || "Could not load live metrics from /api/admin/metrics.");
+          setMetrics(generateEmptyRecentMetrics(30));
+          setSubscribers([]);
+        }
+      } finally {
+        if (isMounted) setIsLoadingMetrics(false);
       }
     };
 
-    loadSubscribersData();
+    loadLiveAdminMetrics();
 
     const onSubsUpdate = () => {
-      loadSubscribersData();
+      loadLiveAdminMetrics();
     };
     window.addEventListener("giglizard_subscribers_updated", onSubsUpdate);
     return () => {
@@ -150,52 +262,45 @@ export default function AdminDashboard({ currentAccount, onSwitchAccount }: Admi
     };
   }, [refreshKey, isOwnerLoggedIn, unlockSuccess]);
 
-  // Actual directory counts & stats computed dynamically from merged data (including Supabase)
+  // Live database counts (prefer live Supabase counts from /api/admin/metrics)
   const actualBandsCount = useMemo(() => {
+    if (liveData && liveData.directory.bandsCount > 0) return liveData.directory.bandsCount;
     return allBands.length;
-  }, [allBands]);
+  }, [liveData, allBands]);
 
   const actualVenuesCount = useMemo(() => {
+    if (liveData && liveData.directory.venuesCount > 0) return liveData.directory.venuesCount;
     return allVenues.length;
-  }, [allVenues]);
+  }, [liveData, allVenues]);
 
+  // Live reviews stats from Supabase public.reviews (never mock reviews or default 4.9)
   const actualReviewsStats = useMemo(() => {
-    const reviews = getAllReviews();
-    const count = reviews.length;
-    const totalScore = reviews.reduce((acc, r) => acc + (r.rating || 5), 0);
-    const avg = count > 0 ? (totalScore / count).toFixed(1) : "4.9";
+    const count = liveData?.features?.reviewsCount ?? 0;
+    const avg = liveData?.features?.reviewsAvgRating !== null && liveData?.features?.reviewsAvgRating !== undefined
+      ? liveData.features.reviewsAvgRating.toFixed(1)
+      : "—";
     return { count, avg };
-  }, [refreshKey]);
+  }, [liveData]);
 
+  // Live feature counts from Supabase (zero fake baselines)
   const actualFeatureStats = useMemo(() => {
-    let customTours = 0;
-    let customPosters = 0;
-    let customPlots = 0;
-    try {
-      const tours = JSON.parse(localStorage.getItem("custom_tour_schedules_v1") || "[]");
-      customTours = Array.isArray(tours) ? tours.length : 0;
-    } catch {}
-    try {
-      const posters = JSON.parse(localStorage.getItem("giglizard_saved_posters_v1") || "[]");
-      customPosters = Array.isArray(posters) ? posters.length : 0;
-    } catch {}
-    try {
-      const plots = JSON.parse(localStorage.getItem("stage_plots_saved_v1") || "[]");
-      customPlots = Array.isArray(plots) ? plots.length : 0;
-    } catch {}
     return {
-      tourPlans: 412 + customTours,
-      posters: 628 + customPosters,
-      plots: 510 + customPlots
+      tourPlans: liveData?.features?.tourPlans ?? 0,
+      posters: liveData?.features?.posters ?? 0,
+      plots: liveData?.features?.stagePlots ?? 0
     };
-  }, [refreshKey]);
+  }, [liveData]);
 
-  // Dynamically compute regional artist distribution from actual bands & venues
+  // Live regional directory distribution (fixed WA bug: uses real v.state, never blindly appends ", WA")
   const actualTopMusicHubs = useMemo(() => {
+    if (liveData?.directory?.topMusicHubs && liveData.directory.topMusicHubs.length > 0) {
+      return liveData.directory.topMusicHubs;
+    }
+
     const cityCounts: Record<string, number> = {};
     let totalEntities = 0;
 
-    allBands.forEach(b => {
+    allBands.forEach((b) => {
       if (b.city) {
         const cityClean = b.city.trim();
         cityCounts[cityClean] = (cityCounts[cityClean] || 0) + 1;
@@ -203,41 +308,44 @@ export default function AdminDashboard({ currentAccount, onSwitchAccount }: Admi
       }
     });
 
-    MUSIC_VENUES.forEach(v => {
-      if (v.city) {
-        const cityClean = v.city.includes(",") ? v.city.trim() : `${v.city.trim()}, WA`;
-        cityCounts[cityClean] = (cityCounts[cityClean] || 0) + 1;
+    allVenues.forEach((v) => {
+      const city = (v.city || "").trim();
+      const state = (v.state || "").trim();
+      const loc = city && state && !city.includes(",") ? `${city}, ${state}` : (city || state);
+      if (loc) {
+        cityCounts[loc] = (cityCounts[loc] || 0) + 1;
         totalEntities++;
       }
     });
 
     const sorted = Object.entries(cityCounts)
       .sort((a, b) => b[1] - a[1])
-      .slice(0, 4);
+      .slice(0, 5);
 
-    return sorted.map(([city, count], index) => {
-      const pct = totalEntities > 0 ? Math.round((count / totalEntities) * 100) : 25;
-      return {
-        rank: index + 1,
-        name: city,
-        count,
-        percent: pct
-      };
-    });
-  }, [refreshKey]);
+    return sorted.map(([city, count], index) => ({
+      rank: index + 1,
+      name: city,
+      count,
+      percent: totalEntities > 0 ? Math.round((count / totalEntities) * 100) : 0
+    }));
+  }, [liveData, allBands, allVenues]);
 
   // Sliced metrics based on timeRangeDays
   const displayedMetrics = useMemo(() => {
     return metrics.slice(-timeRangeDays);
   }, [metrics, timeRangeDays]);
 
-  // Aggregate KPI summary calculations
+  // Aggregate KPI summary calculations (100% live, 0 cleanly if no traffic yet)
   const totalVisitsPeriod = useMemo(() => {
-    return displayedMetrics.reduce((acc, m) => acc + m.visits, 0);
+    return displayedMetrics.reduce((acc, m) => acc + (m.visits || 0), 0);
+  }, [displayedMetrics]);
+
+  const totalPageViewsPeriod = useMemo(() => {
+    return displayedMetrics.reduce((acc, m) => acc + (m.pageViews || 0), 0);
   }, [displayedMetrics]);
 
   const totalSignupsPeriod = useMemo(() => {
-    return displayedMetrics.reduce((acc, m) => acc + m.signups, 0);
+    return displayedMetrics.reduce((acc, m) => acc + (m.signups || 0), 0);
   }, [displayedMetrics]);
 
   const avgConversionRate = useMemo(() => {
@@ -246,31 +354,59 @@ export default function AdminDashboard({ currentAccount, onSwitchAccount }: Admi
   }, [totalVisitsPeriod, totalSignupsPeriod]);
 
   const todayMetric = useMemo(() => {
-    return metrics[metrics.length - 1] || { visits: 512, signups: 46, conversionRate: 9.0 };
+    return metrics[metrics.length - 1] || {
+      date: new Date().toISOString().split("T")[0],
+      label: "Today",
+      visits: 0,
+      pageViews: 0,
+      signups: 0,
+      conversionRate: 0,
+      tourPlansCreated: 0
+    };
   }, [metrics]);
 
   const yesterdayMetric = useMemo(() => {
-    return metrics[metrics.length - 2] || { visits: 475, signups: 42, conversionRate: 8.8 };
+    return metrics[metrics.length - 2] || {
+      date: "",
+      label: "Yesterday",
+      visits: 0,
+      pageViews: 0,
+      signups: 0,
+      conversionRate: 0,
+      tourPlansCreated: 0
+    };
   }, [metrics]);
 
   const visitsGrowthPercent = useMemo(() => {
-    if (!yesterdayMetric.visits) return 0;
+    if (!yesterdayMetric.visits) return null;
     const diff = todayMetric.visits - yesterdayMetric.visits;
     return parseFloat(((diff / yesterdayMetric.visits) * 100).toFixed(1));
   }, [todayMetric, yesterdayMetric]);
 
+  const peakTrafficInPeriod = useMemo(() => {
+    let best: DailyMetric | null = null;
+    for (const day of displayedMetrics) {
+      if (day.visits > 0 && (!best || day.visits > best.visits)) {
+        best = day;
+      }
+    }
+    return best;
+  }, [displayedMetrics]);
+
   const paidSubscribersCount = useMemo(() => {
-    return subscribers.filter(s => s.isPaid).length;
-  }, [subscribers]);
+    if (liveData) return liveData.kpis.paidSubscribersCount;
+    return subscribers.filter((s) => s.isPaid && !s.isOwner).length;
+  }, [liveData, subscribers]);
 
   const estimatedMRR = useMemo(() => {
-    return paidSubscribersCount * 9.99;
-  }, [paidSubscribersCount]);
+    if (liveData) return liveData.kpis.mrr;
+    return parseFloat((paidSubscribersCount * 9.99).toFixed(2));
+  }, [liveData, paidSubscribersCount]);
 
-  // Filtered subscribers list
+  // Filtered subscribers list (only real registered Supabase users)
   const filteredSubscribers = useMemo(() => {
-    return subscribers.filter(s => {
-      if (subscriberFilter === "paid" && !s.isPaid) return false;
+    return subscribers.filter((s) => {
+      if (subscriberFilter === "paid" && (!s.isPaid || s.isOwner)) return false;
       if (subscriberFilter === "free" && s.isPaid) return false;
       if (subscriberFilter === "bands" && s.type !== "Band") return false;
       if (subscriberFilter === "venues" && s.type !== "Venue") return false;
@@ -286,35 +422,9 @@ export default function AdminDashboard({ currentAccount, onSwitchAccount }: Admi
     });
   }, [subscribers, subscriberFilter, searchSubscriber]);
 
-  // Export CSV handler with live Supabase registrations
-  const handleExportCSV = async () => {
-    let exportList = [...filteredSubscribers];
-    try {
-      const liveProfiles = await fetchProfiles();
-      if (liveProfiles && liveProfiles.length > 0) {
-        const liveSubs = liveProfiles.map(profileToSubscriber);
-        const mergedAll = [
-          ...liveSubs,
-          ...subscribers.filter(s => !liveSubs.some(ls => ls.contactEmail.toLowerCase() === s.contactEmail.toLowerCase()))
-        ];
-        exportList = mergedAll.filter(s => {
-          if (subscriberFilter === "paid" && !s.isPaid) return false;
-          if (subscriberFilter === "free" && s.isPaid) return false;
-          if (subscriberFilter === "bands" && s.type !== "Band") return false;
-          if (subscriberFilter === "venues" && s.type !== "Venue") return false;
-          if (searchSubscriber.trim()) {
-            const query = searchSubscriber.toLowerCase();
-            const matchesName = s.name.toLowerCase().includes(query);
-            const matchesEmail = s.contactEmail.toLowerCase().includes(query);
-            const matchesCity = s.city.toLowerCase().includes(query);
-            if (!matchesName && !matchesEmail && !matchesCity) return false;
-          }
-          return true;
-        });
-      }
-    } catch (_) {}
-
-    const csvContent = generateSubscribersCSV(exportList);
+  // Export CSV handler using live Supabase registered users only
+  const handleExportCSV = () => {
+    const csvContent = generateSubscribersCSV(filteredSubscribers);
     const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
@@ -351,24 +461,15 @@ export default function AdminDashboard({ currentAccount, onSwitchAccount }: Admi
   // Export All Subscribers as downloadable Excel spreadsheet (.xlsx) - strictly for littlerusty@gmail.com
   const handleExportSubscribersExcel = async () => {
     if (!isOwnerLoggedIn && !unlockSuccess) {
-      alert(`Unauthorized: Subscribers export is restricted strictly to ${AUTHORIZED_OWNER_EMAIL}.`);
+      setSyncToastMessage({
+        text: `Unauthorized: Subscribers export is restricted strictly to ${AUTHORIZED_OWNER_EMAIL}.`,
+        type: "error"
+      });
       return;
     }
     try {
-      let exportList = [...subscribers];
-      try {
-        const liveProfiles = await fetchProfiles();
-        if (liveProfiles && liveProfiles.length > 0) {
-          const liveSubs = liveProfiles.map(profileToSubscriber);
-          exportList = [
-            ...liveSubs,
-            ...exportList.filter(s => !liveSubs.some(ls => ls.contactEmail.toLowerCase() === s.contactEmail.toLowerCase()))
-          ];
-        }
-      } catch (_) {}
-
       downloadSubscribersExcel(
-        exportList, 
+        subscribers, 
         `GigLizard_All_Subscribers_${new Date().toISOString().split("T")[0]}.xlsx`,
         currentAccount?.contactEmail || AUTHORIZED_OWNER_EMAIL
       );
@@ -469,22 +570,29 @@ export default function AdminDashboard({ currentAccount, onSwitchAccount }: Admi
     }
   };
 
-  // Owner Password Verification
-  const handleUnlockOwner = (e: React.FormEvent) => {
+  // Owner Authentication via Real Supabase Auth (zero hardcoded client passwords)
+  const handleUnlockOwner = async (e: React.FormEvent) => {
     e.preventDefault();
     setUnlockError("");
 
-    const cleanPass = sanitizeInputText(adminUnlockPassword, 100);
-    const customPasswordsMap = (() => {
-      try {
-        return JSON.parse(localStorage.getItem("user_custom_passwords_v1") || "{}");
-      } catch {
-        return {};
-      }
-    })();
-    const expectedPass = customPasswordsMap[AUTHORIZED_OWNER_EMAIL] || "L,eilani1228";
+    const cleanPass = sanitizeInputText(adminUnlockPassword, 120);
+    if (!cleanPass) {
+      setUnlockError("Please enter your Supabase account password.");
+      return;
+    }
 
-    if (cleanPass === expectedPass) {
+    setIsAuthenticatingOwner(true);
+    try {
+      const { data, error } = await supabase.auth.signInWithPassword({
+        email: AUTHORIZED_OWNER_EMAIL,
+        password: cleanPass
+      });
+
+      if (error || !data?.session || data.user?.email?.trim().toLowerCase() !== AUTHORIZED_OWNER_EMAIL) {
+        setUnlockError(error?.message || `Invalid credentials. This dashboard is strictly restricted to ${AUTHORIZED_OWNER_EMAIL} only.`);
+        return;
+      }
+
       const ownerAccount: UserAccount = {
         type: "Band",
         name: "Dr Hadit",
@@ -502,15 +610,19 @@ export default function AdminDashboard({ currentAccount, onSwitchAccount }: Admi
         onSwitchAccount(ownerAccount);
       }
       localStorage.setItem("current_user_account_v1", JSON.stringify(ownerAccount));
+      setNeedsSupabaseSession(false);
       setUnlockSuccess(true);
       setAdminUnlockPassword("");
-    } else {
-      setUnlockError(`Invalid credentials. This dashboard is strictly restricted to ${AUTHORIZED_OWNER_EMAIL} only.`);
+      setRefreshKey((k) => k + 1);
+    } catch (err: any) {
+      setUnlockError(err?.message || "Unable to verify owner credentials right now.");
+    } finally {
+      setIsAuthenticatingOwner(false);
     }
   };
 
-  // If user is not logged in as littlerusty@gmail.com, enforce strict restricted owner gate
-  if (!isOwnerLoggedIn && !unlockSuccess) {
+  // If user is not logged in as littlerusty@gmail.com (or needs live Supabase Auth session), enforce strict owner gate
+  if ((!isOwnerLoggedIn && !unlockSuccess) || needsSupabaseSession) {
     const isOtherUserLoggedIn = Boolean(
       currentAccount?.contactEmail && 
       currentAccount.contactEmail.trim().toLowerCase() !== AUTHORIZED_OWNER_EMAIL
@@ -581,10 +693,11 @@ export default function AdminDashboard({ currentAccount, onSwitchAccount }: Admi
 
               <button
                 type="submit"
-                className="w-full py-3 px-4 bg-slate-900 hover:bg-slate-800 text-white font-extrabold text-xs rounded-xl transition-all shadow-md flex items-center justify-center gap-2 cursor-pointer"
+                disabled={isAuthenticatingOwner}
+                className="w-full py-3 px-4 bg-slate-900 hover:bg-slate-800 disabled:opacity-60 text-white font-extrabold text-xs rounded-xl transition-all shadow-md flex items-center justify-center gap-2 cursor-pointer"
               >
                 <Lock className="w-4 h-4 text-amber-400" />
-                <span>Authenticate as Owner</span>
+                <span>{isAuthenticatingOwner ? "Verifying Owner Session..." : "Sign In as Owner (Supabase Auth)"}</span>
               </button>
             </form>
           </div>
@@ -977,34 +1090,80 @@ export default function AdminDashboard({ currentAccount, onSwitchAccount }: Admi
 
       {dashboardTab === "analytics" && (
         <div className="space-y-8" id="owner-analytics-view">
+      {/* Live Data Source Status Strip (GA4 + Supabase) */}
+      {(isLoadingMetrics || metricsError || (liveData && (liveData.sources.ga4.status !== "connected" || !liveData.sources.supabase.serviceRoleConfigured))) && (
+        <div className="bg-slate-50 border border-slate-200 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+          <div className="flex items-start gap-2.5">
+            <Activity className={`w-4 h-4 shrink-0 mt-0.5 ${isLoadingMetrics ? "text-indigo-600 animate-spin" : metricsError ? "text-rose-600" : "text-amber-600"}`} />
+            <div className="space-y-0.5">
+              {isLoadingMetrics ? (
+                <p className="font-bold text-slate-800">Fetching live Google Analytics 4 traffic and Supabase accounts...</p>
+              ) : metricsError ? (
+                <p className="font-bold text-rose-700">{metricsError}</p>
+              ) : (
+                <>
+                  {liveData && liveData.sources.ga4.status !== "connected" && (
+                    <p className="font-semibold text-slate-700">
+                      <strong>GA4 Traffic:</strong> {liveData.sources.ga4.message}
+                    </p>
+                  )}
+                  {liveData && !liveData.sources.supabase.serviceRoleConfigured && (
+                    <p className="font-semibold text-slate-700">
+                      <strong>Supabase Admin:</strong> Set <code className="font-mono bg-slate-200 px-1 rounded">SUPABASE_SERVICE_ROLE_KEY</code> on the server to include full <code className="font-mono bg-slate-200 px-1 rounded">auth.users</code> records alongside <code className="font-mono bg-slate-200 px-1 rounded">public.profiles</code>.
+                    </p>
+                  )}
+                </>
+              )}
+            </div>
+          </div>
+          <button
+            type="button"
+            onClick={() => setRefreshKey((k) => k + 1)}
+            className="px-3 py-1.5 bg-white hover:bg-slate-100 border border-slate-200 rounded-xl font-bold text-slate-700 shrink-0 cursor-pointer"
+          >
+            Retry / Refresh
+          </button>
+        </div>
+      )}
+
       {/* Top 6 KPI Performance Cards */}
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4" id="kpi-cards-grid">
-        {/* Metric 1: Today's Visits */}
+        {/* Metric 1: Today's Visits (GA4 activeUsers) */}
         <div className="bg-white border border-slate-200/80 rounded-2xl p-4 shadow-xs space-y-1">
           <div className="flex items-center justify-between text-slate-500">
             <span className="text-[11px] font-bold uppercase tracking-wider">Visits Today</span>
             <Activity className="w-4 h-4 text-indigo-600" />
           </div>
-          <p className="text-2xl font-black text-slate-900 tracking-tight">{todayMetric.visits}</p>
-          <div className="flex items-center gap-1 text-[11px] font-extrabold text-emerald-600">
+          <p className="text-2xl font-black text-slate-900 tracking-tight">{todayMetric.visits.toLocaleString()}</p>
+          <div className={`flex items-center gap-1 text-[11px] font-extrabold ${
+            visitsGrowthPercent === null
+              ? "text-slate-500"
+              : visitsGrowthPercent >= 0
+              ? "text-emerald-600"
+              : "text-rose-600"
+          }`}>
             <TrendingUp className="w-3 h-3" />
-            <span>+{visitsGrowthPercent}% vs yesterday</span>
+            <span>
+              {visitsGrowthPercent === null
+                ? `${yesterdayMetric.visits} yesterday`
+                : `${visitsGrowthPercent >= 0 ? "+" : ""}${visitsGrowthPercent}% vs yesterday`}
+            </span>
           </div>
         </div>
 
-        {/* Metric 2: Today's Signups */}
+        {/* Metric 2: Today's Signups (Supabase Auth/Profiles) */}
         <div className="bg-white border border-slate-200/80 rounded-2xl p-4 shadow-xs space-y-1">
           <div className="flex items-center justify-between text-slate-500">
             <span className="text-[11px] font-bold uppercase tracking-wider">Signups Today</span>
             <Users className="w-4 h-4 text-amber-500" />
           </div>
-          <p className="text-2xl font-black text-slate-900 tracking-tight">{todayMetric.signups}</p>
+          <p className="text-2xl font-black text-slate-900 tracking-tight">{todayMetric.signups.toLocaleString()}</p>
           <p className="text-[11px] font-semibold text-slate-500">
             Conv. Rate: <strong className="text-slate-800">{todayMetric.conversionRate}%</strong>
           </p>
         </div>
 
-        {/* Metric 3: Total Period Traffic */}
+        {/* Metric 3: Total Period Traffic (GA4) */}
         <div className="bg-white border border-slate-200/80 rounded-2xl p-4 shadow-xs space-y-1">
           <div className="flex items-center justify-between text-slate-500">
             <span className="text-[11px] font-bold uppercase tracking-wider">{timeRangeDays}D Visits</span>
@@ -1012,11 +1171,11 @@ export default function AdminDashboard({ currentAccount, onSwitchAccount }: Admi
           </div>
           <p className="text-2xl font-black text-slate-900 tracking-tight">{totalVisitsPeriod.toLocaleString()}</p>
           <p className="text-[11px] font-semibold text-slate-500">
-            Avg: <strong className="text-slate-800">{Math.round(totalVisitsPeriod / timeRangeDays)}/day</strong>
+            Avg: <strong className="text-slate-800">{Math.round(totalVisitsPeriod / Math.max(1, timeRangeDays))}/day</strong>
           </p>
         </div>
 
-        {/* Metric 4: Total Period Signups */}
+        {/* Metric 4: Total Period Signups (Supabase) */}
         <div className="bg-white border border-slate-200/80 rounded-2xl p-4 shadow-xs space-y-1">
           <div className="flex items-center justify-between text-slate-500">
             <span className="text-[11px] font-bold uppercase tracking-wider">{timeRangeDays}D Signups</span>
@@ -1028,7 +1187,7 @@ export default function AdminDashboard({ currentAccount, onSwitchAccount }: Admi
           </p>
         </div>
 
-        {/* Metric 5: Active Paid Subscribers */}
+        {/* Metric 5: Active Paid Subscribers (Supabase) */}
         <div className="bg-white border border-slate-200/80 rounded-2xl p-4 shadow-xs space-y-1">
           <div className="flex items-center justify-between text-slate-500">
             <span className="text-[11px] font-bold uppercase tracking-wider">Paid Passes</span>
@@ -1040,13 +1199,13 @@ export default function AdminDashboard({ currentAccount, onSwitchAccount }: Admi
           </p>
         </div>
 
-        {/* Metric 6: Gross MRR */}
+        {/* Metric 6: Real MRR (Supabase Paid Passes * $9.99) */}
         <div className="bg-white border border-slate-200/80 rounded-2xl p-4 shadow-xs space-y-1">
           <div className="flex items-center justify-between text-slate-500">
-            <span className="text-[11px] font-bold uppercase tracking-wider">Est. MRR</span>
+            <span className="text-[11px] font-bold uppercase tracking-wider">Live MRR</span>
             <DollarSign className="w-4 h-4 text-amber-600" />
           </div>
-          <p className="text-2xl font-black text-slate-900 tracking-tight">${estimatedMRR.toFixed(0)}</p>
+          <p className="text-2xl font-black text-slate-900 tracking-tight">${estimatedMRR.toFixed(2)}</p>
           <p className="text-[11px] font-semibold text-slate-500">
             @ $9.99/pass
           </p>
@@ -1187,23 +1346,31 @@ export default function AdminDashboard({ currentAccount, onSwitchAccount }: Admi
                 tickFormatter={(val) => `${val}`}
               />
 
-              <Tooltip 
-                content={({ active, payload, label }) => {
+              <Tooltip
+                content={({ active, payload }) => {
                   if (active && payload && payload.length) {
                     const data = payload[0].payload as DailyMetric;
+                    const yearStr = data.date ? data.date.slice(0, 4) : "";
                     return (
-                      <div className="bg-slate-900 text-white p-3.5 rounded-2xl shadow-xl border border-slate-800 text-xs space-y-2 min-w-[190px]">
-                        <p className="font-extrabold text-amber-300 border-b border-slate-800 pb-1 flex items-center justify-between">
-                          <span>{data.label} (2026)</span>
+                      <div className="bg-slate-900 text-white p-3.5 rounded-2xl shadow-xl border border-slate-800 text-xs space-y-2 min-w-[205px]">
+                        <p className="font-extrabold text-amber-300 border-b border-slate-800 pb-1 flex items-center justify-between gap-2">
+                          <span>{data.label}{yearStr ? `, ${yearStr}` : ""}</span>
                           <span className="text-[10px] text-slate-400 font-mono">{data.date}</span>
                         </p>
                         <div className="space-y-1">
                           <div className="flex items-center justify-between">
                             <span className="text-indigo-300 font-medium flex items-center gap-1">
                               <span className="w-2 h-2 rounded-full bg-indigo-400" />
-                              Site Visits:
+                              Active Users (GA4):
                             </span>
                             <strong className="font-bold text-white text-sm">{data.visits}</strong>
+                          </div>
+                          <div className="flex items-center justify-between">
+                            <span className="text-sky-300 font-medium flex items-center gap-1">
+                              <span className="w-2 h-2 rounded-full bg-sky-400" />
+                              Page Views (GA4):
+                            </span>
+                            <strong className="font-bold text-sky-200 text-sm">{data.pageViews ?? 0}</strong>
                           </div>
                           <div className="flex items-center justify-between">
                             <span className="text-amber-300 font-medium flex items-center gap-1">
@@ -1276,24 +1443,34 @@ export default function AdminDashboard({ currentAccount, onSwitchAccount }: Admi
           </ResponsiveContainer>
         </div>
 
-        {/* Graph Bottom Insights summary */}
+        {/* Graph Bottom Insights summary (100% real GA4 + Supabase metrics) */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4 border-t border-slate-100 bg-slate-50/70 p-4 rounded-2xl">
           <div className="space-y-0.5">
             <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Peak Traffic Day</span>
             <p className="text-sm font-extrabold text-slate-900">
-              Aug 29 &bull; <span className="text-indigo-600">512 Visits</span> (+46 Signups)
+              {peakTrafficInPeriod ? (
+                <>
+                  {peakTrafficInPeriod.label} &bull;{" "}
+                  <span className="text-indigo-600">{peakTrafficInPeriod.visits.toLocaleString()} Visits</span>{" "}
+                  (+{peakTrafficInPeriod.signups} Signups)
+                </>
+              ) : (
+                <span className="text-slate-500">0 Visits recorded in this {timeRangeDays}-day window</span>
+              )}
             </p>
           </div>
           <div className="space-y-0.5">
             <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Visitor-to-Signup Ratio</span>
             <p className="text-sm font-extrabold text-emerald-700">
-              1 out of every 11 visitors registers an account (~9.2%)
+              {totalVisitsPeriod > 0 && totalSignupsPeriod > 0
+                ? `1 out of every ${Math.max(1, Math.round(totalVisitsPeriod / totalSignupsPeriod))} visitors registers (${avgConversionRate}%)`
+                : `${avgConversionRate}% (${totalSignupsPeriod} signups / ${totalVisitsPeriod} visits)`}
             </p>
           </div>
           <div className="space-y-0.5">
-            <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Weekend Multiplier</span>
+            <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">GA4 Screen Page Views</span>
             <p className="text-sm font-extrabold text-amber-700">
-              +42% surge in gig planning on Fri / Sat evenings
+              Today: {(todayMetric.pageViews ?? 0).toLocaleString()} &bull; {timeRangeDays}D: {totalPageViewsPeriod.toLocaleString()} views
             </p>
           </div>
         </div>
@@ -1555,9 +1732,17 @@ export default function AdminDashboard({ currentAccount, onSwitchAccount }: Admi
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100 bg-white font-medium text-slate-700">
-                {filteredSubscribers.map((sub) => {
+                {filteredSubscribers.length === 0 ? (
+                  <tr>
+                    <td colSpan={6} className="py-10 px-4 text-center text-slate-500 text-xs">
+                      {isLoadingMetrics
+                        ? "Loading registered Supabase accounts..."
+                        : "No registered Supabase users match the current filter."}
+                    </td>
+                  </tr>
+                ) : filteredSubscribers.map((sub) => {
                   const isCopied = copiedSingleEmail === sub.contactEmail;
-                  const isOwner = sub.contactEmail.trim().toLowerCase() === AUTHORIZED_OWNER_EMAIL.toLowerCase();
+                  const isOwner = Boolean(sub.isOwner) || sub.contactEmail.trim().toLowerCase() === AUTHORIZED_OWNER_EMAIL.toLowerCase();
 
                   return (
                     <tr key={sub.id} className="hover:bg-slate-50/80 transition-colors">
@@ -1570,9 +1755,10 @@ export default function AdminDashboard({ currentAccount, onSwitchAccount }: Admi
                             </span>
                           )}
                         </div>
-                        {sub.notes && (
-                          <div className="text-[10px] text-slate-400 truncate max-w-[200px]">{sub.notes}</div>
-                        )}
+                        <div className="text-[10px] text-slate-400">
+                          {sub.signupDate ? `Joined ${sub.signupDate}` : "Registered in Supabase"}
+                          {typeof sub.freeUnlocks === "number" && !sub.isPaid ? ` • ${sub.freeUnlocks} free unlocks left` : ""}
+                        </div>
                       </td>
                       <td className="py-3 px-4">
                         <a
@@ -1585,8 +1771,8 @@ export default function AdminDashboard({ currentAccount, onSwitchAccount }: Admi
                       </td>
                       <td className="py-3 px-4">
                         <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-bold ${
-                          sub.type === "Band" 
-                            ? "bg-indigo-50 text-indigo-700 border border-indigo-200/60" 
+                          sub.type === "Band"
+                            ? "bg-indigo-50 text-indigo-700 border border-indigo-200/60"
                             : sub.type === "Venue"
                             ? "bg-purple-50 text-purple-700 border border-purple-200/60"
                             : "bg-slate-100 text-slate-700 border border-slate-200"
@@ -1598,24 +1784,24 @@ export default function AdminDashboard({ currentAccount, onSwitchAccount }: Admi
                       <td className="py-3 px-4">
                         <div className="flex items-center gap-1 text-slate-600">
                           <MapPin className="w-3 h-3 text-slate-400" />
-                          <span>{sub.city}</span>
+                          <span>{sub.city || "Not set"}</span>
                         </div>
                       </td>
                       <td className="py-3 px-4">
                         {isOwner ? (
                           <span className="inline-flex items-center gap-1 bg-amber-50 text-amber-800 border border-amber-200 px-2 py-0.5 rounded-full text-[11px] font-black">
                             <Sparkles className="w-3 h-3 text-amber-600" />
-                            <span>Owner (Perpetual VIP Auto-Renew)</span>
+                            <span>Owner (Perpetual VIP)</span>
                           </span>
                         ) : sub.isPaid ? (
                           <span className="inline-flex items-center gap-1 bg-emerald-50 text-emerald-700 border border-emerald-200 px-2 py-0.5 rounded-full text-[11px] font-black">
                             <CheckCircle2 className="w-3 h-3 text-emerald-600" />
-                            <span>Verified 30-Day Pass ($9.99/mo)</span>
+                            <span>Verified 30-Day Pass ($9.99)</span>
                           </span>
                         ) : (
                           <span className="inline-flex items-center gap-1 bg-slate-100 text-slate-600 border border-slate-200 px-2 py-0.5 rounded-full text-[11px] font-medium">
                             <Lock className="w-3 h-3 text-slate-400" />
-                            <span>Free Tier (Unpaid • Contacts Masked)</span>
+                            <span>Free Tier (Unpaid)</span>
                           </span>
                         )}
                       </td>
@@ -1737,30 +1923,36 @@ export default function AdminDashboard({ currentAccount, onSwitchAccount }: Admi
             <div className="p-3 bg-emerald-50/60 border border-emerald-200/60 rounded-2xl space-y-1">
               <div className="flex justify-between font-bold text-emerald-900">
                 <span>Malicious Scrapers Blocked:</span>
-                <span className="text-emerald-700 font-extrabold">42 Deflections</span>
+                <span className="text-emerald-700 font-extrabold">
+                  {(liveData?.security?.blockedScrapers ?? 0).toLocaleString()} Deflections
+                </span>
               </div>
               <p className="text-[10px] text-emerald-700">
-                Scrapy, Puppeteer, Selenium bots automatically repelled from harvesting member phone numbers.
+                Live server counter of automated scrapers blocked since current server boot.
               </p>
             </div>
 
             <div className="p-3 bg-amber-50/60 border border-amber-200/60 rounded-2xl space-y-1">
               <div className="flex justify-between font-bold text-amber-900">
                 <span>Honeypot Trap Triggers:</span>
-                <span className="text-amber-700 font-extrabold">19 Bot Traps</span>
+                <span className="text-amber-700 font-extrabold">
+                  {(liveData?.security?.honeypotTriggers ?? 0).toLocaleString()} Bot Traps
+                </span>
               </div>
               <p className="text-[10px] text-amber-700">
-                Hidden decoy form fields successfully caught and blocked automated lead harvesters.
+                Live server counter of requests caught by the hidden scraper honeypot endpoint.
               </p>
             </div>
 
             <div className="p-3 bg-blue-50/60 border border-blue-200/60 rounded-2xl space-y-1">
               <div className="flex justify-between font-bold text-blue-900">
-                <span>Verified Anti-Bot Captchas:</span>
-                <span className="text-blue-700 font-extrabold">128 Solved</span>
+                <span>Rate-Limit Interventions:</span>
+                <span className="text-blue-700 font-extrabold">
+                  {(liveData?.security?.rateLimitHits ?? 0).toLocaleString()} Throttled
+                </span>
               </div>
               <p className="text-[10px] text-blue-700">
-                Musician arithmetic challenges passed for registration and logins.
+                Live server counter of excessive API requests throttled by the sliding window limiter.
               </p>
             </div>
           </div>

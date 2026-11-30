@@ -85,8 +85,9 @@ export default function GigLizardApp() {
   type TabType = "home" | "venues" | "plot" | "rider" | "poster" | "advisor" | "bands" | "college-radio" | "tour" | "pricing" | "admin" | "compare" | "about" | "features" | "guide" | "changelog" | "customers" | "verification" | "articles" | "blog" | "privacy" | "contact";
   const validTabs: TabType[] = ["home", "venues", "plot", "rider", "poster", "advisor", "bands", "college-radio", "tour", "pricing", "admin", "compare", "about", "features", "guide", "changelog", "customers", "verification", "articles", "blog", "privacy", "contact"];
 
-  // Mobile navigation drawer toggle state
+  // Mobile navigation drawer & mobile Directories sheet states
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [isMobileDirectoriesOpen, setIsMobileDirectoriesOpen] = useState(false);
   // Desktop Directories & Free Tools dropdown states
   const [isDirectoriesDropdownOpen, setIsDirectoriesDropdownOpen] = useState(false);
   const directoriesDropdownRef = useRef<HTMLDivElement>(null);
@@ -626,6 +627,7 @@ export default function GigLizardApp() {
     setActiveTabState(tab);
     setIsDirectoriesDropdownOpen(false);
     setIsToolsDropdownOpen(false);
+    setIsMobileDirectoriesOpen(false);
     try {
       const targetPath = (tab === "articles" && selectedArticleSlug)
         ? `/articles/${selectedArticleSlug}`
@@ -1920,13 +1922,16 @@ export default function GigLizardApp() {
               {/* Directories ▾ Dropdown (Venues, Active Bands, College Radio Contacts) */}
               <div
                 ref={directoriesDropdownRef}
-                className="relative group z-50"
-                onMouseEnter={() => setIsDirectoriesDropdownOpen(true)}
-                onMouseLeave={() => setIsDirectoriesDropdownOpen(false)}
+                className="relative z-50"
+                onPointerEnter={(e) => { if (e.pointerType === "mouse") setIsDirectoriesDropdownOpen(true); }}
+                onPointerLeave={(e) => { if (e.pointerType === "mouse") setIsDirectoriesDropdownOpen(false); }}
               >
                 <button
                   type="button"
-                  onClick={() => setIsDirectoriesDropdownOpen(prev => !prev)}
+                  onClick={() => {
+                    setIsToolsDropdownOpen(false);
+                    setIsDirectoriesDropdownOpen(prev => !prev);
+                  }}
                   id="tab-btn-directories"
                   aria-expanded={isDirectoriesDropdownOpen}
                   aria-haspopup="true"
@@ -1944,8 +1949,8 @@ export default function GigLizardApp() {
                 <div
                   className={`absolute left-0 top-full pt-1.5 z-[100] transition-all duration-150 ${
                     isDirectoriesDropdownOpen
-                      ? "opacity-100 visible translate-y-0"
-                      : "opacity-0 invisible -translate-y-1 pointer-events-none group-hover:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:pointer-events-auto"
+                      ? "opacity-100 visible translate-y-0 pointer-events-auto"
+                      : "opacity-0 invisible -translate-y-1 pointer-events-none"
                   }`}
                 >
                   <div className="w-80 rounded-2xl bg-white p-2 shadow-2xl border border-slate-200/90 text-left space-y-1 relative z-[101]">
@@ -2017,16 +2022,19 @@ export default function GigLizardApp() {
                 </div>
               </div>
 
-              {/* Free Tools ▾ Dropdown (Hover & Click for ADHD-Friendly Scanning) */}
+              {/* Free Tools ▾ Dropdown (Mouse Hover & Touch Click) */}
               <div 
                 ref={toolsDropdownRef}
-                className="relative group z-50"
-                onMouseEnter={() => setIsToolsDropdownOpen(true)}
-                onMouseLeave={() => setIsToolsDropdownOpen(false)}
+                className="relative z-50"
+                onPointerEnter={(e) => { if (e.pointerType === "mouse") setIsToolsDropdownOpen(true); }}
+                onPointerLeave={(e) => { if (e.pointerType === "mouse") setIsToolsDropdownOpen(false); }}
               >
                 <button
                   type="button"
-                  onClick={() => setIsToolsDropdownOpen(prev => !prev)}
+                  onClick={() => {
+                    setIsDirectoriesDropdownOpen(false);
+                    setIsToolsDropdownOpen(prev => !prev);
+                  }}
                   id="tab-btn-free-tools"
                   aria-expanded={isToolsDropdownOpen}
                   aria-haspopup="true"
@@ -2045,8 +2053,8 @@ export default function GigLizardApp() {
                 <div 
                   className={`absolute left-0 top-full pt-1.5 z-[100] transition-all duration-150 ${
                     isToolsDropdownOpen 
-                      ? "opacity-100 visible translate-y-0" 
-                      : "opacity-0 invisible -translate-y-1 pointer-events-none group-hover:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:pointer-events-auto"
+                      ? "opacity-100 visible translate-y-0 pointer-events-auto" 
+                      : "opacity-0 invisible -translate-y-1 pointer-events-none"
                   }`}
                 >
                   <div className="w-72 sm:w-80 rounded-2xl bg-white p-2 shadow-2xl border border-slate-200/90 text-left space-y-1 relative z-[101]">
@@ -2287,7 +2295,7 @@ export default function GigLizardApp() {
           />
 
           {/* Solid white high-contrast drawer panel */}
-          <aside className="relative z-10 w-full max-w-[360px] h-full bg-white text-slate-900 shadow-2xl flex flex-col border-l border-slate-200">
+          <aside className="relative z-10 w-full max-w-[360px] h-full max-h-[100dvh] bg-white text-slate-900 shadow-2xl flex flex-col border-l border-slate-200">
             {/* Drawer Header */}
             <div className="shrink-0 flex items-center justify-between px-5 py-3.5 border-b border-slate-200 bg-white">
               <div className="flex items-center gap-2.5 min-w-0">
@@ -2316,8 +2324,84 @@ export default function GigLizardApp() {
               </button>
             </div>
 
-            {/* Independently Scrollable Menu Content */}
-            <div className="flex-1 overflow-y-auto overscroll-contain px-4 py-5 space-y-6 bg-white">
+            {/* Independently Scrollable Menu Content — Directories FIRST above the fold on mobile */}
+            <div className="flex-1 overflow-y-auto overscroll-contain px-4 pt-4 pb-24 space-y-5 bg-white">
+              {/* Section 1: Directories (Pinned First so Venues, Active Bands, and College Radio are immediately visible) */}
+              <section aria-label="Directories">
+                <h2 className="text-[11px] font-bold uppercase tracking-wider text-slate-500 px-2 mb-2">
+                  Directories
+                </h2>
+                <div className="space-y-2">
+                  <a
+                    href="/venues"
+                    id="mobile-browse-venues-cta"
+                    onClick={(e) => { e.preventDefault(); setActiveTab("venues"); setIsMobileMenuOpen(false); }}
+                    className={`flex items-center gap-3.5 px-3 py-2.5 min-h-[56px] rounded-xl border transition-colors ${
+                      activeTab === "venues"
+                        ? "bg-indigo-50 border-indigo-200 text-indigo-950"
+                        : "bg-white hover:bg-slate-50 border-slate-200/80 text-slate-900"
+                    }`}
+                  >
+                    <div className="w-10 h-10 rounded-xl bg-indigo-100 text-indigo-700 flex items-center justify-center shrink-0">
+                      <MapPin className="w-5 h-5" />
+                    </div>
+                    <div className="flex-1 min-w-0">
+                      <div className="text-[15px] font-bold leading-snug text-slate-900 flex items-center gap-1.5">
+                        <span>Venues Directory</span>
+                        <span className="text-[10px] font-extrabold text-emerald-800 bg-emerald-100 px-1.5 py-0.5 rounded">Free</span>
+                      </div>
+                      <div className="text-xs text-slate-600 truncate">Browse {venueCountStr} booking rooms free</div>
+                    </div>
+                    <ChevronRight className="w-4 h-4 text-slate-400 shrink-0" />
+                  </a>
+
+                  <a
+                    href="/bands"
+                    onClick={(e) => { e.preventDefault(); setActiveTab("bands"); setIsMobileMenuOpen(false); }}
+                    className={`flex items-center gap-3.5 px-3 py-2.5 min-h-[56px] rounded-xl border transition-colors ${
+                      activeTab === "bands"
+                        ? "bg-amber-50 border-amber-200 text-amber-950"
+                        : "bg-white hover:bg-slate-50 border-slate-200/80 text-slate-900"
+                    }`}
+                  >
+                    <div className="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0">
+                      <Users className="w-5 h-5" />
+                    </div>
+                    <div className="flex-1 min-w-0">
+                      <div className="text-[15px] font-bold leading-snug text-slate-900 flex items-center gap-1.5">
+                        <span>Active Bands</span>
+                        <span className="text-[10px] font-extrabold text-amber-800 bg-amber-100 px-1.5 py-0.5 rounded">$9.99</span>
+                      </div>
+                      <div className="text-xs text-slate-600 truncate">Connect with {bandCountStr} regional &amp; touring acts</div>
+                    </div>
+                    <ChevronRight className="w-4 h-4 text-slate-400 shrink-0" />
+                  </a>
+
+                  <a
+                    href="/college-radio"
+                    id="mobile-browse-college-radio-cta"
+                    onClick={(e) => { e.preventDefault(); setActiveTab("college-radio"); setIsMobileMenuOpen(false); }}
+                    className={`flex items-center gap-3.5 px-3 py-2.5 min-h-[56px] rounded-xl border transition-colors ${
+                      activeTab === "college-radio"
+                        ? "bg-emerald-50 border-emerald-200 text-emerald-950"
+                        : "bg-white hover:bg-slate-50 border-slate-200/80 text-slate-900"
+                    }`}
+                  >
+                    <div className="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
+                      <Radio className="w-5 h-5" />
+                    </div>
+                    <div className="flex-1 min-w-0">
+                      <div className="text-[15px] font-bold leading-snug text-slate-900 flex items-center gap-1.5">
+                        <span>College Radio Contacts</span>
+                        <span className="text-[10px] font-extrabold text-amber-800 bg-amber-100 px-1.5 py-0.5 rounded">$9.99</span>
+                      </div>
+                      <div className="text-xs text-slate-600 truncate">522+ US stations &amp; music director emails</div>
+                    </div>
+                    <ChevronRight className="w-4 h-4 text-slate-400 shrink-0" />
+                  </a>
+                </div>
+              </section>
+
               {/* Account / Sign-In Card */}
               <div className="rounded-2xl bg-slate-50 border border-slate-200 p-3.5">
                 {isAuthenticated ? (
@@ -2399,76 +2483,6 @@ export default function GigLizardApp() {
                   </div>
                 )}
               </div>
-
-              {/* Section 1: Directories */}
-              <section aria-label="Directories">
-                <h2 className="text-[11px] font-bold uppercase tracking-wider text-slate-500 px-2 mb-2">
-                  Directories
-                </h2>
-                <div className="space-y-1.5">
-                  <a
-                    href="/venues"
-                    id="mobile-browse-venues-cta"
-                    onClick={(e) => { e.preventDefault(); setActiveTab("venues"); setIsMobileMenuOpen(false); }}
-                    className={`flex items-center gap-3.5 px-3 py-2.5 min-h-[56px] rounded-xl border transition-colors ${
-                      activeTab === "venues"
-                        ? "bg-indigo-50 border-indigo-200 text-indigo-950"
-                        : "bg-white hover:bg-slate-50 border-slate-200/80 text-slate-900"
-                    }`}
-                  >
-                    <div className="w-10 h-10 rounded-xl bg-indigo-100 text-indigo-700 flex items-center justify-center shrink-0">
-                      <MapPin className="w-5 h-5" />
-                    </div>
-                    <div className="flex-1 min-w-0">
-                      <div className="text-[15px] font-bold leading-snug text-slate-900">Venues Directory</div>
-                      <div className="text-xs text-slate-600 truncate">Browse {venueCountStr} booking rooms free</div>
-                    </div>
-                    <ChevronRight className="w-4 h-4 text-slate-400 shrink-0" />
-                  </a>
-
-                  <a
-                    href="/bands"
-                    onClick={(e) => { e.preventDefault(); setActiveTab("bands"); setIsMobileMenuOpen(false); }}
-                    className={`flex items-center gap-3.5 px-3 py-2.5 min-h-[56px] rounded-xl border transition-colors ${
-                      activeTab === "bands"
-                        ? "bg-amber-50 border-amber-200 text-amber-950"
-                        : "bg-white hover:bg-slate-50 border-slate-200/80 text-slate-900"
-                    }`}
-                  >
-                    <div className="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0">
-                      <Users className="w-5 h-5" />
-                    </div>
-                    <div className="flex-1 min-w-0">
-                      <div className="text-[15px] font-bold leading-snug text-slate-900">Active Bands</div>
-                      <div className="text-xs text-slate-600 truncate">Connect with {bandCountStr} regional &amp; touring acts</div>
-                    </div>
-                    <ChevronRight className="w-4 h-4 text-slate-400 shrink-0" />
-                  </a>
-
-                  <a
-                    href="/college-radio"
-                    id="mobile-browse-college-radio-cta"
-                    onClick={(e) => { e.preventDefault(); setActiveTab("college-radio"); setIsMobileMenuOpen(false); }}
-                    className={`flex items-center gap-3.5 px-3 py-2.5 min-h-[56px] rounded-xl border transition-colors ${
-                      activeTab === "college-radio"
-                        ? "bg-emerald-50 border-emerald-200 text-emerald-950"
-                        : "bg-white hover:bg-slate-50 border-slate-200/80 text-slate-900"
-                    }`}
-                  >
-                    <div className="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
-                      <Radio className="w-5 h-5" />
-                    </div>
-                    <div className="flex-1 min-w-0">
-                      <div className="text-[15px] font-bold leading-snug text-slate-900 flex items-center gap-1.5">
-                        <span>College Radio Contacts</span>
-                        <span className="text-[10px] font-extrabold text-amber-800 bg-amber-100 px-1.5 py-0.5 rounded">$9.99</span>
-                      </div>
-                      <div className="text-xs text-slate-600 truncate">522+ US stations &amp; music director emails</div>
-                    </div>
-                    <ChevronRight className="w-4 h-4 text-slate-400 shrink-0" />
-                  </a>
-                </div>
-              </section>
 
               {/* Section 2: Free Production Tools */}
               <section aria-label="Free Production Tools">
@@ -3312,15 +3326,117 @@ export default function GigLizardApp() {
         }}
       />
 
+      {/* Mobile Directories Quick-Sheet (opens from bottom tab bar "Directories") */}
+      {isMobileDirectoriesOpen && (
+        <div
+          className="md:hidden fixed inset-0 z-[90] flex flex-col justify-end"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Choose a directory"
+          id="mobile-directories-sheet"
+        >
+          <div
+            className="fixed inset-0 bg-slate-950/50 backdrop-blur-xs"
+            onClick={() => setIsMobileDirectoriesOpen(false)}
+            aria-hidden="true"
+          />
+          <div className="relative z-10 bg-white rounded-t-3xl border-t border-slate-200 shadow-2xl px-4 pt-4 pb-24 space-y-3">
+            <div className="flex items-center justify-between px-1">
+              <div>
+                <p className="text-[11px] font-bold uppercase tracking-wider text-slate-500">Directories</p>
+                <p className="text-sm font-black text-slate-900">Choose a Booking &amp; Promo Directory</p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setIsMobileDirectoriesOpen(false)}
+                aria-label="Close directories menu"
+                className="min-h-[40px] min-w-[40px] rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center cursor-pointer"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            <div className="space-y-2">
+              <a
+                href="/venues"
+                onClick={(e) => { e.preventDefault(); setActiveTab("venues"); setIsMobileDirectoriesOpen(false); }}
+                className={`flex items-center gap-3.5 px-3.5 py-3 rounded-2xl border transition-colors ${
+                  activeTab === "venues"
+                    ? "bg-indigo-50 border-indigo-300 text-indigo-950"
+                    : "bg-slate-50/70 hover:bg-slate-100 border-slate-200 text-slate-900"
+                }`}
+              >
+                <div className="w-10 h-10 rounded-xl bg-indigo-100 text-indigo-700 flex items-center justify-center shrink-0">
+                  <MapPin className="w-5 h-5" />
+                </div>
+                <div className="flex-1 min-w-0">
+                  <div className="text-[15px] font-bold text-slate-900 flex items-center gap-2">
+                    <span>Venues Directory</span>
+                    <span className="text-[10px] font-extrabold text-emerald-800 bg-emerald-100 px-1.5 py-0.5 rounded">Free</span>
+                  </div>
+                  <div className="text-xs text-slate-600 truncate">{venueCountStr} US booking rooms &amp; talent buyer emails</div>
+                </div>
+                <ChevronRight className="w-4 h-4 text-slate-400 shrink-0" />
+              </a>
+
+              <a
+                href="/bands"
+                onClick={(e) => { e.preventDefault(); setActiveTab("bands"); setIsMobileDirectoriesOpen(false); }}
+                className={`flex items-center gap-3.5 px-3.5 py-3 rounded-2xl border transition-colors ${
+                  activeTab === "bands"
+                    ? "bg-amber-50 border-amber-300 text-amber-950"
+                    : "bg-slate-50/70 hover:bg-slate-100 border-slate-200 text-slate-900"
+                }`}
+              >
+                <div className="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0">
+                  <Users className="w-5 h-5" />
+                </div>
+                <div className="flex-1 min-w-0">
+                  <div className="text-[15px] font-bold text-slate-900 flex items-center gap-2">
+                    <span>Active Bands Directory</span>
+                    <span className="text-[10px] font-extrabold text-amber-800 bg-amber-100 px-1.5 py-0.5 rounded">$9.99 Pass</span>
+                  </div>
+                  <div className="text-xs text-slate-600 truncate">{bandCountStr} touring acts &amp; co-bill contacts</div>
+                </div>
+                <ChevronRight className="w-4 h-4 text-slate-400 shrink-0" />
+              </a>
+
+              <a
+                href="/college-radio"
+                id="mobile-sheet-college-radio-cta"
+                onClick={(e) => { e.preventDefault(); setActiveTab("college-radio"); setIsMobileDirectoriesOpen(false); }}
+                className={`flex items-center gap-3.5 px-3.5 py-3 rounded-2xl border transition-colors ${
+                  activeTab === "college-radio"
+                    ? "bg-emerald-50 border-emerald-300 text-emerald-950"
+                    : "bg-slate-50/70 hover:bg-slate-100 border-slate-200 text-slate-900"
+                }`}
+              >
+                <div className="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
+                  <Radio className="w-5 h-5" />
+                </div>
+                <div className="flex-1 min-w-0">
+                  <div className="text-[15px] font-bold text-slate-900 flex items-center gap-2">
+                    <span>College Radio Contacts</span>
+                    <span className="text-[10px] font-extrabold text-amber-800 bg-amber-100 px-1.5 py-0.5 rounded">$9.99 Pass</span>
+                  </div>
+                  <div className="text-xs text-slate-600 truncate">522+ US stations &amp; music director emails</div>
+                </div>
+                <ChevronRight className="w-4 h-4 text-slate-400 shrink-0" />
+              </a>
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* Ergonomic Mobile Fixed Bottom Tab Bar (Visible on mobile viewports < md, with 44px+ hitboxes) */}
       <nav 
         id="mobile-bottom-tab-bar"
         aria-label="Mobile Navigation"
-        className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200/80 shadow-[0_-4px_16px_rgba(0,0,0,0.06)] px-2 py-1.5 flex items-center justify-around pb-[max(0.5rem,env(safe-area-inset-bottom))]"
+        className="md:hidden fixed bottom-0 left-0 right-0 z-[95] bg-white/95 backdrop-blur-md border-t border-slate-200/80 shadow-[0_-4px_16px_rgba(0,0,0,0.06)] px-2 py-1.5 flex items-center justify-around pb-[max(0.5rem,env(safe-area-inset-bottom))]"
       >
         <button
           type="button"
-          onClick={() => { setActiveTab("home"); setIsMobileMenuOpen(false); }}
+          onClick={() => { setActiveTab("home"); setIsMobileMenuOpen(false); setIsMobileDirectoriesOpen(false); }}
           className={`flex flex-col items-center justify-center flex-1 min-h-[44px] min-w-[44px] py-1 px-1 rounded-xl transition-colors cursor-pointer ${
             activeTab === "home" ? "text-indigo-600 font-black" : "text-slate-500 hover:text-slate-900"
           }`}
@@ -3332,31 +3448,39 @@ export default function GigLizardApp() {
 
         <button
           type="button"
-          onClick={() => { setActiveTab("venues"); setIsMobileMenuOpen(false); }}
+          onClick={() => {
+            setIsMobileMenuOpen(false);
+            setIsMobileDirectoriesOpen(prev => !prev);
+          }}
+          aria-expanded={isMobileDirectoriesOpen}
           className={`flex flex-col items-center justify-center flex-1 min-h-[44px] min-w-[44px] py-1 px-1 rounded-xl transition-colors cursor-pointer ${
-            activeTab === "venues" ? "text-indigo-600 font-black" : "text-slate-500 hover:text-slate-900"
+            isMobileDirectoriesOpen || ["venues", "bands", "college-radio"].includes(activeTab)
+              ? "text-indigo-600 font-black"
+              : "text-slate-500 hover:text-slate-900"
           }`}
-          title="Venues Directory"
+          title="Directories: Venues, Active Bands & College Radio"
+          id="mobile-bottom-directories-btn"
         >
-          <MapPin className={`w-5 h-5 ${activeTab === "venues" ? "stroke-[2.5]" : "stroke-[1.75]"}`} />
-          <span className="text-[10px] tracking-tight mt-0.5">Venues</span>
+          <MapPin className={`w-5 h-5 ${isMobileDirectoriesOpen || ["venues", "bands", "college-radio"].includes(activeTab) ? "stroke-[2.5]" : "stroke-[1.75]"}`} />
+          <span className="text-[10px] tracking-tight mt-0.5">Directories</span>
         </button>
 
         <button
           type="button"
-          onClick={() => { setActiveTab("bands"); setIsMobileMenuOpen(false); }}
+          onClick={() => { setActiveTab("college-radio"); setIsMobileMenuOpen(false); setIsMobileDirectoriesOpen(false); }}
           className={`flex flex-col items-center justify-center flex-1 min-h-[44px] min-w-[44px] py-1 px-1 rounded-xl transition-colors cursor-pointer ${
-            activeTab === "bands" ? "text-amber-600 font-black" : "text-slate-500 hover:text-slate-900"
+            activeTab === "college-radio" ? "text-emerald-600 font-black" : "text-slate-500 hover:text-slate-900"
           }`}
-          title="Bands Directory"
+          title="College Radio Contacts"
+          id="mobile-bottom-radio-btn"
         >
-          <Users className={`w-5 h-5 ${activeTab === "bands" ? "stroke-[2.5]" : "stroke-[1.75]"}`} />
-          <span className="text-[10px] tracking-tight mt-0.5">Bands</span>
+          <Radio className={`w-5 h-5 ${activeTab === "college-radio" ? "stroke-[2.5]" : "stroke-[1.75]"}`} />
+          <span className="text-[10px] tracking-tight mt-0.5">Radio</span>
         </button>
 
         <button
           type="button"
-          onClick={() => { setActiveTab("plot"); setIsMobileMenuOpen(false); }}
+          onClick={() => { setActiveTab("plot"); setIsMobileMenuOpen(false); setIsMobileDirectoriesOpen(false); }}
           className={`flex flex-col items-center justify-center flex-1 min-h-[44px] min-w-[44px] py-1 px-1 rounded-xl transition-colors cursor-pointer ${
             activeTab === "plot" || activeTab === "rider" ? "text-indigo-600 font-black" : "text-slate-500 hover:text-slate-900"
           }`}
@@ -3368,14 +3492,17 @@ export default function GigLizardApp() {
 
         <button
           type="button"
-          onClick={() => setIsMobileMenuOpen(prev => !prev)}
+          onClick={() => {
+            setIsMobileDirectoriesOpen(false);
+            setIsMobileMenuOpen(prev => !prev);
+          }}
           className={`flex flex-col items-center justify-center flex-1 min-h-[44px] min-w-[44px] py-1 px-1 rounded-xl transition-colors cursor-pointer ${
             isMobileMenuOpen ? "text-indigo-600 font-black" : "text-slate-500 hover:text-slate-900"
           }`}
           title="More Options"
         >
           <Menu className={`w-5 h-5 ${isMobileMenuOpen ? "stroke-[2.5]" : "stroke-[1.75]"}`} />
-          <span className="text-[10px] tracking-tight mt-0.5">More</span>
+          <span className="text-[10px] tracking-tight mt-0.5">Menu</span>
         </button>
       </nav>
 

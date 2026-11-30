@@ -8,7 +8,7 @@ import {
   Compass, Navigation, CheckCircle, X, ShieldCheck, Clock, CheckCircle2,
   KeyRound, Eye, EyeOff, Headphones, ExternalLink, Settings, AlertCircle, RefreshCw,
   RotateCcw, Heart, Award, ThumbsUp, ChevronDown, ChevronUp, Scale, FileSpreadsheet, Layers, BarChart3,
-  BookOpen, User, Tag
+  BookOpen, User, Tag, Radio
 } from "lucide-react";
 import { TOUR_ARTICLES } from "../data/tourArticles";
 import CaptchaChallenge from "./CaptchaChallenge";
@@ -1076,6 +1076,15 @@ export default function Home({
               >
                 <Users className="w-4 h-4 text-amber-400" />
                 <span>Browse Active Bands</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => onSelectTab("college-radio")}
+                className="w-full sm:w-auto bg-slate-900 hover:bg-slate-800 text-slate-200 hover:text-white text-xs sm:text-sm font-bold py-3.5 px-5 min-h-[48px] rounded-xl transition-all border border-emerald-500/40 cursor-pointer flex items-center justify-center gap-2 active:scale-95"
+                id="hero-btn-browse-college-radio"
+              >
+                <Radio className="w-4 h-4 text-emerald-400" />
+                <span>College Radio Contacts</span>
               </button>
             </div>
 

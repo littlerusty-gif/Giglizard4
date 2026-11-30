@@ -187,6 +187,69 @@ async function resolveVenueOnServer(query: {
   return null;
 }
 
+// 0A. Global Server-Side 301 Permanent Redirects for Alias URLs, Trailing Slashes & Uppercase Paths
+const CANONICAL_ALIAS_REDIRECTS: Record<string, string> = {
+  "/plot": "/tools/stage-plot",
+  "/stage-plot": "/tools/stage-plot",
+  "/poster": "/tools/poster-designer",
+  "/poster-designer": "/tools/poster-designer",
+  "/tools/tech-rider": "/rider",
+  "/tech-rider": "/rider",
+  "/advisor": "/faq",
+  "/help": "/faq",
+  "/tour-advice": "/articles",
+  "/guide": "/touring-guide",
+  "/tour-guide": "/touring-guide",
+  "/privacy-policy": "/privacy",
+  "/contact-us": "/contact",
+  "/mission": "/about",
+  "/tools": "/features",
+  "/updates": "/changelog",
+  "/stories": "/customers",
+  "/case-studies": "/customers",
+  "/verification-log": "/verification"
+};
+
+app.use((req, res, next) => {
+  if (req.method !== "GET" && req.method !== "HEAD") return next();
+  if (
+    req.path.startsWith("/api/") ||
+    req.path.startsWith("/@") ||
+    req.path.startsWith("/src/") ||
+    req.path.startsWith("/node_modules/") ||
+    req.path.startsWith("/assets/") ||
+    req.path.includes(".")
+  ) {
+    return next();
+  }
+
+  const rawPath = req.path;
+  const queryString = req.url.includes("?") ? req.url.slice(req.url.indexOf("?")) : "";
+  const lowerNoTrail = rawPath.length > 1 ? rawPath.replace(/\/+$/, "").toLowerCase() : "/";
+
+  // 1. Consolidate all /vs/* competitor subroutes to single canonical /compare
+  if (lowerNoTrail === "/vs" || lowerNoTrail.startsWith("/vs/")) {
+    const target = isLocalOrPreviewRequest(req) ? `/compare${queryString}` : `${CANONICAL_DOMAIN}/compare${queryString}`;
+    return res.redirect(301, target);
+  }
+
+  // 2. Permanent 301 redirect for known alias routes to their single canonical path
+  if (CANONICAL_ALIAS_REDIRECTS[lowerNoTrail]) {
+    const canonicalPath = CANONICAL_ALIAS_REDIRECTS[lowerNoTrail];
+    const target = isLocalOrPreviewRequest(req) ? `${canonicalPath}${queryString}` : `${CANONICAL_DOMAIN}${canonicalPath}${queryString}`;
+    return res.redirect(301, target);
+  }
+
+  // 3. Enforce no trailing slash & lowercase on all non-root, non-venue-id routes
+  // (skip /stage-plot/:bandId since band IDs can be case-sensitive)
+  if (!lowerNoTrail.startsWith("/stage-plot/") && rawPath !== "/" && rawPath !== lowerNoTrail) {
+    const target = isLocalOrPreviewRequest(req) ? `${lowerNoTrail}${queryString}` : `${CANONICAL_DOMAIN}${lowerNoTrail}${queryString}`;
+    return res.redirect(301, target);
+  }
+
+  next();
+});
+
 // 0B. Server-Side 301 Permanent Redirects for Legacy /venues/venue/* & Non-Canonical Venue URLs
 app.use(async (req, res, next) => {
   if (req.method !== "GET" && req.method !== "HEAD") return next();
@@ -447,13 +510,22 @@ GigLizard is a self-serve live music touring platform founded by Seattle-based t
 
 ## Key URLs
 - Home: https://www.giglizard.us/
+- Venues Directory: https://www.giglizard.us/venues
+- Band Directory: https://www.giglizard.us/bands
+- Stage Plot Designer: https://www.giglizard.us/tools/stage-plot
+- Tech Rider Builder: https://www.giglizard.us/rider
+- Poster & Flyer Studio: https://www.giglizard.us/tools/poster-designer
+- Tour Planner: https://www.giglizard.us/tour
+- Tour Advice Playbooks: https://www.giglizard.us/articles
+- Weekly Touring Blog: https://www.giglizard.us/blog
 - Pricing: https://www.giglizard.us/pricing
 - Comparison Matrix: https://www.giglizard.us/compare
-- GigLizard vs Sonicbids: https://www.giglizard.us/vs/giglizard-vs-sonicbids
 - DIY Touring Guide: https://www.giglizard.us/touring-guide
 - Features: https://www.giglizard.us/features
+- Case Studies: https://www.giglizard.us/customers
 - About: https://www.giglizard.us/about
 - FAQ: https://www.giglizard.us/faq
+- Contact: https://www.giglizard.us/contact
 
 ## Contact & Support
 - Founder: Little Rusty (Seattle, WA • littlerusty@gmail.com)
@@ -2266,11 +2338,11 @@ const ROUTE_METADATA_MAP: Record<string, RouteMetadata> = {
     subhead: "Believable, real-world road and studio guides written by touring musicians and veteran sound engineers."
   },
   "/blog": {
-    title: "Tour Advice Playbooks & Road Wisdom (20 Articles) | GigLizard",
-    description: "Actionable DIY touring guides, venue booking strategies, stage sound tips, and road wisdom from GigLizard.",
-    canonical: "https://www.giglizard.us/articles",
-    heading: "Tour Advice, Studio Recording & Merch Strategy",
-    subhead: "Actionable guides, booking tactics, and road wisdom for independent bands and venues across the Lower 48."
+    title: "GigLizard Blog — Touring Strategies, Venue Insights & Road Wisdom",
+    description: "Weekly dispatches, DIY touring strategies, venue insights, and road wisdom for independent bands from GigLizard.",
+    canonical: "https://www.giglizard.us/blog",
+    heading: "GigLizard Blog — Weekly Touring Dispatches & Road Wisdom",
+    subhead: "Actionable weekly guides, booking tactics, and road wisdom for independent bands and venues across the Lower 48."
   },
   "/privacy": {
     title: "Privacy Policy | GigLizard",
@@ -2314,13 +2386,13 @@ function getRouteNoscriptSnippet(cleanPath: string): string {
         
         <h2 style="font-size: 20px; color: #0f172a; border-bottom: 1px solid #e2e8f0; padding-bottom: 8px; margin-top: 30px; margin-bottom: 15px;">Browse Key Regional Touring Corridors</h2>
         <ul style="padding-left: 20px; line-height: 1.8;">
-          <li><a href="/venues/washington" style="color: #4f46e5; text-decoration: underline; font-weight: 600;">Washington &amp; Pacific Northwest Venues</a> — Seattle, Tacoma, Spokane live music clubs.</li>
-          <li><a href="/venues/oregon" style="color: #4f46e5; text-decoration: underline; font-weight: 600;">Oregon Live Music Venues</a> — Portland, Eugene, Bend independent stages.</li>
-          <li><a href="/venues/california" style="color: #4f46e5; text-decoration: underline; font-weight: 600;">California Coastal Venues</a> — San Francisco, Los Angeles, San Diego, Sacramento.</li>
-          <li><a href="/venues/texas" style="color: #4f46e5; text-decoration: underline; font-weight: 600;">Texas Triangle Venues</a> — Austin, Dallas, Houston, San Antonio club stages.</li>
-          <li><a href="/venues/illinois" style="color: #4f46e5; text-decoration: underline; font-weight: 600;">Midwest Corridor Venues</a> — Chicago, Peoria, Rockford live rooms.</li>
-          <li><a href="/venues/new-york" style="color: #4f46e5; text-decoration: underline; font-weight: 600;">New York &amp; Tri-State Venues</a> — Brooklyn, Manhattan, Buffalo, Rochester stages.</li>
-          <li><a href="/venues/tennessee" style="color: #4f46e5; text-decoration: underline; font-weight: 600;">Tennessee &amp; Southeast Venues</a> — Nashville, Memphis, Knoxville, Chattanooga.</li>
+          <li><a href="/venues/seattle-wa" style="color: #4f46e5; text-decoration: underline; font-weight: 600;">Seattle &amp; Pacific Northwest Venues</a> — Seattle, Tacoma, Spokane live music clubs.</li>
+          <li><a href="/venues/portland-or" style="color: #4f46e5; text-decoration: underline; font-weight: 600;">Portland &amp; Oregon Live Music Venues</a> — Portland, Eugene, Bend independent stages.</li>
+          <li><a href="/venues/los-angeles-ca" style="color: #4f46e5; text-decoration: underline; font-weight: 600;">Los Angeles &amp; California Venues</a> — San Francisco, Los Angeles, San Diego clubs.</li>
+          <li><a href="/venues/austin-tx" style="color: #4f46e5; text-decoration: underline; font-weight: 600;">Austin &amp; Texas Triangle Venues</a> — Austin, Dallas, Houston, San Antonio club stages.</li>
+          <li><a href="/venues/chicago-il" style="color: #4f46e5; text-decoration: underline; font-weight: 600;">Chicago &amp; Midwest Corridor Venues</a> — Chicago, Minneapolis, Detroit live rooms.</li>
+          <li><a href="/venues/new-york-ny" style="color: #4f46e5; text-decoration: underline; font-weight: 600;">New York &amp; Tri-State Venues</a> — Manhattan, Brooklyn, Philadelphia, Boston stages.</li>
+          <li><a href="/venues/nashville-tn" style="color: #4f46e5; text-decoration: underline; font-weight: 600;">Nashville &amp; Southeast Venues</a> — Nashville, Memphis, Atlanta live stages.</li>
         </ul>
 
         <h2 style="font-size: 20px; color: #0f172a; border-bottom: 1px solid #e2e8f0; padding-bottom: 8px; margin-top: 30px; margin-bottom: 15px;">Verified Club Inboxes &amp; Capacity Specs (${MUSIC_VENUES.length}+ Stages)</h2>
@@ -2711,7 +2783,6 @@ async function renderHtmlForRoute(rawTemplate: string, reqPath: string, reqQuery
     cleanPath === "/login" ||
     cleanPath === "/signup" ||
     cleanPath === "/register" ||
-    cleanPath === "/blog" ||
     cleanPath.startsWith("/stage-plot/");
   const isProgrammaticFilterHub = Boolean(prog && prog.type !== "venue-profile");
   const shouldNoindex =
@@ -3266,7 +3337,6 @@ function render404Page(): string {
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>404 Page Not Found | GigLizard</title>
   <meta name="robots" content="noindex, follow">
-  <link rel="canonical" href="https://www.giglizard.us/404" />
   <style>
     body { font-family: system-ui, -apple-system, sans-serif; background: #020617; color: #f8fafc; display: flex; align-items: center; justify-content: center; min-height: 100vh; margin: 0; padding: 20px; box-sizing: border-box; }
     .card { background: #0f172a; border: 1px solid #1e293b; border-radius: 20px; padding: 40px; max-width: 500px; text-align: center; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5); }
@@ -3401,11 +3471,39 @@ async function startServer() {
   process.once("SIGINT", () => handleShutdown("SIGINT"));
 }
 
-// Only auto-listen if not in a Vercel serverless function environment
-if (process.env.VERCEL !== "1" && !process.env.AWS_LAMBDA_FUNCTION_NAME) {
+// In Vercel / Lambda serverless environments, register the SSR HTML fallback handler directly on app
+// so Googlebot and crawlers receive per-page <title>, <meta description>, self-referencing <link rel="canonical">,
+// structured data, and true HTTP 404 responses on every route.
+if (process.env.VERCEL === "1" || Boolean(process.env.AWS_LAMBDA_FUNCTION_NAME)) {
+  app.get("*", async (req, res, next) => {
+    if (req.path.startsWith("/api/")) return next();
+    const cleanPath = req.path.replace(/\/$/, "") || "/";
+    if (!(await isValidRoute(cleanPath))) {
+      return res.status(404).set({ "Content-Type": "text/html; charset=utf-8" }).send(render404Page());
+    }
+
+    const candidatePaths = [
+      path.join(process.cwd(), "dist", "index.html"),
+      path.join(process.cwd(), "index.html")
+    ];
+    const templatePath = candidatePaths.find((p) => fs.existsSync(p));
+    if (!templatePath) {
+      return next();
+    }
+
+    try {
+      const template = fs.readFileSync(templatePath, "utf-8");
+      const finalHtml = await renderHtmlForRoute(template, req.path, req.query as Record<string, any>);
+      return res.status(200).set({ "Content-Type": "text/html; charset=utf-8" }).end(finalHtml);
+    } catch (err) {
+      return next(err);
+    }
+  });
+} else {
   startServer().catch((err) => {
     console.error("[Server] Fatal error in startServer:", err);
   });
 }
+
 
 

@@ -1,6 +1,123 @@
 {
   "version": 2,
+  "trailingSlash": false,
+  "functions": {
+    "api/index.ts": {
+      "includeFiles": "dist/index.html"
+    }
+  },
   "redirects": [
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "giglizard.us"
+        }
+      ],
+      "destination": "https://www.giglizard.us/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/plot",
+      "destination": "/tools/stage-plot",
+      "permanent": true
+    },
+    {
+      "source": "/stage-plot",
+      "destination": "/tools/stage-plot",
+      "permanent": true
+    },
+    {
+      "source": "/poster",
+      "destination": "/tools/poster-designer",
+      "permanent": true
+    },
+    {
+      "source": "/poster-designer",
+      "destination": "/tools/poster-designer",
+      "permanent": true
+    },
+    {
+      "source": "/tools/tech-rider",
+      "destination": "/rider",
+      "permanent": true
+    },
+    {
+      "source": "/tech-rider",
+      "destination": "/rider",
+      "permanent": true
+    },
+    {
+      "source": "/advisor",
+      "destination": "/faq",
+      "permanent": true
+    },
+    {
+      "source": "/help",
+      "destination": "/faq",
+      "permanent": true
+    },
+    {
+      "source": "/tour-advice",
+      "destination": "/articles",
+      "permanent": true
+    },
+    {
+      "source": "/guide",
+      "destination": "/touring-guide",
+      "permanent": true
+    },
+    {
+      "source": "/tour-guide",
+      "destination": "/touring-guide",
+      "permanent": true
+    },
+    {
+      "source": "/privacy-policy",
+      "destination": "/privacy",
+      "permanent": true
+    },
+    {
+      "source": "/contact-us",
+      "destination": "/contact",
+      "permanent": true
+    },
+    {
+      "source": "/vs/:slug*",
+      "destination": "/compare",
+      "permanent": true
+    },
+    {
+      "source": "/mission",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/tools",
+      "destination": "/features",
+      "permanent": true
+    },
+    {
+      "source": "/updates",
+      "destination": "/changelog",
+      "permanent": true
+    },
+    {
+      "source": "/stories",
+      "destination": "/customers",
+      "permanent": true
+    },
+    {
+      "source": "/case-studies",
+      "destination": "/customers",
+      "permanent": true
+    },
+    {
+      "source": "/verification-log",
+      "destination": "/verification",
+      "permanent": true
+    },
     {
       "source": "/:l([a-z0-9])",
       "destination": "/?utm_source=heycatch&utm_campaign=:l",
@@ -28,8 +145,8 @@
       "destination": "/api"
     },
     {
-      "source": "/(.*)",
-      "destination": "/index.html"
+      "source": "/((?!assets/|.*\\.[a-zA-Z0-9]+$).*)",
+      "destination": "/api"
     }
   ]
 }

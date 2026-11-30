@@ -413,7 +413,7 @@ export const TourScheduler: React.FC<TourSchedulerProps> = ({
           onNavigateToHome();
         } else {
           try {
-            window.history.pushState({ tab: "home" }, "", "#home");
+            window.history.pushState({ tab: "home" }, "", "/");
             window.dispatchEvent(new CustomEvent("giglizard_switch_tab", { detail: { tab: "home" } }));
           } catch (_) {}
         }

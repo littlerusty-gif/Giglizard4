@@ -1336,11 +1336,11 @@ export default function Home({
               </a>
 
               <a
-                href="/tools/tech-rider"
+                href="/rider"
                 onClick={(e) => {
                   e.preventDefault();
                   onSelectTab("rider");
-                  try { window.history.pushState(null, '', '/tools/tech-rider'); } catch (_) {}
+                  try { window.history.pushState(null, '', '/rider'); } catch (_) {}
                 }}
                 className="p-2.5 rounded-xl bg-slate-900/80 hover:bg-slate-800/90 border border-slate-800 text-left transition-all cursor-pointer group"
               >

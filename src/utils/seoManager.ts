@@ -122,10 +122,10 @@ export const SEO_CONFIG: Record<string, SeoMetadata> = {
     canonicalUrl: "https://www.giglizard.us/articles"
   },
   blog: {
-    title: "Tour Advice Playbooks & Road Wisdom (20 Articles) | GigLizard",
-    description: "Actionable DIY touring guides, venue booking strategies, stage sound tips, and road wisdom from GigLizard.",
+    title: "GigLizard Blog — Touring Strategies, Venue Insights & Road Wisdom",
+    description: "Weekly dispatches, DIY touring strategies, venue insights, and road wisdom for independent bands from GigLizard.",
     keywords: "music venue blog, diy band tour advice, live music booking tips, stage plot advice",
-    canonicalUrl: "https://www.giglizard.us/articles"
+    canonicalUrl: "https://www.giglizard.us/blog"
   },
   privacy: {
     title: "GigLizard Privacy Policy - Data Protection & Cookie Disclosures",

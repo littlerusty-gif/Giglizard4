@@ -45,15 +45,11 @@ export default function ComparisonPage({
 
   const handleSelectSlug = (slug: "all" | "sonicbids" | "prism" | "gigwell") => {
     setActiveVsSlug(slug);
-    try {
-      const targetPath = slug === "all" ? "/compare" : `/vs/${slug === "prism" ? "prism-fm" : slug}`;
-      window.history.pushState(null, "", targetPath);
-    } catch (_) {}
   };
 
   return (
     <div className="max-w-6xl mx-auto px-4 py-8 md:py-12 space-y-12 animate-fade-in" id="comparison-page-root">
-      <Breadcrumbs items={[{ label: "Compare Alternatives", path: "/compare" }, ...(activeVsSlug !== "all" ? [{ label: `vs ${activeVsSlug === "prism" ? "Prism.fm" : activeVsSlug === "sonicbids" ? "Sonicbids" : "Gigwell"}`, path: `/vs/${activeVsSlug === "prism" ? "prism-fm" : activeVsSlug}` }] : [])]} />
+      <Breadcrumbs items={[{ label: "Compare Alternatives", path: "/compare" }]} />
       
       {/* Competitor /vs Subroute Navigation Pills (D5.3, D1.4) */}
       <div className="flex flex-wrap items-center justify-center gap-2 pb-2 border-b border-gray-200">

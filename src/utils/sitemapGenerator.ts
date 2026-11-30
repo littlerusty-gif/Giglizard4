@@ -1,17 +1,20 @@
 /**
  * XML Sitemap Generator for GigLizard.
  * Generates standards-compliant XML (sitemaps.org schema 0.9)
- * containing ONLY our 23 canonical high-value core pages and tour playbooks:
- * - /
- * - /venues, /bands, /tour
- * - /tools/stage-plot, /tools/poster-designer
- * - /touring-guide
- * - /articles + 10 /articles/:slug playbooks
- * - /about, /pricing, /compare, /privacy, /contact
+ * containing ONLY 100% indexable, self-canonical URLs:
+ * - Core hubs & production tools (/, /venues, /bands, /tour, /tools/stage-plot, /rider, /tools/poster-designer)
+ * - Editorial playbooks (/touring-guide, /articles + all 20 /articles/:slug, /blog + all /blog/:slug)
+ * - Core info pages (/features, /customers, /faq, /about, /pricing, /compare, /privacy, /contact)
+ * - Canonical single venue profile pages (/venues/[city-state]/[slug])
+ *
+ * Strictly excludes all noindex utility routes, query-param views, legacy /venues/venue/* URLs,
+ * and duplicate alias paths so every sitemap entry returns HTTP 200 with a matching self-canonical.
  */
 
 import { TOUR_ARTICLES } from "../data/tourArticles";
 import { WEEKLY_BLOG_POSTS } from "../data/weeklyBlogPosts";
+import { MUSIC_VENUES } from "../data/venues";
+import { buildCanonicalVenuePath } from "./venueSeoRoutes";
 
 export interface SitemapEntry {
   url: string;
@@ -30,65 +33,72 @@ export function getCoreSitemapEntries(): SitemapEntry[] {
   const entries: SitemapEntry[] = [];
 
   // 1. Root & Directory Core Hubs
-  entries.push({
-    url: "https://www.giglizard.us/",
-    lastmod: today,
-    changefreq: "daily",
-    priority: "1.0"
-  });
+  entries.push(
+    {
+      url: "https://www.giglizard.us/",
+      lastmod: today,
+      changefreq: "daily",
+      priority: "1.0"
+    },
+    {
+      url: "https://www.giglizard.us/venues",
+      lastmod: today,
+      changefreq: "daily",
+      priority: "0.95"
+    },
+    {
+      url: "https://www.giglizard.us/bands",
+      lastmod: today,
+      changefreq: "daily",
+      priority: "0.95"
+    }
+  );
 
-  entries.push({
-    url: "https://www.giglizard.us/venues",
-    lastmod: today,
-    changefreq: "daily",
-    priority: "0.95"
-  });
+  // 2. Production & Touring Tools (Single Canonical Tool URLs Only)
+  entries.push(
+    {
+      url: "https://www.giglizard.us/tour",
+      lastmod: today,
+      changefreq: "weekly",
+      priority: "0.90"
+    },
+    {
+      url: "https://www.giglizard.us/tools/stage-plot",
+      lastmod: today,
+      changefreq: "weekly",
+      priority: "0.90"
+    },
+    {
+      url: "https://www.giglizard.us/rider",
+      lastmod: today,
+      changefreq: "weekly",
+      priority: "0.90"
+    },
+    {
+      url: "https://www.giglizard.us/tools/poster-designer",
+      lastmod: today,
+      changefreq: "weekly",
+      priority: "0.90"
+    }
+  );
 
-  entries.push({
-    url: "https://www.giglizard.us/bands",
-    lastmod: today,
-    changefreq: "daily",
-    priority: "0.95"
-  });
+  // 3. Touring Guide, All 20 Editorial Playbooks & Weekly Blog
+  entries.push(
+    {
+      url: "https://www.giglizard.us/touring-guide",
+      lastmod: today,
+      changefreq: "weekly",
+      priority: "0.85"
+    },
+    {
+      url: "https://www.giglizard.us/articles",
+      lastmod: today,
+      changefreq: "weekly",
+      priority: "0.90"
+    }
+  );
 
-  // 2. Production & Touring Tools (Canonical Tool URLs Only)
-  entries.push({
-    url: "https://www.giglizard.us/tour",
-    lastmod: today,
-    changefreq: "weekly",
-    priority: "0.90"
-  });
-
-  entries.push({
-    url: "https://www.giglizard.us/tools/stage-plot",
-    lastmod: today,
-    changefreq: "weekly",
-    priority: "0.90"
-  });
-
-  entries.push({
-    url: "https://www.giglizard.us/tools/poster-designer",
-    lastmod: today,
-    changefreq: "weekly",
-    priority: "0.90"
-  });
-
-  // 3. Touring Guide & Editorial Playbooks
-  entries.push({
-    url: "https://www.giglizard.us/touring-guide",
-    lastmod: today,
-    changefreq: "weekly",
-    priority: "0.85"
-  });
-
-  entries.push({
-    url: "https://www.giglizard.us/articles",
-    lastmod: today,
-    changefreq: "weekly",
-    priority: "0.90"
-  });
-
-  TOUR_ARTICLES.slice(0, 10).forEach(article => {
+  TOUR_ARTICLES.forEach(article => {
     entries.push({
       url: `https://www.giglizard.us/articles/${article.slug}`,
       lastmod: article.updatedDate || today,
@@ -113,41 +123,76 @@ export function getCoreSitemapEntries(): SitemapEntry[] {
     });
   });
 
-  // 4. Core Information, Pricing & Legal Pages
-  entries.push({
-    url: "https://www.giglizard.us/about",
-    lastmod: today,
-    changefreq: "monthly",
-    priority: "0.80"
-  });
+  // 4. Core Information, Pricing, Features, FAQ & Legal Pages
+  entries.push(
+    {
+      url: "https://www.giglizard.us/features",
+      lastmod: today,
+      changefreq: "weekly",
+      priority: "0.85"
+    },
+    {
+      url: "https://www.giglizard.us/customers",
+      lastmod: today,
+      changefreq: "monthly",
+      priority: "0.80"
+    },
+    {
+      url: "https://www.giglizard.us/faq",
+      lastmod: today,
+      changefreq: "monthly",
+      priority: "0.80"
+    },
+    {
+      url: "https://www.giglizard.us/about",
+      lastmod: today,
+      changefreq: "monthly",
+      priority: "0.80"
+    },
+    {
+      url: "https://www.giglizard.us/pricing",
+      lastmod: today,
+      changefreq: "weekly",
+      priority: "0.90"
+    },
+    {
+      url: "https://www.giglizard.us/compare",
+      lastmod: today,
+      changefreq: "weekly",
+      priority: "0.85"
+    },
+    {
+      url: "https://www.giglizard.us/privacy",
+      lastmod: today,
+      changefreq: "monthly",
+      priority: "0.70"
+    },
+    {
+      url: "https://www.giglizard.us/contact",
+      lastmod: today,
+      changefreq: "monthly",
+      priority: "0.75"
+    }
+  );
 
-  entries.push({
-    url: "https://www.giglizard.us/pricing",
-    lastmod: today,
-    changefreq: "weekly",
-    priority: "0.90"
-  });
-
-  entries.push({
-    url: "https://www.giglizard.us/compare",
-    lastmod: today,
-    changefreq: "weekly",
-    priority: "0.85"
-  });
-
-  entries.push({
-    url: "https://www.giglizard.us/privacy",
-    lastmod: today,
-    changefreq: "monthly",
-    priority: "0.70"
-  });
-
-  entries.push({
-    url: "https://www.giglizard.us/contact",
-    lastmod: today,
-    changefreq: "monthly",
-    priority: "0.75"
-  });
+  // 5. Canonical Public Venue Profile Pages (/venues/[city-state]/[slug] ONLY)
+  const seenVenuePaths = new Set<string>();
+  for (const venue of MUSIC_VENUES) {
+    if ((venue as any).isPrivate || (venue as any).venueType === "house_show") continue;
+    const canonicalPath = buildCanonicalVenuePath(venue);
+    // Only include clean /venues/[city-state]/[slug] URLs (never legacy /venues/venue/*)
+    if (!canonicalPath.startsWith("/venues/") || canonicalPath.startsWith("/venues/venue/")) {
+      continue;
+    }
+    if (seenVenuePaths.has(canonicalPath)) continue;
+    seenVenuePaths.add(canonicalPath);
+    entries.push({
+      url: `https://www.giglizard.us${canonicalPath}`,
+      lastmod: today,
+      changefreq: "monthly",
+      priority: "0.75"
+    });
+  }
 
   return entries;
 }
@@ -224,8 +269,8 @@ export function generateSitemapXml(): string {
 }
 
 /**
- * Consolidated XML Sitemap Generator serving ONLY our 23 high-value canonical URLs.
- * Keeps parameter signature compatible with server.ts while excluding thin programmatic permutations.
+ * Consolidated XML Sitemap Generator serving 100% indexable canonical URLs
+ * (core hubs, tools, all 20 articles, weekly blog, and canonical venue pages).
  */
 export async function generateDynamicSupabaseSitemap(_supabaseClient?: any): Promise<string> {
   const now = Date.now();

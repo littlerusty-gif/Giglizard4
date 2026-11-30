@@ -20,24 +20,22 @@ GigLizard is a self-serve live music touring platform founded by Portland-based 
 
 ## Key URLs
 - Home: https://www.giglizard.us/
-- Venues Directory (Free 4,800+ Clubs): https://www.giglizard.us/venues
+- Venues Directory (Free 650+ Clubs): https://www.giglizard.us/venues
 - Band Directory (Co-Bill Contacts): https://www.giglizard.us/bands
 - Smart Tour Planner & Gas Calculator: https://www.giglizard.us/tour
-- Interactive Stage Plot Designer: https://www.giglizard.us/plot
+- Interactive Stage Plot Designer: https://www.giglizard.us/tools/stage-plot
 - Tech Rider & Soundboard Patch Builder: https://www.giglizard.us/rider
-- Concert Poster & Flyer Studio: https://www.giglizard.us/poster
+- Concert Poster & Flyer Studio: https://www.giglizard.us/tools/poster-designer
+- Tour Advice Playbooks (20 Guides): https://www.giglizard.us/articles
+- Weekly Touring Blog: https://www.giglizard.us/blog
 - Pricing ($0 Free vs $9.99 Pass): https://www.giglizard.us/pricing
 - Comparison Hub: https://www.giglizard.us/compare
-- GigLizard vs Sonicbids: https://www.giglizard.us/vs/sonicbids
-- GigLizard vs Prism.fm: https://www.giglizard.us/vs/prism-fm
-- GigLizard vs Gigwell: https://www.giglizard.us/vs/gigwell
 - Shipped Features & Tool Suite: https://www.giglizard.us/features
 - Case Studies & Road Stories: https://www.giglizard.us/customers
-- Directory Freshness & Verification Log: https://www.giglizard.us/verification
 - DIY Tour Playbook & Guide: https://www.giglizard.us/touring-guide
-- Product Changelog (Dated): https://www.giglizard.us/changelog
 - About Founder: https://www.giglizard.us/about
 - FAQ: https://www.giglizard.us/faq
+- Contact: https://www.giglizard.us/contact
 
 ## Contact & Support
 - Founder: Little Rusty (Portland, OR)

@@ -47,6 +47,12 @@ export const SEO_CONFIG: Record<string, SeoMetadata> = {
     keywords: "touring band directory, find local support bands, band co-bills, indie bands looking for shows, musician networking, touring co-bill directory",
     canonicalUrl: "https://www.giglizard.us/bands"
   },
+  "college-radio": {
+    title: "522+ US College Radio Contacts & Music Director Directory ($9.99 Pass) | GigLizard",
+    description: "Pitch your new release directly to 522+ verified US college radio stations across all 50 states. Direct music director emails, submission portals, websites, and studio phone lines for $9.99/30 days.",
+    keywords: "college radio contacts, college radio directory, music director emails, submit music to college radio, indie radio promotion, non-commercial radio stations usa",
+    canonicalUrl: "https://www.giglizard.us/college-radio"
+  },
   tour: {
     title: "DIY Band Tour Route Planner & Van Gas Cost Calculator | GigLizard",
     description: "Map multi-city tour itineraries with driving times, routing corridors, band van gas budget estimators, and hotel lodging searches powered by Google Maps.",

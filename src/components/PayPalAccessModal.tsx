@@ -10,13 +10,19 @@ import {
   Zap, RefreshCw, AlertCircle, CreditCard, Shield, Clock, Sparkles, Check, Tag
 } from "lucide-react";
 import { UserAccount } from "../types";
-import { getAccessStatusDetails, isUserLoggedIn } from "../utils/accessControl";
+import {
+  getAccessStatusDetails,
+  getCollegeRadioAccessStatusDetails,
+  isUserLoggedIn,
+  saveCollegeRadioPassToStorage
+} from "../utils/accessControl";
 
 interface PayPalAccessModalProps {
   isOpen: boolean;
   onClose: () => void;
   currentAccount: UserAccount | null;
   onPaymentSuccess: (updatedAccount: UserAccount) => void;
+  passType?: "bands" | "college_radio";
 }
 
 // Fallback client ID from environment or default sandbox
@@ -30,6 +36,7 @@ const sanitizeAndResolveClientId = (customKey?: string): string => {
 interface PayPalButtonsWrapperProps {
   isProcessing: boolean;
   totalAmount?: string;
+  orderDescription?: string;
   onSuccess: (orderId?: string) => void;
   onError: (msg: string) => void;
   onUseDirectCheckout: () => void;
@@ -39,6 +46,7 @@ interface PayPalButtonsWrapperProps {
 function PayPalButtonsWrapper({
   isProcessing,
   totalAmount = "10.83",
+  orderDescription,
   onSuccess,
   onError,
   onUseDirectCheckout,
@@ -102,7 +110,7 @@ function PayPalButtonsWrapper({
             intent: "CAPTURE",
             purchase_units: [
               {
-                description: `30-Day All-Access Band Directory Pass + Platform Fee ($${totalAmount} total)`,
+                description: orderDescription || `30-Day All-Access Band Directory Pass + Platform Fee ($${totalAmount} total)`,
                 amount: {
                   currency_code: "USD",
                   value: totalAmount
@@ -136,8 +144,11 @@ export default function PayPalAccessModal({
   isOpen,
   onClose,
   currentAccount,
-  onPaymentSuccess
+  onPaymentSuccess,
+  passType = "bands"
 }: PayPalAccessModalProps) {
+  const isCollegeRadio = passType === "college_radio";
+
   // Checkbox at checkout to accept recurring monthly charges. Checked by default
   const [autoRenew, setAutoRenew] = useState(true);
 
@@ -160,7 +171,9 @@ export default function PayPalAccessModal({
   const [successMessage, setSuccessMessage] = useState("");
 
   const effectiveClientId = sanitizeAndResolveClientId(customClientId);
-  const accessDetails = getAccessStatusDetails(currentAccount);
+  const accessDetails = isCollegeRadio
+    ? getCollegeRadioAccessStatusDetails(currentAccount)
+    : getAccessStatusDetails(currentAccount);
   const isLoggedIn = isUserLoggedIn(currentAccount);
   const [guestEmail, setGuestEmail] = useState("");
 
@@ -204,25 +217,49 @@ export default function PayPalAccessModal({
       const resolvedEmail = (isLoggedIn ? currentAccount?.contactEmail : guestEmail.trim()) || "subscriber@giglizard.com";
 
       const baseAccount: UserAccount = currentAccount || {
-        type: "Venue",
+        type: isCollegeRadio ? "Band" : "Venue",
         name: resolvedEmail.split("@")[0].charAt(0).toUpperCase() + resolvedEmail.split("@")[0].slice(1),
         city: "Seattle, WA",
         contactEmail: resolvedEmail,
-        isPremium: true
+        isPremium: !isCollegeRadio
       };
 
-      const updatedAccount: UserAccount = {
-        ...baseAccount,
-        contactEmail: resolvedEmail,
-        hasPaidAccess: true,
-        isPremium: true,
-        lastPaymentDate: paymentDate,
-        accessExpiresAt: expiresAt,
-        autoRenew: autoRenew,
-        paypalOrderId: orderId || `PP-CAPTURE-${Date.now()}`
-      };
+      const resolvedOrderId = orderId || `PP-CAPTURE-${Date.now()}`;
+      const updatedAccount: UserAccount = isCollegeRadio
+        ? {
+            ...baseAccount,
+            contactEmail: resolvedEmail,
+            hasCollegeRadioAccess: true,
+            collegeRadioAccessExpiresAt: expiresAt,
+            collegeRadioLastPaymentDate: paymentDate,
+            collegeRadioAutoRenew: autoRenew,
+            collegeRadioPaypalOrderId: resolvedOrderId
+          }
+        : {
+            ...baseAccount,
+            contactEmail: resolvedEmail,
+            hasPaidAccess: true,
+            isPremium: true,
+            lastPaymentDate: paymentDate,
+            accessExpiresAt: expiresAt,
+            autoRenew: autoRenew,
+            paypalOrderId: resolvedOrderId
+          };
 
-      localStorage.setItem("venue_user_profile_v1", JSON.stringify(updatedAccount));
+      if (isCollegeRadio) {
+        saveCollegeRadioPassToStorage(resolvedEmail, {
+          hasCollegeRadioAccess: true,
+          collegeRadioAccessExpiresAt: expiresAt,
+          collegeRadioLastPaymentDate: paymentDate,
+          collegeRadioAutoRenew: autoRenew,
+          collegeRadioPaypalOrderId: resolvedOrderId
+        });
+      }
+
+      try {
+        localStorage.setItem("current_user_account_v1", JSON.stringify(updatedAccount));
+        localStorage.setItem("venue_user_profile_v1", JSON.stringify(updatedAccount));
+      } catch (_) {}
 
       // HeyCatch: Identify subscriber and track subscription started
       const identityId = updatedAccount.id || (resolvedEmail ? "usr_" + btoa(resolvedEmail.toLowerCase()).replace(/=+$/, "") : "usr_anon");
@@ -231,13 +268,20 @@ export default function PayPalAccessModal({
         {
           email: resolvedEmail,
           name: updatedAccount.name || resolvedEmail.split("@")[0],
-          plan: "pro",
+          plan: isCollegeRadio ? "college_radio_pro" : "pro",
         }
       );
-      analytics.setPersonProperties({ plan: "pro" });
-      analytics.trackEvent("subscription_started", { plan: "pro", amount: 9.99 });
+      analytics.setPersonProperties({ plan: isCollegeRadio ? "college_radio_pro" : "pro" });
+      analytics.trackEvent("subscription_started", {
+        plan: isCollegeRadio ? "college_radio_pro" : "pro",
+        amount: Number(totalAmount)
+      });
 
-      setSuccessMessage("✅ Payment Successful! Full contact information is unlocked for 30 days.");
+      setSuccessMessage(
+        isCollegeRadio
+          ? "✅ Payment Successful! All 522+ College Radio station contacts & submission links are unlocked for 30 days."
+          : "✅ Payment Successful! Full contact information is unlocked for 30 days."
+      );
       setTimeout(() => {
         onPaymentSuccess(updatedAccount);
         setIsProcessing(false);
@@ -279,13 +323,17 @@ export default function PayPalAccessModal({
           <div>
             <div className="inline-flex items-center gap-1.5 bg-amber-400/15 text-amber-300 border border-amber-400/30 text-[10.5px] font-black uppercase tracking-wider px-3 py-0.5 rounded-full">
               <Zap className="w-3 h-3 text-amber-400" />
-              <span>30-Day Subscription • $9.99 Pass (adds $0.84 fee at checkout)</span>
+              <span>30-Day Pass • $9.99 + $0.84 PayPal Fee ($10.83 Total)</span>
             </div>
             <h3 className="text-xl font-black text-white tracking-tight mt-1.5">
-              30-Day All-Access Band Directory Pass
+              {isCollegeRadio
+                ? "30-Day College Radio Directory Pass"
+                : "30-Day All-Access Band Directory Pass"}
             </h3>
             <p className="text-xs text-slate-300 max-w-md mx-auto mt-0.5 leading-relaxed">
-              Unmask direct band booking emails, official websites, and stage riders across all registered live bands.
+              {isCollegeRadio
+                ? "Unmask direct music director submission emails, submission portals, station websites, and studio phones across 522+ US college radio stations."
+                : "Unmask direct band booking emails, official websites, and stage riders across all registered live bands."}
             </p>
           </div>
         </div>
@@ -346,7 +394,9 @@ export default function PayPalAccessModal({
 
           <div className="space-y-2 text-xs">
             <div className="flex justify-between items-center text-slate-300">
-              <span className="font-semibold text-white">30-Day All-Access Band Directory Pass</span>
+              <span className="font-semibold text-white">
+                {isCollegeRadio ? "30-Day College Radio Directory Pass" : "30-Day All-Access Band Directory Pass"}
+              </span>
               <span className={`font-mono font-bold ${promoApplied ? "line-through text-slate-500" : "text-white"}`}>$9.99 USD</span>
             </div>
 
@@ -361,14 +411,14 @@ export default function PayPalAccessModal({
 
             <div className="flex justify-between items-center text-slate-400 text-[11px]">
               <span className="flex items-center gap-1">
-                <Check className="w-3 h-3 text-emerald-400" /> Platform Transaction Fee
+                <Check className="w-3 h-3 text-emerald-400" /> PayPal / Platform Transaction Fee
               </span>
               <span className="font-mono text-slate-300 font-bold">$0.84 USD</span>
             </div>
 
             <div className="flex justify-between items-center text-slate-400 text-[11px]">
               <span className="flex items-center gap-1">
-                <Check className="w-3 h-3 text-emerald-400" /> Unmasked Band Booking Emails
+                <Check className="w-3 h-3 text-emerald-400" /> {isCollegeRadio ? "522+ Unmasked College Radio Contacts & Links" : "Unmasked Band Booking Emails"}
               </span>
               <span className="text-slate-300 font-semibold">Included</span>
             </div>
@@ -414,7 +464,7 @@ export default function PayPalAccessModal({
             <div>
               <span className="text-xs font-black text-white block">Total Due Today:</span>
               <span className="text-[10px] text-slate-400">
-                Band Pass (${passPrice.toFixed(2)}) + Platform Fee ($0.84)
+                {isCollegeRadio ? "College Radio Pass" : "Band Pass"} (${passPrice.toFixed(2)}) + PayPal Fee ($0.84)
               </span>
             </div>
             <span className="text-xl font-black text-amber-400 font-mono">${totalAmount} USD</span>
@@ -506,6 +556,11 @@ export default function PayPalAccessModal({
               <PayPalButtonsWrapper
                 isProcessing={isProcessing}
                 totalAmount={totalAmount}
+                orderDescription={
+                  isCollegeRadio
+                    ? `30-Day College Radio Directory Pass + PayPal Fee ($${totalAmount} total)`
+                    : `30-Day All-Access Band Directory Pass + PayPal Fee ($${totalAmount} total)`
+                }
                 onSuccess={(orderId) => handleCompleteAccessUpgrade(orderId)}
                 onError={(msg) => setErrorMessage(msg)}
                 onUseDirectCheckout={() => handleCompleteAccessUpgrade(`DIRECT-CARD-${Date.now()}`)}

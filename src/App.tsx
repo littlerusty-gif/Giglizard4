@@ -9,6 +9,7 @@ import TechRiderBuilder from "./components/TechRiderBuilder";
 import PosterDesigner from "./components/PosterDesigner";
 import BandAdvisor from "./components/BandAdvisor";
 import BandDirectory from "./components/BandDirectory";
+import CollegeRadioDirectory from "./components/CollegeRadioDirectory";
 import TourScheduler from "./components/TourScheduler";
 import AdminDashboard from "./components/AdminDashboard";
 import SecurityShieldModal from "./components/SecurityShieldModal";
@@ -59,7 +60,7 @@ import {
   Settings, Sparkles, CheckCircle, Info, Calendar, Users,
   Compass, Navigation, ShieldCheck, BarChart3, Crown, LogIn, HelpCircle,
   RefreshCw, Download, CheckCircle2, AlertTriangle, X, Menu, DollarSign, Scale,
-  UserCheck, Building, Clock, BookOpen, Palette, ChevronDown, ChevronRight
+  UserCheck, Building, Clock, BookOpen, Palette, ChevronDown, ChevronRight, Radio
 } from "lucide-react";
 
 // Default preset values for first-load
@@ -81,18 +82,23 @@ const INITIAL_RIDER_INPUTS = [
 
 export default function GigLizardApp() {
   const { venueCountStr, bandCountStr } = useDirectoryCounts();
-  type TabType = "home" | "venues" | "plot" | "rider" | "poster" | "advisor" | "bands" | "tour" | "pricing" | "admin" | "compare" | "about" | "features" | "guide" | "changelog" | "customers" | "verification" | "articles" | "blog" | "privacy" | "contact";
-  const validTabs: TabType[] = ["home", "venues", "plot", "rider", "poster", "advisor", "bands", "tour", "pricing", "admin", "compare", "about", "features", "guide", "changelog", "customers", "verification", "articles", "blog", "privacy", "contact"];
+  type TabType = "home" | "venues" | "plot" | "rider" | "poster" | "advisor" | "bands" | "college-radio" | "tour" | "pricing" | "admin" | "compare" | "about" | "features" | "guide" | "changelog" | "customers" | "verification" | "articles" | "blog" | "privacy" | "contact";
+  const validTabs: TabType[] = ["home", "venues", "plot", "rider", "poster", "advisor", "bands", "college-radio", "tour", "pricing", "admin", "compare", "about", "features", "guide", "changelog", "customers", "verification", "articles", "blog", "privacy", "contact"];
 
   // Mobile navigation drawer toggle state
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  // Desktop Free Tools dropdown state
+  // Desktop Directories & Free Tools dropdown states
+  const [isDirectoriesDropdownOpen, setIsDirectoriesDropdownOpen] = useState(false);
+  const directoriesDropdownRef = useRef<HTMLDivElement>(null);
   const [isToolsDropdownOpen, setIsToolsDropdownOpen] = useState(false);
   const toolsDropdownRef = useRef<HTMLDivElement>(null);
 
-  // Close Free Tools dropdown when clicking outside
+  // Close desktop dropdowns when clicking outside
   useEffect(() => {
     function handleClickOutside(event: MouseEvent) {
+      if (directoriesDropdownRef.current && !directoriesDropdownRef.current.contains(event.target as Node)) {
+        setIsDirectoriesDropdownOpen(false);
+      }
       if (toolsDropdownRef.current && !toolsDropdownRef.current.contains(event.target as Node)) {
         setIsToolsDropdownOpen(false);
       }
@@ -223,6 +229,7 @@ export default function GigLizardApp() {
       if (cleanPath === "/guide" || cleanPath.includes("touring-guide") || cleanPath.includes("tour-guide") || cleanPath.includes("playbook")) return "guide";
       if (cleanPath === "/venues" || cleanPath.startsWith("/venues/")) return "venues";
       if (cleanPath === "/bands" || cleanPath.startsWith("/bands/")) return "bands";
+      if (cleanPath === "/college-radio" || cleanPath === "/radio") return "college-radio";
       if (cleanPath === "/tour") return "tour";
       if (cleanPath === "/plot" || cleanPath === "/stage-plot" || cleanPath === "/tools/stage-plot") return "plot";
       if (cleanPath === "/rider" || cleanPath === "/tech-rider") return "rider";
@@ -236,6 +243,7 @@ export default function GigLizardApp() {
 
       const rawHash = window.location.hash.replace("#", "").toLowerCase();
       if (rawHash === "venues" || rawHash.startsWith("venues/")) return "venues";
+      if (rawHash === "college-radio" || rawHash === "radio") return "college-radio";
       if (rawHash === "verification") return "verification";
       if (rawHash === "dashboard" || rawHash === "admin") return isOwner ? "admin" : "home";
       if (rawHash.startsWith("stage-plot")) return "plot";
@@ -574,6 +582,7 @@ export default function GigLizardApp() {
     home: "/",
     venues: "/venues",
     bands: "/bands",
+    "college-radio": "/college-radio",
     plot: "/tools/stage-plot",
     rider: "/rider",
     poster: "/tools/poster-designer",
@@ -615,6 +624,7 @@ export default function GigLizardApp() {
       return;
     }
     setActiveTabState(tab);
+    setIsDirectoriesDropdownOpen(false);
     setIsToolsDropdownOpen(false);
     try {
       const targetPath = (tab === "articles" && selectedArticleSlug)
@@ -707,6 +717,7 @@ export default function GigLizardApp() {
       home: "GigLizard — Nationwide Music Venue Directory & DIY Tour Booking Suite",
       venues: `650+ Live Music Clubs & Verified Venue Booking Inboxes | GigLizard`,
       bands: "Touring Bands & Co-Bills ($9.99 Pass) | GigLizard",
+      "college-radio": "522+ US College Radio Contacts & Music Director Directory ($9.99 Pass) | GigLizard",
       plot: "Free Stage Plot Maker & Band Input List Template | GigLizard",
       rider: "Tech Rider & Soundboard Patch Builder | GigLizard",
       poster: "Free Gig Poster Maker & Concert Flyer Generator | GigLizard",
@@ -732,6 +743,7 @@ export default function GigLizardApp() {
       home: `Find ${venueCountStr} music venues & ${bandCountStr} bands for free, calculate AI tour routes with Google Maps, and create pro stage plots & riders with zero recurring subscription fees.`,
       venues: `Search ${venueCountStr} verified live music clubs across the Lower 48 with direct booking emails, stage specs, and house PA details.`,
       bands: `Browse ${bandCountStr} active touring bands across the Lower 48 seeking co-bills and shared dates. Flat 30-day pass for $9.99 with no auto-renewal.`,
+      "college-radio": "Browse 522+ verified US college radio stations across all 50 states with music director submission emails, portals, websites, and phone lines. $9.99 30-day pass + $0.84 PayPal fee.",
       plot: "Free drag-and-drop stage plot maker and band input list template. Export clean PDF plots for house sound engineers in minutes.",
       rider: "Build professional tech riders and soundboard channel patch lists with mic choices and +48V phantom power switches.",
       poster: "Free gig poster maker and concert flyer designer. Create print-ready 300 DPI flyers and Instagram story banners.",
@@ -756,6 +768,7 @@ export default function GigLizardApp() {
       home: "https://www.giglizard.us/",
       venues: "https://www.giglizard.us/venues",
       bands: "https://www.giglizard.us/bands",
+      "college-radio": "https://www.giglizard.us/college-radio",
       plot: "https://www.giglizard.us/tools/stage-plot",
       rider: "https://www.giglizard.us/rider",
       poster: "https://www.giglizard.us/tools/poster-designer",
@@ -825,6 +838,7 @@ export default function GigLizardApp() {
       (activeTab === "venues" &&
         ((Boolean(programmaticVenueRoute) && programmaticVenueRoute?.type !== "venue-profile") || hasFilterQuery)) ||
       (activeTab === "bands" && (Boolean(bandFilterSlug) || hasFilterQuery)) ||
+      (activeTab === "college-radio" && hasFilterQuery) ||
       Boolean(publicStagePlotBandId);
 
     const isThinUtilityRoute =
@@ -1018,6 +1032,10 @@ export default function GigLizardApp() {
     if (clean === "bands") {
       setBandFilterSlug(null);
       setActiveTabState("bands");
+      return true;
+    }
+    if (clean === "college-radio" || clean === "radio") {
+      setActiveTabState("college-radio");
       return true;
     }
     if (clean === "login") {
@@ -1899,33 +1917,105 @@ export default function GigLizardApp() {
           {/* Desktop Navigation Bar (md+): Clean 5-link primary bar with clear actions */}
           <div className="hidden md:flex items-center gap-2.5 lg:gap-3 shrink-0">
             <nav className="flex items-center gap-1 bg-slate-100/90 p-1 rounded-xl border border-slate-200/70 shrink-0" id="main-nav">
-              <a
-                href="/venues"
-                onClick={(e) => { e.preventDefault(); setActiveTab("venues"); }}
-                id="tab-btn-venues"
-                className={`flex items-center justify-center gap-1 px-3 py-1.5 text-xs font-bold rounded-lg transition-colors whitespace-nowrap ${
-                  activeTab === "venues"
-                    ? "bg-white text-slate-900 shadow-2xs font-extrabold"
-                    : "text-slate-600 hover:text-slate-900 hover:bg-white/60"
-                }`}
+              {/* Directories ▾ Dropdown (Venues, Active Bands, College Radio Contacts) */}
+              <div
+                ref={directoriesDropdownRef}
+                className="relative group z-50"
+                onMouseEnter={() => setIsDirectoriesDropdownOpen(true)}
+                onMouseLeave={() => setIsDirectoriesDropdownOpen(false)}
               >
-                <MapPin className="w-3.5 h-3.5 text-indigo-600 shrink-0" />
-                <span>Venues</span>
-              </a>
+                <button
+                  type="button"
+                  onClick={() => setIsDirectoriesDropdownOpen(prev => !prev)}
+                  id="tab-btn-directories"
+                  aria-expanded={isDirectoriesDropdownOpen}
+                  aria-haspopup="true"
+                  className={`flex items-center justify-center gap-1 px-3 py-1.5 text-xs font-bold rounded-lg transition-colors whitespace-nowrap cursor-pointer ${
+                    ["venues", "bands", "college-radio"].includes(activeTab)
+                      ? "bg-white text-slate-900 shadow-2xs font-extrabold"
+                      : "text-slate-600 hover:text-slate-900 hover:bg-white/60"
+                  }`}
+                >
+                  <MapPin className="w-3.5 h-3.5 text-indigo-600 shrink-0" />
+                  <span>Directories</span>
+                  <ChevronDown className={`w-3.5 h-3.5 text-slate-500 transition-transform duration-150 ${isDirectoriesDropdownOpen ? "rotate-180" : ""}`} />
+                </button>
 
-              <a
-                href="/bands"
-                onClick={(e) => { e.preventDefault(); setActiveTab("bands"); }}
-                id="tab-btn-bands"
-                className={`flex items-center justify-center gap-1 px-3 py-1.5 text-xs font-bold rounded-lg transition-colors whitespace-nowrap ${
-                  activeTab === "bands"
-                    ? "bg-white text-slate-900 shadow-2xs font-extrabold"
-                    : "text-slate-600 hover:text-slate-900 hover:bg-white/60"
-                }`}
-              >
-                <Users className="w-3.5 h-3.5 text-amber-500 shrink-0" />
-                <span>Bands</span>
-              </a>
+                <div
+                  className={`absolute left-0 top-full pt-1.5 z-[100] transition-all duration-150 ${
+                    isDirectoriesDropdownOpen
+                      ? "opacity-100 visible translate-y-0"
+                      : "opacity-0 invisible -translate-y-1 pointer-events-none group-hover:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:pointer-events-auto"
+                  }`}
+                >
+                  <div className="w-80 rounded-2xl bg-white p-2 shadow-2xl border border-slate-200/90 text-left space-y-1 relative z-[101]">
+                    <div className="px-2.5 py-1 text-[10px] font-black uppercase tracking-wider text-slate-400 border-b border-slate-100 mb-1 flex items-center justify-between">
+                      <span>Booking &amp; Promo Directories</span>
+                      <span className="text-[10px] font-bold text-indigo-600 bg-indigo-50 px-1.5 py-0.5 rounded">Live DB</span>
+                    </div>
+
+                    <a
+                      href="/venues"
+                      onClick={(e) => { e.preventDefault(); setActiveTab("venues"); setIsDirectoriesDropdownOpen(false); }}
+                      id="tab-btn-venues"
+                      className={`flex items-start gap-2.5 p-2 rounded-xl text-xs transition-colors ${
+                        activeTab === "venues" ? "bg-indigo-50 text-indigo-950 font-bold" : "hover:bg-slate-50 text-slate-700 hover:text-slate-950"
+                      }`}
+                    >
+                      <div className="p-1.5 rounded-lg bg-indigo-50 text-indigo-600 shrink-0 mt-0.5">
+                        <MapPin className="w-4 h-4" />
+                      </div>
+                      <div className="flex-1 min-w-0">
+                        <div className="font-bold flex items-center justify-between gap-2">
+                          <span>Venues Directory</span>
+                          <span className="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-1.5 py-0.5 rounded">Free</span>
+                        </div>
+                        <p className="text-[11px] text-slate-500 font-normal leading-snug">{venueCountStr} US rooms &amp; direct booking emails</p>
+                      </div>
+                    </a>
+
+                    <a
+                      href="/bands"
+                      onClick={(e) => { e.preventDefault(); setActiveTab("bands"); setIsDirectoriesDropdownOpen(false); }}
+                      id="tab-btn-bands"
+                      className={`flex items-start gap-2.5 p-2 rounded-xl text-xs transition-colors ${
+                        activeTab === "bands" ? "bg-amber-50 text-amber-950 font-bold" : "hover:bg-slate-50 text-slate-700 hover:text-slate-950"
+                      }`}
+                    >
+                      <div className="p-1.5 rounded-lg bg-amber-50 text-amber-600 shrink-0 mt-0.5">
+                        <Users className="w-4 h-4" />
+                      </div>
+                      <div className="flex-1 min-w-0">
+                        <div className="font-bold flex items-center justify-between gap-2">
+                          <span>Active Bands Directory</span>
+                          <span className="text-[10px] font-bold text-amber-800 bg-amber-100 px-1.5 py-0.5 rounded">$9.99 Pass</span>
+                        </div>
+                        <p className="text-[11px] text-slate-500 font-normal leading-snug">{bandCountStr} touring acts &amp; co-bill contacts</p>
+                      </div>
+                    </a>
+
+                    <a
+                      href="/college-radio"
+                      onClick={(e) => { e.preventDefault(); setActiveTab("college-radio"); setIsDirectoriesDropdownOpen(false); }}
+                      id="tab-btn-college-radio"
+                      className={`flex items-start gap-2.5 p-2 rounded-xl text-xs transition-colors ${
+                        activeTab === "college-radio" ? "bg-emerald-50 text-emerald-950 font-bold" : "hover:bg-slate-50 text-slate-700 hover:text-slate-950"
+                      }`}
+                    >
+                      <div className="p-1.5 rounded-lg bg-emerald-50 text-emerald-600 shrink-0 mt-0.5">
+                        <Radio className="w-4 h-4" />
+                      </div>
+                      <div className="flex-1 min-w-0">
+                        <div className="font-bold flex items-center justify-between gap-2">
+                          <span>College Radio Contacts</span>
+                          <span className="text-[10px] font-bold text-amber-800 bg-amber-100 px-1.5 py-0.5 rounded">$9.99 Pass</span>
+                        </div>
+                        <p className="text-[11px] text-slate-500 font-normal leading-snug">522+ US stations &amp; music director emails</p>
+                      </div>
+                    </a>
+                  </div>
+                </div>
+              </div>
 
               {/* Free Tools ▾ Dropdown (Hover & Click for ADHD-Friendly Scanning) */}
               <div 
@@ -2351,6 +2441,29 @@ export default function GigLizardApp() {
                     <div className="flex-1 min-w-0">
                       <div className="text-[15px] font-bold leading-snug text-slate-900">Active Bands</div>
                       <div className="text-xs text-slate-600 truncate">Connect with {bandCountStr} regional &amp; touring acts</div>
+                    </div>
+                    <ChevronRight className="w-4 h-4 text-slate-400 shrink-0" />
+                  </a>
+
+                  <a
+                    href="/college-radio"
+                    id="mobile-browse-college-radio-cta"
+                    onClick={(e) => { e.preventDefault(); setActiveTab("college-radio"); setIsMobileMenuOpen(false); }}
+                    className={`flex items-center gap-3.5 px-3 py-2.5 min-h-[56px] rounded-xl border transition-colors ${
+                      activeTab === "college-radio"
+                        ? "bg-emerald-50 border-emerald-200 text-emerald-950"
+                        : "bg-white hover:bg-slate-50 border-slate-200/80 text-slate-900"
+                    }`}
+                  >
+                    <div className="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
+                      <Radio className="w-5 h-5" />
+                    </div>
+                    <div className="flex-1 min-w-0">
+                      <div className="text-[15px] font-bold leading-snug text-slate-900 flex items-center gap-1.5">
+                        <span>College Radio Contacts</span>
+                        <span className="text-[10px] font-extrabold text-amber-800 bg-amber-100 px-1.5 py-0.5 rounded">$9.99</span>
+                      </div>
+                      <div className="text-xs text-slate-600 truncate">522+ US stations &amp; music director emails</div>
                     </div>
                     <ChevronRight className="w-4 h-4 text-slate-400 shrink-0" />
                   </a>
@@ -2826,6 +2939,18 @@ export default function GigLizardApp() {
           </div>
         )}
 
+        {activeTab === "college-radio" && (
+          <div className="space-y-6" id="view-college-radio-wrapper">
+            <CollegeRadioDirectory
+              currentAccount={currentAccount}
+              currentUser={currentUser}
+              isAuthLoading={isAuthLoading}
+              onUpdateAccount={handleUpdateAccount}
+              onTriggerEditAccount={() => setShowEditAccountModal(true)}
+            />
+          </div>
+        )}
+
         {activeTab === "tour" && (
           <div className="space-y-6" id="view-tour-wrapper">
             <TourScheduler 
@@ -3052,6 +3177,7 @@ export default function GigLizardApp() {
         onOpenPrivacy={() => setActiveTab("privacy")}
         onOpenContactPage={() => setActiveTab("contact")}
         onOpenBlog={handleNavigateBlogIndex}
+        onOpenCollegeRadio={() => setActiveTab("college-radio")}
         onOpenSignIn={handleOpenSignIn}
         userEmail={currentAccount?.contactEmail || currentUser?.email || ""}
         userName={currentAccount?.name || ""}

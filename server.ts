@@ -1906,6 +1906,259 @@ app.post(["/api/user/unlock-band", "/api/bands/unlock"], async (req, res) => {
   }
 });
 
+// ============================================================================
+// COLLEGE RADIO DIRECTORY (Supabase public.college_radio) — Paywalled $9.99 + $0.84 PayPal Fee
+// Mirrors the Band Directory paywall + 2 Free Unlocks system cleanly on the server.
+// ============================================================================
+
+interface ServerCollegeRadioRow {
+  id: string;
+  call_letters: string;
+  frequency: string | null;
+  city: string | null;
+  state: string | null;
+  website_url: string | null;
+  submission_email: string | null;
+  submission_url: string | null;
+  notes: string | null;
+  format: string | null;
+  phone: string | null;
+  created_at: string | null;
+}
+
+const serverUserRadioUnlocksMap = new Map<string, { free_unlocks: number; unlocked_radio_ids: string[] }>();
+let cachedCollegeRadioRows: ServerCollegeRadioRow[] = [];
+let cachedCollegeRadioFetchedAt = 0;
+const COLLEGE_RADIO_CACHE_TTL_MS = 60_000;
+
+async function fetchCollegeRadioFromSupabase(forceRefresh = false): Promise<ServerCollegeRadioRow[]> {
+  const now = Date.now();
+  if (!forceRefresh && cachedCollegeRadioRows.length > 0 && now - cachedCollegeRadioFetchedAt < COLLEGE_RADIO_CACHE_TTL_MS) {
+    return cachedCollegeRadioRows;
+  }
+
+  try {
+    const allRows: ServerCollegeRadioRow[] = [];
+    const pageSize = 1000;
+    let from = 0;
+
+    while (from < 5000) {
+      const { data, error } = await supabaseAdmin
+        .from("college_radio")
+        .select("id, call_letters, frequency, city, state, website_url, submission_email, submission_url, notes, format, phone, created_at")
+        .order("state", { ascending: true })
+        .order("call_letters", { ascending: true })
+        .range(from, from + pageSize - 1);
+
+      if (error) {
+        console.error("[College Radio] Supabase fetch error:", error.message);
+        break;
+      }
+      if (!data || data.length === 0) break;
+      allRows.push(...(data as ServerCollegeRadioRow[]));
+      if (data.length < pageSize) break;
+      from += pageSize;
+    }
+
+    if (allRows.length > 0) {
+      const normalizedRows = allRows.map((row) => {
+        const rawFreq = (row.frequency || "").trim();
+        const rawCity = (row.city || "").trim();
+        const rawState = (row.state || "").trim();
+        const rawFormat = row.format
+          ? row.format.replace(/,\s*;\s*,/g, ", ").replace(/\s+/g, " ").trim()
+          : null;
+
+        // Repair CSV-shifted rows where cities like "St. Louis" landed in frequency and state landed in city
+        if (!rawState && rawFreq && rawCity && !/\d/.test(rawFreq)) {
+          return {
+            ...row,
+            frequency: null,
+            city: rawFreq,
+            state: rawCity,
+            format: rawFormat
+          };
+        }
+
+        return {
+          ...row,
+          frequency: rawFreq || null,
+          city: rawCity || null,
+          state: rawState || null,
+          format: rawFormat
+        };
+      });
+
+      normalizedRows.sort((a, b) => {
+        const stateCmp = (a.state || "").localeCompare(b.state || "");
+        if (stateCmp !== 0) return stateCmp;
+        return (a.call_letters || "").localeCompare(b.call_letters || "");
+      });
+
+      cachedCollegeRadioRows = normalizedRows;
+      cachedCollegeRadioFetchedAt = now;
+    }
+    return cachedCollegeRadioRows;
+  } catch (err: any) {
+    console.error("[College Radio] Unexpected fetch error:", err?.message || err);
+    return cachedCollegeRadioRows;
+  }
+}
+
+function attachCollegeRadioHints(row: ServerCollegeRadioRow, isFreeUnlocked = false) {
+  return {
+    ...row,
+    hasSubmissionEmail: Boolean(row.submission_email && row.submission_email.trim().includes("@")),
+    hasSubmissionUrl: Boolean(row.submission_url && row.submission_url.trim().length > 4),
+    hasWebsite: Boolean(row.website_url && row.website_url.trim().length > 4),
+    hasPhone: Boolean(row.phone && row.phone.trim().length > 4),
+    unlockedByFreeCredit: isFreeUnlocked
+  };
+}
+
+function redactCollegeRadioRecord(row: ServerCollegeRadioRow) {
+  const withHints = attachCollegeRadioHints(row, false);
+  return {
+    ...withHints,
+    submission_email: withHints.hasSubmissionEmail ? "--****" : null,
+    submission_url: withHints.hasSubmissionUrl ? "--****" : null,
+    website_url: withHints.hasWebsite ? "--****" : null,
+    phone: withHints.hasPhone ? "--****" : null
+  };
+}
+
+function resolveServerUserRadioUnlockState(userEmail: string, hintUnlockedIds: string[]) {
+  const cleanEmail = userEmail.trim().toLowerCase();
+  const existing = serverUserRadioUnlocksMap.get(cleanEmail);
+  const mergedIds = Array.from(
+    new Set([...(existing?.unlocked_radio_ids || []), ...hintUnlockedIds])
+  );
+  const freeUnlocks = existing
+    ? Math.max(0, Math.min(existing.free_unlocks, Math.max(0, 2 - mergedIds.length)))
+    : Math.max(0, 2 - mergedIds.length);
+
+  const state = { free_unlocks: freeUnlocks, unlocked_radio_ids: mergedIds };
+  serverUserRadioUnlocksMap.set(cleanEmail, state);
+  return state;
+}
+
+app.post("/api/user/unlock-college-radio", async (req, res) => {
+  try {
+    const userEmail = String(req.body?.email || req.body?.userEmail || req.headers["x-user-email"] || "")
+      .trim()
+      .toLowerCase();
+    const stationId = String(req.body?.stationId || req.body?.station_id || "").trim();
+    const hintIds = parseUnlockedBandIdsInput(
+      req.body?.unlockedRadioIds || req.body?.unlocked_radio_ids || req.headers["x-unlocked-radio-ids"]
+    );
+
+    if (!userEmail || !userEmail.includes("@")) {
+      res.status(401).json({ error: "Sign in required to use free college radio unlocks." });
+      return;
+    }
+    if (isBandBanned(userEmail)) {
+      res.status(403).json({ error: "Access denied for this account." });
+      return;
+    }
+    if (!stationId) {
+      res.status(400).json({ error: "Valid stationId is required." });
+      return;
+    }
+
+    const state = resolveServerUserRadioUnlockState(userEmail, hintIds);
+    const alreadyUnlocked = state.unlocked_radio_ids.includes(stationId);
+
+    if (!alreadyUnlocked) {
+      if (state.free_unlocks <= 0) {
+        res.status(402).json({
+          error: "No free station unlocks remaining. Upgrade to the 30-Day College Radio Pass ($9.99 + $0.84 PayPal fee).",
+          free_unlocks: 0,
+          unlocked_radio_ids: state.unlocked_radio_ids
+        });
+        return;
+      }
+
+      const nextState = {
+        free_unlocks: Math.max(0, state.free_unlocks - 1),
+        unlocked_radio_ids: [...state.unlocked_radio_ids, stationId]
+      };
+      serverUserRadioUnlocksMap.set(userEmail, nextState);
+    }
+
+    const finalState = serverUserRadioUnlocksMap.get(userEmail) || state;
+    const stations = await fetchCollegeRadioFromSupabase();
+    const matched = stations.find((s) => String(s.id) === stationId);
+
+    res.json({
+      success: true,
+      free_unlocks: finalState.free_unlocks,
+      unlocked_radio_ids: finalState.unlocked_radio_ids,
+      station: matched ? attachCollegeRadioHints(matched, true) : null
+    });
+  } catch (err: any) {
+    console.error("[Server] /api/user/unlock-college-radio error:", err);
+    res.status(500).json({ error: "Failed to unlock college radio station." });
+  }
+});
+
+app.get("/api/college-radio", async (req, res) => {
+  const expiresAt = (req.headers["x-college-radio-expires-at"] || req.query.collegeRadioExpiresAt) as string;
+  const userEmail = String(req.headers["x-user-email"] || req.query.email || "").trim().toLowerCase();
+  const hintUnlockedIds = parseUnlockedBandIdsInput(
+    req.headers["x-unlocked-radio-ids"] || req.query.unlockedRadioIds
+  );
+
+  const isUserLoggedIn = Boolean(userEmail && userEmail.includes("@"));
+  const isOwner = isUserLoggedIn && isOwnerEmail(userEmail);
+  const isRevoked = isBandBanned(userEmail);
+
+  const isAccessActive = Boolean(
+    isUserLoggedIn &&
+    !isRevoked && (
+      isOwner || (
+        expiresAt &&
+        !isNaN(new Date(expiresAt).getTime()) &&
+        new Date(expiresAt).getTime() > Date.now()
+      )
+    )
+  );
+
+  const allStations = await fetchCollegeRadioFromSupabase();
+
+  if (isAccessActive) {
+    res.json({
+      accessStatus: isOwner ? "lifetime_owner" : "unlocked",
+      expiresAt: isOwner ? "perpetual_lifetime" : expiresAt,
+      totalCount: allStations.length,
+      stations: allStations.map((s) => attachCollegeRadioHints(s, false))
+    });
+    return;
+  }
+
+  const unlockState = isUserLoggedIn && !isRevoked
+    ? resolveServerUserRadioUnlockState(userEmail, hintUnlockedIds)
+    : { free_unlocks: 0, unlocked_radio_ids: [] as string[] };
+  const unlockedSet = new Set(unlockState.unlocked_radio_ids);
+
+  const maskedOrUnmaskedStations = allStations.map((s) => {
+    if (isUserLoggedIn && !isRevoked && unlockedSet.has(String(s.id))) {
+      return attachCollegeRadioHints(s, true);
+    }
+    return redactCollegeRadioRecord(s);
+  });
+
+  res.json({
+    accessStatus: isUserLoggedIn ? "locked" : "login_required",
+    free_unlocks: unlockState.free_unlocks,
+    unlocked_radio_ids: unlockState.unlocked_radio_ids,
+    totalCount: allStations.length,
+    message: isUserLoggedIn
+      ? "College radio submission emails, portals, websites, and phones are masked unless unlocked with a free unlock or the 30-day pass ($9.99 + $0.84 PayPal fee)."
+      : "Sign up for 2 free station unlocks or get the 30-day College Radio Pass ($9.99 + $0.84 PayPal fee) to unmask all 522+ US college radio contacts.",
+    stations: maskedOrUnmaskedStations
+  });
+});
+
 app.get("/api/bands", async (req, res) => {
   const expiresAt = (req.headers["x-access-expires-at"] || req.query.accessExpiresAt) as string;
   const userEmail = ((req.headers["x-user-email"] || req.query.email) as string || "").trim().toLowerCase();
@@ -3128,6 +3381,13 @@ const ROUTE_METADATA_MAP: Record<string, RouteMetadata> = {
     heading: "4,850+ Active Touring Bands Across the Lower 48",
     subhead: "Find compatible touring acts to swap shows and fill rooms in every tour stop."
   },
+  "/college-radio": {
+    title: "522+ US College Radio Station Contacts & Music Directors | GigLizard",
+    description: "Pitch your band's new music directly to 522+ US college radio stations across all 50 states. Unmask submission emails, portals, and studio phones with a $9.99 30-day pass (+ $0.84 PayPal fee).",
+    canonical: "https://www.giglizard.us/college-radio",
+    heading: "522+ US College Radio Stations & Music Director Directory",
+    subhead: "Search campus radio stations across all 50 states and pitch your releases directly to music directors."
+  },
   "/tour": {
     title: "AI Tour Route Planner & Gas Calculator | GigLizard",
     description: "Calculate driving routes, fuel costs, lodging, and corridor stop suggestions for independent touring bands with Google Maps.",
@@ -3649,7 +3909,7 @@ async function renderHtmlForRoute(rawTemplate: string, reqPath: string, reqQuery
   const shouldNoindex =
     isProgrammaticFilterHub ||
     isBandFilterRoute ||
-    ((cleanPath === "/venues" || cleanPath === "/bands") && hasFilterQuery) ||
+    ((cleanPath === "/venues" || cleanPath === "/bands" || cleanPath === "/college-radio") && hasFilterQuery) ||
     isThinOrUtilityRoute;
 
   let html = rawTemplate;

@@ -51,6 +51,12 @@ export function getCoreSitemapEntries(): SitemapEntry[] {
       lastmod: today,
       changefreq: "daily",
       priority: "0.95"
+    },
+    {
+      url: "https://www.giglizard.us/college-radio",
+      lastmod: today,
+      changefreq: "weekly",
+      priority: "0.90"
     }
   );
 

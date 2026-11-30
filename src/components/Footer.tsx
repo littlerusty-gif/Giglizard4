@@ -19,6 +19,7 @@ interface FooterProps {
   onOpenPrivacy?: () => void;
   onOpenContactPage?: () => void;
   onOpenBlog?: () => void;
+  onOpenCollegeRadio?: () => void;
   onOpenSignIn?: (role?: "Band" | "Venue" | "Sound Engineer" | "Guest") => void;
   userEmail?: string;
   userName?: string;
@@ -41,6 +42,7 @@ export default function Footer({
   onOpenPrivacy,
   onOpenContactPage,
   onOpenBlog,
+  onOpenCollegeRadio,
   onOpenSignIn,
   userEmail,
   userName
@@ -147,6 +149,20 @@ export default function Footer({
               <span>Email</span>
             </a>
             <span className="text-slate-700 hidden sm:inline">•</span>
+            {onOpenCollegeRadio && (
+              <>
+                <a
+                  href="/college-radio"
+                  onClick={(e) => { e.preventDefault(); onOpenCollegeRadio(); }}
+                  className="text-slate-300 hover:text-amber-400 hover:underline transition-colors cursor-pointer flex items-center gap-1.5 py-1 px-2 rounded-lg hover:bg-slate-900 font-bold"
+                  id="footer-btn-college-radio"
+                >
+                  <span>College Radio Contacts</span>
+                </a>
+                <span className="text-slate-700 hidden sm:inline">•</span>
+              </>
+            )}
+
             {onOpenPricing && (
               <>
                 <a

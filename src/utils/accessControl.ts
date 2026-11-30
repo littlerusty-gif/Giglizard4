@@ -296,14 +296,232 @@ export function normalizeUserUnlockFields<T extends Partial<UserAccount>>(accoun
   const unlockedIds = getUserUnlockedBandIds(account);
   const freeUnlocks = getUserFreeUnlocks(account);
   saveStoredUserUnlocks(email, freeUnlocks, unlockedIds);
+
+  const storedRadioPass = readCollegeRadioPassFromStorage(email);
+  const unlockedRadioIds = getUserUnlockedRadioIds(account);
+  const collegeRadioFreeUnlocks = getUserCollegeRadioFreeUnlocks(account);
+  saveStoredCollegeRadioUnlocks(email, collegeRadioFreeUnlocks, unlockedRadioIds);
+
   return {
     ...account,
     free_unlocks: freeUnlocks,
     freeUnlocks,
     unlocked_band_ids: unlockedIds,
-    unlockedBandIds: unlockedIds
+    unlockedBandIds: unlockedIds,
+    hasCollegeRadioAccess: Boolean(account?.hasCollegeRadioAccess || storedRadioPass?.hasCollegeRadioAccess),
+    collegeRadioAccessExpiresAt: account?.collegeRadioAccessExpiresAt || storedRadioPass?.collegeRadioAccessExpiresAt,
+    collegeRadioLastPaymentDate: account?.collegeRadioLastPaymentDate || storedRadioPass?.collegeRadioLastPaymentDate,
+    collegeRadioAutoRenew: account?.collegeRadioAutoRenew ?? storedRadioPass?.collegeRadioAutoRenew,
+    collegeRadioPaypalOrderId: account?.collegeRadioPaypalOrderId || storedRadioPass?.collegeRadioPaypalOrderId,
+    collegeRadioFreeUnlocks,
+    unlockedRadioIds
   };
 }
+
+// ==========================================
+// College Radio Directory Pass ($9.99 + $0.84 PayPal fee) & 2 Free Unlocks
+// ==========================================
+export const DEFAULT_COLLEGE_RADIO_FREE_UNLOCKS = 2;
+
+export function getCollegeRadioPassStorageKey(email?: string | null): string | null {
+  const clean = (email || "").trim().toLowerCase();
+  if (!clean || !clean.includes("@")) return null;
+  return `giglizard_college_radio_pass_v1_${clean}`;
+}
+
+export function saveCollegeRadioPassToStorage(
+  email: string,
+  pass: {
+    hasCollegeRadioAccess: boolean;
+    collegeRadioAccessExpiresAt: string;
+    collegeRadioLastPaymentDate?: string;
+    collegeRadioAutoRenew?: boolean;
+    collegeRadioPaypalOrderId?: string;
+  }
+): void {
+  const key = getCollegeRadioPassStorageKey(email);
+  if (!key || typeof window === "undefined") return;
+  try {
+    localStorage.setItem(key, JSON.stringify(pass));
+  } catch {
+    // Ignore storage quota errors
+  }
+}
+
+export function readCollegeRadioPassFromStorage(email?: string | null): {
+  hasCollegeRadioAccess?: boolean;
+  collegeRadioAccessExpiresAt?: string;
+  collegeRadioLastPaymentDate?: string;
+  collegeRadioAutoRenew?: boolean;
+  collegeRadioPaypalOrderId?: string;
+} | null {
+  const key = getCollegeRadioPassStorageKey(email);
+  if (!key || typeof window === "undefined") return null;
+  try {
+    const raw = localStorage.getItem(key);
+    if (!raw) return null;
+    return JSON.parse(raw);
+  } catch {
+    return null;
+  }
+}
+
+export function isCollegeRadioAccessActive(account?: Partial<UserAccount> | null): boolean {
+  if (!account) return false;
+  const email = (account.contactEmail || account.email || "").trim();
+  if (!email) return false;
+  if (isEmailRevoked(email)) return false;
+  if (isPerpetualPassEmail(email)) return true;
+
+  const stored = readCollegeRadioPassFromStorage(email);
+  const expiresAt = account.collegeRadioAccessExpiresAt || stored?.collegeRadioAccessExpiresAt;
+  return Boolean(expiresAt && new Date(expiresAt) > new Date());
+}
+
+export function getCollegeRadioRemainingDays(account?: Partial<UserAccount> | null): number {
+  if (!account) return 0;
+  const email = (account.contactEmail || account.email || "").trim();
+  if (!email || isEmailRevoked(email)) return 0;
+  if (isPerpetualPassEmail(email)) return 99999;
+
+  const stored = readCollegeRadioPassFromStorage(email);
+  const expiresAt = account.collegeRadioAccessExpiresAt || stored?.collegeRadioAccessExpiresAt;
+  if (!expiresAt) return 0;
+
+  const expiryTime = new Date(expiresAt).getTime();
+  if (isNaN(expiryTime) || expiryTime <= Date.now()) return 0;
+  return Math.ceil((expiryTime - Date.now()) / (24 * 60 * 60 * 1000));
+}
+
+export function getCollegeRadioAccessStatusDetails(account?: Partial<UserAccount> | null) {
+  const isLoggedIn = isUserLoggedIn(account);
+  const email = account?.contactEmail || account?.email || "";
+  const isPerpetual = isLoggedIn && isPerpetualPassEmail(email);
+  const stored = isLoggedIn ? readCollegeRadioPassFromStorage(email) : null;
+  const expiresAt = account?.collegeRadioAccessExpiresAt || stored?.collegeRadioAccessExpiresAt;
+  const active = isLoggedIn && (isPerpetual || isCollegeRadioAccessActive(account));
+  const hadPass = Boolean(
+    isPerpetual ||
+    expiresAt ||
+    account?.hasCollegeRadioAccess ||
+    stored?.hasCollegeRadioAccess ||
+    account?.collegeRadioLastPaymentDate ||
+    stored?.collegeRadioLastPaymentDate
+  );
+  const isExpired = isLoggedIn && hadPass && !active;
+  const remainingDays = isLoggedIn ? getCollegeRadioRemainingDays(account) : 0;
+  const autoRenew = Boolean(isLoggedIn && (isPerpetual || account?.collegeRadioAutoRenew || stored?.collegeRadioAutoRenew));
+
+  return {
+    isLoggedIn,
+    isActive: active,
+    isExpired: isPerpetual ? false : isExpired,
+    remainingDays,
+    expiresAt: expiresAt || undefined,
+    renewsMonthly: autoRenew,
+    isPerpetual
+  };
+}
+
+export function getCollegeRadioUnlockStorageKey(email?: string | null): string | null {
+  const clean = (email || "").trim().toLowerCase();
+  if (!clean || !clean.includes("@")) return null;
+  return `giglizard_radio_unlocks_v1_${clean}`;
+}
+
+export function readStoredCollegeRadioUnlocks(
+  email?: string | null
+): { free_unlocks: number; unlocked_radio_ids: string[] } | null {
+  const key = getCollegeRadioUnlockStorageKey(email);
+  if (!key || typeof window === "undefined") return null;
+  try {
+    const raw = localStorage.getItem(key);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    const ids = Array.isArray(parsed?.unlocked_radio_ids)
+      ? parsed.unlocked_radio_ids.map((id: any) => String(id).trim()).filter(Boolean)
+      : [];
+    const unlocks =
+      typeof parsed?.free_unlocks === "number" && !Number.isNaN(parsed.free_unlocks)
+        ? Math.max(0, Math.floor(parsed.free_unlocks))
+        : Math.max(0, DEFAULT_COLLEGE_RADIO_FREE_UNLOCKS - ids.length);
+    return {
+      free_unlocks: unlocks,
+      unlocked_radio_ids: Array.from(new Set(ids))
+    };
+  } catch {
+    return null;
+  }
+}
+
+export function saveStoredCollegeRadioUnlocks(
+  email: string,
+  freeUnlocks: number,
+  unlockedRadioIds: string[]
+): void {
+  const key = getCollegeRadioUnlockStorageKey(email);
+  if (!key || typeof window === "undefined") return;
+  try {
+    const cleanIds = Array.from(
+      new Set((unlockedRadioIds || []).map((id) => String(id).trim()).filter(Boolean))
+    );
+    const cleanCount = Math.max(0, Math.floor(freeUnlocks));
+    localStorage.setItem(
+      key,
+      JSON.stringify({
+        free_unlocks: cleanCount,
+        unlocked_radio_ids: cleanIds
+      })
+    );
+  } catch {
+    // Ignore storage quota errors
+  }
+}
+
+export function getUserUnlockedRadioIds(account?: Partial<UserAccount> | null): string[] {
+  if (!isUserLoggedIn(account)) return [];
+  const merged = new Set<string>();
+  const fromAcc = Array.isArray(account?.unlockedRadioIds) ? account.unlockedRadioIds : [];
+  const stored = readStoredCollegeRadioUnlocks(account?.contactEmail || account?.email);
+
+  for (const id of [...fromAcc, ...(stored?.unlocked_radio_ids || [])]) {
+    if (typeof id === "string" && id.trim()) {
+      merged.add(id.trim());
+    }
+  }
+  return Array.from(merged);
+}
+
+export function getUserCollegeRadioFreeUnlocks(account?: Partial<UserAccount> | null): number {
+  if (!isUserLoggedIn(account)) return 0;
+
+  const unlockedIds = getUserUnlockedRadioIds(account);
+  const stored = readStoredCollegeRadioUnlocks(account?.contactEmail || account?.email);
+
+  const candidates: number[] = [];
+  if (typeof account?.collegeRadioFreeUnlocks === "number" && !Number.isNaN(account.collegeRadioFreeUnlocks)) {
+    candidates.push(Math.max(0, Math.floor(account.collegeRadioFreeUnlocks)));
+  }
+  if (stored && typeof stored.free_unlocks === "number") {
+    candidates.push(Math.max(0, Math.floor(stored.free_unlocks)));
+  }
+
+  if (candidates.length > 0) {
+    return Math.min(...candidates);
+  }
+  return Math.max(0, DEFAULT_COLLEGE_RADIO_FREE_UNLOCKS - unlockedIds.length);
+}
+
+export function isRadioStationUnlockedForUser(
+  account?: Partial<UserAccount> | null,
+  stationId?: string | null
+): boolean {
+  if (!isUserLoggedIn(account)) return false;
+  if (isCollegeRadioAccessActive(account)) return true;
+  if (!stationId) return false;
+  return getUserUnlockedRadioIds(account).includes(stationId.trim());
+}
+
 
 
 

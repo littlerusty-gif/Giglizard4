@@ -165,6 +165,26 @@ export interface AvailableBand {
   isFreeUnlocked?: boolean;
 }
 
+export interface CollegeRadioStation {
+  id: string;
+  call_letters: string;
+  frequency?: string | null;
+  city?: string | null;
+  state?: string | null;
+  website_url?: string | null;
+  submission_email?: string | null;
+  submission_url?: string | null;
+  notes?: string | null;
+  format?: string | null;
+  phone?: string | null;
+  created_at?: string | null;
+  hasSubmissionEmail?: boolean;
+  hasSubmissionUrl?: boolean;
+  hasWebsite?: boolean;
+  hasPhone?: boolean;
+  isFreeUnlocked?: boolean;
+}
+
 export interface BandProfile {
   name?: string;
   genre?: string;
@@ -327,11 +347,19 @@ export interface UserAccount {
   bookingAgencyEmail?: string | null;
   bookingAgencyPhone?: string | null;
   bookingAgencyWebsite?: string | null;
-  // 2 Free Unlocks System
+  // 2 Free Unlocks System (Band Directory)
   freeUnlocks?: number;
   free_unlocks?: number;
   unlockedBandIds?: string[];
   unlocked_band_ids?: string[];
+  // College Radio Directory 30-Day Pass ($9.99 + $0.84 PayPal fee) & 2 Free Unlocks
+  hasCollegeRadioAccess?: boolean;
+  collegeRadioAccessExpiresAt?: string;
+  collegeRadioLastPaymentDate?: string;
+  collegeRadioAutoRenew?: boolean;
+  collegeRadioPaypalOrderId?: string;
+  collegeRadioFreeUnlocks?: number;
+  unlockedRadioIds?: string[];
 }
 
 export type ReviewAuthorRole = 

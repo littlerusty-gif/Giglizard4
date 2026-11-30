@@ -26,6 +26,7 @@ export interface SubscriberMember {
   renewalDate?: string;
   experienceLevel?: "Local" | "Regional" | "National";
   status: "Active" | "Free Tier" | "Expiring Soon";
+  isOwner?: boolean;
   paypalOrderId?: string;
   freeUnlocks?: number;
   unlockedBandsCount?: number;

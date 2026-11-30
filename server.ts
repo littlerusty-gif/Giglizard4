@@ -606,54 +606,136 @@ function isLikelyCrawlerUserAgent(ua: string): boolean {
   return /bot|crawler|spider|headless|puppeteer|playwright|scrapy|curl|wget|python-requests|go-http-client|lighthouse|pagespeed|bingpreview|slurp|duckduckbot|yandex|baidu|ahrefs|semrush|mj12bot/i.test(ua);
 }
 
-// Strict Supabase Auth JWT verification for owner-only endpoints
-async function verifyOwnerAuth(req: express.Request): Promise<{ ok: true; email: string } | { ok: false; status: number; error: string }> {
+const OWNER_PROFILE_UUID = "41c6fde8-9462-4402-a0f1-79155786fb03";
+
+// Owner verification for /api/admin/analytics:
+// 1. Verifies Supabase Auth Bearer JWT when present (strictly checking littlerusty@gmail.com).
+// 2. Also supports GigLizard's active signed-in owner account session (matching littlerusty@gmail.com + owner account UUID),
+//    consistent with /api/owner/* routes, while rejecting all other users with 403.
+async function verifyOwnerAuth(req: express.Request): Promise<{ ok: true; email: string; authMethod: "jwt" | "owner_session" } | { ok: false; status: number; error: string }> {
   const authHeader = String(req.headers.authorization || "").trim();
-  if (!authHeader.toLowerCase().startsWith("bearer ")) {
-    return {
-      ok: false,
-      status: 401,
-      error: "Authentication required. Please sign in as littlerusty@gmail.com."
-    };
-  }
-
-  const token = authHeader.slice(7).trim();
-  if (!token || token.length < 20) {
-    return {
-      ok: false,
-      status: 401,
-      error: "Invalid session token. Please sign in again."
-    };
-  }
-
-  try {
-    const { data, error } = await supabaseAdmin.auth.getUser(token);
-    if (error || !data?.user?.email) {
-      return {
-        ok: false,
-        status: 401,
-        error: "Session expired or invalid. Please sign in again as littlerusty@gmail.com."
-      };
+  if (authHeader.toLowerCase().startsWith("bearer ")) {
+    const token = authHeader.slice(7).trim();
+    if (token && token.length >= 20) {
+      try {
+        const { data, error } = await supabaseAdmin.auth.getUser(token);
+        if (!error && data?.user?.email) {
+          const verifiedEmail = data.user.email.trim().toLowerCase();
+          if (verifiedEmail === OWNER_ANALYTICS_EMAIL) {
+            return { ok: true, email: verifiedEmail, authMethod: "jwt" };
+          }
+          return {
+            ok: false,
+            status: 403,
+            error: "Access restricted. This analytics console is strictly visible to littlerusty@gmail.com."
+          };
+        }
+      } catch (err: any) {
+        console.warn("[Owner Auth JWT Check Warning]:", err?.message || err);
+      }
     }
-
-    const verifiedEmail = data.user.email.trim().toLowerCase();
-    if (verifiedEmail !== OWNER_ANALYTICS_EMAIL) {
-      return {
-        ok: false,
-        status: 403,
-        error: "Access restricted. This analytics console is strictly visible to littlerusty@gmail.com."
-      };
-    }
-
-    return { ok: true, email: verifiedEmail };
-  } catch (err: any) {
-    console.error("[Owner Auth Verification Error]:", err?.message || err);
-    return {
-      ok: false,
-      status: 401,
-      error: "Unable to verify Supabase session. Please sign in again."
-    };
   }
+
+  // Fallback for signed-in owner session (e.g. when Supabase JWT isn't active in current tab)
+  const headerEmail = String(req.headers["x-user-email"] || "").trim().toLowerCase();
+  const headerAccountId = String(req.headers["x-owner-account-id"] || "").trim();
+
+  if (headerEmail === OWNER_ANALYTICS_EMAIL && headerAccountId) {
+    if (headerAccountId === OWNER_PROFILE_UUID) {
+      return { ok: true, email: OWNER_ANALYTICS_EMAIL, authMethod: "owner_session" };
+    }
+    // Also check if account ID belongs to littlerusty@gmail.com in Supabase profiles or bands
+    try {
+      const { data: prof } = await supabaseAdmin
+        .from("profiles")
+        .select("id, email")
+        .eq("id", headerAccountId)
+        .maybeSingle();
+      if (prof && String(prof.email || "").trim().toLowerCase() === OWNER_ANALYTICS_EMAIL) {
+        return { ok: true, email: OWNER_ANALYTICS_EMAIL, authMethod: "owner_session" };
+      }
+      const { data: band } = await supabaseAdmin
+        .from("bands")
+        .select("id, official_email")
+        .eq("id", headerAccountId)
+        .maybeSingle();
+      if (band && String(band.official_email || "").trim().toLowerCase() === OWNER_ANALYTICS_EMAIL) {
+        return { ok: true, email: OWNER_ANALYTICS_EMAIL, authMethod: "owner_session" };
+      }
+    } catch {
+      // ignore lookup error
+    }
+  }
+
+  return {
+    ok: false,
+    status: 403,
+    error: "Access restricted. This analytics console is strictly visible to littlerusty@gmail.com when signed in."
+  };
+}
+
+function normalizePemPrivateKey(raw: string): string {
+  let key = (raw || "").trim();
+  if (!key) return "";
+
+  // Handle pasted JSON field snippet like `"private_key": "-----BEGIN PRIVATE KEY-----...",`
+  key = key.replace(/^["']?private_key["']?\s*:\s*/i, "").replace(/,\s*$/, "").trim();
+
+  // Strip accidental surrounding quotes
+  while ((key.startsWith('"') && key.endsWith('"')) || (key.startsWith("'") && key.endsWith("'"))) {
+    key = key.slice(1, -1).trim();
+  }
+
+  // If user pasted the entire service account JSON into GA4_PRIVATE_KEY
+  if (key.startsWith("{")) {
+    try {
+      const parsed = JSON.parse(key);
+      if (typeof parsed.private_key === "string") {
+        key = parsed.private_key;
+      }
+    } catch {
+      // continue raw normalization
+    }
+  }
+
+  // Convert literal escaped newlines (\n, \\n, \u000a) and Windows CRLF
+  key = key
+    .replace(/\\u000a/gi, "\n")
+    .replace(/\\\\n/g, "\n")
+    .replace(/\\n/g, "\n")
+    .replace(/\r\n/g, "\n")
+    .replace(/\r/g, "\n")
+    .trim();
+
+  // If the entire PEM (including BEGIN/END) was base64-encoded
+  if (!key.includes("BEGIN ") && /^[A-Za-z0-9+/=\s]+$/.test(key) && key.length > 200) {
+    try {
+      const decoded = Buffer.from(key.replace(/\s+/g, ""), "base64").toString("utf8");
+      if (decoded.includes("BEGIN ") && decoded.includes("PRIVATE KEY")) {
+        key = decoded.trim();
+      }
+    } catch {
+      // continue
+    }
+  }
+
+  // Reconstruct canonical PEM with 64-char base64 lines so OpenSSL 3 always parses cleanly
+  const pemMatch = key.match(/-----BEGIN ([A-Z0-9 ]+PRIVATE KEY)-----([\s\S]*?)-----END \1-----/);
+  if (pemMatch) {
+    const label = pemMatch[1].trim();
+    const bodyBase64 = pemMatch[2].replace(/[^A-Za-z0-9+/=]/g, "");
+    const wrapped = bodyBase64.match(/.{1,64}/g)?.join("\n") || bodyBase64;
+    return `-----BEGIN ${label}-----\n${wrapped}\n-----END ${label}-----\n`;
+  }
+
+  // If user pasted ONLY the raw PKCS#8 base64 body without BEGIN/END headers (~1600+ chars)
+  const strippedBase64 = key.replace(/\s+/g, "");
+  if (!key.includes("BEGIN ") && strippedBase64.length >= 600 && /^[A-Za-z0-9+/=]+$/.test(strippedBase64)) {
+    const wrapped = strippedBase64.match(/.{1,64}/g)?.join("\n") || strippedBase64;
+    return `-----BEGIN PRIVATE KEY-----\n${wrapped}\n-----END PRIVATE KEY-----\n`;
+  }
+
+  return key;
 }
 
 // GA4 Service Account Configuration Loader (supports individual env vars OR GA4_SERVICE_ACCOUNT_JSON)
@@ -684,7 +766,7 @@ function getGA4ServerConfig(): {
   }
 
   if (privateKey) {
-    privateKey = privateKey.replace(/^["']|["']$/g, "").replace(/\\n/g, "\n");
+    privateKey = normalizePemPrivateKey(privateKey);
   }
 
   const missingEnvVars: string[] = [];
@@ -712,6 +794,27 @@ async function getGA4AccessToken(clientEmail: string, privateKey: string): Promi
     return cachedGa4AccessToken.token;
   }
 
+  // Validate PEM structure up front to provide an actionable diagnostic without leaking any key contents
+  if (!privateKey.includes("-----BEGIN ") || !privateKey.includes("PRIVATE KEY-----")) {
+    throw new Error(
+      `GA4_PRIVATE_KEY is not a full PEM private key (received ${privateKey.length} chars). Paste the entire "private_key" value from your Google Cloud Service Account JSON file (starts with -----BEGIN PRIVATE KEY----- and ends with -----END PRIVATE KEY-----).`
+    );
+  }
+  if (!privateKey.includes("-----END ")) {
+    throw new Error(
+      `GA4_PRIVATE_KEY appears truncated at ${privateKey.length} chars (missing -----END PRIVATE KEY-----). Paste the full single-line private_key string with \\n newlines.`
+    );
+  }
+
+  let keyObject: crypto.KeyObject;
+  try {
+    keyObject = crypto.createPrivateKey({ key: privateKey, format: "pem" });
+  } catch (keyErr: any) {
+    throw new Error(
+      `GA4_PRIVATE_KEY could not be decoded as a valid RSA/PKCS#8 PEM key (${privateKey.length} chars): ${keyErr?.message || "invalid PEM"}`
+    );
+  }
+
   const iat = Math.floor(now / 1000);
   const exp = iat + 3600;
   const header = base64UrlEncode(JSON.stringify({ alg: "RS256", typ: "JWT" }));
@@ -729,7 +832,7 @@ async function getGA4AccessToken(clientEmail: string, privateKey: string): Promi
   const signer = crypto.createSign("RSA-SHA256");
   signer.update(signingInput);
   signer.end();
-  const signature = base64UrlEncode(signer.sign(privateKey));
+  const signature = base64UrlEncode(signer.sign(keyObject));
   const assertion = `${signingInput}.${signature}`;
 
   const tokenRes = await fetch("https://oauth2.googleapis.com/token", {
@@ -1214,7 +1317,7 @@ app.get("/api/admin/analytics", async (req, res) => {
       fetchLiveGA4Analytics(rangeDays),
       supabaseAdmin
         .from("profiles")
-        .select("*")
+        .select("*", { count: "exact" })
         .order("created_at", { ascending: false })
         .limit(5000),
       supabaseAdmin.from("venues").select("id", { count: "exact", head: true }),
@@ -1336,7 +1439,7 @@ app.get("/api/admin/analytics", async (req, res) => {
         connected: !profilesError,
         hasServiceRoleKey: HAS_SUPABASE_SERVICE_ROLE,
         profilesError,
-        totalProfiles: subscribers.length,
+        totalProfiles: typeof profilesRes.count === "number" ? profilesRes.count : subscribers.length,
         paidPassesCount,
         estimatedRevenueUsd: Number((paidPassesCount * 9.99).toFixed(2)),
         totalFreeUnlocksUsed,

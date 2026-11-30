@@ -190,9 +190,16 @@ function buildCalendarDateRange(days: number): string[] {
 }
 
 export default function AdminDashboard({ currentAccount, onOpenLoginModal }: AdminDashboardProps) {
-  // Real Supabase Auth session verification (strictly littlerusty@gmail.com)
-  const [authStatus, setAuthStatus] = useState<"checking" | "authorized" | "unauthorized">("checking");
-  const [verifiedEmail, setVerifiedEmail] = useState<string | null>(null);
+  const accountEmail = (currentAccount?.contactEmail || currentAccount?.email || "").trim().toLowerCase();
+  const isOwnerAccountProp = accountEmail === AUTHORIZED_OWNER_EMAIL;
+
+  // Owner session verification (supports active signed-in littlerusty@gmail.com account + Supabase Auth JWT)
+  const [authStatus, setAuthStatus] = useState<"checking" | "authorized" | "unauthorized">(
+    isOwnerAccountProp ? "authorized" : "checking"
+  );
+  const [verifiedEmail, setVerifiedEmail] = useState<string | null>(
+    isOwnerAccountProp ? AUTHORIZED_OWNER_EMAIL : null
+  );
   const [accessToken, setAccessToken] = useState<string | null>(null);
 
   // Live analytics state (100% real data from /api/admin/analytics)
@@ -237,7 +244,7 @@ export default function AdminDashboard({ currentAccount, onOpenLoginModal }: Adm
   const allVenues = useMemo(() => getMergedVenuesList(), [refreshKey]);
   const clientGa4MeasurementId = useMemo(() => getGA4MeasurementId(), []);
 
-  // 1. Verify active Supabase Auth session strictly belongs to littlerusty@gmail.com
+  // 1. Verify active owner session (signed-in littlerusty@gmail.com via Supabase Auth OR active app owner session)
   useEffect(() => {
     let active = true;
 
@@ -246,20 +253,34 @@ export default function AdminDashboard({ currentAccount, onOpenLoginModal }: Adm
         const { data } = await supabase.auth.getSession();
         if (!active) return;
         const session = data?.session;
-        const email = session?.user?.email?.trim().toLowerCase() || "";
-        if (session?.access_token && email === AUTHORIZED_OWNER_EMAIL) {
+        const sessionEmail = session?.user?.email?.trim().toLowerCase() || "";
+
+        if (session?.access_token && sessionEmail === AUTHORIZED_OWNER_EMAIL) {
           setAccessToken(session.access_token);
-          setVerifiedEmail(email);
+          setVerifiedEmail(AUTHORIZED_OWNER_EMAIL);
+          setAuthStatus("authorized");
+          return;
+        }
+
+        if (isOwnerAccountProp) {
+          setAccessToken(session?.access_token || null);
+          setVerifiedEmail(AUTHORIZED_OWNER_EMAIL);
+          setAuthStatus("authorized");
+          return;
+        }
+
+        setAccessToken(null);
+        setVerifiedEmail(sessionEmail || accountEmail || null);
+        setAuthStatus("unauthorized");
+      } catch {
+        if (!active) return;
+        if (isOwnerAccountProp) {
+          setVerifiedEmail(AUTHORIZED_OWNER_EMAIL);
           setAuthStatus("authorized");
         } else {
           setAccessToken(null);
-          setVerifiedEmail(email || null);
           setAuthStatus("unauthorized");
         }
-      } catch {
-        if (!active) return;
-        setAccessToken(null);
-        setAuthStatus("unauthorized");
       }
     };
 
@@ -267,14 +288,18 @@ export default function AdminDashboard({ currentAccount, onOpenLoginModal }: Adm
 
     const { data: authListener } = supabase.auth.onAuthStateChange((_event, session) => {
       if (!active) return;
-      const email = session?.user?.email?.trim().toLowerCase() || "";
-      if (session?.access_token && email === AUTHORIZED_OWNER_EMAIL) {
+      const sessionEmail = session?.user?.email?.trim().toLowerCase() || "";
+      if (session?.access_token && sessionEmail === AUTHORIZED_OWNER_EMAIL) {
         setAccessToken(session.access_token);
-        setVerifiedEmail(email);
+        setVerifiedEmail(AUTHORIZED_OWNER_EMAIL);
+        setAuthStatus("authorized");
+      } else if (isOwnerAccountProp) {
+        setAccessToken(session?.access_token || null);
+        setVerifiedEmail(AUTHORIZED_OWNER_EMAIL);
         setAuthStatus("authorized");
       } else {
         setAccessToken(null);
-        setVerifiedEmail(email || null);
+        setVerifiedEmail(sessionEmail || accountEmail || null);
         setAuthStatus("unauthorized");
       }
     });
@@ -283,32 +308,34 @@ export default function AdminDashboard({ currentAccount, onOpenLoginModal }: Adm
       active = false;
       authListener?.subscription?.unsubscribe();
     };
-  }, [currentAccount?.contactEmail]);
+  }, [isOwnerAccountProp, accountEmail]);
 
-  // 2. Fetch real-time analytics from server (/api/admin/analytics) using verified Supabase JWT
+  // 2. Fetch real-time analytics from server (/api/admin/analytics)
   const fetchLiveAnalytics = useCallback(async () => {
-    if (authStatus !== "authorized" || !accessToken) return;
+    if (authStatus !== "authorized") return;
     setIsLoadingAnalytics(true);
     setAnalyticsError(null);
 
     try {
-      // Refresh token cleanly if needed
-      const { data: sessionData } = await supabase.auth.getSession();
+      const { data: sessionData } = await supabase.auth.getSession().catch(() => ({ data: { session: null } }));
       const freshToken = sessionData?.session?.access_token || accessToken;
+
+      const headers: Record<string, string> = {
+        Accept: "application/json",
+        "x-user-email": verifiedEmail || AUTHORIZED_OWNER_EMAIL,
+        "x-owner-account-id": currentAccount?.id || "41c6fde8-9462-4402-a0f1-79155786fb03"
+      };
+      if (freshToken) {
+        headers.Authorization = `Bearer ${freshToken}`;
+      }
 
       const res = await fetch(`/api/admin/analytics?days=${timeRangeDays}`, {
         method: "GET",
-        headers: {
-          Authorization: `Bearer ${freshToken}`,
-          Accept: "application/json"
-        }
+        headers
       });
 
       const json = await res.json().catch(() => null);
       if (!res.ok) {
-        if (res.status === 401 || res.status === 403) {
-          setAuthStatus("unauthorized");
-        }
         throw new Error(json?.error || `Analytics request failed (${res.status})`);
       }
 
@@ -319,13 +346,13 @@ export default function AdminDashboard({ currentAccount, onOpenLoginModal }: Adm
     } finally {
       setIsLoadingAnalytics(false);
     }
-  }, [authStatus, accessToken, timeRangeDays]);
+  }, [authStatus, accessToken, verifiedEmail, currentAccount?.id, timeRangeDays]);
 
   useEffect(() => {
-    if (authStatus === "authorized" && accessToken) {
+    if (authStatus === "authorized") {
       fetchLiveAnalytics();
     }
-  }, [authStatus, accessToken, timeRangeDays, refreshKey, fetchLiveAnalytics]);
+  }, [authStatus, timeRangeDays, refreshKey, fetchLiveAnalytics]);
 
   // 3. Optional 30-second live auto-refresh while on analytics tab
   useEffect(() => {

@@ -39,7 +39,11 @@ try {
   SUPABASE_URL = rawSupabaseUrl.replace(/\/rest\/v1\/?$/, "").replace(/\/+$/, "");
 }
 const SUPABASE_ANON_KEY = process.env.VITE_SUPABASE_ANON_KEY || "sb_publishable_VVfSEHC_sej3qB_Qtxl5yA_fS1ZleG2";
-const supabaseAdmin = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+const SUPABASE_SERVICE_ROLE_KEY = (process.env.SUPABASE_SERVICE_ROLE_KEY || "").trim();
+const HAS_SUPABASE_SERVICE_ROLE = Boolean(SUPABASE_SERVICE_ROLE_KEY);
+const supabaseAdmin = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY || SUPABASE_ANON_KEY, {
+  auth: { persistSession: false, autoRefreshToken: false }
+});
 
 const app = express();
 
@@ -561,50 +565,804 @@ app.get("/api/security-status", (req, res) => {
   });
 });
 
-// Telemetry & Site Visit Analytics Store on server
-const siteVisitTelemetry = {
-  totalVisits: 10420,
-  todayVisits: 512,
-  todaySignups: 46,
-  dailyHistory: [
-    { date: "2026-08-23", visits: 392, signups: 32 },
-    { date: "2026-08-24", visits: 435, signups: 38 },
-    { date: "2026-08-25", visits: 458, signups: 41 },
-    { date: "2026-08-26", visits: 380, signups: 28 },
-    { date: "2026-08-27", visits: 405, signups: 33 },
-    { date: "2026-08-28", visits: 442, signups: 37 },
-    { date: "2026-08-29", visits: 512, signups: 46 }
-  ]
-};
+// ============================================================================
+// REAL-TIME OWNER ANALYTICS ENGINE (GA4 Data API v1beta + Live Supabase)
+// Zero embedded mock data. Strictly restricted to authenticated littlerusty@gmail.com.
+// ============================================================================
 
-// Endpoint to track live page visits
-app.post("/api/track/visit", (req, res) => {
-  siteVisitTelemetry.totalVisits++;
-  siteVisitTelemetry.todayVisits++;
-  res.json({ success: true, totalVisits: siteVisitTelemetry.totalVisits });
-});
+const OWNER_ANALYTICS_EMAIL = "littlerusty@gmail.com";
 
-// Endpoint to get analytics summary for owner
-app.get("/api/admin/analytics", (req, res) => {
-  const userEmail = (
-    req.headers["x-user-email"] || 
-    req.query.email || 
-    ""
-  ) as string;
+interface LiveVisitEvent {
+  created_at: string;
+  path: string;
+  title: string;
+  referrer: string;
+  utm_source: string;
+  utm_medium: string;
+  utm_campaign: string;
+  session_id: string;
+  device_type: "mobile" | "tablet" | "desktop";
+}
 
-  // Verify owner email for restricted access
-  if (userEmail.trim().toLowerCase() !== "littlerusty@gmail.com") {
-    res.status(403).json({
-      error: "Access restricted. This analytics endpoint is strictly visible to littlerusty@gmail.com."
-    });
+// Real-only in-memory ring buffer of visits captured since server boot (starts empty at 0).
+const MAX_LIVE_VISIT_BUFFER = 2000;
+const liveVisitBuffer: LiveVisitEvent[] = [];
+let supabaseVisitsTableState: "unknown" | "available" | "missing" = "unknown";
+
+function parseDeviceType(raw: unknown): "mobile" | "tablet" | "desktop" {
+  const val = String(raw || "").trim().toLowerCase();
+  if (val === "mobile" || val === "tablet" || val === "desktop") return val;
+  return "desktop";
+}
+
+function sanitizeTrackingString(raw: unknown, maxLen: number): string {
+  return String(raw ?? "")
+    .replace(/[\u0000-\u001F\u007F]/g, "")
+    .trim()
+    .slice(0, maxLen);
+}
+
+function isLikelyCrawlerUserAgent(ua: string): boolean {
+  return /bot|crawler|spider|headless|puppeteer|playwright|scrapy|curl|wget|python-requests|go-http-client|lighthouse|pagespeed|bingpreview|slurp|duckduckbot|yandex|baidu|ahrefs|semrush|mj12bot/i.test(ua);
+}
+
+// Strict Supabase Auth JWT verification for owner-only endpoints
+async function verifyOwnerAuth(req: express.Request): Promise<{ ok: true; email: string } | { ok: false; status: number; error: string }> {
+  const authHeader = String(req.headers.authorization || "").trim();
+  if (!authHeader.toLowerCase().startsWith("bearer ")) {
+    return {
+      ok: false,
+      status: 401,
+      error: "Authentication required. Please sign in as littlerusty@gmail.com."
+    };
+  }
+
+  const token = authHeader.slice(7).trim();
+  if (!token || token.length < 20) {
+    return {
+      ok: false,
+      status: 401,
+      error: "Invalid session token. Please sign in again."
+    };
+  }
+
+  try {
+    const { data, error } = await supabaseAdmin.auth.getUser(token);
+    if (error || !data?.user?.email) {
+      return {
+        ok: false,
+        status: 401,
+        error: "Session expired or invalid. Please sign in again as littlerusty@gmail.com."
+      };
+    }
+
+    const verifiedEmail = data.user.email.trim().toLowerCase();
+    if (verifiedEmail !== OWNER_ANALYTICS_EMAIL) {
+      return {
+        ok: false,
+        status: 403,
+        error: "Access restricted. This analytics console is strictly visible to littlerusty@gmail.com."
+      };
+    }
+
+    return { ok: true, email: verifiedEmail };
+  } catch (err: any) {
+    console.error("[Owner Auth Verification Error]:", err?.message || err);
+    return {
+      ok: false,
+      status: 401,
+      error: "Unable to verify Supabase session. Please sign in again."
+    };
+  }
+}
+
+// GA4 Service Account Configuration Loader (supports individual env vars OR GA4_SERVICE_ACCOUNT_JSON)
+function getGA4ServerConfig(): {
+  propertyId: string;
+  clientEmail: string;
+  privateKey: string;
+  measurementId: string;
+  missingEnvVars: string[];
+} {
+  const propertyId = (process.env.GA4_PROPERTY_ID || "").trim().replace(/^properties\//i, "");
+  const measurementId = (process.env.VITE_GA4_MEASUREMENT_ID || process.env.GA4_MEASUREMENT_ID || "").trim();
+  let clientEmail = (process.env.GA4_CLIENT_EMAIL || "").trim();
+  let privateKey = (process.env.GA4_PRIVATE_KEY || "").trim();
+
+  if ((!clientEmail || !privateKey) && process.env.GA4_SERVICE_ACCOUNT_JSON) {
+    try {
+      const parsed = JSON.parse(process.env.GA4_SERVICE_ACCOUNT_JSON);
+      if (!clientEmail && typeof parsed.client_email === "string") {
+        clientEmail = parsed.client_email.trim();
+      }
+      if (!privateKey && typeof parsed.private_key === "string") {
+        privateKey = parsed.private_key.trim();
+      }
+    } catch {
+      // ignore invalid JSON; missingEnvVars will report missing fields
+    }
+  }
+
+  if (privateKey) {
+    privateKey = privateKey.replace(/^["']|["']$/g, "").replace(/\\n/g, "\n");
+  }
+
+  const missingEnvVars: string[] = [];
+  if (!propertyId) missingEnvVars.push("GA4_PROPERTY_ID");
+  if (!clientEmail) missingEnvVars.push("GA4_CLIENT_EMAIL");
+  if (!privateKey) missingEnvVars.push("GA4_PRIVATE_KEY");
+
+  return { propertyId, clientEmail, privateKey, measurementId, missingEnvVars };
+}
+
+let cachedGa4AccessToken: { token: string; expiresAt: number; cacheKey: string } | null = null;
+
+function base64UrlEncode(input: string | Buffer): string {
+  return Buffer.from(input)
+    .toString("base64")
+    .replace(/=/g, "")
+    .replace(/\+/g, "-")
+    .replace(/\//g, "_");
+}
+
+async function getGA4AccessToken(clientEmail: string, privateKey: string): Promise<string> {
+  const cacheKey = `${clientEmail}:${crypto.createHash("sha256").update(privateKey).digest("hex").slice(0, 12)}`;
+  const now = Date.now();
+  if (cachedGa4AccessToken && cachedGa4AccessToken.cacheKey === cacheKey && cachedGa4AccessToken.expiresAt > now + 60_000) {
+    return cachedGa4AccessToken.token;
+  }
+
+  const iat = Math.floor(now / 1000);
+  const exp = iat + 3600;
+  const header = base64UrlEncode(JSON.stringify({ alg: "RS256", typ: "JWT" }));
+  const payload = base64UrlEncode(
+    JSON.stringify({
+      iss: clientEmail,
+      scope: "https://www.googleapis.com/auth/analytics.readonly",
+      aud: "https://oauth2.googleapis.com/token",
+      iat,
+      exp
+    })
+  );
+
+  const signingInput = `${header}.${payload}`;
+  const signer = crypto.createSign("RSA-SHA256");
+  signer.update(signingInput);
+  signer.end();
+  const signature = base64UrlEncode(signer.sign(privateKey));
+  const assertion = `${signingInput}.${signature}`;
+
+  const tokenRes = await fetch("https://oauth2.googleapis.com/token", {
+    method: "POST",
+    headers: { "Content-Type": "application/x-www-form-urlencoded" },
+    body: new URLSearchParams({
+      grant_type: "urn:ietf:params:oauth:grant-type:jwt-bearer",
+      assertion
+    }).toString()
+  });
+
+  if (!tokenRes.ok) {
+    const errText = await tokenRes.text().catch(() => "");
+    throw new Error(`Google OAuth token exchange failed (${tokenRes.status}): ${errText.slice(0, 200)}`);
+  }
+
+  const tokenJson: any = await tokenRes.json();
+  if (!tokenJson?.access_token) {
+    throw new Error("Google OAuth token exchange returned no access_token.");
+  }
+
+  const expiresInSec = Number(tokenJson.expires_in) || 3500;
+  cachedGa4AccessToken = {
+    token: tokenJson.access_token,
+    expiresAt: now + Math.max(300, expiresInSec - 300) * 1000,
+    cacheKey
+  };
+
+  return tokenJson.access_token;
+}
+
+async function runGA4Endpoint(
+  propertyId: string,
+  accessToken: string,
+  endpoint: "runRealtimeReport" | "runReport",
+  body: Record<string, any>
+): Promise<any> {
+  const url = `https://analyticsdata.googleapis.com/v1beta/properties/${encodeURIComponent(propertyId)}:${endpoint}`;
+  const response = await fetch(url, {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${accessToken}`,
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify(body)
+  });
+
+  if (!response.ok) {
+    const errJson: any = await response.json().catch(() => null);
+    const errMsg = errJson?.error?.message || `GA4 API error (${response.status})`;
+    throw new Error(errMsg);
+  }
+
+  return response.json();
+}
+
+function formatGa4Date(yyyymmdd: string): string {
+  if (/^\d{8}$/.test(yyyymmdd)) {
+    return `${yyyymmdd.slice(0, 4)}-${yyyymmdd.slice(4, 6)}-${yyyymmdd.slice(6, 8)}`;
+  }
+  return yyyymmdd;
+}
+
+async function fetchLiveGA4Analytics(rangeDays: number) {
+  const cfg = getGA4ServerConfig();
+  if (cfg.missingEnvVars.length > 0) {
+    return {
+      configured: false,
+      connected: false,
+      propertyId: cfg.propertyId || null,
+      measurementIdConfigured: Boolean(cfg.measurementId),
+      missingEnvVars: cfg.missingEnvVars,
+      error: null as string | null,
+      realtime: null,
+      daily: [],
+      totals: null,
+      channels: [],
+      sources: [],
+      topPages: [],
+      topCities: [],
+      devices: []
+    };
+  }
+
+  try {
+    const accessToken = await getGA4AccessToken(cfg.clientEmail, cfg.privateKey);
+    const startDate = `${rangeDays - 1}daysAgo`;
+
+    const [
+      rtTotalRes,
+      rtPagesRes,
+      rtCitiesRes,
+      rtDevicesRes,
+      dailyRes,
+      channelsRes,
+      sourcesRes,
+      pagesRes,
+      citiesRes,
+      devicesRes
+    ] = await Promise.all([
+      runGA4Endpoint(cfg.propertyId, accessToken, "runRealtimeReport", {
+        metrics: [{ name: "activeUsers" }, { name: "screenPageViews" }]
+      }),
+      runGA4Endpoint(cfg.propertyId, accessToken, "runRealtimeReport", {
+        dimensions: [{ name: "unifiedScreenName" }],
+        metrics: [{ name: "activeUsers" }, { name: "screenPageViews" }],
+        limit: 10
+      }),
+      runGA4Endpoint(cfg.propertyId, accessToken, "runRealtimeReport", {
+        dimensions: [{ name: "city" }, { name: "country" }],
+        metrics: [{ name: "activeUsers" }],
+        limit: 10
+      }),
+      runGA4Endpoint(cfg.propertyId, accessToken, "runRealtimeReport", {
+        dimensions: [{ name: "deviceCategory" }],
+        metrics: [{ name: "activeUsers" }],
+        limit: 5
+      }),
+      runGA4Endpoint(cfg.propertyId, accessToken, "runReport", {
+        dateRanges: [{ startDate, endDate: "today" }],
+        dimensions: [{ name: "date" }],
+        metrics: [
+          { name: "activeUsers" },
+          { name: "newUsers" },
+          { name: "sessions" },
+          { name: "screenPageViews" },
+          { name: "engagedSessions" },
+          { name: "engagementRate" },
+          { name: "averageSessionDuration" }
+        ],
+        orderBys: [{ dimension: { dimensionName: "date" } }]
+      }),
+      runGA4Endpoint(cfg.propertyId, accessToken, "runReport", {
+        dateRanges: [{ startDate, endDate: "today" }],
+        dimensions: [{ name: "sessionDefaultChannelGroup" }],
+        metrics: [
+          { name: "sessions" },
+          { name: "activeUsers" },
+          { name: "engagedSessions" },
+          { name: "screenPageViews" }
+        ],
+        orderBys: [{ metric: { metricName: "sessions" }, desc: true }],
+        limit: 12
+      }),
+      runGA4Endpoint(cfg.propertyId, accessToken, "runReport", {
+        dateRanges: [{ startDate, endDate: "today" }],
+        dimensions: [{ name: "sessionSourceMedium" }],
+        metrics: [
+          { name: "sessions" },
+          { name: "activeUsers" },
+          { name: "engagedSessions" },
+          { name: "screenPageViews" }
+        ],
+        orderBys: [{ metric: { metricName: "sessions" }, desc: true }],
+        limit: 15
+      }),
+      runGA4Endpoint(cfg.propertyId, accessToken, "runReport", {
+        dateRanges: [{ startDate, endDate: "today" }],
+        dimensions: [{ name: "pagePath" }],
+        metrics: [
+          { name: "screenPageViews" },
+          { name: "activeUsers" },
+          { name: "averageSessionDuration" }
+        ],
+        orderBys: [{ metric: { metricName: "screenPageViews" }, desc: true }],
+        limit: 15
+      }),
+      runGA4Endpoint(cfg.propertyId, accessToken, "runReport", {
+        dateRanges: [{ startDate, endDate: "today" }],
+        dimensions: [{ name: "city" }, { name: "region" }],
+        metrics: [{ name: "activeUsers" }, { name: "sessions" }],
+        orderBys: [{ metric: { metricName: "activeUsers" }, desc: true }],
+        limit: 12
+      }),
+      runGA4Endpoint(cfg.propertyId, accessToken, "runReport", {
+        dateRanges: [{ startDate, endDate: "today" }],
+        dimensions: [{ name: "deviceCategory" }],
+        metrics: [{ name: "activeUsers" }, { name: "sessions" }],
+        orderBys: [{ metric: { metricName: "sessions" }, desc: true }],
+        limit: 5
+      })
+    ]);
+
+    const rtRow = rtTotalRes?.rows?.[0];
+    const realtime = {
+      activeUsersNow: Number(rtRow?.metricValues?.[0]?.value || 0),
+      pageViewsLast30m: Number(rtRow?.metricValues?.[1]?.value || 0),
+      activePages: (rtPagesRes?.rows || []).map((r: any) => ({
+        page: r.dimensionValues?.[0]?.value || "/",
+        activeUsers: Number(r.metricValues?.[0]?.value || 0),
+        views: Number(r.metricValues?.[1]?.value || 0)
+      })),
+      activeCities: (rtCitiesRes?.rows || []).map((r: any) => ({
+        city: r.dimensionValues?.[0]?.value || "(not set)",
+        country: r.dimensionValues?.[1]?.value || "",
+        activeUsers: Number(r.metricValues?.[0]?.value || 0)
+      })),
+      activeDevices: (rtDevicesRes?.rows || []).map((r: any) => ({
+        device: r.dimensionValues?.[0]?.value || "unknown",
+        activeUsers: Number(r.metricValues?.[0]?.value || 0)
+      }))
+    };
+
+    const daily = (dailyRes?.rows || []).map((r: any) => ({
+      date: formatGa4Date(r.dimensionValues?.[0]?.value || ""),
+      activeUsers: Number(r.metricValues?.[0]?.value || 0),
+      newUsers: Number(r.metricValues?.[1]?.value || 0),
+      sessions: Number(r.metricValues?.[2]?.value || 0),
+      pageViews: Number(r.metricValues?.[3]?.value || 0),
+      engagedSessions: Number(r.metricValues?.[4]?.value || 0),
+      engagementRate: Number((Number(r.metricValues?.[5]?.value || 0) * 100).toFixed(1)),
+      avgSessionDuration: Math.round(Number(r.metricValues?.[6]?.value || 0))
+    }));
+
+    const totals = daily.reduce(
+      (acc: any, d: any) => {
+        acc.activeUsers += d.activeUsers;
+        acc.newUsers += d.newUsers;
+        acc.sessions += d.sessions;
+        acc.pageViews += d.pageViews;
+        acc.engagedSessions += d.engagedSessions;
+        acc.durationWeighted += d.avgSessionDuration * d.sessions;
+        return acc;
+      },
+      { activeUsers: 0, newUsers: 0, sessions: 0, pageViews: 0, engagedSessions: 0, durationWeighted: 0 }
+    );
+
+    const channels = (channelsRes?.rows || []).map((r: any) => ({
+      channel: r.dimensionValues?.[0]?.value || "Direct",
+      sessions: Number(r.metricValues?.[0]?.value || 0),
+      activeUsers: Number(r.metricValues?.[1]?.value || 0),
+      engagedSessions: Number(r.metricValues?.[2]?.value || 0),
+      pageViews: Number(r.metricValues?.[3]?.value || 0)
+    }));
+
+    const sources = (sourcesRes?.rows || []).map((r: any) => ({
+      sourceMedium: r.dimensionValues?.[0]?.value || "(direct) / (none)",
+      sessions: Number(r.metricValues?.[0]?.value || 0),
+      activeUsers: Number(r.metricValues?.[1]?.value || 0),
+      engagedSessions: Number(r.metricValues?.[2]?.value || 0),
+      pageViews: Number(r.metricValues?.[3]?.value || 0)
+    }));
+
+    const topPages = (pagesRes?.rows || []).map((r: any) => ({
+      path: r.dimensionValues?.[0]?.value || "/",
+      pageViews: Number(r.metricValues?.[0]?.value || 0),
+      activeUsers: Number(r.metricValues?.[1]?.value || 0),
+      avgSessionDuration: Math.round(Number(r.metricValues?.[2]?.value || 0))
+    }));
+
+    const topCities = (citiesRes?.rows || [])
+      .map((r: any) => ({
+        city: r.dimensionValues?.[0]?.value || "(not set)",
+        region: r.dimensionValues?.[1]?.value || "",
+        activeUsers: Number(r.metricValues?.[0]?.value || 0),
+        sessions: Number(r.metricValues?.[1]?.value || 0)
+      }))
+      .filter((c: any) => c.city && c.city !== "(not set)");
+
+    const devices = (devicesRes?.rows || []).map((r: any) => ({
+      device: r.dimensionValues?.[0]?.value || "desktop",
+      activeUsers: Number(r.metricValues?.[0]?.value || 0),
+      sessions: Number(r.metricValues?.[1]?.value || 0)
+    }));
+
+    return {
+      configured: true,
+      connected: true,
+      propertyId: cfg.propertyId,
+      measurementIdConfigured: Boolean(cfg.measurementId),
+      missingEnvVars: [] as string[],
+      error: null as string | null,
+      realtime,
+      daily,
+      totals: {
+        activeUsers: totals.activeUsers,
+        newUsers: totals.newUsers,
+        sessions: totals.sessions,
+        pageViews: totals.pageViews,
+        engagedSessions: totals.engagedSessions,
+        engagementRate: totals.sessions > 0 ? Number(((totals.engagedSessions / totals.sessions) * 100).toFixed(1)) : 0,
+        avgSessionDuration: totals.sessions > 0 ? Math.round(totals.durationWeighted / totals.sessions) : 0
+      },
+      channels,
+      sources,
+      topPages,
+      topCities,
+      devices
+    };
+  } catch (err: any) {
+    console.error("[GA4 Data API Error]:", err?.message || err);
+    return {
+      configured: true,
+      connected: false,
+      propertyId: cfg.propertyId,
+      measurementIdConfigured: Boolean(cfg.measurementId),
+      missingEnvVars: [] as string[],
+      error: String(err?.message || "Failed to query GA4 Data API"),
+      realtime: null,
+      daily: [],
+      totals: null,
+      channels: [],
+      sources: [],
+      topPages: [],
+      topCities: [],
+      devices: []
+    };
+  }
+}
+
+function summarizeVisitEvents(events: LiveVisitEvent[], cutoffDateStr: string) {
+  const nowMs = Date.now();
+  const thirtyMinAgoMs = nowMs - 30 * 60 * 1000;
+
+  const dailyMap = new Map<string, { pageViews: number; sessions: Set<string> }>();
+  const pageMap = new Map<string, { pageViews: number; sessions: Set<string> }>();
+  const referrerMap = new Map<string, { pageViews: number; sessions: Set<string> }>();
+  const campaignMap = new Map<string, { source: string; medium: string; campaign: string; pageViews: number; sessions: Set<string> }>();
+  const deviceMap = new Map<string, { pageViews: number; sessions: Set<string> }>();
+  const active30mSessions = new Set<string>();
+  const active30mPages = new Map<string, Set<string>>();
+
+  for (const ev of events) {
+    const dateKey = (ev.created_at || "").slice(0, 10);
+    if (!dateKey || dateKey < cutoffDateStr) continue;
+
+    const sessKey = ev.session_id || `${dateKey}_${ev.path}`;
+    const evTime = Date.parse(ev.created_at);
+
+    if (!dailyMap.has(dateKey)) dailyMap.set(dateKey, { pageViews: 0, sessions: new Set() });
+    const dEntry = dailyMap.get(dateKey)!;
+    dEntry.pageViews++;
+    dEntry.sessions.add(sessKey);
+
+    const pathKey = ev.path || "/";
+    if (!pageMap.has(pathKey)) pageMap.set(pathKey, { pageViews: 0, sessions: new Set() });
+    const pEntry = pageMap.get(pathKey)!;
+    pEntry.pageViews++;
+    pEntry.sessions.add(sessKey);
+
+    let refHost = "Direct / Typed";
+    if (ev.referrer) {
+      try {
+        const parsed = new URL(ev.referrer);
+        if (parsed.hostname && !parsed.hostname.includes("giglizard.us") && !parsed.hostname.includes("localhost")) {
+          refHost = parsed.hostname.replace(/^www\./i, "");
+        }
+      } catch {
+        // ignore invalid referrer
+      }
+    }
+    if (!referrerMap.has(refHost)) referrerMap.set(refHost, { pageViews: 0, sessions: new Set() });
+    const rEntry = referrerMap.get(refHost)!;
+    rEntry.pageViews++;
+    rEntry.sessions.add(sessKey);
+
+    if (ev.utm_source || ev.utm_medium || ev.utm_campaign) {
+      const src = ev.utm_source || "(none)";
+      const med = ev.utm_medium || "(none)";
+      const camp = ev.utm_campaign || "(none)";
+      const cKey = `${src}|${med}|${camp}`;
+      if (!campaignMap.has(cKey)) {
+        campaignMap.set(cKey, { source: src, medium: med, campaign: camp, pageViews: 0, sessions: new Set() });
+      }
+      const cEntry = campaignMap.get(cKey)!;
+      cEntry.pageViews++;
+      cEntry.sessions.add(sessKey);
+    }
+
+    const devKey = ev.device_type || "desktop";
+    if (!deviceMap.has(devKey)) deviceMap.set(devKey, { pageViews: 0, sessions: new Set() });
+    const devEntry = deviceMap.get(devKey)!;
+    devEntry.pageViews++;
+    devEntry.sessions.add(sessKey);
+
+    if (!Number.isNaN(evTime) && evTime >= thirtyMinAgoMs) {
+      active30mSessions.add(sessKey);
+      if (!active30mPages.has(pathKey)) active30mPages.set(pathKey, new Set());
+      active30mPages.get(pathKey)!.add(sessKey);
+    }
+  }
+
+  return {
+    realtimeActiveSessions: active30mSessions.size,
+    realtimeActivePages: Array.from(active30mPages.entries())
+      .map(([page, s]) => ({ page, activeUsers: s.size }))
+      .sort((a, b) => b.activeUsers - a.activeUsers)
+      .slice(0, 8),
+    daily: Array.from(dailyMap.entries())
+      .map(([date, v]) => ({ date, pageViews: v.pageViews, sessions: v.sessions.size }))
+      .sort((a, b) => a.date.localeCompare(b.date)),
+    topPages: Array.from(pageMap.entries())
+      .map(([pathKey, v]) => ({ path: pathKey, pageViews: v.pageViews, sessions: v.sessions.size }))
+      .sort((a, b) => b.pageViews - a.pageViews)
+      .slice(0, 15),
+    topReferrers: Array.from(referrerMap.entries())
+      .map(([source, v]) => ({ source, pageViews: v.pageViews, sessions: v.sessions.size }))
+      .sort((a, b) => b.sessions - a.sessions)
+      .slice(0, 12),
+    utmCampaigns: Array.from(campaignMap.values())
+      .map((c) => ({ source: c.source, medium: c.medium, campaign: c.campaign, pageViews: c.pageViews, sessions: c.sessions.size }))
+      .sort((a, b) => b.sessions - a.sessions)
+      .slice(0, 12),
+    devices: Array.from(deviceMap.entries())
+      .map(([device, v]) => ({ device, pageViews: v.pageViews, sessions: v.sessions.size }))
+      .sort((a, b) => b.sessions - a.sessions)
+  };
+}
+
+// Endpoint to record real first-party page visits (writes to Supabase page_visits when table exists + live ring buffer)
+app.post("/api/track/visit", async (req, res) => {
+  const ua = String(req.headers["user-agent"] || "");
+  if (isLikelyCrawlerUserAgent(ua)) {
+    res.json({ success: true, ignored: "crawler" });
     return;
   }
 
-  res.json({
-    success: true,
-    telemetry: siteVisitTelemetry,
-    security: securityMetrics
-  });
+  const body = req.body && typeof req.body === "object" ? req.body : {};
+  const rawPath = sanitizeTrackingString(body.path || "/", 240);
+  const cleanPath = rawPath.startsWith("/") ? rawPath : `/${rawPath}`;
+
+  // Never log owner admin paths or API routes as public traffic
+  if (cleanPath.startsWith("/admin") || cleanPath.startsWith("/api/")) {
+    res.json({ success: true, ignored: "internal" });
+    return;
+  }
+
+  const event: LiveVisitEvent = {
+    created_at: new Date().toISOString(),
+    path: cleanPath,
+    title: sanitizeTrackingString(body.title || "", 160),
+    referrer: sanitizeTrackingString(body.referrer || "", 240),
+    utm_source: sanitizeTrackingString(body.utm_source || "", 80),
+    utm_medium: sanitizeTrackingString(body.utm_medium || "", 80),
+    utm_campaign: sanitizeTrackingString(body.utm_campaign || "", 120),
+    session_id: sanitizeTrackingString(body.session_id || "", 80) || `anon_${Date.now().toString(36)}`,
+    device_type: parseDeviceType(body.device_type)
+  };
+
+  liveVisitBuffer.push(event);
+  if (liveVisitBuffer.length > MAX_LIVE_VISIT_BUFFER) {
+    liveVisitBuffer.splice(0, liveVisitBuffer.length - MAX_LIVE_VISIT_BUFFER);
+  }
+
+  // Persist to Supabase `page_visits` table if available
+  if (supabaseVisitsTableState !== "missing") {
+    try {
+      const { error } = await supabaseAdmin.from("page_visits").insert([event]);
+      if (error) {
+        const msg = (error.message || "").toLowerCase();
+        if (error.code === "42P01" || error.code === "PGRST205" || msg.includes("page_visits") && msg.includes("exist") || msg.includes("schema cache")) {
+          supabaseVisitsTableState = "missing";
+        }
+      } else {
+        supabaseVisitsTableState = "available";
+      }
+    } catch {
+      // Non-fatal
+    }
+  }
+
+  res.json({ success: true });
+});
+
+// Strict Owner-Only Real-Time Analytics Endpoint (GA4 Data API v1beta + Live Supabase)
+app.get("/api/admin/analytics", async (req, res) => {
+  const authResult = await verifyOwnerAuth(req);
+  if (authResult.ok === false) {
+    res.status(authResult.status).json({ error: authResult.error });
+    return;
+  }
+
+  const rawDays = Number(req.query.days);
+  const rangeDays = rawDays === 7 || rawDays === 14 || rawDays === 30 ? rawDays : 30;
+  const cutoffDate = new Date();
+  cutoffDate.setUTCDate(cutoffDate.getUTCDate() - (rangeDays - 1));
+  const cutoffIso = cutoffDate.toISOString();
+  const cutoffDateStr = cutoffIso.slice(0, 10);
+
+  try {
+    const [ga4Data, profilesRes, venuesCountRes, bandsCountRes, visitsRes] = await Promise.all([
+      fetchLiveGA4Analytics(rangeDays),
+      supabaseAdmin
+        .from("profiles")
+        .select("*")
+        .order("created_at", { ascending: false })
+        .limit(5000),
+      supabaseAdmin.from("venues").select("id", { count: "exact", head: true }),
+      supabaseAdmin.from("bands").select("id", { count: "exact", head: true }),
+      supabaseAdmin
+        .from("page_visits")
+        .select("created_at, path, title, referrer, utm_source, utm_medium, utm_campaign, session_id, device_type")
+        .gte("created_at", cutoffIso)
+        .order("created_at", { ascending: false })
+        .limit(10000)
+    ]);
+
+    const profilesError = profilesRes.error ? profilesRes.error.message : null;
+    const rawProfiles: any[] = Array.isArray(profilesRes.data) ? profilesRes.data : [];
+    const nowMs = Date.now();
+
+    const signupsByDate = new Map<string, number>();
+    const roleCounts = { Band: 0, Venue: 0, "Sound Engineer": 0 };
+    const cityCounts = new Map<string, number>();
+    let paidPassesCount = 0;
+    let totalFreeUnlocksUsed = 0;
+
+    const subscribers = rawProfiles
+      .map((p: any) => {
+        const email = String(p.email || p.contact_email || "").trim();
+        const emailLower = email.toLowerCase();
+        const isOwnerRow = emailLower === OWNER_ANALYTICS_EMAIL;
+        const rawRole = String(p.role || p.type || "Band");
+        const roleType: "Band" | "Venue" | "Sound Engineer" =
+          rawRole === "Venue" ? "Venue" :
+          rawRole === "Sound Engineer" ? "Sound Engineer" : "Band";
+
+        roleCounts[roleType]++;
+
+        const cityLabel = p.state && p.city && !String(p.city).includes(",")
+          ? `${p.city}, ${p.state}`
+          : String(p.city || "Unspecified");
+        if (cityLabel && cityLabel !== "Unspecified") {
+          cityCounts.set(cityLabel, (cityCounts.get(cityLabel) || 0) + 1);
+        }
+
+        const createdDate = typeof p.created_at === "string" && p.created_at.length >= 10
+          ? p.created_at.slice(0, 10)
+          : "";
+        if (createdDate && createdDate >= cutoffDateStr) {
+          signupsByDate.set(createdDate, (signupsByDate.get(createdDate) || 0) + 1);
+        }
+
+        const expiresMs = p.access_expires_at ? Date.parse(p.access_expires_at) : 0;
+        const hasValidPaidPass =
+          isOwnerRow ||
+          Boolean(p.is_paid) ||
+          Boolean(p.is_premium) ||
+          Boolean(p.is_pro) ||
+          String(p.subscription_status || "").toLowerCase() === "active" ||
+          (expiresMs > nowMs);
+
+        if (hasValidPaidPass && !isOwnerRow) {
+          paidPassesCount++;
+        }
+
+        const unlockedArr = Array.isArray(p.unlocked_band_ids) ? p.unlocked_band_ids : [];
+        const freeUnlocksLeft = typeof p.free_unlocks === "number" ? p.free_unlocks : 2;
+        totalFreeUnlocksUsed += unlockedArr.length;
+
+        return {
+          id: String(p.id || emailLower || Math.random()),
+          name: String(p.name || "Community Member"),
+          contactEmail: email,
+          type: roleType,
+          city: cityLabel,
+          isPaid: hasValidPaidPass,
+          plan: isOwnerRow
+            ? "Owner (Perpetual All-Access)"
+            : hasValidPaidPass
+            ? "30-Day All-Access Pass ($9.99)"
+            : "Free Community Member",
+          signupDate: createdDate || "Unknown",
+          renewalDate: isOwnerRow
+            ? "Never Expires"
+            : (p.access_expires_at ? String(p.access_expires_at).slice(0, 10) : undefined),
+          experienceLevel: p.experience_level || "Local",
+          status: hasValidPaidPass ? "Active" : "Free Tier",
+          freeUnlocks: freeUnlocksLeft,
+          unlockedBandsCount: unlockedArr.length,
+          notes: p.bio ? String(p.bio).slice(0, 140) : undefined
+        };
+      })
+      .filter((s) => Boolean(s.contactEmail));
+
+    // Process Supabase page_visits table OR live server runtime visits buffer
+    let visitsTableAvailable = false;
+    let visitsSource: "supabase_table" | "server_runtime" = "server_runtime";
+    let firstPartyVisitsSummary = summarizeVisitEvents(liveVisitBuffer, cutoffDateStr);
+
+    if (!visitsRes.error && Array.isArray(visitsRes.data)) {
+      visitsTableAvailable = true;
+      supabaseVisitsTableState = "available";
+      visitsSource = "supabase_table";
+      firstPartyVisitsSummary = summarizeVisitEvents(visitsRes.data as LiveVisitEvent[], cutoffDateStr);
+    } else if (visitsRes.error) {
+      const msg = (visitsRes.error.message || "").toLowerCase();
+      if (visitsRes.error.code === "42P01" || visitsRes.error.code === "PGRST205" || msg.includes("page_visits") || msg.includes("schema cache")) {
+        supabaseVisitsTableState = "missing";
+      }
+    }
+
+    const topMemberCities = Array.from(cityCounts.entries())
+      .map(([city, count]) => ({ city, count }))
+      .sort((a, b) => b.count - a.count)
+      .slice(0, 10);
+
+    res.json({
+      success: true,
+      generatedAt: new Date().toISOString(),
+      rangeDays,
+      ga4: ga4Data,
+      supabase: {
+        connected: !profilesError,
+        hasServiceRoleKey: HAS_SUPABASE_SERVICE_ROLE,
+        profilesError,
+        totalProfiles: subscribers.length,
+        paidPassesCount,
+        estimatedRevenueUsd: Number((paidPassesCount * 9.99).toFixed(2)),
+        totalFreeUnlocksUsed,
+        roleCounts,
+        topMemberCities,
+        venuesCount: typeof venuesCountRes.count === "number" ? venuesCountRes.count : null,
+        bandsCount: typeof bandsCountRes.count === "number" ? bandsCountRes.count : null,
+        dailySignups: Array.from(signupsByDate.entries())
+          .map(([date, signups]) => ({ date, signups }))
+          .sort((a, b) => a.date.localeCompare(b.date)),
+        subscribers,
+        visitsTableAvailable,
+        visitsSource,
+        firstPartyVisits: firstPartyVisitsSummary
+      },
+      security: {
+        ...securityMetrics,
+        uptimeSeconds: Math.floor((Date.now() - securityMetrics.startTime) / 1000)
+      }
+    });
+  } catch (err: any) {
+    console.error("[Owner Analytics Error]:", err?.message || err);
+    res.status(500).json({
+      error: "Failed to load real-time analytics."
+    });
+  }
 });
 
 // Lazy client creator to prevent crashes if Gemini API key is missing at startup

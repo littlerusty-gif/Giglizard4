@@ -39,7 +39,7 @@ import { fetchAllHeyCatchArticles, HEYCATCH_API_KEY } from "./utils/heycatchBlog
 import { WEEKLY_BLOG_POSTS } from "./data/weeklyBlogPosts";
 import Footer from "./components/Footer";
 import gigLizardLogo from "./assets/images/giglizard_logo_hd.png";
-import { recordLiveVisit } from "./utils/analyticsStore";
+import { initGA4, recordLiveVisit } from "./utils/analyticsStore";
 import { isBandBanned, isPerpetualPassEmail, normalizeUserUnlockFields, DEFAULT_FREE_UNLOCKS } from "./utils/accessControl";
 import { insertProfile, supabase, resolveAccountFromDatabase, linkAuthUidToBand } from "./lib/supabase";
 import { 
@@ -895,10 +895,19 @@ export default function GigLizardApp() {
     showResetPasswordModal
   ]);
 
-  // Track page visit on mount and tab switch
+  // Initialize GA4 once on mount when VITE_GA4_MEASUREMENT_ID is configured
   useEffect(() => {
-    recordLiveVisit();
-  }, [activeTab]);
+    initGA4();
+  }, []);
+
+  // Track real page visit on mount and SPA route changes (excluding owner admin console)
+  useEffect(() => {
+    if (activeTab === "admin") return;
+    const timer = window.setTimeout(() => {
+      recordLiveVisit(window.location.pathname || "/", document.title);
+    }, 120);
+    return () => window.clearTimeout(timer);
+  }, [activeTab, programmaticVenueRoute, bandFilterSlug, selectedArticleSlug, selectedBlogSlug]);
 
   // Check direct URL routes (e.g. /about, /features, /pricing, /compare, /guide, /guarantee, /security)
   const resolveTargetRoute = (targetStr: string): boolean => {
@@ -2964,6 +2973,7 @@ export default function GigLizardApp() {
               <AdminDashboard 
                 currentAccount={currentAccount}
                 onSwitchAccount={handleUpdateAccount}
+                onOpenLoginModal={() => setShowUserLoginModal(true)}
               />
             </div>
           ) : (

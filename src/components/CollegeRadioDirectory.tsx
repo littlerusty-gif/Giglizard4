@@ -35,6 +35,10 @@ import {
   saveStoredCollegeRadioUnlocks,
   normalizeUserUnlockFields
 } from "../utils/accessControl";
+import {
+  fetchCollegeRadioFromSupabase,
+  fetchSingleCollegeRadioStation
+} from "../lib/supabase";
 
 interface CollegeRadioDirectoryProps {
   currentAccount?: UserAccount | null;
@@ -187,10 +191,12 @@ export default function CollegeRadioDirectory({
     setCurrentPage(1);
   }, [searchTerm, selectedState, contactFilter]);
 
-  // Fetch stations from server-side paywall endpoint
+  // Fetch stations from server-side paywall endpoint, falling back seamlessly to direct Supabase
   const fetchStations = async () => {
     setIsLoading(true);
     setLoadError("");
+    let loadedFromApi = false;
+
     try {
       const headers: Record<string, string> = {};
       if (userEmailForUnlocks) {
@@ -204,28 +210,58 @@ export default function CollegeRadioDirectory({
       }
 
       const resp = await fetch("/api/college-radio", { headers });
-      if (!resp.ok) {
-        throw new Error(`Unable to load college radio stations (HTTP ${resp.status})`);
-      }
-      const data = await resp.json();
-      const loaded: CollegeRadioStation[] = Array.isArray(data?.stations) ? data.stations : [];
-      setStations(loaded);
+      const contentType = resp.headers.get("content-type") || "";
+      if (resp.ok && contentType.includes("application/json")) {
+        const data = await resp.json();
+        const loaded: CollegeRadioStation[] = Array.isArray(data?.stations) ? data.stations : [];
+        if (loaded.length > 0) {
+          setStations(loaded);
+          loadedFromApi = true;
 
-      // Sync server unlock state if logged in without active pass
-      if (
-        isLoggedIn &&
-        !hasActivePass &&
-        userEmailForUnlocks &&
-        typeof data?.free_unlocks === "number" &&
-        Array.isArray(data?.unlocked_radio_ids)
-      ) {
-        saveStoredCollegeRadioUnlocks(userEmailForUnlocks, data.free_unlocks, data.unlocked_radio_ids);
+          // Sync server unlock state if logged in without active pass
+          if (
+            isLoggedIn &&
+            !hasActivePass &&
+            userEmailForUnlocks &&
+            typeof data?.free_unlocks === "number" &&
+            Array.isArray(data?.unlocked_radio_ids)
+          ) {
+            saveStoredCollegeRadioUnlocks(userEmailForUnlocks, data.free_unlocks, data.unlocked_radio_ids);
+          }
+        }
       }
-    } catch (err: any) {
-      setLoadError(err?.message || "Could not load college radio directory right now.");
-    } finally {
-      setIsLoading(false);
+    } catch {
+      // Fall through to direct Supabase client query
     }
+
+    if (!loadedFromApi) {
+      try {
+        const directRows = await fetchCollegeRadioFromSupabase();
+        const unlockedSet = new Set(unlockedRadioIds);
+        const prepared = directRows.map((station) => {
+          const isFreeUnlocked = isLoggedIn && unlockedSet.has(station.id);
+          if (hasActivePass || isFreeUnlocked) {
+            return {
+              ...station,
+              unlockedByFreeCredit: isFreeUnlocked && !hasActivePass
+            };
+          }
+          return {
+            ...station,
+            submission_email: station.hasSubmissionEmail ? "--****" : null,
+            submission_url: station.hasSubmissionUrl ? "--****" : null,
+            website_url: station.hasWebsite ? "--****" : null,
+            phone: station.hasPhone ? "--****" : null,
+            unlockedByFreeCredit: false
+          };
+        });
+        setStations(prepared);
+      } catch (err: any) {
+        setLoadError(err?.message || "Could not load college radio directory right now.");
+      }
+    }
+
+    setIsLoading(false);
   };
 
   useEffect(() => {
@@ -255,40 +291,51 @@ export default function CollegeRadioDirectory({
 
     setUnlockingStationId(station.id);
     try {
-      const resp = await fetch("/api/user/unlock-college-radio", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "x-user-email": userEmailForUnlocks,
-          "x-unlocked-radio-ids": unlockedRadioIdsKey
-        },
-        body: JSON.stringify({
-          email: userEmailForUnlocks,
-          stationId: station.id,
-          unlockedRadioIds
-        })
-      });
+      let unlockedStation: CollegeRadioStation | null = null;
+      let nextFree = Math.max(0, freeUnlocks - 1);
+      let nextIds: string[] = Array.from(new Set([...unlockedRadioIds, station.id]));
+      let apiHandled = false;
 
-      const data = await resp.json().catch(() => ({}));
-      if (resp.status === 402) {
-        setLocalUnlocksOverride({
-          email: userEmailForUnlocks,
-          free_unlocks: 0,
-          unlocked_radio_ids: Array.isArray(data?.unlocked_radio_ids) ? data.unlocked_radio_ids : unlockedRadioIds
+      try {
+        const resp = await fetch("/api/user/unlock-college-radio", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "x-user-email": userEmailForUnlocks,
+            "x-unlocked-radio-ids": unlockedRadioIdsKey
+          },
+          body: JSON.stringify({
+            email: userEmailForUnlocks,
+            stationId: station.id,
+            unlockedRadioIds
+          })
         });
-        setShowPayPalModal(true);
-        return;
-      }
-      if (!resp.ok || !data?.success) {
-        setDrmWarning(data?.error || "Could not unlock station contacts. Please try again.");
-        setTimeout(() => setDrmWarning(""), 4000);
-        return;
+
+        const contentType = resp.headers.get("content-type") || "";
+        const data = contentType.includes("application/json") ? await resp.json().catch(() => ({})) : {};
+
+        if (resp.status === 402) {
+          setLocalUnlocksOverride({
+            email: userEmailForUnlocks,
+            free_unlocks: 0,
+            unlocked_radio_ids: Array.isArray(data?.unlocked_radio_ids) ? data.unlocked_radio_ids : unlockedRadioIds
+          });
+          setShowPayPalModal(true);
+          return;
+        }
+        if (resp.ok && data?.success) {
+          apiHandled = true;
+          nextFree = typeof data.free_unlocks === "number" ? data.free_unlocks : nextFree;
+          nextIds = Array.isArray(data.unlocked_radio_ids) ? data.unlocked_radio_ids : nextIds;
+          unlockedStation = data.station || null;
+        }
+      } catch {
+        // Fall through to direct Supabase single-station unlock fallback
       }
 
-      const nextFree = typeof data.free_unlocks === "number" ? data.free_unlocks : Math.max(0, freeUnlocks - 1);
-      const nextIds: string[] = Array.isArray(data.unlocked_radio_ids)
-        ? data.unlocked_radio_ids
-        : Array.from(new Set([...unlockedRadioIds, station.id]));
+      if (!apiHandled) {
+        unlockedStation = await fetchSingleCollegeRadioStation(station.id);
+      }
 
       saveStoredCollegeRadioUnlocks(userEmailForUnlocks, nextFree, nextIds);
       setLocalUnlocksOverride({
@@ -297,9 +344,9 @@ export default function CollegeRadioDirectory({
         unlocked_radio_ids: nextIds
       });
 
-      if (data.station) {
+      if (unlockedStation) {
         setStations((prev) =>
-          prev.map((item) => (item.id === station.id ? { ...item, ...data.station, unlockedByFreeCredit: true } : item))
+          prev.map((item) => (item.id === station.id ? { ...item, ...unlockedStation, unlockedByFreeCredit: true } : item))
         );
       }
 

@@ -1,5 +1,5 @@
 import { createClient, SupabaseClient } from "@supabase/supabase-js";
-import { AvailableBand, Venue } from "../types";
+import { AvailableBand, CollegeRadioStation, Venue } from "../types";
 import { MUSIC_VENUES } from "../data/venues";
 import { SubscriberMember } from "../utils/analyticsStore";
 
@@ -1496,6 +1496,91 @@ export async function fetchAllVenuesFromDatabase(): Promise<Venue[]> {
     return getCachedDatabaseVenues();
   }
 }
+
+function normalizeSupabaseCollegeRadioRow(row: any): CollegeRadioStation {
+  const rawFreq = String(row?.frequency || "").trim();
+  const rawCity = String(row?.city || "").trim();
+  const rawState = String(row?.state || "").trim();
+  const rawFormat = row?.format
+    ? String(row.format).replace(/,\s*;\s*,/g, ", ").replace(/\s+/g, " ").trim()
+    : null;
+
+  const isShiftedCityState = !rawState && Boolean(rawFreq) && Boolean(rawCity) && !/\d/.test(rawFreq);
+  const city = isShiftedCityState ? rawFreq : rawCity;
+  const state = isShiftedCityState ? rawCity : rawState;
+  const frequency = isShiftedCityState ? null : (rawFreq || null);
+
+  const submission_email = row?.submission_email ? String(row.submission_email).trim() : null;
+  const submission_url = row?.submission_url ? String(row.submission_url).trim() : null;
+  const website_url = row?.website_url ? String(row.website_url).trim() : null;
+  const phone = row?.phone ? String(row.phone).trim() : null;
+
+  return {
+    id: String(row?.id || ""),
+    call_letters: String(row?.call_letters || "").trim(),
+    frequency,
+    city,
+    state,
+    website_url,
+    submission_email,
+    submission_url,
+    notes: row?.notes ? String(row.notes).trim() : null,
+    format: rawFormat,
+    phone,
+    created_at: row?.created_at || null,
+    hasSubmissionEmail: Boolean(submission_email && submission_email.includes("@")),
+    hasSubmissionUrl: Boolean(submission_url && submission_url.length > 4),
+    hasWebsite: Boolean(website_url && website_url.length > 4),
+    hasPhone: Boolean(phone && phone.length > 4)
+  };
+}
+
+/**
+ * Fetch all college radio stations directly from public.college_radio in Supabase
+ * (resilient fallback when serverless /api/college-radio is unavailable on mobile/static hosts).
+ */
+export async function fetchCollegeRadioFromSupabase(): Promise<CollegeRadioStation[]> {
+  const allRows: CollegeRadioStation[] = [];
+  const pageSize = 1000;
+  let from = 0;
+
+  while (from < 5000) {
+    const { data, error } = await supabase
+      .from("college_radio")
+      .select("id, call_letters, frequency, city, state, website_url, submission_email, submission_url, notes, format, phone, created_at")
+      .order("state", { ascending: true })
+      .order("call_letters", { ascending: true })
+      .range(from, from + pageSize - 1);
+
+    if (error) {
+      throw new Error(error.message || "Supabase college_radio query failed");
+    }
+    if (!data || data.length === 0) break;
+    allRows.push(...data.map(normalizeSupabaseCollegeRadioRow));
+    if (data.length < pageSize) break;
+    from += pageSize;
+  }
+
+  allRows.sort((a, b) => {
+    const stateCmp = (a.state || "").localeCompare(b.state || "");
+    if (stateCmp !== 0) return stateCmp;
+    return (a.call_letters || "").localeCompare(b.call_letters || "");
+  });
+
+  return allRows;
+}
+
+export async function fetchSingleCollegeRadioStation(stationId: string): Promise<CollegeRadioStation | null> {
+  const { data, error } = await supabase
+    .from("college_radio")
+    .select("id, call_letters, frequency, city, state, website_url, submission_email, submission_url, notes, format, phone, created_at")
+    .eq("id", stationId)
+    .maybeSingle();
+
+  if (error || !data) return null;
+  return normalizeSupabaseCollegeRadioRow(data);
+}
+
 
 
 

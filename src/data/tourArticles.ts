@@ -417,7 +417,7 @@ const BASE_TOUR_ARTICLES: TourArticle[] = [
       "Treat their home market crowd with intense respect. Use the stage time to win lifelong fans, not to lecture the audience."
     ],
     relatedTool: {
-      name: "1,650+ Touring Band Directory",
+      name: "4,800+ Touring Band Directory",
       url: "/bands",
       label: "Find Co-Bill Partners in 50+ Cities in our Band Directory",
       tab: "bands"
@@ -440,7 +440,7 @@ const BASE_TOUR_ARTICLES: TourArticle[] = [
           "Instead, offer value first: 'Hey [Band Name], we love your new EP. We have a confirmed Saturday night slot at [Respected Club] in Seattle on [Date] where we draw 120+ heads. We want to offer you direct support with a guaranteed payout and hospitality. In exchange, we'd love to swap dates and support you at your favorite room in Portland later this fall.'",
           "Offering confirmed value up front makes the proposition irresistible. Bands understand reciprocal equity and will work aggressively to ensure your reciprocal date is equally successful."
         ],
-        proTip: "Search our 1,650+ Band Directory filtered by genre and city. Look for acts marked 'Regional Touring' or 'National Act' that tour the same geographic corridor as your band."
+        proTip: "Search our 4,800+ Band Directory filtered by genre and city. Look for acts marked 'Regional Touring' or 'National Act' that tour the same geographic corridor as your band."
       },
       {
         id: "backline-sharing",

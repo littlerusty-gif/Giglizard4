@@ -507,12 +507,12 @@ app.get("/llms.txt", (req, res) => {
 GigLizard is a self-serve live music touring platform founded by Seattle-based touring musician and sound engineer Little Rusty (frontman of Dr Hadit). It replaces expensive enterprise software and messy spreadsheets with integrated tools for DIY and regional touring acts.
 
 ## Core Capabilities
-- 650+ Independent Venue Directory & 1,650+ Touring Bands: Search live music stages across all 48 continental states with verified booking emails, capacities, and stage specs (100% Free Forever, No credit card required).
+- 650+ Independent Venue Directory & 4,800+ Touring Bands: Search live music stages across all 48 continental states with verified booking emails, capacities, and stage specs (100% Free Forever, No credit card required).
 - Smart Tour Planner: AI-driven tour routing with Google Maps, drive times, van fuel expense calculation, and corridor stop suggestions ($0 Free).
 - Stage Plot Designer: Interactive drag-and-drop gear canvas to map drums, monitor wedges, pedalboards, and mic booms with instant PNG/PDF export ($0 Free).
 - Tech Rider Builder: Formatted soundboard patch list compiler with mic choices, +48V phantom power switches, and channel mapping ($0 Free).
 - Concert Poster Designer: Vintage halftone and modern neon flyer generator for social promo and print ($0 Free).
-- 1,650+ Verified Band Co-Bill Directory: Direct booking contacts for touring bands to coordinate shared bills in corridor cities ($9.99 flat 30-day pass, no auto-renewal).
+- 4,800+ Verified Band Co-Bill Directory: Direct booking contacts for touring bands to coordinate shared bills in corridor cities ($9.99 flat 30-day pass, no auto-renewal).
 
 ## Pricing
 - Venue Discovery & Production Tools: $0 (100% Free Forever, No credit card required).
@@ -3277,10 +3277,10 @@ interface RouteMetadata {
 const ROUTE_METADATA_MAP: Record<string, RouteMetadata> = {
   "/": {
     title: "GigLizard — Nationwide Music Venue Directory & DIY Tour Booking Suite",
-    description: "Find 650+ music venues and 4,850+ touring bands for free, calculate AI tour routes with Google Maps, and create pro stage plots & riders with zero recurring subscription fees.",
+    description: "Find 650+ music venues and 4,800+ touring bands for free, calculate AI tour routes with Google Maps, and create pro stage plots & riders with zero recurring subscription fees.",
     canonical: "https://www.giglizard.us/",
     heading: "Independent Bands: Find Venues, Book Shows - 650+ Venues Across the Lower 48",
-    subhead: "GigLizard is a free nationwide independent music venue directory and DIY tour booking platform for touring bands, venues, and promoters across the Lower 48."
+    subhead: "Fill your open middle dates with verified venues and bookable bands — free venue discovery across 650+ Lower 48 clubs, 4,800+ active touring acts, AI tour routing, and pro stage plots with zero subscriptions."
   },
   "/pricing": {
     title: "GigLizard Pricing - Free Venue Discovery & $9.99 30-Day Band Pass",
@@ -3298,7 +3298,7 @@ const ROUTE_METADATA_MAP: Record<string, RouteMetadata> = {
   },
   "/features": {
     title: "GigLizard Features - Free Tour Planner, Plots & Riders",
-    description: "Free touring toolkit for independent bands: 650+ venue directory, 1,650+ touring bands, route planner with fuel estimates, and stage plots.",
+    description: "Free touring toolkit for independent bands: 650+ venue directory, 4,800+ touring bands, route planner with fuel estimates, and stage plots.",
     canonical: "https://www.giglizard.us/features",
     heading: "Book the Gig. Route the Van. Show Up Looking Pro.",
     subhead: "The complete production & booking workspace for independent and regional touring acts across the Lower 48."
@@ -3312,17 +3312,17 @@ const ROUTE_METADATA_MAP: Record<string, RouteMetadata> = {
   },
   "/vs/sonicbids": {
     title: "GigLizard vs Sonicbids: Stop Paying to Apply for Gigs",
-    description: "Compare GigLizard and Sonicbids. Search 650+ venues and 1,650+ bands for free with no pay-to-apply submission fees and zero recurring subscriptions.",
+    description: "Compare GigLizard and Sonicbids. Search 650+ venues and 4,800+ bands for free with no pay-to-apply submission fees and zero recurring subscriptions.",
     canonical: "https://www.giglizard.us/vs/sonicbids",
     heading: "GigLizard vs Sonicbids: Stop Paying to Apply for Gigs",
-    subhead: "Sonicbids forces artists to pay $20-$35/mo recurring just to submit to venues. GigLizard gives you 650+ verified venue inboxes and 1,650+ touring bands 100% free forever."
+    subhead: "Sonicbids forces artists to pay $20-$35/mo recurring just to submit to venues. GigLizard gives you 650+ verified venue inboxes and 4,800+ touring bands 100% free forever."
   },
   "/vs/giglizard-vs-sonicbids": {
     title: "GigLizard vs Sonicbids: Stop Paying to Apply for Gigs",
-    description: "Compare GigLizard and Sonicbids. Search 650+ venues and 1,650+ bands for free with no pay-to-apply submission fees and zero recurring subscriptions.",
+    description: "Compare GigLizard and Sonicbids. Search 650+ venues and 4,800+ bands for free with no pay-to-apply submission fees and zero recurring subscriptions.",
     canonical: "https://www.giglizard.us/vs/sonicbids",
     heading: "GigLizard vs Sonicbids: Stop Paying to Apply for Gigs",
-    subhead: "Sonicbids forces artists to pay $20-$35/mo recurring just to submit to venues. GigLizard gives you 650+ verified venue inboxes and 1,650+ touring bands 100% free forever."
+    subhead: "Sonicbids forces artists to pay $20-$35/mo recurring just to submit to venues. GigLizard gives you 650+ verified venue inboxes and 4,800+ touring bands 100% free forever."
   },
   "/vs/prism-fm": {
     title: "GigLizard vs Prism.fm - Built for DIY Bands vs Arenas",
@@ -3333,7 +3333,7 @@ const ROUTE_METADATA_MAP: Record<string, RouteMetadata> = {
   },
   "/vs/gigwell": {
     title: "GigLizard vs Gigwell - Free DIY Tools vs $33/mo Plan",
-    description: "Compare GigLizard vs Gigwell. Free venue directory (650+ clubs & 1,650+ bands) and $9.99 flat pass vs $33/mo annual-only contracts for agency rosters.",
+    description: "Compare GigLizard vs Gigwell. Free venue directory (650+ clubs & 4,800+ bands) and $9.99 flat pass vs $33/mo annual-only contracts for agency rosters.",
     canonical: "https://www.giglizard.us/vs/gigwell",
     heading: "GigLizard vs Gigwell: Free DIY Tooling vs $33/mo Contracts",
     subhead: "Gigwell targets talent agencies with $33/mo ($396/year upfront) lock-in contracts. GigLizard charges $9.99 for a single 30-day pass with zero recurring billing."
@@ -3364,20 +3364,20 @@ const ROUTE_METADATA_MAP: Record<string, RouteMetadata> = {
     description: "Frequently asked questions about venue booking inboxes, $9.99 flat band passes, 7-day money-back refunds, and DIY touring tools.",
     canonical: "https://www.giglizard.us/faq",
     heading: "Tour Booking, Pass Pricing & Verification FAQ",
-    subhead: "Transparent answers to common questions about our 650+ venue directory, 1,650+ touring bands, band passes, and DIY tools."
+    subhead: "Transparent answers to common questions about our 650+ venue directory, 4,800+ touring bands, band passes, and DIY tools."
   },
   "/verification": {
     title: "Directory Verification Log & Freshness Audits | GigLizard",
-    description: "Live moderation log and dated verification audits for 650+ music venues and 4,850+ active touring bands across the Lower 48.",
+    description: "Live moderation log and dated verification audits for 650+ music venues and 4,800+ active touring bands across the Lower 48.",
     canonical: "https://www.giglizard.us/verification",
-    heading: "How We Verify 650+ Venues & 4,850+ Bands Without Stale Scraping",
+    heading: "How We Verify 650+ Venues & 4,800+ Bands Without Stale Scraping",
     subhead: "Live moderation queue, dated audit entries, and community bounce reports resolved within 24 hours."
   },
   "/verification-log": {
     title: "Directory Verification Log & Freshness Audits | GigLizard",
-    description: "Live moderation log and dated verification audits for 650+ music venues and 4,850+ active touring bands across the Lower 48.",
+    description: "Live moderation log and dated verification audits for 650+ music venues and 4,800+ active touring bands across the Lower 48.",
     canonical: "https://www.giglizard.us/verification",
-    heading: "How We Verify 650+ Venues & 4,850+ Bands Without Stale Scraping",
+    heading: "How We Verify 650+ Venues & 4,800+ Bands Without Stale Scraping",
     subhead: "Live moderation queue, dated audit entries, and community bounce reports resolved within 24 hours."
   },
   "/login": {
@@ -3405,14 +3405,14 @@ const ROUTE_METADATA_MAP: Record<string, RouteMetadata> = {
     title: "650+ Live Music Clubs & Verified Venue Booking Inboxes | GigLizard",
     description: "Search 650+ verified live music clubs across the Lower 48 with direct booking emails, stage specs, and house PA details.",
     canonical: "https://www.giglizard.us/venues",
-    heading: "Find Venues & Bands, Book Shows - 650+ Venues & 4,850+ Bands Across the USA",
+    heading: "Find Venues & Bands, Book Shows - 650+ Venues & 4,800+ Bands Across the USA",
     subhead: "Browse live music venues by city, state, capacity, and genre. 100% free with verified booking emails and stage sound specs."
   },
   "/bands": {
     title: "Touring Bands & Co-Bills ($9.99 Pass) | GigLizard",
-    description: "Browse 4,850+ active touring bands across the Lower 48 seeking co-bills and shared dates. Flat 30-day pass for $9.99 with no auto-renewal.",
+    description: "Browse 4,800+ active touring bands across the Lower 48 seeking co-bills and shared dates. Flat 30-day pass for $9.99 with no auto-renewal.",
     canonical: "https://www.giglizard.us/bands",
-    heading: "4,850+ Active Touring Bands Across the Lower 48",
+    heading: "4,800+ Active Touring Bands Across the Lower 48",
     subhead: "Find compatible touring acts to swap shows and fill rooms in every tour stop."
   },
   "/college-radio": {
@@ -3556,7 +3556,7 @@ function getRouteNoscriptSnippet(cleanPath: string): string {
           <li><a href="/venues/nashville-tn" style="color: #4f46e5; text-decoration: underline; font-weight: 600;">Nashville &amp; Southeast Venues</a> — Nashville, Memphis, Atlanta live stages.</li>
         </ul>
 
-        <h2 style="font-size: 20px; color: #0f172a; border-bottom: 1px solid #e2e8f0; padding-bottom: 8px; margin-top: 30px; margin-bottom: 15px;">Verified Club Inboxes &amp; Capacity Specs (${MUSIC_VENUES.length}+ Stages)</h2>
+        <h2 style="font-size: 20px; color: #0f172a; border-bottom: 1px solid #e2e8f0; padding-bottom: 8px; margin-top: 30px; margin-bottom: 15px;">Verified Club Inboxes &amp; Capacity Specs (650+ Stages)</h2>
         <p style="font-size: 15px; color: #475569; margin-bottom: 15px;">Every venue listing includes verified booking talent buyer contact info, room capacity, and house sound specs with zero paywall.</p>
         <ul style="padding-left: 20px; line-height: 1.6;">
           ${MUSIC_VENUES.slice(0, 20).map(v => `<li><strong><a href="${buildCanonicalVenuePath(v)}" style="color: #4f46e5; text-decoration: underline;">${v.name}</a></strong> (Capacity: ${v.capacity}) — ${v.address} | Genres: ${v.genres.join(", ")} | Booking Email: ${v.contactEmail}</li>`).join("\n          ")}
@@ -3599,7 +3599,7 @@ function getRouteNoscriptSnippet(cleanPath: string): string {
         </div>
         <div style="padding: 20px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px;">
           <h2 style="font-size: 18px; color: #0f172a; margin-top: 0;">30-Day Band Directory Contacts Pass ($9.99 flat)</h2>
-          <p>Full access to 1,650+ active touring band contacts, co-bill matching, and show-swap messaging across all 48 continental states. Single payment, zero recurring billing or auto-renewals, protected by a 7-day 100% money-back satisfaction guarantee.</p>
+          <p>Full access to 4,800+ active touring band contacts, co-bill matching, and show-swap messaging across all 48 continental states. Single payment, zero recurring billing or auto-renewals, protected by a 7-day 100% money-back satisfaction guarantee.</p>
         </div>`;
   }
   if (cleanPath === "/compare" || cleanPath.startsWith("/vs/")) {
@@ -3628,7 +3628,7 @@ function getRouteNoscriptSnippet(cleanPath: string): string {
           <dt style="font-weight: bold; margin-top: 15px;">Is the 650+ venue directory really 100% free?</dt>
           <dd style="margin-left: 0; margin-top: 5px; color: #475569;">Yes. Every single venue listing, capacity, soundboard spec, and booking email is completely free to view and search across all 48 continental states. No paywall, no credit card required.</dd>
           <dt style="font-weight: bold; margin-top: 15px;">How does the $9.99 30-Day Band Pass work?</dt>
-          <dd style="margin-left: 0; margin-top: 5px; color: #475569;">It is a one-time charge of $9.99 (+$0.84 card fee = $10.83). It does NOT auto-renew. It unlocks direct booking contacts and social handles for 1,650+ active touring bands for a full 30 days.</dd>
+          <dd style="margin-left: 0; margin-top: 5px; color: #475569;">It is a one-time charge of $9.99 (+$0.84 card fee = $10.83). It does NOT auto-renew. It unlocks direct booking contacts and social handles for 4,800+ active touring bands for a full 30 days.</dd>
           <dt style="font-weight: bold; margin-top: 15px;">What is your refund policy?</dt>
           <dd style="margin-left: 0; margin-top: 5px; color: #475569;">We provide a 7-day 100% money-back guarantee. If you are unsatisfied for any reason, request a refund and we process it immediately.</dd>
           <dt style="font-weight: bold; margin-top: 15px;">How often is directory contact information audited?</dt>
@@ -3643,7 +3643,7 @@ function getRouteNoscriptSnippet(cleanPath: string): string {
         </nav>
         <h1 style="font-size: 30px; line-height: 1.25; color: #0f172a; margin-bottom: 12px;">Directory Freshness &amp; Verification Standards</h1>
         <p style="font-size: 16px; color: #334155; line-height: 1.6; margin-bottom: 25px;">GigLizard Verification is our human moderation and verification system ensuring every venue and band listing is active, accurate, and scraper-free across all 48 continental states.</p>
-        <p style="line-height: 1.7; color: #475569;">GigLizard rejects automated web scraper spam. Every venue and touring band record in our 650+ club and 1,650+ band directory is subjected to rolling 30-day freshness checks and rapid 24-hour community bounce ticket triage.</p>
+        <p style="line-height: 1.7; color: #475569;">GigLizard rejects automated web scraper spam. Every venue and touring band record in our 650+ club and 4,800+ band directory is subjected to rolling 30-day freshness checks and rapid 24-hour community bounce ticket triage.</p>
         <p style="line-height: 1.7; color: #475569;">Bands can report changed contacts directly from any listing, triggering instant verification by our moderation team.</p>`;
   }
   if (cleanPath === "/touring-guide") {
@@ -3697,8 +3697,8 @@ function getRouteNoscriptSnippet(cleanPath: string): string {
           <a href="/" style="color: #4f46e5; text-decoration: underline;">Home</a> &gt; 
           <span style="color: #1e293b; font-weight: 600;">Bands</span>
         </nav>
-        <h1 style="font-size: 30px; line-height: 1.25; color: #0f172a; margin-bottom: 12px;">1,650+ Active Touring Bands Co-Bill Directory (Lower 48)</h1>
-        <p style="font-size: 16px; color: #334155; line-height: 1.6; margin-bottom: 25px;">GigLizard Band Directory is a nationwide database of 1,650+ active independent touring acts seeking co-bills, show swaps, and regional support across the Lower 48.</p>
+        <h1 style="font-size: 30px; line-height: 1.25; color: #0f172a; margin-bottom: 12px;">4,800+ Active Touring Bands Co-Bill Directory (Lower 48)</h1>
+        <p style="font-size: 16px; color: #334155; line-height: 1.6; margin-bottom: 25px;">GigLizard Band Directory is a nationwide database of 4,800+ active independent touring acts seeking co-bills, show swaps, and regional support across the Lower 48.</p>
         <p style="line-height: 1.7; color: #475569;">Connect with active independent touring acts looking for regional support, co-bills, and show swaps. Includes direct booking contacts, active tour dates, and genres with an affordable $9.99 30-day pass with zero recurring billing.</p>`;
   }
   if (cleanPath === "/college-radio") {

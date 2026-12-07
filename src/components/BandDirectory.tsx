@@ -1035,10 +1035,10 @@ export default function BandDirectory({
             Live Artist Exchange
           </div>
           <h1 className="text-xl md:text-3xl font-black text-white tracking-tight">
-            1,650+ Active Touring Bands Co-Bill Directory (Lower 48)
+            4,800+ Active Touring Bands Co-Bill Directory (Lower 48)
           </h1>
           <p className="text-xs sm:text-sm text-slate-350 max-w-2xl leading-relaxed">
-            GigLizard's Band Directory is a nationwide co-billing and tour exchange platform connecting 1,650+ verified touring acts across the Lower 48 to swap dates, share backline gear, and split venue guarantees.
+            GigLizard's Band Directory is a nationwide co-billing and tour exchange platform connecting 4,800+ verified touring acts across the Lower 48 to swap dates, share backline gear, and split venue guarantees.
           </p>
         </div>
 
@@ -1238,11 +1238,11 @@ export default function BandDirectory({
               className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-indigo-50 text-indigo-700 border border-indigo-200"
               id="total-bands-dynamic-counter"
             >
-              1,650+ Verified Touring Bands
+              4,800+ Verified Touring Bands
             </span>
           </div>
           <span className="text-xs text-slate-500 font-medium">
-            Showing <strong className="text-slate-900 font-black">{filteredBands.length}</strong> of <strong className="text-slate-900 font-black">{bands.length}</strong> authentic bands (1,650+ verified)
+            Showing <strong className="text-slate-900 font-black">{filteredBands.length.toLocaleString()}</strong> of <strong className="text-slate-900 font-black">{bands.length.toLocaleString()}</strong> authentic bands (4,800+ verified)
           </span>
         </div>
         
@@ -1745,7 +1745,7 @@ export default function BandDirectory({
                               handleUnlockBandWithFreeCredit(band);
                             } else {
                               setDrmWarning(
-                                "🔒 0 Free Unlocks Remaining: Unlock all 1,650+ band emails & listen links with the 30-Day Pass ($9.99)."
+                                "🔒 0 Free Unlocks Remaining: Unlock all 4,800+ band emails & listen links with the 30-Day Pass ($9.99)."
                               );
                               handleOpenPayment();
                             }
@@ -1779,7 +1779,7 @@ export default function BandDirectory({
                               handleUnlockBandWithFreeCredit(band);
                             } else {
                               setDrmWarning(
-                                "🔒 0 Free Unlocks Remaining: Unlock all 1,650+ band listen links & EPKs with the 30-Day Pass ($9.99)."
+                                "🔒 0 Free Unlocks Remaining: Unlock all 4,800+ band listen links & EPKs with the 30-Day Pass ($9.99)."
                               );
                               handleOpenPayment();
                             }

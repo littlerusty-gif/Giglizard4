@@ -116,18 +116,26 @@ export default function PricingPage({
           GigLizard Pricing is a transparent two-tier access model offering 100% free venue discovery forever and an optional $9.99 flat 30-day pass for unmasked touring band booking contacts. Pay only when actively routing a tour with zero auto-renewal billing traps.
         </p>
 
-        {/* Third-Party Signal Strip (D3.5, D3.1) */}
+        {/* Third-Party & Verification Signal Strip (D3.5, D3.1) */}
         <div className="flex flex-wrap items-center justify-center gap-2 pt-1 text-xs text-slate-600">
+          <button
+            type="button"
+            onClick={() => onSelectTab("verification")}
+            className="font-mono font-bold text-emerald-800 hover:text-emerald-950 hover:underline inline-flex items-center gap-1.5 cursor-pointer"
+            title="Inspect GigLizard's dated directory verification audit log"
+          >
+            <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
+            <span>Directory Freshness Verified • Oct 2026</span>
+          </button>
+          <span className="text-slate-300">·</span>
           <a
             href="https://www.trustpilot.com/review/giglizard.us"
             target="_blank"
             rel="noopener noreferrer"
-            className="font-medium text-emerald-800 hover:text-emerald-950 hover:underline inline-flex items-center gap-1.5"
-            title="Trustpilot Review Rating for GigLizard"
+            className="font-medium text-slate-600 hover:text-slate-900 hover:underline inline-flex items-center gap-1"
+            title="View or leave a review on GigLizard's Trustpilot profile"
           >
-            <span className="flex text-emerald-500 text-xs">★★★★★</span>
-            <span className="font-bold text-slate-900">4.9 / 5.0</span>
-            <span className="text-slate-500 font-normal">(Trustpilot Reviews)</span>
+            <span>Trustpilot Profile</span>
             <ExternalLink className="w-3 h-3 text-slate-400" />
           </a>
           <span className="text-slate-300">·</span>

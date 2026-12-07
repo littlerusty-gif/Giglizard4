@@ -1034,7 +1034,7 @@ export default function Home({
               </h1>
 
               <p className="text-sm sm:text-base text-slate-300 leading-relaxed max-w-xl mx-auto lg:mx-0 font-normal [text-wrap:pretty]">
-                GigLizard is a free nationwide independent music venue directory and DIY tour booking platform for touring bands, venues, and promoters across the Lower 48.
+                Fill your open middle dates with verified venues and bookable bands — free venue discovery across {venueCountStr} Lower 48 clubs, {bandCountStr} active touring acts, AI tour routing, and pro stage plots with zero subscriptions.
               </p>
             </div>
 
@@ -1058,8 +1058,8 @@ export default function Home({
               </div>
             </div>
 
-            {/* Responsive Hero Primary CTAs */}
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center lg:justify-start gap-2.5 sm:gap-3 pt-1">
+            {/* Single Dominant Primary Hero CTA + Quiet Secondary Text Links (D2.2) */}
+            <div className="flex flex-col sm:flex-row sm:flex-wrap items-center justify-center lg:justify-start gap-3 sm:gap-5 pt-1">
               <button
                 type="button"
                 onClick={() => onSelectTab("venues")}
@@ -1068,24 +1068,26 @@ export default function Home({
                 <span>Browse Venues (Free)</span>
                 <ArrowRight className="w-4 h-4" />
               </button>
-              <button
-                type="button"
-                onClick={() => onSelectTab("bands")}
-                className="w-full sm:w-auto bg-slate-900 hover:bg-slate-800 text-slate-200 hover:text-white text-xs sm:text-sm font-bold py-3.5 px-5 min-h-[48px] rounded-xl transition-all border border-slate-800 cursor-pointer flex items-center justify-center gap-2 active:scale-95"
-                id="hero-btn-browse-bands"
-              >
-                <Users className="w-4 h-4 text-amber-400" />
-                <span>Browse Active Bands</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => onSelectTab("college-radio")}
-                className="w-full sm:w-auto bg-slate-900 hover:bg-slate-800 text-slate-200 hover:text-white text-xs sm:text-sm font-bold py-3.5 px-5 min-h-[48px] rounded-xl transition-all border border-emerald-500/40 cursor-pointer flex items-center justify-center gap-2 active:scale-95"
-                id="hero-btn-browse-college-radio"
-              >
-                <Radio className="w-4 h-4 text-emerald-400" />
-                <span>College Radio Contacts</span>
-              </button>
+              <div className="flex flex-wrap items-center justify-center lg:justify-start gap-x-5 gap-y-2 text-xs sm:text-sm">
+                <a
+                  href="/bands"
+                  onClick={(e) => { e.preventDefault(); onSelectTab("bands"); }}
+                  className="text-slate-300 hover:text-white font-semibold underline-offset-4 hover:underline transition-colors cursor-pointer inline-flex items-center gap-1.5"
+                  id="hero-btn-browse-bands"
+                >
+                  <span>Browse Active Bands</span>
+                  <span aria-hidden="true">&rarr;</span>
+                </a>
+                <a
+                  href="/college-radio"
+                  onClick={(e) => { e.preventDefault(); onSelectTab("college-radio"); }}
+                  className="text-slate-400 hover:text-emerald-300 font-semibold underline-offset-4 hover:underline transition-colors cursor-pointer inline-flex items-center gap-1.5"
+                  id="hero-btn-browse-college-radio"
+                >
+                  <span>College Radio Contacts</span>
+                  <span aria-hidden="true">&rarr;</span>
+                </a>
+              </div>
             </div>
 
             {/* Mobile-Optimized Inline Sign-In & Sign-Up Panel */}
@@ -1505,15 +1507,23 @@ export default function Home({
 
           <div className="flex flex-wrap items-center gap-2.5">
             <a
+              href="/verification"
+              onClick={(e) => { e.preventDefault(); onSelectTab("verification"); window.history.pushState(null, '', '/verification'); }}
+              className="text-emerald-400 hover:text-emerald-300 font-mono text-[11px] font-bold inline-flex items-center gap-1.5 hover:underline"
+              title="Inspect GigLizard's dated directory verification audit log"
+            >
+              <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
+              <span>Directory Freshness Verified • Oct 2026</span>
+            </a>
+            <span aria-hidden="true">·</span>
+            <a
               href="https://www.trustpilot.com/review/giglizard.us"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-slate-300 hover:text-white inline-flex items-center gap-1 hover:underline"
-              title="Trustpilot Review Profile and Rating for GigLizard"
+              className="text-slate-400 hover:text-white inline-flex items-center gap-1 hover:underline text-[11px]"
+              title="View or leave a review on GigLizard's Trustpilot profile"
             >
-              <span className="flex text-emerald-400 text-xs">★★★★★</span>
-              <span className="font-bold text-white text-xs">4.9/5</span>
-              <span className="text-slate-400 text-[11px]">(Trustpilot)</span>
+              <span>Review on Trustpilot</span>
               <ExternalLink className="w-3 h-3 text-slate-400" />
             </a>
             <span aria-hidden="true">·</span>

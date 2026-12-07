@@ -92,9 +92,9 @@ export default function Footer({
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-800 text-slate-300 hover:text-white hover:border-slate-700 transition-colors"
-                title="Trustpilot Review Profile for GigLizard"
+                title="Leave or view reviews on GigLizard's Trustpilot profile"
               >
-                <span>Trustpilot Profile</span>
+                <span>Review us on Trustpilot</span>
               </a>
               <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-800 text-emerald-400 font-mono">
                 <span>Directory Freshness Verified • Oct 2026</span>

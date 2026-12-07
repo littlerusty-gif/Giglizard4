@@ -709,17 +709,33 @@ export async function saveBandToDatabase(payload: {
  */
 export async function fetchBandsFromDatabase(): Promise<AvailableBand[]> {
   try {
-    const { data, error } = await supabase
-      .from("bands")
-      .select("*");
+    const PAGE_SIZE = 1000;
+    const MAX_ROWS = 10000;
+    const allRows: any[] = [];
 
-    if (error) {
-      console.warn("[Supabase] Error querying bands table:", error.message);
-      return [];
+    for (let from = 0; from < MAX_ROWS; from += PAGE_SIZE) {
+      const { data, error } = await supabase
+        .from("bands")
+        .select("*")
+        .range(from, from + PAGE_SIZE - 1);
+
+      if (error) {
+        console.warn("[Supabase] Error querying bands table:", error.message);
+        break;
+      }
+
+      if (!data || !Array.isArray(data) || data.length === 0) {
+        break;
+      }
+
+      allRows.push(...data);
+      if (data.length < PAGE_SIZE) {
+        break;
+      }
     }
 
-    if (data && Array.isArray(data)) {
-      return data.map((b: any) => ({
+    if (allRows.length > 0) {
+      return allRows.map((b: any) => ({
         id: b.id || `band-db-${b.name?.toLowerCase().replace(/\s+/g, "-")}`,
         name: b.name || "Live Artist",
         city: b.city_state || "Seattle, WA",

@@ -45,7 +45,7 @@ export interface RelatedLinkItem {
 const DEFAULT_RELATED_LINKS: RelatedLinkItem[] = [
   {
     title: "Free Music Venue Directory",
-    description: "Search 4,800+ independent clubs with direct talent buyer emails across all 48 lower states.",
+    description: "Search 650+ independent clubs with direct talent buyer emails across all 48 lower states.",
     path: "/venues",
     icon: "venue"
   },

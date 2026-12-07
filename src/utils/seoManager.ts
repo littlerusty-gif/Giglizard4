@@ -66,8 +66,8 @@ export const SEO_CONFIG: Record<string, SeoMetadata> = {
     canonicalUrl: "https://www.giglizard.us/tools/poster-designer"
   },
   pricing: {
-    title: "Transparent Musician Pricing - Free Venue Tools & $9.99 Pass | GigLizard",
-    description: "All core venue directories, stage plot designers, tech rider builders, and tour planners are 100% free forever. Get a flat 30-day band booking pass for $9.99 with no auto-renewal traps.",
+    title: "GigLizard Pricing - Free Venue Discovery & $9.99 30-Day Band Pass",
+    description: "Venues free forever. $9.99 flat 30-day pass unlocks verified band booking contacts - no auto-renewal.",
     keywords: "giglizard pricing, free stage plot maker, band booking database cost, affordable touring software for musicians",
     canonicalUrl: "https://www.giglizard.us/pricing"
   },
@@ -78,8 +78,8 @@ export const SEO_CONFIG: Record<string, SeoMetadata> = {
     canonicalUrl: "https://www.giglizard.us/compare"
   },
   about: {
-    title: "About GigLizard - Built by Touring Musicians for Independent Artists",
-    description: "Learn about the mission of GigLizard, founded by Pacific Northwest touring artist Little Rusty to give DIY bands free venue intelligence, stage plotting, and booking access.",
+    title: "About GigLizard - Built by DIY Musicians in Portland",
+    description: "About GigLizard: built in Portland by touring musician Little Rusty to give independent bands free venue access without subscription paywalls.",
     keywords: "about giglizard, little rusty musician, independent touring advocate, diy music booking mission",
     canonicalUrl: "https://www.giglizard.us/about"
   },
@@ -116,8 +116,8 @@ export const SEO_CONFIG: Record<string, SeoMetadata> = {
     robots: NOINDEX_FOLLOW_ROBOTS
   },
   advisor: {
-    title: "Touring FAQ & Booking Support | GigLizard",
-    description: "Answers to common questions regarding booking DIY tours, stage plot formats, tech rider standards, and venue contact verification.",
+    title: "Tour Booking & Directory FAQ | GigLizard",
+    description: "Frequently asked questions about venue booking inboxes, $9.99 flat band passes, 7-day money-back refunds, and DIY touring tools.",
     keywords: "touring faq, band booking questions, stage plot faq, tech rider questions",
     canonicalUrl: "https://www.giglizard.us/faq"
   },

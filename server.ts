@@ -4284,6 +4284,159 @@ async function renderHtmlForRoute(rawTemplate: string, reqPath: string, reqQuery
         "</head>",
         `    <script type="application/ld+json">\n    ${JSON.stringify(posterSchema, null, 2)}\n    </script>\n  </head>`
       );
+    } else if (cleanPath === "/pricing" || cleanPath === "/faq" || cleanPath === "/about") {
+      // Remove homepage-only JSON-LD graph so Google indexes dedicated page-specific schema on /pricing, /faq, and /about
+      html = html.replace(/\s*<!-- Schema\.org Structured Data \(JSON-LD\)[\s\S]*?<script type="application\/ld\+json">[\s\S]*?<\/script>/i, "");
+
+      const breadcrumbName = cleanPath === "/pricing" ? "Pricing" : cleanPath === "/faq" ? "FAQ" : "About";
+      const breadcrumbSchema = {
+        "@type": "BreadcrumbList",
+        "@id": `${meta.canonical}#breadcrumb`,
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.giglizard.us/" },
+          { "@type": "ListItem", "position": 2, "name": breadcrumbName, "item": meta.canonical }
+        ]
+      };
+
+      const orgRef = {
+        "@type": "Organization",
+        "@id": "https://www.giglizard.us/#organization",
+        "name": "GigLizard",
+        "url": "https://www.giglizard.us",
+        "logo": "https://www.giglizard.us/giglizard_logo.png",
+        "sameAs": [
+          "https://www.linkedin.com/in/littlerusty",
+          "https://www.trustpilot.com/review/giglizard.us",
+          "https://drhadit.bandcamp.com"
+        ]
+      };
+
+      let graph: any[] = [];
+      if (cleanPath === "/pricing") {
+        graph = [
+          {
+            "@type": "WebPage",
+            "@id": `${meta.canonical}#webpage`,
+            "url": meta.canonical,
+            "name": meta.title,
+            "description": meta.description,
+            "isPartOf": { "@type": "WebSite", "@id": "https://www.giglizard.us/#website", "name": "GigLizard", "url": "https://www.giglizard.us" },
+            "publisher": orgRef,
+            "mainEntity": {
+              "@type": "OfferCatalog",
+              "name": "GigLizard Musician & Touring Plans",
+              "itemListElement": [
+                {
+                  "@type": "Offer",
+                  "name": "Free Forever Venue Directory & Stage Tools",
+                  "price": "0",
+                  "priceCurrency": "USD",
+                  "availability": "https://schema.org/InStock",
+                  "url": "https://www.giglizard.us/pricing",
+                  "description": "Free nationwide venue directory (650+ venues), Stage Plot Maker, Tech Rider Builder, Tour Planner, and Poster Designer."
+                },
+                {
+                  "@type": "Offer",
+                  "name": "30-Day Band Directory Contacts Pass",
+                  "price": "9.99",
+                  "priceCurrency": "USD",
+                  "availability": "https://schema.org/InStock",
+                  "url": "https://www.giglizard.us/bands",
+                  "description": "One-time $9.99 flat 30-day pass (+ $0.84 PayPal fee) unlocking direct booking contacts for touring bands with zero auto-renewal."
+                },
+                {
+                  "@type": "Offer",
+                  "name": "30-Day College Radio Contacts Pass",
+                  "price": "9.99",
+                  "priceCurrency": "USD",
+                  "availability": "https://schema.org/InStock",
+                  "url": "https://www.giglizard.us/college-radio",
+                  "description": "One-time $9.99 flat 30-day pass (+ $0.84 PayPal fee) unlocking 522+ US college radio music director emails and submission portals."
+                }
+              ]
+            }
+          },
+          breadcrumbSchema
+        ];
+      } else if (cleanPath === "/faq") {
+        graph = [
+          {
+            "@type": "FAQPage",
+            "@id": `${meta.canonical}#faqpage`,
+            "url": meta.canonical,
+            "name": meta.title,
+            "description": meta.description,
+            "isPartOf": { "@type": "WebSite", "@id": "https://www.giglizard.us/#website", "name": "GigLizard", "url": "https://www.giglizard.us" },
+            "publisher": orgRef,
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Is the 650+ venue directory really 100% free?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Every venue listing, capacity, soundboard spec, and booking email is completely free to view and search across all 48 continental states with no credit card required."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How does the $9.99 30-Day Band Pass work?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "It is a one-time flat charge of $9.99 (+ $0.84 PayPal fee = $10.83 total) with zero recurring billing or auto-renewals, unlocking direct booking contacts for 30 days."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What is GigLizard's refund policy?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "GigLizard offers a 7-day 100% money-back satisfaction guarantee. Submit a request via the contact form within 7 days for a full refund."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How often is directory contact information audited?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Listings undergo rolling 30-day freshness audits, and community bounce reports are investigated and updated within 24 hours."
+                }
+              }
+            ]
+          },
+          breadcrumbSchema
+        ];
+      } else {
+        graph = [
+          {
+            "@type": "AboutPage",
+            "@id": `${meta.canonical}#aboutpage`,
+            "url": meta.canonical,
+            "name": meta.title,
+            "description": meta.description,
+            "isPartOf": { "@type": "WebSite", "@id": "https://www.giglizard.us/#website", "name": "GigLizard", "url": "https://www.giglizard.us" },
+            "mainEntity": {
+              ...orgRef,
+              "founder": {
+                "@type": "Person",
+                "name": "Little Rusty",
+                "jobTitle": "Touring Musician & Live Sound Engineer",
+                "address": {
+                  "@type": "PostalAddress",
+                  "addressLocality": "Portland",
+                  "addressRegion": "OR",
+                  "addressCountry": "US"
+                }
+              }
+            }
+          },
+          breadcrumbSchema
+        ];
+      }
+
+      html = html.replace(
+        "</head>",
+        `    <script type="application/ld+json">\n    ${JSON.stringify({ "@context": "https://schema.org", "@graph": graph }, null, 2)}\n    </script>\n  </head>`
+      );
     } else if (!article && !prog) {
       // Subpage WebPage structured data with Organization sameAs (g_structured_data, a_sameas)
       const pageSchema = {

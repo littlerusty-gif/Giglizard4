@@ -50,12 +50,35 @@ let cachedArticleList: { articles: HeyCatchArticleListItem[]; total: number; tim
 const articleCache = new Map<string, { article: HeyCatchArticleDetail; timestamp: number }>();
 const CACHE_TTL_MS = 120 * 1000;
 
+// Removed / unpublished HeyCatch articles excluded from listings, SSR, and direct routes (returns 404)
+const EXCLUDED_HEYCATCH_SLUGS = new Set<string>([
+  "how-to-get-gigs-from-rogue-cyberpunk-2077",
+]);
+const EXCLUDED_HEYCATCH_IDS = new Set<string>([
+  "86565f2f-0548-4744-951a-5d04b88bf34f",
+]);
+const EXCLUDED_HEYCATCH_TITLES = new Set<string>([
+  "how to get gigs from rogue in cyberpunk 2077",
+]);
+
+function isExcludedHeyCatchArticle(article?: Partial<HeyCatchArticleListItem> | null): boolean {
+  if (!article) return false;
+  const slug = (article.slug || "").trim().toLowerCase();
+  const id = (article.id || "").trim().toLowerCase();
+  const title = (article.title || "").trim().toLowerCase();
+  return (
+    (slug !== "" && EXCLUDED_HEYCATCH_SLUGS.has(slug)) ||
+    (id !== "" && EXCLUDED_HEYCATCH_IDS.has(id)) ||
+    (title !== "" && EXCLUDED_HEYCATCH_TITLES.has(title))
+  );
+}
+
 function mergeWeeklyAndRemoteArticles(remoteArticles: HeyCatchArticleListItem[]): HeyCatchArticleListItem[] {
   const seenSlugs = new Set<string>();
   const combined: HeyCatchArticleListItem[] = [];
 
   for (const post of WEEKLY_BLOG_POSTS) {
-    if (!seenSlugs.has(post.slug)) {
+    if (!seenSlugs.has(post.slug) && !isExcludedHeyCatchArticle(post)) {
       seenSlugs.add(post.slug);
       const { content_html: _html, jsonLd: _jsonLd, content_markdown: _md, ...listItem } = post;
       combined.push(listItem);
@@ -63,7 +86,7 @@ function mergeWeeklyAndRemoteArticles(remoteArticles: HeyCatchArticleListItem[])
   }
 
   for (const art of remoteArticles) {
-    if (art?.slug && !seenSlugs.has(art.slug)) {
+    if (art?.slug && !seenSlugs.has(art.slug) && !isExcludedHeyCatchArticle(art)) {
       seenSlugs.add(art.slug);
       combined.push(art);
     }
@@ -139,15 +162,20 @@ export async function fetchAllHeyCatchArticles(apiKey: string = HEYCATCH_API_KEY
  */
 export async function fetchHeyCatchArticleBySlug(slug: string, apiKey: string = HEYCATCH_API_KEY): Promise<HeyCatchArticleDetail | null> {
   const cleanSlug = (slug || "").trim();
+  const normalizedSlug = cleanSlug.toLowerCase();
+  if (EXCLUDED_HEYCATCH_SLUGS.has(normalizedSlug) || EXCLUDED_HEYCATCH_IDS.has(normalizedSlug)) {
+    return null;
+  }
+
   const localMatch = WEEKLY_BLOG_POSTS.find(p => p.slug === cleanSlug || p.id === cleanSlug);
   if (localMatch) {
-    return localMatch;
+    return isExcludedHeyCatchArticle(localMatch) ? null : localMatch;
   }
 
   const now = Date.now();
   const cached = articleCache.get(cleanSlug);
   if (cached && (now - cached.timestamp < CACHE_TTL_MS)) {
-    return cached.article;
+    return isExcludedHeyCatchArticle(cached.article) ? null : cached.article;
   }
 
   try {
@@ -166,7 +194,7 @@ export async function fetchHeyCatchArticleBySlug(slug: string, apiKey: string = 
 
     const data = await res.json();
     const article: HeyCatchArticleDetail = data.article;
-    if (!article) return null;
+    if (!article || isExcludedHeyCatchArticle(article)) return null;
 
     articleCache.set(cleanSlug, { article, timestamp: now });
     return article;
@@ -256,4 +284,50 @@ export function injectTocIntoArticle(sanitizedHtml: string, toc: TocItem[]): { b
   }
 
   return { beforeTocHtml: "", afterTocHtml: sanitizedHtml, hasTakeaways: false };
+}
+
+const BLOG_STOP_WORDS = new Set([
+  "how", "to", "the", "for", "and", "your", "with", "from", "that", "this",
+  "what", "you", "are", "all", "into", "guide", "bands", "band", "music",
+  "giglizard", "tips", "best", "ways", "get", "make", "one", "out", "can"
+]);
+
+/**
+ * Selects 3-5 related blog articles chosen by shared topic keywords (cluster matching),
+ * ensuring every /blog/:slug page carries contextual internal links.
+ */
+export function getRelatedBlogArticles(
+  current: Pick<HeyCatchArticleListItem, "slug" | "title">,
+  allArticles: HeyCatchArticleListItem[],
+  count = 4
+): HeyCatchArticleListItem[] {
+  const tokenize = (text: string) =>
+    new Set(
+      (text || "")
+        .toLowerCase()
+        .replace(/[^a-z0-9\s-]/g, " ")
+        .split(/[\s-]+/)
+        .filter(w => w.length >= 3 && !BLOG_STOP_WORDS.has(w))
+    );
+
+  const targetTokens = tokenize(`${current.title} ${current.slug}`);
+
+  return allArticles
+    .filter(a => a.slug !== current.slug && !isExcludedHeyCatchArticle(a))
+    .map(art => {
+      const tokens = tokenize(`${art.title} ${art.slug}`);
+      let overlap = 0;
+      tokens.forEach(t => {
+        if (targetTokens.has(t)) overlap++;
+      });
+      return { art, overlap };
+    })
+    .sort((a, b) => {
+      if (b.overlap !== a.overlap) return b.overlap - a.overlap;
+      const da = Date.parse(a.art.published || a.art.published_at || "1970-01-01");
+      const db = Date.parse(b.art.published || b.art.published_at || "1970-01-01");
+      return db - da;
+    })
+    .slice(0, count)
+    .map(item => item.art);
 }

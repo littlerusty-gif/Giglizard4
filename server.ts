@@ -13,8 +13,14 @@ import {
   parseProgrammaticVenuePath,
   buildCanonicalVenuePath,
   buildVenueProfileSeoRoute,
+  buildStateHubPath,
   findVenueByIdentifierOrSlug,
   slugifySeoSegment,
+  getVenueStateHubs,
+  getNeighboringStateHubs,
+  getRelatedCityHubs,
+  getRelatedVenues,
+  STATE_MAP,
   CANONICAL_DOMAIN
 } from "./src/utils/venueSeoRoutes";
 import type { Venue } from "./src/types";
@@ -23,6 +29,7 @@ import { TOUR_ARTICLES, getArticleBySlug, getRelatedArticles } from "./src/data/
 import { 
   fetchAllHeyCatchArticles, 
   fetchHeyCatchArticleBySlug, 
+  getRelatedBlogArticles,
   sanitizeArticleHtml, 
   extractTocFromHtml,
   injectTocIntoArticle 
@@ -3524,6 +3531,7 @@ const ROUTE_METADATA_MAP: Record<string, RouteMetadata> = {
 
 function getRouteNoscriptSnippet(cleanPath: string): string {
   if (cleanPath === "/venues") {
+    const stateHubs = getVenueStateHubs(MUSIC_VENUES);
     return `
         <nav aria-label="Breadcrumb" style="font-size: 13px; color: #64748b; margin-bottom: 20px;">
           <a href="/" style="color: #4f46e5; text-decoration: underline;">Home</a> &gt; 
@@ -3532,6 +3540,11 @@ function getRouteNoscriptSnippet(cleanPath: string): string {
         <h1 style="font-size: 30px; line-height: 1.25; color: #0f172a; margin-bottom: 12px;">650+ Live Music Clubs &amp; Verified Venue Booking Inboxes</h1>
         <p style="font-size: 16px; color: #334155; line-height: 1.6; margin-bottom: 25px;">GigLizard's Venue Directory is a free nationwide independent music venue directory connecting touring bands and sound engineers with 650+ live music clubs, stages, and DIY spaces across the Lower 48 with direct booking emails, room capacities, and house audio specs.</p>
         
+        <h2 style="font-size: 20px; color: #0f172a; border-bottom: 1px solid #e2e8f0; padding-bottom: 8px; margin-top: 30px; margin-bottom: 15px;">Browse Live Music Venues by State (${stateHubs.length} States)</h2>
+        <ul style="padding-left: 20px; line-height: 1.8; columns: 3; column-gap: 24px;">
+          ${stateHubs.map(st => `<li><a href="${st.path}" style="color: #4f46e5; text-decoration: underline; font-weight: 600;">${st.stateName}</a> (${st.venueCount} venues)</li>`).join("\n          ")}
+        </ul>
+
         <h2 style="font-size: 20px; color: #0f172a; border-bottom: 1px solid #e2e8f0; padding-bottom: 8px; margin-top: 30px; margin-bottom: 15px;">Browse Key Regional Touring Corridors</h2>
         <ul style="padding-left: 20px; line-height: 1.8;">
           <li><a href="/venues/seattle-wa" style="color: #4f46e5; text-decoration: underline; font-weight: 600;">Seattle &amp; Pacific Northwest Venues</a> — Seattle, Tacoma, Spokane live music clubs.</li>
@@ -3688,6 +3701,16 @@ function getRouteNoscriptSnippet(cleanPath: string): string {
         <p style="font-size: 16px; color: #334155; line-height: 1.6; margin-bottom: 25px;">GigLizard Band Directory is a nationwide database of 1,650+ active independent touring acts seeking co-bills, show swaps, and regional support across the Lower 48.</p>
         <p style="line-height: 1.7; color: #475569;">Connect with active independent touring acts looking for regional support, co-bills, and show swaps. Includes direct booking contacts, active tour dates, and genres with an affordable $9.99 30-day pass with zero recurring billing.</p>`;
   }
+  if (cleanPath === "/college-radio") {
+    return `
+        <nav aria-label="Breadcrumb" style="font-size: 13px; color: #64748b; margin-bottom: 20px;">
+          <a href="/" style="color: #4f46e5; text-decoration: underline;">Home</a> &gt; 
+          <span style="color: #1e293b; font-weight: 600;">College Radio</span>
+        </nav>
+        <h1 style="font-size: 30px; line-height: 1.25; color: #0f172a; margin-bottom: 12px;">College &amp; Community Radio Stations Directory</h1>
+        <p style="font-size: 16px; color: #334155; line-height: 1.6; margin-bottom: 25px;">Pitch your singles, albums, and upcoming tour stops directly to independent college and community radio music directors across the United States.</p>
+        <p style="line-height: 1.7; color: #475569;">Filter verified campus stations by state, format, and submission channel to build regional airplay ahead of your tour dates. Pair radio outreach with our <a href="/venues" style="color: #4f46e5; text-decoration: underline; font-weight: 600;">650+ live music venue directory</a> and <a href="/articles" style="color: #4f46e5; text-decoration: underline; font-weight: 600;">DIY tour playbooks</a>.</p>`;
+  }
   if (cleanPath === "/tour") {
     return `
         <nav aria-label="Breadcrumb" style="font-size: 13px; color: #64748b; margin-bottom: 20px;">
@@ -3794,7 +3817,7 @@ function getRouteNoscriptSnippet(cleanPath: string): string {
     const slug = cleanPath.replace(/^\/articles\//, "");
     const article = getArticleBySlug(slug);
     if (article) {
-      const related = getRelatedArticles(article.id, 3);
+      const related = getRelatedArticles(article.id, 4);
       return `
         <nav aria-label="Breadcrumb" style="font-size: 13px; color: #64748b; margin-bottom: 20px;">
           <a href="/" style="color: #4f46e5; text-decoration: underline;">Home</a> &gt; 
@@ -3917,9 +3940,36 @@ async function renderHtmlForRoute(rawTemplate: string, reqPath: string, reqQuery
       }
     : (ROUTE_METADATA_MAP[cleanPath] || ROUTE_METADATA_MAP["/"]);
 
-  // Determine whether Googlebot/crawlers should receive noindex, follow on SSR response
-  // Canonical single venue profile pages (/venues/[city-state]/[slug]) are indexable so GSC indexes the single canonical URL;
-  // programmatic city/genre filter hubs and query-filter views receive noindex, follow.
+  // Precompute venue matches for programmatic venue routes so indexing decisions are exact:
+  // - Single venue profiles (/venues/[city-state]/[slug]) -> index, follow
+  // - State hubs (/venues/state/[state-slug]) with >=1 venue -> index, follow
+  // - Major/mid City hubs (/venues/[city-state]) with >=3 venues -> index, follow
+  // - Smaller city hubs (<3 venues) and faceted genre hubs -> noindex, follow (prevents thin hub bloat while passing crawl equity)
+  const allCurrentVenues = prog ? [...serverRegisteredVenues, ...MUSIC_VENUES] : [];
+  const matchingVenues = prog
+    ? allCurrentVenues.filter(v => {
+        if ((v as any).isPrivate || (v as any).venueType === "house_show") return false;
+        let match = true;
+        if (prog.city) {
+          const cityLower = prog.city.toLowerCase();
+          match = match && (v.city.toLowerCase() === cityLower || v.address.toLowerCase().includes(cityLower));
+        }
+        if (prog.stateCode) {
+          const stateUpper = prog.stateCode.toUpperCase();
+          const stateRe = new RegExp(`,\\s*${stateUpper}(?:\\s|,|$)`, "i");
+          match = match && (
+            v.state?.toUpperCase() === stateUpper ||
+            (!v.state && stateRe.test(v.address || ""))
+          );
+        }
+        if (prog.genre) {
+          const genreLower = prog.genre.toLowerCase();
+          match = match && v.genres.some(g => g.toLowerCase().includes(genreLower));
+        }
+        return match;
+      })
+    : [];
+
   const hasFilterQuery = Boolean(
     reqQuery.city ||
     reqQuery.genre ||
@@ -3937,12 +3987,35 @@ async function renderHtmlForRoute(rawTemplate: string, reqPath: string, reqQuery
     cleanPath === "/signup" ||
     cleanPath === "/register" ||
     cleanPath.startsWith("/stage-plot/");
-  const isProgrammaticFilterHub = Boolean(prog && prog.type !== "venue-profile");
+  const isIndexableProgrammaticVenueRoute = Boolean(
+    prog && (
+      prog.type === "venue-profile" ||
+      (prog.type === "state" && matchingVenues.length > 0) ||
+      (prog.type === "city-state" && matchingVenues.length >= 3)
+    )
+  );
+  const isProgrammaticFilterHub = Boolean(prog && !isIndexableProgrammaticVenueRoute);
   const shouldNoindex =
     isProgrammaticFilterHub ||
     isBandFilterRoute ||
     ((cleanPath === "/venues" || cleanPath === "/bands" || cleanPath === "/college-radio") && hasFilterQuery) ||
     isThinOrUtilityRoute;
+
+  const ssrFooterHtml = `<footer style="margin-top: 40px; padding: 25px 20px; background: #0f172a; color: #94a3b8; font-size: 13px; text-align: center; border-radius: 8px;">
+          <p>
+            <a href="/venues" style="color: #cbd5e1; text-decoration: underline; margin-right: 15px;">Venue Directory</a> · 
+            <a href="/college-radio" style="color: #cbd5e1; text-decoration: underline; margin-right: 15px;">College Radio</a> · 
+            <a href="/articles" style="color: #cbd5e1; text-decoration: underline; margin-right: 15px;">Tour Advice</a> · 
+            <a href="/blog" style="color: #cbd5e1; text-decoration: underline; margin-right: 15px;">Blog</a> · 
+            <a href="/about" style="color: #cbd5e1; text-decoration: underline; margin-right: 15px;">About GigLizard</a> · 
+            <a href="/privacy" style="color: #cbd5e1; text-decoration: underline; margin-right: 15px;">Privacy Policy</a> · 
+            <a href="/contact" style="color: #cbd5e1; text-decoration: underline; margin-right: 15px;">Contact</a> · 
+            <a href="mailto:hello@giglizard.us" style="color: #cbd5e1; text-decoration: underline;">Email</a>
+          </p>
+          <p style="margin-top: 10px; font-size: 11px; color: #64748b;">
+            © 2026 GigLizard • Built in Portland, Oregon by Little Rusty for independent touring musicians and venues across the Lower 48.
+          </p>
+        </footer>`;
 
   let html = rawTemplate;
   // Ensure Google AdSense script is present between <head></head> tags on every rendered page
@@ -3973,52 +4046,50 @@ async function renderHtmlForRoute(rawTemplate: string, reqPath: string, reqQuery
     html = html.replace(/<p>Find music venues for free.*?<\/p>/s, `<p>${meta.subhead}</p>`);
   }
 
-  // 2. For programmatic venue landing pages & canonical venue profiles, inject structured data & SSR main
+  // 2. For programmatic venue landing pages (State Hubs, City Hubs) & canonical venue profiles, inject structured data & SSR main
   if (prog) {
-    const allCurrentVenues = [...serverRegisteredVenues, ...MUSIC_VENUES];
-    const matchingVenues = allCurrentVenues.filter(v => {
-      let match = true;
-      if (prog.city) {
-        const cityLower = prog.city.toLowerCase();
-        match = match && (v.city.toLowerCase() === cityLower || v.address.toLowerCase().includes(cityLower));
-      }
-      if (prog.stateCode) {
-        const stateUpper = prog.stateCode.toUpperCase();
-        match = match && (
-          v.state?.toUpperCase() === stateUpper ||
-          v.address.toUpperCase().includes(`, ${stateUpper}`) ||
-          v.id.toLowerCase().startsWith(`${stateUpper.toLowerCase()}-`)
-        );
-      }
-      if (prog.genre) {
-        const genreLower = prog.genre.toLowerCase();
-        match = match && v.genres.some(g => g.toLowerCase().includes(genreLower));
-      }
-      return match;
-    });
+    const breadcrumbSchema = prog.breadcrumb && prog.breadcrumb.length > 0
+      ? {
+          "@type": "BreadcrumbList",
+          "itemListElement": prog.breadcrumb.map((b, idx) => ({
+            "@type": "ListItem",
+            "position": idx + 1,
+            "name": b.name,
+            "item": b.url
+          }))
+        }
+      : null;
 
     if (prog.type === "venue-profile" && prog.venue) {
       const targetVenue = prog.venue;
-      const cityStateSlug = `${slugifySeoSegment(prog.city || targetVenue.city || "")}-${(prog.stateCode || targetVenue.state || "us").toLowerCase()}`;
+      const stateCodeUpper = (prog.stateCode || targetVenue.state || "US").toUpperCase();
+      const stateNameLabel = prog.stateName || STATE_MAP[stateCodeUpper] || stateCodeUpper;
+      const stateHubPath = STATE_MAP[stateCodeUpper] ? buildStateHubPath(stateCodeUpper) : null;
+      const cityStateSlug = `${slugifySeoSegment(prog.city || targetVenue.city || "")}-${stateCodeUpper.toLowerCase()}`;
       const canonicalUrl = `https://www.giglizard.us${prog.canonicalPath}`;
-      const sameCityPeers = matchingVenues.filter(v => v.id !== targetVenue.id).slice(0, 12);
+      const relatedVenues = getRelatedVenues(targetVenue, allCurrentVenues, 4);
 
       const musicVenueSchema = {
         "@context": "https://schema.org",
-        "@type": "MusicVenue",
-        "name": targetVenue.name,
-        "url": canonicalUrl,
-        "address": {
-          "@type": "PostalAddress",
-          "streetAddress": targetVenue.address,
-          "addressLocality": targetVenue.city || prog.city,
-          "addressRegion": targetVenue.state || prog.stateCode,
-          "addressCountry": targetVenue.country || "US"
-        },
-        "maximumAttendeeCapacity": targetVenue.capacity || undefined,
-        "telephone": (targetVenue.contactPhone && !targetVenue.contactPhone.includes("555")) ? targetVenue.contactPhone : undefined,
-        "sameAs": targetVenue.website ? (targetVenue.website.startsWith("http") ? targetVenue.website : `https://${targetVenue.website}`) : undefined,
-        "description": targetVenue.description
+        "@graph": [
+          {
+            "@type": "MusicVenue",
+            "name": targetVenue.name,
+            "url": canonicalUrl,
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": targetVenue.address,
+              "addressLocality": targetVenue.city || prog.city,
+              "addressRegion": targetVenue.state || stateCodeUpper,
+              "addressCountry": targetVenue.country || "US"
+            },
+            "maximumAttendeeCapacity": targetVenue.capacity || undefined,
+            "telephone": (targetVenue.contactPhone && !targetVenue.contactPhone.includes("555")) ? targetVenue.contactPhone : undefined,
+            "sameAs": targetVenue.website ? (targetVenue.website.startsWith("http") ? targetVenue.website : `https://${targetVenue.website}`) : undefined,
+            "description": targetVenue.description
+          },
+          ...(breadcrumbSchema ? [breadcrumbSchema] : [])
+        ]
       };
 
       html = html.replace(
@@ -4030,7 +4101,8 @@ async function renderHtmlForRoute(rawTemplate: string, reqPath: string, reqQuery
         <nav aria-label="Breadcrumb" style="font-size: 13px; color: #64748b; margin-bottom: 20px;">
           <a href="/" style="color: #4f46e5; text-decoration: underline;">Home</a> &gt; 
           <a href="/venues" style="color: #4f46e5; text-decoration: underline;">Venues</a> &gt; 
-          <a href="/venues/${cityStateSlug}" style="color: #4f46e5; text-decoration: underline;">${prog.city}, ${prog.stateCode}</a> &gt; 
+          ${stateHubPath ? `<a href="${stateHubPath}" style="color: #4f46e5; text-decoration: underline;">${stateNameLabel}</a> &gt; ` : ""}
+          <a href="/venues/${cityStateSlug}" style="color: #4f46e5; text-decoration: underline;">${prog.city}, ${stateCodeUpper}</a> &gt; 
           <span style="color: #1e293b; font-weight: 600;">${targetVenue.name}</span>
         </nav>
         <h1 style="font-size: 28px; line-height: 1.3; color: #0f172a; margin-bottom: 12px;">${prog.heading}</h1>
@@ -4046,48 +4118,125 @@ async function renderHtmlForRoute(rawTemplate: string, reqPath: string, reqQuery
             <li><strong>Booking Contact:</strong> ${targetVenue.contactEmail}</li>
           </ul>
         </div>
-        ${sameCityPeers.length > 0 ? `
-        <div style="margin-top: 25px; padding: 20px; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px;">
-          <h2 style="font-size: 18px; color: #0f172a; margin-top: 0;">More Live Music Venues in ${prog.city}, ${prog.stateCode}</h2>
+        ${relatedVenues.length > 0 ? `
+        <aside aria-label="Related" style="margin-top: 25px; padding: 20px; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px;">
+          <h2 style="font-size: 18px; color: #0f172a; margin-top: 0;">Related Live Music Venues Nearby &amp; Similar Sound</h2>
           <ul style="padding-left: 20px; line-height: 1.7;">
-            ${sameCityPeers.map(v => `<li><a href="${buildCanonicalVenuePath(v)}" style="color: #4f46e5; text-decoration: underline; font-weight: 600;">${v.name}</a> (${v.capacity} cap) — ${v.address}</li>`).join("\n            ")}
+            ${relatedVenues.map(v => `<li><a href="${buildCanonicalVenuePath(v)}" style="color: #4f46e5; text-decoration: underline; font-weight: 600;">${v.name}</a> — ${v.city}, ${v.state} (${v.capacity} cap) | ${(v.genres || []).slice(0, 3).join(", ")}</li>`).join("\n            ")}
           </ul>
-        </div>` : ""}
-        <footer style="margin-top: 40px; padding: 25px 20px; background: #0f172a; color: #94a3b8; font-size: 13px; text-align: center; border-radius: 8px;">
-          <p>
-            <a href="https://www.giglizard.us/about" style="color: #cbd5e1; text-decoration: underline; margin-right: 15px;">About GigLizard</a> · 
-            <a href="https://www.giglizard.us/contact" style="color: #cbd5e1; text-decoration: underline; margin-right: 15px;">Contact</a> · 
-            <a href="mailto:hello@giglizard.us" style="color: #cbd5e1; text-decoration: underline;">Email</a>
+          <p style="margin-top: 12px; font-size: 13px; color: #475569;">
+            Explore more rooms in <a href="/venues/${cityStateSlug}" style="color: #4f46e5; text-decoration: underline; font-weight: 600;">${prog.city}, ${stateCodeUpper}</a>${stateHubPath ? ` or browse all <a href="${stateHubPath}" style="color: #4f46e5; text-decoration: underline; font-weight: 600;">${stateNameLabel} venues</a>` : ""}.
           </p>
-          <p style="margin-top: 10px; font-size: 11px; color: #64748b;">
-            © 2026 GigLizard • Built in Portland, Oregon by Little Rusty for independent touring musicians and venues across the Lower 48.
-          </p>
-        </footer>
+        </aside>` : ""}
+        ${ssrFooterHtml}
       </main>`;
       html = html.replace(/<main style="padding: 30px.*?<\/main>/s, venueProfileMain);
+    } else if (prog.type === "state" && prog.stateCode) {
+      const stateCodeUpper = prog.stateCode.toUpperCase();
+      const stateNameLabel = prog.stateName || STATE_MAP[stateCodeUpper] || stateCodeUpper;
+      const stateHubInfo = getVenueStateHubs(allCurrentVenues).find(h => h.stateCode === stateCodeUpper);
+      const stateCities = stateHubInfo?.cities || [];
+      const neighborStates = getNeighboringStateHubs(stateCodeUpper, allCurrentVenues, 5);
+      const displayVenues = matchingVenues.length > 0 ? matchingVenues : [];
+
+      const stateSchema = {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "ItemList",
+            "name": prog.heading,
+            "description": prog.description,
+            "url": `https://www.giglizard.us${prog.canonicalPath}`,
+            "numberOfItems": displayVenues.length,
+            "itemListElement": displayVenues.slice(0, 40).map((v, idx) => ({
+              "@type": "ListItem",
+              "position": idx + 1,
+              "item": {
+                "@type": "MusicVenue",
+                "name": v.name,
+                "address": v.address,
+                "maximumAttendeeCapacity": v.capacity,
+                "telephone": (v.contactPhone && !v.contactPhone.includes("555")) ? v.contactPhone : undefined,
+                "url": `https://www.giglizard.us${buildCanonicalVenuePath(v)}`,
+                "description": v.description
+              }
+            }))
+          },
+          ...(breadcrumbSchema ? [breadcrumbSchema] : [])
+        ]
+      };
+
+      html = html.replace(
+        "</head>",
+        `    <script type="application/ld+json">\n    ${JSON.stringify(stateSchema, null, 2)}\n    </script>\n  </head>`
+      );
+
+      const stateMain = `<main style="padding: 30px 20px; font-family: system-ui, -apple-system, sans-serif; line-height: 1.6; max-width: 900px; margin: 0 auto; color: #1e293b;">
+        <nav aria-label="Breadcrumb" style="font-size: 13px; color: #64748b; margin-bottom: 20px;">
+          <a href="/" style="color: #4f46e5; text-decoration: underline;">Home</a> &gt; 
+          <a href="/venues" style="color: #4f46e5; text-decoration: underline;">Venues</a> &gt; 
+          <span style="color: #1e293b; font-weight: 600;">${stateNameLabel}</span>
+        </nav>
+        <h1 style="font-size: 28px; line-height: 1.3; color: #0f172a; margin-bottom: 12px;">${prog.heading}</h1>
+        <p style="font-size: 16px; color: #334155; line-height: 1.6; margin-bottom: 16px;">Browse all <strong>${displayVenues.length} verified live music venues</strong> across ${stateCities.length} cities in ${stateNameLabel} with direct talent buyer emails, capacities, and house PA specs.</p>
+        <p style="font-size: 15px; color: #475569; margin-bottom: 25px;">${prog.subhead}</p>
+        ${stateCities.length > 0 ? `
+        <section style="margin-top: 20px; padding: 20px; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px;">
+          <h2 style="font-size: 20px; color: #0f172a; margin-top: 0;">Touring Cities in ${stateNameLabel}</h2>
+          <ul style="padding-left: 20px; line-height: 1.8; columns: 2; column-gap: 24px;">
+            ${stateCities.map(c => `<li><a href="${c.path}" style="color: #4f46e5; text-decoration: underline; font-weight: 600;">${c.city}, ${c.stateCode}</a> (${c.venueCount} ${c.venueCount === 1 ? "venue" : "venues"})</li>`).join("\n            ")}
+          </ul>
+        </section>` : ""}
+        <section style="margin-top: 25px; padding: 20px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px;">
+          <h2 style="font-size: 20px; color: #0f172a; margin-top: 0;">All Verified Live Music Venues in ${stateNameLabel} (${displayVenues.length} Stages)</h2>
+          <ul style="padding-left: 20px; line-height: 1.6;">
+            ${displayVenues.map(v => `<li><strong><a href="${buildCanonicalVenuePath(v)}" style="color: #4f46e5; text-decoration: underline;">${v.name}</a></strong> — ${v.city}, ${v.state} (Capacity: ${v.capacity}) | Genres: ${v.genres.join(", ")} | Booking Email: ${v.contactEmail}</li>`).join("\n            ")}
+          </ul>
+        </section>
+        ${neighborStates.length > 0 ? `
+        <aside aria-label="Related" style="margin-top: 25px; padding: 20px; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px;">
+          <h2 style="font-size: 18px; color: #0f172a; margin-top: 0;">Related Touring States Along This Corridor</h2>
+          <ul style="padding-left: 20px; line-height: 1.8;">
+            ${neighborStates.map(ns => `<li><a href="${ns.path}" style="color: #4f46e5; text-decoration: underline; font-weight: 600;">Live Music Venues in ${ns.stateName}</a> (${ns.venueCount} verified venues across ${ns.cities.length} cities)</li>`).join("\n            ")}
+          </ul>
+        </aside>` : ""}
+        ${ssrFooterHtml}
+      </main>`;
+      html = html.replace(/<main style="padding: 30px.*?<\/main>/s, stateMain);
     } else {
       const displayVenues = matchingVenues.length > 0 ? matchingVenues : MUSIC_VENUES.slice(0, 10);
+      const stateCodeUpper = (prog.stateCode || "").toUpperCase();
+      const stateNameLabel = prog.stateName || STATE_MAP[stateCodeUpper] || stateCodeUpper;
+      const stateHubPath = stateCodeUpper && STATE_MAP[stateCodeUpper] ? buildStateHubPath(stateCodeUpper) : null;
+      const relatedCities = prog.city && stateCodeUpper
+        ? getRelatedCityHubs(prog.city, stateCodeUpper, allCurrentVenues, 4)
+        : [];
 
       const schemaItemList = {
         "@context": "https://schema.org",
-        "@type": "ItemList",
-        "name": prog.heading,
-        "description": prog.description,
-        "url": `https://www.giglizard.us${prog.canonicalPath}`,
-        "numberOfItems": displayVenues.length,
-        "itemListElement": displayVenues.slice(0, 25).map((v, idx) => ({
-          "@type": "ListItem",
-          "position": idx + 1,
-          "item": {
-            "@type": "MusicVenue",
-            "name": v.name,
-            "address": v.address,
-            "maximumAttendeeCapacity": v.capacity,
-            "telephone": (v.contactPhone && !v.contactPhone.includes("555")) ? v.contactPhone : undefined,
-            "url": `https://www.giglizard.us${buildCanonicalVenuePath(v)}`,
-            "description": v.description
-          }
-        }))
+        "@graph": [
+          {
+            "@type": "ItemList",
+            "name": prog.heading,
+            "description": prog.description,
+            "url": `https://www.giglizard.us${prog.canonicalPath}`,
+            "numberOfItems": displayVenues.length,
+            "itemListElement": displayVenues.slice(0, 25).map((v, idx) => ({
+              "@type": "ListItem",
+              "position": idx + 1,
+              "item": {
+                "@type": "MusicVenue",
+                "name": v.name,
+                "address": v.address,
+                "maximumAttendeeCapacity": v.capacity,
+                "telephone": (v.contactPhone && !v.contactPhone.includes("555")) ? v.contactPhone : undefined,
+                "url": `https://www.giglizard.us${buildCanonicalVenuePath(v)}`,
+                "description": v.description
+              }
+            }))
+          },
+          ...(breadcrumbSchema ? [breadcrumbSchema] : [])
+        ]
       };
 
       html = html.replace(
@@ -4099,10 +4248,11 @@ async function renderHtmlForRoute(rawTemplate: string, reqPath: string, reqQuery
         <nav aria-label="Breadcrumb" style="font-size: 13px; color: #64748b; margin-bottom: 20px;">
           <a href="/" style="color: #4f46e5; text-decoration: underline;">Home</a> &gt; 
           <a href="/venues" style="color: #4f46e5; text-decoration: underline;">Venues</a> &gt; 
-          <span style="color: #1e293b; font-weight: 600;">${prog.heading}</span>
+          ${stateHubPath ? `<a href="${stateHubPath}" style="color: #4f46e5; text-decoration: underline;">${stateNameLabel}</a> &gt; ` : ""}
+          <span style="color: #1e293b; font-weight: 600;">${prog.city && stateCodeUpper ? `${prog.city}, ${stateCodeUpper}` : prog.heading}</span>
         </nav>
         <h1 style="font-size: 28px; line-height: 1.3; color: #0f172a; margin-bottom: 12px;">${prog.heading}</h1>
-        <p style="font-size: 16px; color: #334155; line-height: 1.6; margin-bottom: 20px;"><strong>${prog.heading}</strong> is GigLizard's verified regional live music venue directory featuring ${displayVenues.length} bookable stages and talent buyer contacts across ${prog.city ? `${prog.city}, ` : ""}${prog.stateName || "the USA"}.</p>
+        <p style="font-size: 16px; color: #334155; line-height: 1.6; margin-bottom: 20px;"><strong>${prog.heading}</strong> is GigLizard's verified regional live music venue directory featuring ${displayVenues.length} bookable stages and talent buyer contacts across ${prog.city ? `${prog.city}, ` : ""}${stateNameLabel || "the USA"}.</p>
         <p style="font-size: 15px; color: #475569; margin-bottom: 25px;">${prog.subhead}</p>
         <div style="margin-top: 25px; padding: 20px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px;">
           <h2 style="font-size: 20px; color: #0f172a; margin-top: 0;">Verified Stages &amp; Talent Buyer Inboxes (${displayVenues.length} Stages)</h2>
@@ -4110,16 +4260,15 @@ async function renderHtmlForRoute(rawTemplate: string, reqPath: string, reqQuery
             ${displayVenues.map(v => `<li><strong><a href="${buildCanonicalVenuePath(v)}" style="color: #4f46e5; text-decoration: underline;">${v.name}</a></strong> (Capacity: ${v.capacity}) — ${v.address} | Genres: ${v.genres.join(", ")} | Booking Email: ${v.contactEmail}</li>`).join("\n            ")}
           </ul>
         </div>
-        <footer style="margin-top: 40px; padding: 25px 20px; background: #0f172a; color: #94a3b8; font-size: 13px; text-align: center; border-radius: 8px;">
-          <p>
-            <a href="https://www.giglizard.us/about" style="color: #cbd5e1; text-decoration: underline; margin-right: 15px;">About GigLizard</a> · 
-            <a href="https://www.giglizard.us/contact" style="color: #cbd5e1; text-decoration: underline; margin-right: 15px;">Contact</a> · 
-            <a href="mailto:hello@giglizard.us" style="color: #cbd5e1; text-decoration: underline;">Email</a>
-          </p>
-          <p style="margin-top: 10px; font-size: 11px; color: #64748b;">
-            © 2026 GigLizard • Built in Portland, Oregon by Little Rusty for independent touring musicians and venues across the Lower 48.
-          </p>
-        </footer>
+        ${relatedCities.length > 0 ? `
+        <aside aria-label="Related" style="margin-top: 25px; padding: 20px; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px;">
+          <h2 style="font-size: 18px; color: #0f172a; margin-top: 0;">Related Touring Cities &amp; Nearby Stops</h2>
+          <ul style="padding-left: 20px; line-height: 1.8;">
+            ${relatedCities.map(rc => `<li><a href="${rc.path}" style="color: #4f46e5; text-decoration: underline; font-weight: 600;">Live Music Venues in ${rc.city}, ${rc.stateCode}</a> (${rc.venueCount} ${rc.venueCount === 1 ? "venue" : "venues"})</li>`).join("\n            ")}
+          </ul>
+          ${stateHubPath ? `<p style="margin-top: 10px; font-size: 13px; color: #475569;">View all <a href="${stateHubPath}" style="color: #4f46e5; text-decoration: underline; font-weight: 600;">${stateNameLabel} live music venues</a>.</p>` : ""}
+        </aside>` : ""}
+        ${ssrFooterHtml}
       </main>`;
       html = html.replace(/<main style="padding: 30px.*?<\/main>/s, progMain);
     }
@@ -4479,16 +4628,7 @@ async function renderHtmlForRoute(rawTemplate: string, reqPath: string, reqQuery
     if (routeSnippet && cleanPath !== "/" && cleanPath !== "") {
       const subpageMain = `<main style="padding: 30px 20px; font-family: system-ui, -apple-system, sans-serif; line-height: 1.6; max-width: 900px; margin: 0 auto; color: #1e293b;">
         ${routeSnippet}
-        <footer style="margin-top: 40px; padding: 25px 20px; background: #0f172a; color: #94a3b8; font-size: 13px; text-align: center; border-radius: 8px;">
-          <p>
-            <a href="https://www.giglizard.us/about" style="color: #cbd5e1; text-decoration: underline; margin-right: 15px;">About GigLizard</a> · 
-            <a href="https://www.giglizard.us/contact" style="color: #cbd5e1; text-decoration: underline; margin-right: 15px;">Contact</a> · 
-            <a href="mailto:hello@giglizard.us" style="color: #cbd5e1; text-decoration: underline;">Email</a>
-          </p>
-          <p style="margin-top: 10px; font-size: 11px; color: #64748b;">
-            © 2026 GigLizard • Built in Portland, Oregon by Little Rusty for independent touring musicians and venues across the Lower 48.
-          </p>
-        </footer>
+        ${ssrFooterHtml}
       </main>`;
       html = html.replace(/<main style="padding: 30px.*?<\/main>/s, subpageMain);
     }
@@ -4525,6 +4665,23 @@ async function renderHtmlForRoute(rawTemplate: string, reqPath: string, reqQuery
     }
     const contentWithToc = `${beforeTocHtml}${tocHtml}${afterTocHtml}`;
     const pubDate = blogArticle.published ? new Date(blogArticle.published).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" }) : "";
+
+    let relatedBlogHtml = "";
+    try {
+      const allBlogData = await fetchAllHeyCatchArticles();
+      const relatedPosts = getRelatedBlogArticles(blogArticle, allBlogData.articles || [], 4);
+      if (relatedPosts.length > 0) {
+        relatedBlogHtml = `
+          <aside aria-label="Related" style="margin-top: 35px; padding: 22px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px;">
+            <h2 style="font-size: 18px; color: #0f172a; margin-top: 0; margin-bottom: 12px;">Related Touring &amp; Booking Articles</h2>
+            <ul style="padding-left: 20px; line-height: 1.8; margin: 0;">
+              ${relatedPosts.map(rel => `<li><a href="/blog/${rel.slug}" style="color: #4f46e5; font-weight: 600; text-decoration: underline;">${rel.title}</a> (${rel.read_time || 3} min read)</li>`).join("\n              ")}
+            </ul>
+          </aside>
+        `;
+      }
+    } catch (_) {}
+
     const blogPostMain = `<main style="padding: 30px 20px; font-family: system-ui, -apple-system, sans-serif; line-height: 1.6; max-width: 800px; margin: 0 auto; color: #1e293b;">
       <nav aria-label="Breadcrumb" style="font-size: 13px; color: #64748b; margin-bottom: 20px;">
         <a href="/" style="color: #4f46e5; text-decoration: underline;">Home</a> &gt; 
@@ -4540,16 +4697,8 @@ async function renderHtmlForRoute(rawTemplate: string, reqPath: string, reqQuery
       <div class="blog-prose" style="font-size: 16px; line-height: 1.7; color: #334155;">
         ${contentWithToc}
       </div>
-      <footer style="margin-top: 40px; padding: 25px 20px; background: #0f172a; color: #94a3b8; font-size: 13px; text-align: center; border-radius: 8px;">
-        <p>
-          <a href="https://www.giglizard.us/about" style="color: #cbd5e1; text-decoration: underline; margin-right: 15px;">About GigLizard</a> · 
-          <a href="https://www.giglizard.us/blog" style="color: #cbd5e1; text-decoration: underline; margin-right: 15px;">All Blog Articles</a> · 
-          <a href="https://www.giglizard.us/contact" style="color: #cbd5e1; text-decoration: underline;">Contact</a>
-        </p>
-        <p style="margin-top: 10px; font-size: 11px; color: #64748b;">
-          © 2026 GigLizard • Built in Portland, Oregon by Little Rusty for independent touring musicians and venues across the Lower 48.
-        </p>
-      </footer>
+      ${relatedBlogHtml}
+      ${ssrFooterHtml}
     </main>`;
     html = html.replace(/<main style="padding: 30px.*?<\/main>/s, blogPostMain);
   } else if (cleanPath === "/blog") {
@@ -4591,16 +4740,7 @@ async function renderHtmlForRoute(rawTemplate: string, reqPath: string, reqQuery
 
     const blogIndexMain = `<main style="padding: 30px 20px; font-family: system-ui, -apple-system, sans-serif; line-height: 1.6; max-width: 900px; margin: 0 auto; color: #1e293b;">
       ${blogListHtml}
-      <footer style="margin-top: 40px; padding: 25px 20px; background: #0f172a; color: #94a3b8; font-size: 13px; text-align: center; border-radius: 8px;">
-        <p>
-          <a href="https://www.giglizard.us/about" style="color: #cbd5e1; text-decoration: underline; margin-right: 15px;">About GigLizard</a> · 
-          <a href="https://www.giglizard.us/contact" style="color: #cbd5e1; text-decoration: underline;">Contact</a> · 
-          <a href="mailto:hello@giglizard.us" style="color: #cbd5e1; text-decoration: underline;">Email</a>
-        </p>
-        <p style="margin-top: 10px; font-size: 11px; color: #64748b;">
-          © 2026 GigLizard • Built in Portland, Oregon by Little Rusty for independent touring musicians and venues across the Lower 48.
-        </p>
-      </footer>
+      ${ssrFooterHtml}
     </main>`;
     html = html.replace(/<main style="padding: 30px.*?<\/main>/s, blogIndexMain);
   }

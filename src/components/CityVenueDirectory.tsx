@@ -7,8 +7,14 @@ import {
   buildCanonicalVenuePath,
   buildCanonicalVenueUrl,
   buildVenueProfileSeoRoute,
+  buildStateHubPath,
   parseProgrammaticVenuePath,
-  slugifySeoSegment
+  slugifySeoSegment,
+  getVenueStateHubs,
+  getNeighboringStateHubs,
+  getRelatedCityHubs,
+  getRelatedVenues,
+  STATE_MAP
 } from "../utils/venueSeoRoutes";
 import { DEFAULT_INDEX_ROBOTS, NOINDEX_FOLLOW_ROBOTS } from "../utils/seoManager";
 import {
@@ -66,15 +72,21 @@ export default function CityVenueDirectory({
   onSelectVenueForPoster,
   onTriggerRegisterVenue
 }: CityVenueDirectoryProps) {
-  const city = programmaticRoute.city || "Nashville";
+  const isStateHub = programmaticRoute.type === "state";
+  const city = isStateHub ? "" : (programmaticRoute.city || "Nashville");
   const stateCode = (programmaticRoute.stateCode || "TN").toUpperCase();
-  const stateName = programmaticRoute.stateName || stateCode;
+  const stateName = programmaticRoute.stateName || STATE_MAP[stateCode] || stateCode;
+  const stateHubPath = STATE_MAP[stateCode] ? buildStateHubPath(stateCode) : null;
+  const cityHubPath = !isStateHub && city ? `/venues/${slugifySeoSegment(city)}-${stateCode.toLowerCase()}` : null;
 
   // Synchronously compute initial curated venue matches from MUSIC_VENUES
   const initialLocalMatches = useMemo(() => {
+    const stateRe = new RegExp(`,\\s*${stateCode}(?:\\s|,|$)`, "i");
     return MUSIC_VENUES.filter(v => {
+      if ((v as any).isPrivate || (v as any).venueType === "house_show") return false;
+      const matchState = v.state?.toUpperCase() === stateCode || (!v.state && stateRe.test(v.address || ""));
+      if (isStateHub) return matchState;
       const matchCity = v.city?.toLowerCase() === city.toLowerCase() || v.address?.toLowerCase().includes(city.toLowerCase());
-      const matchState = v.state?.toUpperCase() === stateCode || v.address?.toUpperCase().includes(`, ${stateCode}`);
       return matchCity && matchState;
     }).map(lv => ({
       id: lv.id,
@@ -92,7 +104,7 @@ export default function CityVenueDirectory({
       description: lv.description,
       phone: lv.contactPhone
     }));
-  }, [city, stateCode]);
+  }, [city, stateCode, isStateHub]);
 
   const [loading, setLoading] = useState(() => initialLocalMatches.length === 0);
   const [venues, setVenues] = useState<VenueRecord[]>(() => initialLocalMatches);
@@ -141,23 +153,27 @@ export default function CityVenueDirectory({
           if (savedCustom) customList = JSON.parse(savedCustom);
         } catch (_) {}
 
-        // Helper to check if a venue matches current city/state
+        // Helper to check if a venue matches current state (or city+state)
+        const stateRe = new RegExp(`,\\s*${stateCode.toUpperCase()}(?:\\s|,|$)`, "i");
         const matchesCurrentCity = (vCity?: string, vState?: string, vAddr?: string) => {
           const c = (vCity || "").toLowerCase();
           const s = (vState || "").toUpperCase();
           const a = (vAddr || "").toLowerCase();
-          const targetCity = city.toLowerCase();
           const targetState = stateCode.toUpperCase();
 
+          const stateMatches = !targetState || s === targetState || (!s && stateRe.test(vAddr || ""));
+          if (isStateHub) return stateMatches;
+
+          const targetCity = city.toLowerCase();
           const cityMatches = c === targetCity || c.includes(targetCity) || a.includes(targetCity);
-          const stateMatches = !targetState || s === targetState || a.includes(`, ${targetState.toLowerCase()}`) || a.includes(` ${targetState.toLowerCase()}`);
           return cityMatches && stateMatches;
         };
 
         // 2. Query matching local curated venues
-        const localMatches = MUSIC_VENUES.filter(v => 
-          matchesCurrentCity(v.city, v.state, v.address)
-        );
+        const localMatches = MUSIC_VENUES.filter(v => {
+          if ((v as any).isPrivate || (v as any).venueType === "house_show") return false;
+          return matchesCurrentCity(v.city, v.state, v.address);
+        });
 
         // 3. Collect matching database and custom venues (prioritized at top)
         const dbAndCustomMatches: VenueRecord[] = [];
@@ -296,7 +312,43 @@ export default function CityVenueDirectory({
       isMounted = false;
       window.removeEventListener("giglizard_venues_updated", onVenuesUpdated);
     };
-  }, [city, stateCode, programmaticRoute.venueSlug, programmaticRoute.venueName, programmaticRoute.venueId]);
+  }, [city, stateCode, isStateHub, programmaticRoute.venueSlug, programmaticRoute.venueName, programmaticRoute.venueId]);
+
+  // Precompute State Cities, Neighboring States, Related Cities, and Related Venues for internal linking
+  const stateHubInfo = useMemo(() => {
+    return getVenueStateHubs(MUSIC_VENUES).find(h => h.stateCode === stateCode) || null;
+  }, [stateCode]);
+
+  const neighborStates = useMemo(() => {
+    return isStateHub ? getNeighboringStateHubs(stateCode, MUSIC_VENUES, 5) : [];
+  }, [isStateHub, stateCode]);
+
+  const relatedCities = useMemo(() => {
+    return !isStateHub && city ? getRelatedCityHubs(city, stateCode, MUSIC_VENUES, 4) : [];
+  }, [isStateHub, city, stateCode]);
+
+  const relatedVenues = useMemo(() => {
+    if (programmaticRoute.type !== "venue-profile" && !selectedVenue) return [];
+    const targetObj: Venue | null = selectedVenue
+      ? {
+          id: selectedVenue.id,
+          name: selectedVenue.name,
+          city: selectedVenue.city,
+          state: selectedVenue.state,
+          country: "US",
+          address: selectedVenue.address,
+          capacity: selectedVenue.capacity || 200,
+          genres: selectedVenue.genres_accepted || ["Live Music"],
+          contactEmail: selectedVenue.booking_email,
+          contactPhone: selectedVenue.phone || "",
+          hasPA: Boolean(selectedVenue.hasPA),
+          hasLighting: Boolean(selectedVenue.hasLighting),
+          description: selectedVenue.description || "",
+          website: selectedVenue.website || ""
+        }
+      : (programmaticRoute.venue || null);
+    return targetObj ? getRelatedVenues(targetObj, MUSIC_VENUES, 4) : [];
+  }, [programmaticRoute.type, programmaticRoute.venue, selectedVenue]);
 
   // Compute City Summary Bar Metrics
   const summaryMetrics = useMemo(() => {
@@ -335,26 +387,33 @@ export default function CityVenueDirectory({
 
   // Dynamic Metadata & JSON-LD Schema Injection (strictly aligned with canonical URL)
   useEffect(() => {
-    const cityStateSlug = `${slugifySeoSegment(city)}-${stateCode.toLowerCase()}`;
+    const cityStateSlug = city ? `${slugifySeoSegment(city)}-${stateCode.toLowerCase()}` : "";
     const isVenueProfile = programmaticRoute.type === "venue-profile" || Boolean(selectedVenue);
 
     const activeVenueName = selectedVenue?.name || programmaticRoute.venueName || "";
     const pageTitle = isVenueProfile && activeVenueName
       ? `${activeVenueName} in ${city}, ${stateCode} — Venue Specs & Booking Contact | GigLizard`
+      : isStateHub
+      ? `Live Music Venues in ${stateName} (${stateCode}) | Booking & Stage Specs - GigLizard`
       : `Music Venues in ${city}, ${stateCode} | Booking & Production Specs - GigLizard`;
 
     const pageDescription = isVenueProfile && activeVenueName
       ? (selectedVenue?.description ||
           `View verified booking contact email, stage specs, capacity, and production guidelines for ${activeVenueName} in ${city}, ${stateCode}.`)
+      : isStateHub
+      ? `Browse verified independent music venues, clubs, and DIY stages across ${stateName} with direct talent buyer emails, capacities, and house sound specs.`
       : `Find and contact verified music venues in ${city}, ${stateCode}. View stage specs, capacities, and DIY booking guidelines for touring bands.`;
 
     const canonicalUrl = isVenueProfile
       ? (selectedVenue
           ? buildCanonicalVenueUrl(selectedVenue)
           : `https://www.giglizard.us${programmaticRoute.canonicalPath}`)
+      : isStateHub && stateHubPath
+      ? `https://www.giglizard.us${stateHubPath}`
       : `https://www.giglizard.us/venues/${cityStateSlug}`;
 
-    const robotsValue = isVenueProfile ? DEFAULT_INDEX_ROBOTS : NOINDEX_FOLLOW_ROBOTS;
+    const isIndexableHub = isVenueProfile || (isStateHub && venues.length > 0) || (!isStateHub && venues.length >= 3);
+    const robotsValue = isIndexableHub ? DEFAULT_INDEX_ROBOTS : NOINDEX_FOLLOW_ROBOTS;
 
     // Update document title, description, robots, OpenGraph, and canonical link
     document.title = pageTitle;
@@ -448,7 +507,7 @@ export default function CityVenueDirectory({
       const existing = document.getElementById("programmatic-city-jsonld");
       if (existing) existing.remove();
     };
-  }, [city, stateCode, venues, selectedVenue, programmaticRoute.type, programmaticRoute.canonicalPath, programmaticRoute.venueName]);
+  }, [city, stateCode, stateName, stateHubPath, isStateHub, venues, selectedVenue, programmaticRoute.type, programmaticRoute.canonicalPath, programmaticRoute.venueName]);
 
   const handleOpenVenueProfile = (venue: VenueRecord) => {
     setSelectedVenue(venue);
@@ -496,7 +555,7 @@ export default function CityVenueDirectory({
 
   return (
     <div className="space-y-6" id="city-venue-directory-root">
-      {/* 1. Breadcrumbs Linking back to GigLizard Home and General Venue Directory */}
+      {/* 1. Breadcrumbs Linking back to GigLizard Home, General Venue Directory, and State Hub */}
       <nav
         aria-label="Breadcrumbs"
         className="flex items-center gap-2 text-xs font-semibold text-slate-500 flex-wrap"
@@ -523,15 +582,51 @@ export default function CityVenueDirectory({
           Venue Directory
         </a>
         <span className="text-slate-300">/</span>
-        <span className="text-slate-900 font-bold">
-          {city}, {stateCode}
-        </span>
-        {selectedVenue && (
+        {isStateHub ? (
+          <span className="text-slate-900 font-bold">{stateName}</span>
+        ) : (
           <>
-            <span className="text-slate-300">/</span>
-            <span className="text-indigo-600 font-bold truncate max-w-[200px]">
-              {selectedVenue.name}
-            </span>
+            {stateHubPath && (
+              <>
+                <a
+                  href={stateHubPath}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    if (onNavigateProgrammaticRoute) {
+                      onNavigateProgrammaticRoute(parseProgrammaticVenuePath(stateHubPath), stateHubPath);
+                    }
+                  }}
+                  className="hover:text-indigo-600 transition-colors"
+                >
+                  {stateName}
+                </a>
+                <span className="text-slate-300">/</span>
+              </>
+            )}
+            {selectedVenue && cityHubPath ? (
+              <a
+                href={cityHubPath}
+                onClick={(e) => {
+                  e.preventDefault();
+                  handleCloseVenueProfile();
+                }}
+                className="hover:text-indigo-600 transition-colors"
+              >
+                {city}, {stateCode}
+              </a>
+            ) : (
+              <span className="text-slate-900 font-bold">
+                {city}, {stateCode}
+              </span>
+            )}
+            {selectedVenue && (
+              <>
+                <span className="text-slate-300">/</span>
+                <span className="text-indigo-600 font-bold truncate max-w-[200px]">
+                  {selectedVenue.name}
+                </span>
+              </>
+            )}
           </>
         )}
       </nav>
@@ -542,16 +637,22 @@ export default function CityVenueDirectory({
         <div className="relative z-10 space-y-4">
           <div className="inline-flex items-center gap-2 bg-indigo-500/20 text-indigo-300 border border-indigo-400/30 text-xs font-black px-3.5 py-1.5 rounded-full uppercase tracking-wider">
             <Compass className="w-3.5 h-3.5 text-indigo-400" />
-            <span>Touring Corridor Directory · {stateName}</span>
+            <span>{isStateHub ? `State Touring Hub · ${stateCode}` : `Touring Corridor Directory · ${stateName}`}</span>
           </div>
 
-          {/* Exact required H1 */}
+          {/* Exact single H1 */}
           <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-black text-white tracking-tight leading-tight">
-            Live Music Venues & Booking Specs in {city}, {stateCode}
+            {selectedVenue
+              ? `${selectedVenue.name} — Live Music Venue in ${selectedVenue.city}, ${selectedVenue.state}`
+              : isStateHub
+              ? `Live Music Venues & Booking Contacts in ${stateName}`
+              : `Live Music Venues & Booking Specs in ${city}, ${stateCode}`}
           </h1>
 
           <p className="text-slate-300 text-sm sm:text-base max-w-3xl leading-relaxed">
-            Direct talent buyer booking emails, club capacities, house PA specs, and DIY stage dimensions across {city}, {stateName}. Zero subscription fees or booking middleman cuts.
+            {isStateHub
+              ? `Direct talent buyer booking emails, club capacities, house PA specs, and city directories across ${stateName}. Zero subscription fees or booking middleman cuts.`
+              : `Direct talent buyer booking emails, club capacities, house PA specs, and DIY stage dimensions across ${city}, ${stateName}. Zero subscription fees or booking middleman cuts.`}
           </p>
 
           {/* 3. City Summary Bar */}
@@ -646,11 +747,39 @@ export default function CityVenueDirectory({
         </div>
       </div>
 
+      {/* 4.5 Touring Cities Index on State Hubs */}
+      {isStateHub && stateHubInfo && stateHubInfo.cities.length > 0 && (
+        <section className="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-xs space-y-3">
+          <h2 className="text-base font-black text-slate-900 tracking-tight flex items-center gap-2">
+            <MapPin className="w-4 h-4 text-indigo-600" />
+            <span>Touring Cities in {stateName} ({stateHubInfo.cities.length})</span>
+          </h2>
+          <div className="flex flex-wrap gap-2">
+            {stateHubInfo.cities.map((c) => (
+              <a
+                key={c.cityStateSlug}
+                href={c.path}
+                onClick={(e) => {
+                  e.preventDefault();
+                  if (onNavigateProgrammaticRoute) {
+                    onNavigateProgrammaticRoute(parseProgrammaticVenuePath(c.path), c.path);
+                  }
+                }}
+                className="px-3 py-1.5 rounded-lg bg-slate-50 hover:bg-indigo-50 border border-slate-200 hover:border-indigo-300 text-xs font-bold text-slate-800 hover:text-indigo-700 transition-all inline-flex items-center gap-1.5"
+              >
+                <span>{c.city}, {c.stateCode}</span>
+                <span className="text-[10px] font-mono text-slate-400">{c.venueCount}</span>
+              </a>
+            ))}
+          </div>
+        </section>
+      )}
+
       {/* 5. Venue List / Cards */}
       <div className="space-y-4">
         <div className="flex items-center justify-between flex-wrap gap-2">
           <h3 className="text-lg font-black text-slate-900 flex items-center gap-2">
-            <span>Verified Live Stages in {city}</span>
+            <span>Verified Live Stages in {isStateHub ? stateName : city}</span>
             <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200">
               {venues.length} Available
             </span>
@@ -874,6 +1003,154 @@ export default function CityVenueDirectory({
           </div>
         )}
       </div>
+
+      {/* 5.5 Related Internal Links Block (Cluster-matched 4-5 links on every State Hub, City Hub, and Venue Profile) */}
+      {relatedVenues.length > 0 && (
+        <aside
+          aria-label="Related venues"
+          className="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-xs space-y-4"
+        >
+          <div className="flex items-center justify-between flex-wrap gap-2">
+            <h2 className="text-base font-black text-slate-900 tracking-tight">
+              Related Live Music Venues Nearby &amp; Similar Sound
+            </h2>
+            {stateHubPath && (
+              <a
+                href={stateHubPath}
+                onClick={(e) => {
+                  e.preventDefault();
+                  if (onNavigateProgrammaticRoute) {
+                    onNavigateProgrammaticRoute(parseProgrammaticVenuePath(stateHubPath), stateHubPath);
+                  }
+                }}
+                className="text-xs font-bold text-indigo-600 hover:text-indigo-800 flex items-center gap-1"
+              >
+                <span>All {stateName} Venues</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </a>
+            )}
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            {relatedVenues.map((rv) => {
+              const rvPath = buildCanonicalVenuePath(rv);
+              return (
+                <a
+                  key={rv.id}
+                  href={rvPath}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    if (onNavigateProgrammaticRoute) {
+                      onNavigateProgrammaticRoute(buildVenueProfileSeoRoute(rv), rvPath);
+                    }
+                  }}
+                  className="p-4 rounded-xl bg-slate-50 hover:bg-indigo-50/50 border border-slate-200 hover:border-indigo-300 transition-all flex flex-col justify-between gap-1.5 group"
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-bold text-sm text-slate-900 group-hover:text-indigo-700">
+                      {rv.name}
+                    </span>
+                    <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-white border border-slate-200 text-slate-600 shrink-0">
+                      {rv.capacity} cap
+                    </span>
+                  </div>
+                  <span className="text-xs text-slate-500">
+                    {rv.city}, {rv.state} · {(rv.genres || []).slice(0, 3).join(", ")}
+                  </span>
+                </a>
+              );
+            })}
+          </div>
+        </aside>
+      )}
+
+      {isStateHub && neighborStates.length > 0 && (
+        <aside
+          aria-label="Related touring states"
+          className="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-xs space-y-4"
+        >
+          <h2 className="text-base font-black text-slate-900 tracking-tight">
+            Related Touring States Along This Corridor
+          </h2>
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
+            {neighborStates.map((ns) => (
+              <a
+                key={ns.stateCode}
+                href={ns.path}
+                onClick={(e) => {
+                  e.preventDefault();
+                  if (onNavigateProgrammaticRoute) {
+                    onNavigateProgrammaticRoute(parseProgrammaticVenuePath(ns.path), ns.path);
+                  }
+                }}
+                className="p-3.5 rounded-xl bg-slate-50 hover:bg-indigo-50/50 border border-slate-200 hover:border-indigo-300 transition-all flex items-center justify-between group"
+              >
+                <div>
+                  <div className="font-bold text-sm text-slate-900 group-hover:text-indigo-700">
+                    {ns.stateName}
+                  </div>
+                  <div className="text-[11px] text-slate-500">
+                    {ns.venueCount} venues · {ns.cities.length} cities
+                  </div>
+                </div>
+                <ArrowRight className="w-4 h-4 text-slate-400 group-hover:text-indigo-600" />
+              </a>
+            ))}
+          </div>
+        </aside>
+      )}
+
+      {!isStateHub && relatedVenues.length === 0 && relatedCities.length > 0 && (
+        <aside
+          aria-label="Related touring cities"
+          className="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-xs space-y-4"
+        >
+          <div className="flex items-center justify-between flex-wrap gap-2">
+            <h2 className="text-base font-black text-slate-900 tracking-tight">
+              Related Touring Cities &amp; Nearby Stops
+            </h2>
+            {stateHubPath && (
+              <a
+                href={stateHubPath}
+                onClick={(e) => {
+                  e.preventDefault();
+                  if (onNavigateProgrammaticRoute) {
+                    onNavigateProgrammaticRoute(parseProgrammaticVenuePath(stateHubPath), stateHubPath);
+                  }
+                }}
+                className="text-xs font-bold text-indigo-600 hover:text-indigo-800 flex items-center gap-1"
+              >
+                <span>All {stateName} Venues</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </a>
+            )}
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            {relatedCities.map((rc) => (
+              <a
+                key={rc.cityStateSlug}
+                href={rc.path}
+                onClick={(e) => {
+                  e.preventDefault();
+                  if (onNavigateProgrammaticRoute) {
+                    onNavigateProgrammaticRoute(parseProgrammaticVenuePath(rc.path), rc.path);
+                  }
+                }}
+                className="p-3.5 rounded-xl bg-slate-50 hover:bg-indigo-50/50 border border-slate-200 hover:border-indigo-300 transition-all flex items-center justify-between group"
+              >
+                <div>
+                  <div className="font-bold text-sm text-slate-900 group-hover:text-indigo-700">
+                    {rc.city}, {rc.stateCode}
+                  </div>
+                  <div className="text-[11px] text-slate-500">
+                    {rc.venueCount} {rc.venueCount === 1 ? "verified venue" : "verified venues"}
+                  </div>
+                </div>
+                <ArrowRight className="w-4 h-4 text-slate-400 group-hover:text-indigo-600" />
+              </a>
+            ))}
+          </div>
+        </aside>
+      )}
 
       {/* 6. Venue Profile Specs Modal when selected */}
       {selectedVenue && (

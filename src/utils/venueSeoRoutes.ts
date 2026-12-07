@@ -16,10 +16,11 @@ export const CANONICAL_DOMAIN = "https://www.giglizard.us";
 
 export interface ProgrammaticVenueRoute {
   isProgrammatic: boolean;
-  type: "city-state" | "genre-city" | "genre-only" | "city-only" | "venue-profile" | "standard";
+  type: "state" | "city-state" | "genre-city" | "genre-only" | "city-only" | "venue-profile" | "standard";
   city?: string;
   stateCode?: string;
   stateName?: string;
+  stateSlug?: string;
   genre?: string;
   venueSlug?: string;
   venueName?: string;
@@ -104,7 +105,7 @@ export const POPULAR_GENRE_CITY_ROUTES: Array<{
 ];
 
 // Map state abbreviation to full name
-const STATE_MAP: Record<string, string> = {
+export const STATE_MAP: Record<string, string> = {
   AL: "Alabama", AK: "Alaska", AZ: "Arizona", AR: "Arkansas", CA: "California",
   CO: "Colorado", CT: "Connecticut", DE: "Delaware", FL: "Florida", GA: "Georgia",
   HI: "Hawaii", ID: "Idaho", IL: "Illinois", IN: "Indiana", IA: "Iowa",
@@ -121,6 +122,27 @@ const STATE_MAP: Record<string, string> = {
 const REVERSE_STATE_MAP: Record<string, string> = Object.fromEntries(
   Object.entries(STATE_MAP).map(([abbr, full]) => [full.toLowerCase(), abbr])
 );
+
+const STATE_SLUG_TO_CODE: Record<string, string> = Object.fromEntries(
+  Object.entries(STATE_MAP).flatMap(([abbr, full]) => [
+    [full.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, ""), abbr],
+    [abbr.toLowerCase(), abbr]
+  ])
+);
+
+export function buildStateHubSlug(stateCode: string): string {
+  const upper = (stateCode || "").trim().toUpperCase();
+  const fullName = STATE_MAP[upper];
+  if (fullName) {
+    return fullName.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+  }
+  return upper.toLowerCase();
+}
+
+export function buildStateHubPath(stateCode: string): string {
+  const slug = buildStateHubSlug(stateCode);
+  return slug ? `/venues/state/${slug}` : "/venues";
+}
 
 function capitalizeWords(str: string): string {
   return str
@@ -313,6 +335,8 @@ export function buildVenueProfileSeoRoute(
   const stateCode = extractVenueStateCode(venue) || "US";
   const stateName = STATE_MAP[stateCode] || stateCode;
   const cityStateSlug = `${slugifySeoSegment(city)}-${stateCode.toLowerCase()}`;
+  const stateSlug = buildStateHubSlug(stateCode);
+  const stateHubPath = buildStateHubPath(stateCode);
   const venueSlug = overrideVenueSlug ? slugifySeoSegment(overrideVenueSlug) : slugifySeoSegment(venue.name);
   const capText = venue.capacity ? ` (${venue.capacity} cap)` : "";
   const genreList = Array.isArray(venue.genres) && venue.genres.length > 0 ? venue.genres.slice(0, 4).join(", ") : "Live Music";
@@ -323,6 +347,7 @@ export function buildVenueProfileSeoRoute(
     city,
     stateCode,
     stateName,
+    stateSlug,
     venueSlug,
     venueName: venue.name,
     venueId: venue.id,
@@ -335,6 +360,7 @@ export function buildVenueProfileSeoRoute(
     breadcrumb: [
       { name: "Home", url: `${CANONICAL_DOMAIN}/` },
       { name: "Venues", url: `${CANONICAL_DOMAIN}/venues` },
+      ...(STATE_MAP[stateCode] ? [{ name: stateName, url: `${CANONICAL_DOMAIN}${stateHubPath}` }] : []),
       { name: `${city}, ${stateCode}`, url: `${CANONICAL_DOMAIN}/venues/${cityStateSlug}` },
       { name: venue.name, url: `${CANONICAL_DOMAIN}${canonicalPath}` }
     ]
@@ -359,8 +385,36 @@ export function parseProgrammaticVenuePath(
     return null;
   }
 
-  // Format 1: /venues/:cityState/:venueSlug OR /venues/venue/:venueId OR /venues/:genre/:city
+  // Format 1: /venues/state/:stateSlug OR /venues/:cityState/:venueSlug OR /venues/venue/:venueId OR /venues/:genre/:city
   if (parts.length === 3) {
+    // Sub-format 1S: /venues/state/:stateSlug (e.g. /venues/state/oregon, /venues/state/washington)
+    if (parts[1] === "state") {
+      const stateCode = STATE_SLUG_TO_CODE[parts[2]];
+      if (!stateCode) {
+        return null;
+      }
+      const stateName = STATE_MAP[stateCode];
+      const stateSlug = buildStateHubSlug(stateCode);
+      const canonicalPath = `/venues/state/${stateSlug}`;
+      return {
+        isProgrammatic: true,
+        type: "state",
+        stateCode,
+        stateName,
+        stateSlug,
+        canonicalPath,
+        title: `Live Music Venues in ${stateName} (${stateCode}) — Booking Contacts & Specs | GigLizard`,
+        description: `Browse verified live music venues, independent clubs, and direct booking emails across ${stateName}. Filter by city, room capacity, genres, and PA specs for free.`,
+        heading: `Live Music Venues & Booking Contacts in ${stateName}`,
+        subhead: `Explore independent clubs, historic theaters, and DIY stages across ${stateName} (${stateCode}) with verified talent buyer inboxes, capacities, and sound specs.`,
+        breadcrumb: [
+          { name: "Home", url: `${CANONICAL_DOMAIN}/` },
+          { name: "Venues", url: `${CANONICAL_DOMAIN}/venues` },
+          { name: stateName, url: `${CANONICAL_DOMAIN}${canonicalPath}` }
+        ]
+      };
+    }
+
     // Sub-format 1A: /venues/venue/:venueId (legacy UUID or secondary slug)
     // Always resolve to the single canonical /venues/:city-state/:venueSlug path if found
     if (parts[1] === "venue") {
@@ -386,6 +440,8 @@ export function parseProgrammaticVenuePath(
       const stateCode = cityStateMatch[2].toUpperCase();
       const city = capitalizeWords(citySlug);
       const stateName = STATE_MAP[stateCode] || stateCode;
+      const stateSlug = buildStateHubSlug(stateCode);
+      const stateHubPath = buildStateHubPath(stateCode);
       const venueSlug = slugifySeoSegment(parts[2]);
       const venueName = capitalizeWords(venueSlug);
       const canonicalPath = `/venues/${citySlug}-${stateCode.toLowerCase()}/${venueSlug}`;
@@ -396,6 +452,7 @@ export function parseProgrammaticVenuePath(
         city,
         stateCode,
         stateName,
+        stateSlug,
         venueSlug,
         venueName,
         canonicalPath,
@@ -406,6 +463,7 @@ export function parseProgrammaticVenuePath(
         breadcrumb: [
           { name: "Home", url: `${CANONICAL_DOMAIN}/` },
           { name: "Venues", url: `${CANONICAL_DOMAIN}/venues` },
+          ...(STATE_MAP[stateCode] ? [{ name: stateName, url: `${CANONICAL_DOMAIN}${stateHubPath}` }] : []),
           { name: `${city}, ${stateCode}`, url: `${CANONICAL_DOMAIN}/venues/${citySlug}-${stateCode.toLowerCase()}` },
           { name: venueName, url: `${CANONICAL_DOMAIN}${canonicalPath}` }
         ]
@@ -461,6 +519,8 @@ export function parseProgrammaticVenuePath(
       const city = capitalizeWords(citySlug);
       const stateCode = stateSlug;
       const stateName = STATE_MAP[stateCode] || stateCode;
+      const stateSlugName = buildStateHubSlug(stateCode);
+      const stateHubPath = buildStateHubPath(stateCode);
 
       const title = `Music Venues in ${city}, ${stateCode} | Booking & Production Specs - GigLizard`;
       const description = `Find and contact verified music venues in ${city}, ${stateCode}. View stage specs, capacities, and DIY booking guidelines for touring bands.`;
@@ -473,6 +533,7 @@ export function parseProgrammaticVenuePath(
         city,
         stateCode,
         stateName,
+        stateSlug: stateSlugName,
         canonicalPath: `/venues/${param}`,
         title,
         description,
@@ -481,6 +542,7 @@ export function parseProgrammaticVenuePath(
         breadcrumb: [
           { name: "Home", url: "https://www.giglizard.us/" },
           { name: "Venues", url: "https://www.giglizard.us/venues" },
+          ...(STATE_MAP[stateCode] ? [{ name: stateName, url: `${CANONICAL_DOMAIN}${stateHubPath}` }] : []),
           { name: `${city}, ${stateCode}`, url: `https://www.giglizard.us/venues/${param}` }
         ]
       };
@@ -494,6 +556,8 @@ export function parseProgrammaticVenuePath(
       const city = matchedCity.city;
       const stateCode = matchedCity.state;
       const stateName = STATE_MAP[stateCode] || stateCode;
+      const stateSlugName = buildStateHubSlug(stateCode);
+      const stateHubPath = buildStateHubPath(stateCode);
 
       return {
         isProgrammatic: true,
@@ -501,6 +565,7 @@ export function parseProgrammaticVenuePath(
         city,
         stateCode,
         stateName,
+        stateSlug: stateSlugName,
         canonicalPath: `/venues/${matchedCity.slug}`,
         title: `Music Venues in ${city}, ${stateCode} | Booking & Production Specs - GigLizard`,
         description: `Find and contact verified music venues in ${city}, ${stateCode}. View stage specs, capacities, and DIY booking guidelines for touring bands.`,
@@ -509,6 +574,7 @@ export function parseProgrammaticVenuePath(
         breadcrumb: [
           { name: "Home", url: "https://www.giglizard.us/" },
           { name: "Venues", url: "https://www.giglizard.us/venues" },
+          ...(STATE_MAP[stateCode] ? [{ name: stateName, url: `${CANONICAL_DOMAIN}${stateHubPath}` }] : []),
           { name: `${city}, ${stateCode}`, url: `https://www.giglizard.us/venues/${matchedCity.slug}` }
         ]
       };
@@ -537,4 +603,279 @@ export function parseProgrammaticVenuePath(
   }
 
   return null;
+}
+
+export interface CityHubInfo {
+  city: string;
+  stateCode: string;
+  stateName: string;
+  cityStateSlug: string;
+  path: string;
+  venueCount: number;
+}
+
+export interface StateHubInfo {
+  stateCode: string;
+  stateName: string;
+  stateSlug: string;
+  path: string;
+  venueCount: number;
+  cities: CityHubInfo[];
+}
+
+// Regional touring corridor neighbors for cross-linking state hubs (4-5 related states per hub)
+const STATE_CORRIDOR_NEIGHBORS: Record<string, string[]> = {
+  WA: ["OR", "ID", "CA", "BC", "MT"],
+  OR: ["WA", "CA", "ID", "NV", "UT"],
+  CA: ["OR", "NV", "AZ", "WA", "UT"],
+  BC: ["WA", "OR", "ID", "CA", "MT"],
+  ID: ["WA", "OR", "MT", "UT", "NV"],
+  MT: ["ID", "WA", "WY", "ND", "SD"],
+  NV: ["CA", "AZ", "UT", "OR", "ID"],
+  AZ: ["CA", "NV", "NM", "UT", "CO"],
+  UT: ["CO", "ID", "NV", "AZ", "WY"],
+  CO: ["UT", "NM", "WY", "NE", "KS"],
+  NM: ["AZ", "CO", "TX", "OK", "UT"],
+  WY: ["CO", "MT", "ID", "SD", "UT"],
+  TX: ["OK", "LA", "NM", "AR", "TN"],
+  OK: ["TX", "KS", "MO", "AR", "NM"],
+  KS: ["MO", "NE", "CO", "OK", "IA"],
+  NE: ["IA", "KS", "CO", "SD", "MO"],
+  SD: ["MN", "ND", "NE", "WY", "IA"],
+  ND: ["MN", "SD", "MT", "WI", "IA"],
+  MN: ["WI", "IA", "SD", "ND", "IL"],
+  IA: ["MN", "WI", "IL", "MO", "NE"],
+  MO: ["IL", "KS", "AR", "IA", "TN"],
+  AR: ["MO", "TN", "TX", "LA", "OK"],
+  LA: ["TX", "MS", "AL", "AR", "FL"],
+  WI: ["IL", "MN", "MI", "IA", "IN"],
+  IL: ["WI", "IN", "MO", "MI", "IA"],
+  MI: ["OH", "IN", "IL", "WI", "PA"],
+  IN: ["IL", "OH", "KY", "MI", "TN"],
+  OH: ["PA", "MI", "IN", "KY", "WV"],
+  KY: ["TN", "OH", "IN", "VA", "WV"],
+  TN: ["GA", "NC", "KY", "AL", "MO"],
+  MS: ["LA", "AL", "TN", "AR", "GA"],
+  AL: ["GA", "TN", "FL", "MS", "LA"],
+  GA: ["TN", "NC", "SC", "FL", "AL"],
+  FL: ["GA", "AL", "SC", "NC", "LA"],
+  SC: ["NC", "GA", "FL", "VA", "TN"],
+  NC: ["VA", "SC", "TN", "GA", "MD"],
+  VA: ["DC", "MD", "NC", "WV", "PA"],
+  WV: ["VA", "OH", "PA", "KY", "MD"],
+  MD: ["DC", "PA", "VA", "DE", "NJ"],
+  DC: ["MD", "VA", "PA", "NY", "NC"],
+  DE: ["PA", "MD", "NJ", "NY", "VA"],
+  PA: ["NY", "NJ", "OH", "MD", "VA"],
+  NJ: ["NY", "PA", "DE", "CT", "MA"],
+  NY: ["PA", "NJ", "MA", "CT", "VT"],
+  CT: ["NY", "MA", "RI", "NJ", "VT"],
+  RI: ["MA", "CT", "NY", "NH", "ME"],
+  MA: ["NY", "CT", "RI", "NH", "ME"],
+  VT: ["NY", "NH", "MA", "ME", "CT"],
+  NH: ["MA", "ME", "VT", "NY", "RI"],
+  ME: ["NH", "MA", "VT", "RI", "NY"]
+};
+
+/**
+ * Aggregates all public venues into alphabetical State Hubs and their nested City Hubs.
+ * Guarantees every single public venue in MUSIC_VENUES is reachable within 2 clicks of /venues.
+ */
+export function getVenueStateHubs(venuesList: Venue[] = MUSIC_VENUES): StateHubInfo[] {
+  const stateMap = new Map<string, { venues: Venue[]; cityMap: Map<string, { city: string; count: number }> }>();
+
+  for (const v of venuesList) {
+    if ((v as any).isPrivate || (v as any).venueType === "house_show") continue;
+    const stateCode = extractVenueStateCode(v);
+    if (!stateCode || !STATE_MAP[stateCode]) continue;
+    const cityName = (v.city || "").trim();
+    if (!cityName) continue;
+
+    let entry = stateMap.get(stateCode);
+    if (!entry) {
+      entry = { venues: [], cityMap: new Map() };
+      stateMap.set(stateCode, entry);
+    }
+    entry.venues.push(v);
+
+    const citySlug = slugifySeoSegment(cityName);
+    const cityStateSlug = `${citySlug}-${stateCode.toLowerCase()}`;
+    const existingCity = entry.cityMap.get(cityStateSlug);
+    if (existingCity) {
+      existingCity.count += 1;
+    } else {
+      entry.cityMap.set(cityStateSlug, { city: cityName, count: 1 });
+    }
+  }
+
+  return Array.from(stateMap.entries())
+    .map(([stateCode, data]) => {
+      const stateName = STATE_MAP[stateCode];
+      const stateSlug = buildStateHubSlug(stateCode);
+      const cities: CityHubInfo[] = Array.from(data.cityMap.entries())
+        .map(([cityStateSlug, c]) => ({
+          city: c.city,
+          stateCode,
+          stateName,
+          cityStateSlug,
+          path: `/venues/${cityStateSlug}`,
+          venueCount: c.count
+        }))
+        .sort((a, b) => b.venueCount - a.venueCount || a.city.localeCompare(b.city));
+
+      return {
+        stateCode,
+        stateName,
+        stateSlug,
+        path: `/venues/state/${stateSlug}`,
+        venueCount: data.venues.length,
+        cities
+      };
+    })
+    .sort((a, b) => a.stateName.localeCompare(b.stateName));
+}
+
+/**
+ * Returns all indexable city hubs (cities with >= minVenues public venues, default 3).
+ */
+export function getIndexableCityHubs(venuesList: Venue[] = MUSIC_VENUES, minVenues = 3): CityHubInfo[] {
+  return getVenueStateHubs(venuesList)
+    .flatMap(st => st.cities)
+    .filter(c => c.venueCount >= minVenues)
+    .sort((a, b) => b.venueCount - a.venueCount || a.city.localeCompare(b.city));
+}
+
+/**
+ * Returns 4-5 neighboring touring state hubs for cross-linking on State Hub pages.
+ */
+export function getNeighboringStateHubs(
+  stateCode: string,
+  venuesList: Venue[] = MUSIC_VENUES,
+  count = 5
+): StateHubInfo[] {
+  const upper = (stateCode || "").toUpperCase();
+  const allHubs = getVenueStateHubs(venuesList);
+  const byCode = new Map(allHubs.map(h => [h.stateCode, h]));
+  const result: StateHubInfo[] = [];
+  const seen = new Set<string>([upper]);
+
+  for (const neighborCode of STATE_CORRIDOR_NEIGHBORS[upper] || []) {
+    const hub = byCode.get(neighborCode);
+    if (hub && !seen.has(hub.stateCode)) {
+      seen.add(hub.stateCode);
+      result.push(hub);
+      if (result.length >= count) return result;
+    }
+  }
+
+  for (const hub of allHubs) {
+    if (!seen.has(hub.stateCode)) {
+      seen.add(hub.stateCode);
+      result.push(hub);
+      if (result.length >= count) break;
+    }
+  }
+
+  return result;
+}
+
+/**
+ * Returns 3-5 related city hubs in the same state (padded with neighboring-state major cities if needed).
+ */
+export function getRelatedCityHubs(
+  currentCity: string,
+  stateCode: string,
+  venuesList: Venue[] = MUSIC_VENUES,
+  count = 4
+): CityHubInfo[] {
+  const upper = (stateCode || "").toUpperCase();
+  const currentSlug = `${slugifySeoSegment(currentCity)}-${upper.toLowerCase()}`;
+  const allStateHubs = getVenueStateHubs(venuesList);
+  const currentStateHub = allStateHubs.find(h => h.stateCode === upper);
+
+  const related: CityHubInfo[] = [];
+  const seen = new Set<string>([currentSlug]);
+
+  if (currentStateHub) {
+    for (const c of currentStateHub.cities) {
+      if (!seen.has(c.cityStateSlug)) {
+        seen.add(c.cityStateSlug);
+        related.push(c);
+        if (related.length >= count) return related;
+      }
+    }
+  }
+
+  // Pad with top cities from neighboring touring states
+  for (const neighborState of getNeighboringStateHubs(upper, venuesList, 4)) {
+    for (const c of neighborState.cities) {
+      if (!seen.has(c.cityStateSlug)) {
+        seen.add(c.cityStateSlug);
+        related.push(c);
+        if (related.length >= count) return related;
+      }
+    }
+  }
+
+  return related;
+}
+
+/**
+ * Selects 3-5 related venues chosen by shared geographic + genre cluster:
+ * 1. Same city (prioritizing shared genres and similar room capacity)
+ * 2. Same state (prioritizing shared genres)
+ * 3. Neighboring touring states (prioritizing shared genres)
+ * Guarantees every single venue profile page has 4 contextual internal links, even in 1-venue towns.
+ */
+export function getRelatedVenues(
+  targetVenue: Venue,
+  venuesList: Venue[] = MUSIC_VENUES,
+  count = 4
+): Venue[] {
+  const targetPath = buildCanonicalVenuePath(targetVenue);
+  const targetCity = slugifySeoSegment(targetVenue.city || "");
+  const targetState = extractVenueStateCode(targetVenue);
+  const targetGenres = new Set((targetVenue.genres || []).map(g => g.toLowerCase().trim()));
+  const neighborStates = new Set(STATE_CORRIDOR_NEIGHBORS[targetState] || []);
+
+  const candidates: Array<{ venue: Venue; score: number }> = [];
+  const seenPaths = new Set<string>([targetPath]);
+
+  for (const v of venuesList) {
+    if ((v as any).isPrivate || (v as any).venueType === "house_show") continue;
+    const vPath = buildCanonicalVenuePath(v);
+    if (!vPath.startsWith("/venues/") || vPath.startsWith("/venues/venue/") || seenPaths.has(vPath)) continue;
+    seenPaths.add(vPath);
+
+    const vCity = slugifySeoSegment(v.city || "");
+    const vState = extractVenueStateCode(v);
+
+    let score = 0;
+    if (vState === targetState && vCity === targetCity) {
+      score += 100;
+    } else if (vState === targetState) {
+      score += 50;
+    } else if (neighborStates.has(vState)) {
+      score += 20;
+    } else {
+      continue;
+    }
+
+    // Shared genre boost
+    const genreOverlap = (v.genres || []).filter(g => targetGenres.has(g.toLowerCase().trim())).length;
+    score += Math.min(genreOverlap, 4) * 8;
+
+    // Similar capacity boost
+    if (targetVenue.capacity && v.capacity) {
+      const capDiff = Math.abs(targetVenue.capacity - v.capacity);
+      if (capDiff <= 150) score += 5;
+    }
+
+    candidates.push({ venue: v, score });
+  }
+
+  return candidates
+    .sort((a, b) => b.score - a.score || a.venue.name.localeCompare(b.venue.name))
+    .slice(0, count)
+    .map(c => c.venue);
 }

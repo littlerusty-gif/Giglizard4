@@ -60,7 +60,7 @@ export default function TourArticlePage({
   const relatedArticles = TOUR_ARTICLES
     .filter(a => a.slug !== article.slug)
     .sort((a, b) => (a.category === article.category ? -1 : 1) - (b.category === article.category ? -1 : 1))
-    .slice(0, 3);
+    .slice(0, 4);
 
   const getToolIcon = (tab: string) => {
     switch (tab) {

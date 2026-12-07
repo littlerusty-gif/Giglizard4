@@ -51,7 +51,8 @@ import {
 import {
   ProgrammaticVenueRoute,
   parseProgrammaticVenuePath,
-  resolveVenueCanonicalRedirect
+  resolveVenueCanonicalRedirect,
+  getIndexableCityHubs
 } from "./utils/venueSeoRoutes";
 import { useDirectoryCounts } from "./utils/directoryCounts";
 import { updatePageSeo } from "./utils/seoManager";
@@ -836,9 +837,18 @@ export default function GigLizardApp() {
       );
     } catch (_) {}
 
+    const isIndexableCityHub =
+      programmaticVenueRoute?.type === "city-state" &&
+      getIndexableCityHubs().some(c => c.path === programmaticVenueRoute.canonicalPath);
+
+    const isIndexableVenueRoute =
+      programmaticVenueRoute?.type === "venue-profile" ||
+      programmaticVenueRoute?.type === "state" ||
+      isIndexableCityHub;
+
     const isProgrammaticRoute =
       (activeTab === "venues" &&
-        ((Boolean(programmaticVenueRoute) && programmaticVenueRoute?.type !== "venue-profile") || hasFilterQuery)) ||
+        ((Boolean(programmaticVenueRoute) && !isIndexableVenueRoute) || hasFilterQuery)) ||
       (activeTab === "bands" && (Boolean(bandFilterSlug) || hasFilterQuery)) ||
       (activeTab === "college-radio" && hasFilterQuery) ||
       Boolean(publicStagePlotBandId);
@@ -3084,6 +3094,7 @@ export default function GigLizardApp() {
                 slug={selectedBlogSlug}
                 onNavigateBlogIndex={handleNavigateBlogIndex}
                 onNavigateHome={() => setActiveTab("home")}
+                onSelectArticle={handleSelectBlogArticle}
               />
             ) : (
               <BlogIndex

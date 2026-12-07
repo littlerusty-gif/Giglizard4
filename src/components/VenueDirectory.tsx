@@ -29,7 +29,8 @@ import {
   POPULAR_GENRE_CITY_ROUTES,
   parseProgrammaticVenuePath,
   buildCanonicalVenuePath,
-  buildVenueProfileSeoRoute
+  buildVenueProfileSeoRoute,
+  getVenueStateHubs
 } from "../utils/venueSeoRoutes";
 import { useDirectoryCounts } from "../utils/directoryCounts";
 import CityVenueDirectory from "./CityVenueDirectory";
@@ -611,36 +612,50 @@ export default function VenueDirectory({
         </div>
       </div>
 
-      {/* Touring States Quick Filter */}
+      {/* Browse Live Music Venues by State (All 48 State Hubs) */}
       <div className="space-y-3 pt-4 border-t border-gray-100">
         <h4 className="text-xs font-bold text-slate-700 uppercase tracking-wider flex items-center gap-1.5">
           <Compass className="w-3.5 h-3.5 text-indigo-600" />
-          <span>Touring States Quick Filter</span>
+          <span>Browse Live Music Venues by State (All {getVenueStateHubs(MUSIC_VENUES).length} States)</span>
         </h4>
         <div className="flex flex-wrap gap-1.5 text-xs">
-          {["WA", "CA", "TX", "TN", "IL", "CO", "NY", "OR", "MA", "GA", "PA", "NC", "OH", "AZ", "FL", "MN"].map((st) => (
-            <button
-              key={st}
-              type="button"
-              onClick={() => {
-                setSelectedState(st);
-                setShowAllVenuesExplicitly(true);
-              }}
-              className={`px-3 py-1.5 rounded-lg border text-xs font-bold transition-all cursor-pointer ${
-                selectedState === st
-                  ? "bg-indigo-600 text-white border-indigo-600 shadow-xs"
-                  : "bg-slate-50 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 border-slate-200"
-              }`}
-            >
-              {st}
-            </button>
-          ))}
+          {getVenueStateHubs(MUSIC_VENUES).map((hub) => {
+            const isCurrent = programmaticRoute?.type === "state" && programmaticRoute.stateCode === hub.stateCode;
+            return (
+              <a
+                key={hub.stateCode}
+                href={hub.path}
+                onClick={(e) => {
+                  e.preventDefault();
+                  const route = parseProgrammaticVenuePath(hub.path);
+                  if (onNavigateProgrammaticRoute) {
+                    onNavigateProgrammaticRoute(route, hub.path);
+                  }
+                }}
+                className={`px-3 py-1.5 rounded-lg border text-xs font-bold transition-all cursor-pointer inline-flex items-center gap-1.5 ${
+                  isCurrent
+                    ? "bg-indigo-600 text-white border-indigo-600 shadow-xs"
+                    : "bg-slate-50 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 border-slate-200"
+                }`}
+              >
+                <span>{hub.stateName}</span>
+                <span className={`text-[10px] font-mono ${isCurrent ? "text-indigo-200" : "text-slate-400"}`}>
+                  {hub.venueCount}
+                </span>
+              </a>
+            );
+          })}
         </div>
       </div>
     </section>
   );
 
-  if (programmaticRoute && (programmaticRoute.type === "city-state" || programmaticRoute.type === "venue-profile")) {
+  if (
+    programmaticRoute &&
+    (programmaticRoute.type === "state" ||
+      programmaticRoute.type === "city-state" ||
+      programmaticRoute.type === "venue-profile")
+  ) {
     return (
       <CityVenueDirectory
         programmaticRoute={programmaticRoute}

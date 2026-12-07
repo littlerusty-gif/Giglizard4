@@ -14,7 +14,12 @@
 import { TOUR_ARTICLES } from "../data/tourArticles";
 import { WEEKLY_BLOG_POSTS } from "../data/weeklyBlogPosts";
 import { MUSIC_VENUES } from "../data/venues";
-import { buildCanonicalVenuePath } from "./venueSeoRoutes";
+import {
+  buildCanonicalVenuePath,
+  getVenueStateHubs,
+  getIndexableCityHubs
+} from "./venueSeoRoutes";
+import { fetchAllHeyCatchArticles } from "./heycatchBlog";
 
 export interface SitemapEntry {
   url: string;
@@ -181,7 +186,28 @@ export function getCoreSitemapEntries(): SitemapEntry[] {
     }
   );
 
-  // 5. Canonical Public Venue Profile Pages (/venues/[city-state]/[slug] ONLY)
+  // 5. Indexable State Venue Hubs (/venues/state/[state-slug]) & Major/Mid City Hubs (>=3 venues)
+  const stateHubs = getVenueStateHubs(MUSIC_VENUES);
+  for (const stateHub of stateHubs) {
+    entries.push({
+      url: `https://www.giglizard.us${stateHub.path}`,
+      lastmod: today,
+      changefreq: "weekly",
+      priority: "0.85"
+    });
+  }
+
+  const indexableCities = getIndexableCityHubs(MUSIC_VENUES, 3);
+  for (const cityHub of indexableCities) {
+    entries.push({
+      url: `https://www.giglizard.us${cityHub.path}`,
+      lastmod: today,
+      changefreq: "weekly",
+      priority: "0.80"
+    });
+  }
+
+  // 6. Canonical Public Venue Profile Pages (/venues/[city-state]/[slug] ONLY)
   const seenVenuePaths = new Set<string>();
   for (const venue of MUSIC_VENUES) {
     if ((venue as any).isPrivate || (venue as any).venueType === "house_show") continue;
@@ -284,7 +310,29 @@ export async function generateDynamicSupabaseSitemap(_supabaseClient?: any): Pro
     return cachedSitemapXml;
   }
 
-  const generatedXml = buildSitemapXmlFromEntries(getCoreSitemapEntries());
+  const entries = [...getCoreSitemapEntries()];
+  const today = new Date().toISOString().split("T")[0];
+
+  // Include active published HeyCatch blog posts (already filtered against excluded articles)
+  try {
+    const blogData = await fetchAllHeyCatchArticles();
+    if (blogData && Array.isArray(blogData.articles)) {
+      for (const art of blogData.articles) {
+        if (!art?.slug) continue;
+        const lastmod = (art.updated || art.published || art.published_at || today).split("T")[0];
+        entries.push({
+          url: `https://www.giglizard.us/blog/${art.slug}`,
+          lastmod,
+          changefreq: "weekly",
+          priority: "0.85"
+        });
+      }
+    }
+  } catch (err) {
+    console.warn("[Sitemap] Could not append HeyCatch blog articles:", err);
+  }
+
+  const generatedXml = buildSitemapXmlFromEntries(entries);
   cachedSitemapXml = generatedXml;
   lastSitemapGeneratedAt = now;
 

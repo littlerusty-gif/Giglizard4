@@ -1,7 +1,10 @@
 import React, { useState, useEffect } from "react";
 import { 
   HeyCatchArticleDetail, 
+  HeyCatchArticleListItem,
+  fetchAllHeyCatchArticles,
   fetchHeyCatchArticleBySlug, 
+  getRelatedBlogArticles,
   sanitizeArticleHtml, 
   extractTocFromHtml, 
   injectTocIntoArticle,
@@ -13,10 +16,12 @@ interface BlogPostProps {
   slug: string;
   onNavigateBlogIndex: () => void;
   onNavigateHome: () => void;
+  onSelectArticle?: (slug: string) => void;
 }
 
-export default function BlogPost({ slug, onNavigateBlogIndex, onNavigateHome }: BlogPostProps) {
+export default function BlogPost({ slug, onNavigateBlogIndex, onNavigateHome, onSelectArticle }: BlogPostProps) {
   const [article, setArticle] = useState<HeyCatchArticleDetail | null>(null);
+  const [relatedArticles, setRelatedArticles] = useState<HeyCatchArticleListItem[]>([]);
   const [isLoading, setIsLoading] = useState<boolean>(true);
   const [isNotFound, setIsNotFound] = useState<boolean>(false);
 
@@ -32,6 +37,13 @@ export default function BlogPost({ slug, onNavigateBlogIndex, onNavigateHome }: 
           setIsNotFound(true);
         } else {
           setArticle(art);
+
+          fetchAllHeyCatchArticles(HEYCATCH_API_KEY)
+            .then((listData) => {
+              if (!isMounted) return;
+              setRelatedArticles(getRelatedBlogArticles(art, listData.articles || [], 4));
+            })
+            .catch(() => {});
 
           const articleUrl = `https://www.giglizard.us/blog/${art.slug}`;
           const articleTitle = art.title ? `${art.title} | GigLizard` : "GigLizard Blog";
@@ -250,6 +262,42 @@ export default function BlogPost({ slug, onNavigateBlogIndex, onNavigateHome }: 
           dangerouslySetInnerHTML={{ __html: afterTocHtml }} 
         />
       </div>
+
+      {/* Related Blog Articles (4 cluster-matched internal links) */}
+      {relatedArticles.length > 0 && (
+        <aside
+          aria-label="Related articles"
+          className="mt-10 p-6 bg-slate-50 border border-slate-200 rounded-2xl space-y-4"
+        >
+          <h2 className="text-base font-black text-slate-900 tracking-tight">
+            Related Touring &amp; Booking Articles
+          </h2>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            {relatedArticles.map((rel) => (
+              <a
+                key={rel.slug}
+                href={`/blog/${rel.slug}`}
+                onClick={(e) => {
+                  if (onSelectArticle) {
+                    e.preventDefault();
+                    onSelectArticle(rel.slug);
+                    window.scrollTo({ top: 0, behavior: "instant" });
+                  }
+                }}
+                className="group p-4 bg-white hover:bg-indigo-50/40 rounded-xl border border-slate-200 hover:border-indigo-300 transition-all flex flex-col justify-between gap-2"
+              >
+                <span className="text-sm font-bold text-slate-900 group-hover:text-indigo-700 leading-snug">
+                  {rel.title}
+                </span>
+                <span className="text-[11px] text-slate-500 flex items-center justify-between">
+                  <span>{rel.read_time || 3} min read</span>
+                  <ChevronRight className="w-3.5 h-3.5 text-indigo-500 group-hover:translate-x-0.5 transition-transform" />
+                </span>
+              </a>
+            ))}
+          </div>
+        </aside>
+      )}
 
       {/* Back to Blog Action */}
       <footer className="pt-8 border-t border-slate-200 flex items-center justify-between">

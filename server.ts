@@ -745,14 +745,37 @@ function getGA4ServerConfig(): {
   measurementId: string;
   missingEnvVars: string[];
 } {
-  const propertyId = (process.env.GA4_PROPERTY_ID || "").trim().replace(/^properties\//i, "");
-  const measurementId = (process.env.VITE_GA4_MEASUREMENT_ID || process.env.GA4_MEASUREMENT_ID || "").trim();
-  let clientEmail = (process.env.GA4_CLIENT_EMAIL || "").trim();
-  let privateKey = (process.env.GA4_PRIVATE_KEY || "").trim();
+  const propertyId = (
+    process.env.GA4_PROPERTY_ID ||
+    process.env.GA_PROPERTY_ID ||
+    process.env.GOOGLE_ANALYTICS_PROPERTY_ID ||
+    ""
+  ).trim().replace(/^properties\//i, "");
+  const measurementId = (
+    process.env.VITE_GA4_MEASUREMENT_ID ||
+    process.env.GA4_MEASUREMENT_ID ||
+    process.env.VITE_GA_MEASUREMENT_ID ||
+    ""
+  ).trim();
+  let clientEmail = (
+    process.env.GA4_CLIENT_EMAIL ||
+    process.env.GA_CLIENT_EMAIL ||
+    process.env.GOOGLE_CLIENT_EMAIL ||
+    ""
+  ).trim();
+  let privateKey = (
+    process.env.GA4_PRIVATE_KEY ||
+    process.env.GA_PRIVATE_KEY ||
+    process.env.GOOGLE_PRIVATE_KEY ||
+    ""
+  ).trim();
 
-  if ((!clientEmail || !privateKey) && process.env.GA4_SERVICE_ACCOUNT_JSON) {
+  const rawServiceAccountJson =
+    process.env.GA4_SERVICE_ACCOUNT_JSON || process.env.GOOGLE_SERVICE_ACCOUNT_JSON || "";
+
+  if ((!clientEmail || !privateKey) && rawServiceAccountJson) {
     try {
-      const parsed = JSON.parse(process.env.GA4_SERVICE_ACCOUNT_JSON);
+      const parsed = JSON.parse(rawServiceAccountJson);
       if (!clientEmail && typeof parsed.client_email === "string") {
         clientEmail = parsed.client_email.trim();
       }
@@ -917,6 +940,11 @@ async function fetchLiveGA4Analytics(rangeDays: number) {
   }
 
   try {
+    if (!/^\d+$/.test(cfg.propertyId)) {
+      throw new Error(
+        `GA4_PROPERTY_ID must be your numeric GA4 Property ID (e.g. 123456789 from GA4 Admin → Property Details), not "${cfg.propertyId}". Put your G-XXXXXXXXXX Measurement ID in VITE_GA4_MEASUREMENT_ID.`
+      );
+    }
     const accessToken = await getGA4AccessToken(cfg.clientEmail, cfg.privateKey);
     const startDate = `${rangeDays - 1}daysAgo`;
 

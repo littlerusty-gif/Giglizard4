@@ -3,7 +3,7 @@
   "trailingSlash": false,
   "functions": {
     "api/index.ts": {
-      "includeFiles": "dist/index.html"
+      "includeFiles": "dist/{index.html,server.cjs}"
     }
   },
   "redirects": [

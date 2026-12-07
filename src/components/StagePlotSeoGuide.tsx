@@ -5,7 +5,7 @@ export default function StagePlotSeoGuide() {
   // Inject SoftwareApplication + FAQPage JSON-LD structured data into document.head
   useEffect(() => {
     const pageTitle = "Free Stage Plot Maker & Band Input List Template | GigLizard";
-    const pageDescription = "Build professional stage plots, patch lists, and tech riders online for free. Drag-and-drop gear layout, printable PDF export for sound engineers and venues.";
+    const pageDescription = "Build professional stage plots, patch lists, and tech riders online for free. Drag-and-drop gear layout, printable PDF export for promoters and venues.";
     const canonicalUrl = "https://www.giglizard.us/tools/stage-plot";
 
     document.title = pageTitle;
@@ -116,7 +116,7 @@ export default function StagePlotSeoGuide() {
           The Musician&apos;s Complete Guide to Professional Stage Plots &amp; Audio Input Lists
         </h2>
         <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
-          Whether you&apos;re touring regional music clubs or preparing for festival showcases, an accurate <strong>stage plot creator</strong> and organized <strong>tech rider builder</strong> are your band&apos;s secret weapon. Sound engineers handle dozens of acts every weekend; having your gear layout and input patch ready guarantees a stress-free soundcheck and pristine front-of-house mix.
+          Whether you&apos;re touring regional music clubs or preparing for festival showcases, an accurate <strong>stage plot creator</strong> and organized <strong>tech rider builder</strong> are your band&apos;s secret weapon. Promoters handle dozens of acts every weekend; having your gear layout and input patch ready guarantees a stress-free soundcheck and pristine front-of-house mix.
         </p>
       </div>
 
@@ -203,7 +203,7 @@ export default function StagePlotSeoGuide() {
             <span>Universal Front-of-House (FOH) Channel List Numbering Standard</span>
           </h3>
           <p className="text-xs text-slate-500 mt-0.5">
-            Every professional soundboard across the globe follows this sequential order. Organizing your <strong>band input list template</strong> this way guarantees sound engineers can patch instantly without repatching snake boxes.
+            Every professional soundboard across the globe follows this sequential order. Organizing your <strong>band input list template</strong> this way guarantees promoters can patch instantly without repatching snake boxes.
           </p>
         </div>
 
@@ -304,7 +304,7 @@ export default function StagePlotSeoGuide() {
             <span>Frequently Asked Questions About Band Stage Plots &amp; Input Lists</span>
           </h3>
           <p className="text-xs text-slate-500 mt-0.5">
-            Common questions answered by touring sound engineers and venue production managers.
+            Common questions answered by touring promoters and venue production managers.
           </p>
         </div>
 

@@ -25,13 +25,13 @@ export const SEO_CONFIG: Record<string, SeoMetadata> = {
   },
   plot: {
     title: "Free Stage Plot Maker & Band Stage Designer | GigLizard",
-    description: "Design free professional stage plots online with drag-and-drop drums, amps, microphones, monitors, and inputs. Export 300 DPI print-ready PDF & PNG tech sheets for sound engineers.",
+    description: "Design free professional stage plots online with drag-and-drop drums, amps, microphones, monitors, and inputs. Export 300 DPI print-ready PDF & PNG tech sheets for promoters.",
     keywords: "free stage plot maker, stage plot designer, online stage plot creator, band stage plot template, stage layout builder, music stage plot generator, live concert stage plot",
     canonicalUrl: "https://www.giglizard.us/tools/stage-plot"
   },
   rider: {
     title: "Live Sound Tech Rider Builder & Input Patch List Maker | GigLizard",
-    description: "Generate standard live sound tech riders with 24-channel input patch lists, mic choices, +48V phantom power, monitor sends, and backline power specs for sound engineers.",
+    description: "Generate standard live sound tech riders with 24-channel input patch lists, mic choices, +48V phantom power, monitor sends, and backline power specs for promoters.",
     keywords: "tech rider builder, band tech rider template, soundboard input list maker, audio tech rider, live sound patch sheet, touring band technical rider",
     canonicalUrl: "https://www.giglizard.us/rider"
   },

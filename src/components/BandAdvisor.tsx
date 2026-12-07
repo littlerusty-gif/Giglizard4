@@ -17,7 +17,7 @@ interface Message {
 
 const PRESET_PROMPTS = [
   "Draft a booking pitch email to an indie venue booker",
-  "How do I explain my monitor mixes to tough sound engineers?",
+  "How do I explain my monitor mixes to tough promoters?",
   "What are some creative ways to market our first DIY show?",
   "How do we structure a 45-minute energetic tour setlist?"
 ];

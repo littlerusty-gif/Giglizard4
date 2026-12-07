@@ -214,7 +214,7 @@ export default function ComparisonPage({
                 <p className="text-slate-600">No. Prism requires an enterprise sales demo and quotes contracts geared towards multi-room venue promoters and festivals.</p>
               </div>
               <div className="p-4 bg-slate-50 rounded-xl space-y-1">
-                <h4 className="font-bold text-slate-900">Do sound engineers prefer GigLizard stage plots?</h4>
+                <h4 className="font-bold text-slate-900">Do promoters prefer GigLizard stage plots?</h4>
                 <p className="text-slate-600">Yes. Prism treats riders as static file uploads. GigLizard generates standardized channel-by-channel patch lists with mic choices and +48V phantom power switches.</p>
               </div>
             </div>
@@ -936,7 +936,7 @@ export default function ComparisonPage({
             <div className="pt-3 border-t border-gray-100 text-xs">
               <span className="font-black text-slate-900 block">GigLizard's Winning Wedge:</span>
               <p className="text-gray-500 text-[11px] mt-0.5">
-                We empower the artist on the other side of the booking desk with transparent sub-$10 pricing and pro stage plots sound engineers love.
+                We empower the artist on the other side of the booking desk with transparent sub-$10 pricing and pro stage plots promoters love.
               </p>
             </div>
           </div>
@@ -995,7 +995,7 @@ export default function ComparisonPage({
             </div>
             <h4 className="font-bold text-white text-sm">Unprofessional Tech Delivery</h4>
             <p className="text-slate-350 text-[11.5px] leading-relaxed">
-              Sending club sound engineers disorganized email paragraphs causes soundcheck chaos, missing DIs, and hostile venue crews.
+              Sending club promoters disorganized email paragraphs causes soundcheck chaos, missing DIs, and hostile venue crews.
             </p>
             <div className="pt-2 text-emerald-400 font-semibold border-t border-slate-700 text-[11px]">
               → GigLizard exports crystal-clear PDF stage plots, mic inputs, and +48V phantom patch lists.

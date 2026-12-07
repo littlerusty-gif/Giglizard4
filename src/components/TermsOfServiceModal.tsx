@@ -110,7 +110,7 @@ export default function TermsOfServiceModal({ isOpen, onClose }: TermsOfServiceM
               <h3>2. Anti-Scraping & Data Protection Safeguards</h3>
             </div>
             <p>
-              GigLizard maintains active anti-scraping defenses and strict data protection barriers to protect independent bands, booking agents, sound engineers, and live music venues from mass solicitation, spam bots, and malicious automated harvesting.
+              GigLizard maintains active anti-scraping defenses and strict data protection barriers to protect independent bands, booking agents, promoters, and live music venues from mass solicitation, spam bots, and malicious automated harvesting.
             </p>
             <ul className="list-disc pl-5 space-y-1.5 text-slate-350">
               <li>
@@ -162,7 +162,7 @@ export default function TermsOfServiceModal({ isOpen, onClose }: TermsOfServiceM
                 <strong>Disputes & Damages:</strong> GigLizard disclaims all liability for gig cancellations, weather interruptions, payment disputes, non-payment by venues or performers, equipment loss or damage, personal injury, or breach of performance contracts occurring at any venue.
               </li>
               <li>
-                <strong>Venue Specifications:</strong> While we strive for accuracy, venue capacities, sound system specs (PAs, lighting), and age restrictions are subject to change by venue management. Artists must confirm critical technical rider needs directly with venue sound engineers.
+                <strong>Venue Specifications:</strong> While we strive for accuracy, venue capacities, sound system specs (PAs, lighting), and age restrictions are subject to change by venue management. Artists must confirm critical technical rider needs directly with venue promoters.
               </li>
             </ul>
           </section>

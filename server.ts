@@ -2816,7 +2816,7 @@ Your ultimate goal is to assist undiscovered bands in landing gigs, writing powe
 
 Provide highly actionable, encouraging, and extremely realistic advice. When asked questions about booking, explain:
 1. How to approach local bookers professionally (provide sample templates, subject lines).
-2. How to talk technical detail to sound engineers without sounding amateurish (e.g., inputs, foldbacks, monitors).
+2. How to talk technical detail to promoters without sounding amateurish (e.g., inputs, foldbacks, monitors).
 3. Creative marketing strategies for low-budget DIY shows.
 
 Be concise, structured, and use bullet points or numbered lists. Use musical terminology with authority. Always keep responses focused on helping bands succeed with dignity.`;
@@ -3280,7 +3280,7 @@ const ROUTE_METADATA_MAP: Record<string, RouteMetadata> = {
     description: "Find 650+ music venues and 4,850+ touring bands for free, calculate AI tour routes with Google Maps, and create pro stage plots & riders with zero recurring subscription fees.",
     canonical: "https://www.giglizard.us/",
     heading: "Independent Bands: Find Venues, Book Shows - 650+ Venues Across the Lower 48",
-    subhead: "GigLizard is a free nationwide independent music venue directory and DIY tour booking platform for touring bands, venues, and sound engineers across the Lower 48."
+    subhead: "GigLizard is a free nationwide independent music venue directory and DIY tour booking platform for touring bands, venues, and promoters across the Lower 48."
   },
   "/pricing": {
     title: "GigLizard Pricing - Free Venue Discovery & $9.99 30-Day Band Pass",
@@ -3431,21 +3431,21 @@ const ROUTE_METADATA_MAP: Record<string, RouteMetadata> = {
   },
   "/tools/stage-plot": {
     title: "Free Stage Plot Maker & Band Input List Template | GigLizard",
-    description: "Free drag-and-drop stage plot maker and band input list template. Export clean PDF plots for house sound engineers in minutes.",
+    description: "Free drag-and-drop stage plot maker and band input list template. Export clean PDF plots for house promoters in minutes.",
     canonical: "https://www.giglizard.us/tools/stage-plot",
     heading: "Free Stage Plot Maker & Band Input List Template",
     subhead: "Drag-and-drop live stage equipment, vocal mic boom layouts, monitor wedges, and standard 16/24-channel input patch lists."
   },
   "/stage-plot": {
     title: "Free Stage Plot Maker & Band Input List Template | GigLizard",
-    description: "Free drag-and-drop stage plot maker and band input list template. Export clean PDF plots for house sound engineers in minutes.",
+    description: "Free drag-and-drop stage plot maker and band input list template. Export clean PDF plots for house promoters in minutes.",
     canonical: "https://www.giglizard.us/tools/stage-plot",
     heading: "Free Stage Plot Maker & Band Input List Template",
     subhead: "Drag-and-drop live stage equipment, vocal mic boom layouts, monitor wedges, and standard 16/24-channel input patch lists."
   },
   "/plot": {
     title: "Free Stage Plot Maker & Band Input List Template | GigLizard",
-    description: "Free drag-and-drop stage plot maker and band input list template. Export clean PDF plots for house sound engineers in minutes.",
+    description: "Free drag-and-drop stage plot maker and band input list template. Export clean PDF plots for house promoters in minutes.",
     canonical: "https://www.giglizard.us/tools/stage-plot",
     heading: "Free Stage Plot Maker & Band Input List Template",
     subhead: "Drag-and-drop live stage equipment, vocal mic boom layouts, monitor wedges, and standard 16/24-channel input patch lists."
@@ -3455,7 +3455,7 @@ const ROUTE_METADATA_MAP: Record<string, RouteMetadata> = {
     description: "Build professional tech riders and soundboard channel patch lists with mic choices and +48V phantom power switches.",
     canonical: "https://www.giglizard.us/rider",
     heading: "Live Sound Tech Rider & Channel Patch List Builder",
-    subhead: "Send organized input lists to house sound engineers so soundcheck runs smooth."
+    subhead: "Send organized input lists to house promoters so soundcheck runs smooth."
   },
   "/tools/poster-designer": {
     title: "Free Gig Poster Maker & Concert Flyer Generator | GigLizard",
@@ -3483,14 +3483,14 @@ const ROUTE_METADATA_MAP: Record<string, RouteMetadata> = {
     description: "20 expert guides for independent bands: studio pre-production, drum tracking phase, merch size ratios, garment blanks, DIY in-ear rigs, and tour routing.",
     canonical: "https://www.giglizard.us/articles",
     heading: "Tour Advice, Studio Recording & Merch Strategy (20 Master Guides)",
-    subhead: "Believable, real-world road and studio guides written by touring musicians and veteran sound engineers."
+    subhead: "Believable, real-world road and studio guides written by touring musicians and veteran promoters."
   },
   "/tour-advice": {
     title: "Tour Advice, Studio Recording & Merch Playbooks (20 Guides) | GigLizard",
     description: "20 expert guides for independent bands: studio pre-production, drum tracking phase, merch size ratios, garment blanks, DIY in-ear rigs, and tour routing.",
     canonical: "https://www.giglizard.us/articles",
     heading: "Tour Advice, Studio Recording & Merch Strategy (20 Master Guides)",
-    subhead: "Believable, real-world road and studio guides written by touring musicians and veteran sound engineers."
+    subhead: "Believable, real-world road and studio guides written by touring musicians and veteran promoters."
   },
   "/blog": {
     title: "GigLizard Blog — Touring Strategies, Venue Insights & Road Wisdom",
@@ -3538,7 +3538,7 @@ function getRouteNoscriptSnippet(cleanPath: string): string {
           <span style="color: #1e293b; font-weight: 600;">Venues</span>
         </nav>
         <h1 style="font-size: 30px; line-height: 1.25; color: #0f172a; margin-bottom: 12px;">650+ Live Music Clubs &amp; Verified Venue Booking Inboxes</h1>
-        <p style="font-size: 16px; color: #334155; line-height: 1.6; margin-bottom: 25px;">GigLizard's Venue Directory is a free nationwide independent music venue directory connecting touring bands and sound engineers with 650+ live music clubs, stages, and DIY spaces across the Lower 48 with direct booking emails, room capacities, and house audio specs.</p>
+        <p style="font-size: 16px; color: #334155; line-height: 1.6; margin-bottom: 25px;">GigLizard's Venue Directory is a free nationwide independent music venue directory connecting touring bands and promoters with 650+ live music clubs, stages, and DIY spaces across the Lower 48 with direct booking emails, room capacities, and house audio specs.</p>
         
         <h2 style="font-size: 20px; color: #0f172a; border-bottom: 1px solid #e2e8f0; padding-bottom: 8px; margin-top: 30px; margin-bottom: 15px;">Browse Live Music Venues by State (${stateHubs.length} States)</h2>
         <ul style="padding-left: 20px; line-height: 1.8; columns: 3; column-gap: 24px;">
@@ -3658,7 +3658,7 @@ function getRouteNoscriptSnippet(cleanPath: string): string {
           <li><strong>Route Logical Corridors:</strong> Keep driving times under 5 hours between stops to protect your voice and energy.</li>
           <li><strong>Target Anchor Markets First:</strong> Secure Friday and Saturday shows in anchor cities 3 to 4 months in advance.</li>
           <li><strong>Fill Middle Dates with Co-Bills:</strong> Reach out to local bands in intermediate cities using GigLizard's band directory.</li>
-          <li><strong>Send Clean Tech Riders:</strong> Use our 1-click stage plot and input patch builder so sound engineers are on your side.</li>
+          <li><strong>Send Clean Tech Riders:</strong> Use our 1-click stage plot and input patch builder so promoters are on your side.</li>
         </ol>`;
   }
   if (cleanPath === "/about") {
@@ -3729,7 +3729,7 @@ function getRouteNoscriptSnippet(cleanPath: string): string {
           <span style="color: #1e293b; font-weight: 600;">Stage Plot Maker</span>
         </nav>
         <h1 style="font-size: 30px; line-height: 1.25; color: #0f172a; margin-bottom: 12px;">Free Stage Plot Maker &amp; Band Input List Template ($0 Free)</h1>
-        <p style="font-size: 16px; color: #334155; line-height: 1.6; margin-bottom: 25px;">GigLizard Stage Plot Maker is a free interactive drag-and-drop stage plot designer and band input list generator for touring musicians, venue talent buyers, and front-of-house sound engineers.</p>
+        <p style="font-size: 16px; color: #334155; line-height: 1.6; margin-bottom: 25px;">GigLizard Stage Plot Maker is a free interactive drag-and-drop stage plot designer and band input list generator for touring musicians, venue talent buyers, and front-of-house promoters.</p>
         
         <h2 style="font-size: 20px; color: #0f172a; margin-top: 25px;">Essential Stage Plot Symbols &amp; Gear Layout</h2>
         <ul style="padding-left: 20px; line-height: 1.7;">
@@ -3804,7 +3804,7 @@ function getRouteNoscriptSnippet(cleanPath: string): string {
           <span style="color: #1e293b; font-weight: 600;">Tour Advice</span>
         </nav>
         <h1 style="font-size: 30px; line-height: 1.25; color: #0f172a; margin-bottom: 12px;">Tour Advice, Studio Recording &amp; Merch Strategy (${TOUR_ARTICLES.length} Master Guides)</h1>
-        <p style="font-size: 16px; color: #334155; line-height: 1.6; margin-bottom: 25px;">GigLizard Tour Advice is a free collection of 20 real-world touring, recording, and merchandise playbooks written by touring musicians and live sound engineers for independent bands.</p>
+        <p style="font-size: 16px; color: #334155; line-height: 1.6; margin-bottom: 25px;">GigLizard Tour Advice is a free collection of 20 real-world touring, recording, and merchandise playbooks written by touring musicians and live promoters for independent bands.</p>
         <ul style="padding-left: 20px; line-height: 1.8;">
           ${TOUR_ARTICLES.map(art => `
             <li style="margin-bottom: 12px;">
@@ -4321,7 +4321,7 @@ async function renderHtmlForRoute(rawTemplate: string, reqPath: string, reqQuery
         "@context": "https://schema.org",
         "@type": "ItemList",
         "name": "Tour Advice Playbooks & Road Wisdom",
-        "description": "20 original touring guides and playbooks written by touring musicians and live sound engineers.",
+        "description": "20 original touring guides and playbooks written by touring musicians and live promoters.",
         "url": "https://www.giglizard.us/articles",
         "numberOfItems": TOUR_ARTICLES.length,
         "itemListElement": TOUR_ARTICLES.map((art, idx) => ({
@@ -4347,7 +4347,7 @@ async function renderHtmlForRoute(rawTemplate: string, reqPath: string, reqQuery
             "applicationCategory": "MultimediaApplication",
             "operatingSystem": "Web",
             "url": "https://www.giglizard.us/tools/stage-plot",
-            "description": "Build professional stage plots, patch lists, and tech riders online for free. Drag-and-drop gear layout, printable PDF export for sound engineers and venues.",
+            "description": "Build professional stage plots, patch lists, and tech riders online for free. Drag-and-drop gear layout, printable PDF export for promoters and venues.",
             "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
             "keywords": "free stage plot maker, stage plot creator, band input list template, tech rider builder, drum and amp stage diagram"
           },

@@ -1518,7 +1518,7 @@ export default function AdminDashboard({ currentAccount, onOpenLoginModal }: Adm
                   </p>
                 </div>
                 <div className="p-3 bg-slate-50 rounded-2xl space-y-0.5">
-                  <span className="text-slate-500 font-semibold">Sound Engineers</span>
+                  <span className="text-slate-500 font-semibold">Promoters</span>
                   <p className="text-lg font-black text-slate-900">
                     {(analyticsData?.supabase?.roleCounts?.["Sound Engineer"] ?? 0).toLocaleString()}
                   </p>

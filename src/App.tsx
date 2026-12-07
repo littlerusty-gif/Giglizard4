@@ -747,7 +747,7 @@ export default function GigLizardApp() {
       venues: `Search ${venueCountStr} verified live music clubs across the Lower 48 with direct booking emails, stage specs, and house PA details.`,
       bands: `Browse ${bandCountStr} active touring bands across the Lower 48 seeking co-bills and shared dates. Flat 30-day pass for $9.99 with no auto-renewal.`,
       "college-radio": "Browse 522+ verified US college radio stations across all 50 states with music director submission emails, portals, websites, and phone lines. $9.99 30-day pass + $0.84 PayPal fee.",
-      plot: "Free drag-and-drop stage plot maker and band input list template. Export clean PDF plots for house sound engineers in minutes.",
+      plot: "Free drag-and-drop stage plot maker and band input list template. Export clean PDF plots for house promoters in minutes.",
       rider: "Build professional tech riders and soundboard channel patch lists with mic choices and +48V phantom power switches.",
       poster: "Free gig poster maker and concert flyer designer. Create print-ready 300 DPI flyers and Instagram story banners.",
       tour: "Calculate driving routes, fuel costs, lodging, and corridor stop suggestions for independent touring bands with Google Maps.",
@@ -3159,7 +3159,7 @@ export default function GigLizardApp() {
               Stage Plot Canvas
             </h4>
             <p className="text-slate-500 leading-normal" id="desc-stage-fact">
-              Interactive drag-and-drop gear canvas to map drums, amps, monitor wedges, and vocal mics. Automatically scales so house sound engineers know what to mic before load-in.
+              Interactive drag-and-drop gear canvas to map drums, amps, monitor wedges, and vocal mics. Automatically scales so house promoters know what to mic before load-in.
             </p>
           </div>
 

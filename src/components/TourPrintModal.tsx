@@ -396,7 +396,7 @@ export const TourPrintModal: React.FC<TourPrintModalProps> = ({ tourPlan, bandNa
               <ul className="list-disc pl-4 space-y-0.5 text-[11px]">
                 <li>Never leave guitars, synthesizers, pedals, or merchandise cash in the touring van unattended overnight.</li>
                 <li>Verify load-in entrance, parking clearance, and front-of-house engineer contact prior to departure.</li>
-                <li>Keep physical and digital copies of your stage plot, channel input list, and tech rider handy for venue sound engineers.</li>
+                <li>Keep physical and digital copies of your stage plot, channel input list, and tech rider handy for venue promoters.</li>
               </ul>
             </div>
           </div>

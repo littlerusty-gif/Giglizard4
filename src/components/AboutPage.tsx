@@ -29,7 +29,7 @@ export default function AboutPage({ onSelectTab, onOpenRegister }: AboutPageProp
         </h1>
         {/* Definition up front (g_definition) */}
         <p className="text-sm text-gray-600 leading-relaxed max-w-xl mx-auto">
-          GigLizard is an independent live music directory and tour planning platform built in Portland, Oregon by Little Rusty, connecting touring bands, verified grassroots venues, and sound engineers across the Lower 48 without corporate subscription paywalls.
+          GigLizard is an independent live music directory and tour planning platform built in Portland, Oregon by Little Rusty, connecting touring bands, verified grassroots venues, and promoters across the Lower 48 without corporate subscription paywalls.
         </p>
       </div>
 

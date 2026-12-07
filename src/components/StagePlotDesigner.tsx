@@ -891,7 +891,7 @@ export default function StagePlotDesigner({
       const publicUrl = `${origin}/stage-plot/${cleanSlug}`;
       await navigator.clipboard.writeText(publicUrl);
       setCopiedLink(true);
-      triggerToast("✓ Public stage plot link copied! Send to venue sound engineers.", "success");
+      triggerToast("✓ Public stage plot link copied! Send to venue promoters.", "success");
       setTimeout(() => setCopiedLink(false), 3000);
     } catch (_) {
       triggerToast("Could not copy link automatically. Please copy the URL from your browser.", "error");
@@ -997,7 +997,7 @@ export default function StagePlotDesigner({
             <span className="text-slate-500 font-normal text-sm hidden sm:inline">• Free Stage Plot &amp; Input List Maker</span>
           </h1>
           <p className="text-xs text-slate-300 mt-0.5">
-            The GigLizard Stage Plot Maker is a free drag-and-drop gear layout canvas and input patch list builder that exports 300 DPI PDF sheets for venue sound engineers.
+            The GigLizard Stage Plot Maker is a free drag-and-drop gear layout canvas and input patch list builder that exports 300 DPI PDF sheets for venue promoters.
           </p>
         </div>
 
@@ -1025,7 +1025,7 @@ export default function StagePlotDesigner({
             type="button"
             onClick={handleCopyPublicLink}
             className="flex-1 md:flex-initial bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold py-2.5 px-3 rounded-xl transition-all border border-slate-700 flex items-center justify-center gap-1.5 cursor-pointer"
-            title="Copy shareable link for venue talent buyers and sound engineers"
+            title="Copy shareable link for venue talent buyers and promoters"
           >
             {copiedLink ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Share2 className="w-3.5 h-3.5" />}
             <span>{copiedLink ? "Copied" : "Share"}</span>

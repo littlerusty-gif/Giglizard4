@@ -26,7 +26,7 @@ export default function TouringGuidePage({ onSelectTab, onOpenRegister }: Tourin
       a: "A show swap means you invite a local band from your corridor city to co-bill and bring their home draw; in exchange, you promise to open for them or headline a co-bill in your hometown when they tour your corridor. Talent buyers love this because it guarantees ticket sales without depending solely on an unknown touring act."
     },
     {
-      q: "Why do sound engineers get angry about missing stage plots?",
+      q: "Why do promoters get angry about missing stage plots?",
       a: "Front of House (FOH) engineers often manage 3–4 bands per night with 15-minute changeovers. If they don't have an accurate input list (D.I. boxes, vocal boom mic counts, monitor mixes), line check turns into chaos. Handing the engineer a clean, printed GigLizard stage plot at 5:00 PM load-in immediately earns their respect."
     },
     {

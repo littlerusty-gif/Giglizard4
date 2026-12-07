@@ -679,7 +679,7 @@ const waVenuesList = [
     contactPhone: "(360) 656-6548",
     hasPA: true,
     hasLighting: true,
-    description: "[Capacity: 200 guests] Third-floor loft concert room and all-ages performance space in downtown Bellingham. Superb sound engineers, exposed brick, and vibrant university audience.",
+    description: "[Capacity: 200 guests] Third-floor loft concert room and all-ages performance space in downtown Bellingham. Superb promoters, exposed brick, and vibrant university audience.",
     website: "www.blueroombham.com"
   },
   {

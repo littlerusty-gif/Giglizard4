@@ -277,9 +277,9 @@ const BASE_TOUR_ARTICLES: TourArticle[] = [
   {
     id: "art-3",
     slug: "anatomy-of-a-flawless-stage-plot-input-list",
-    title: "The Anatomy of a Flawless Stage Plot & Input List: What Sound Engineers Need to See",
+    title: "The Anatomy of a Flawless Stage Plot & Input List: What Promoters Need to See",
     seoTitle: "The Anatomy of a Pro Stage Plot & Soundboard Input List | GigLizard",
-    metaDescription: "Learn what front-of-house sound engineers look for on your stage plot: physical layout, wedge mix counts, power drop locations, and 24-channel input patch matrices.",
+    metaDescription: "Learn what front-of-house promoters look for on your stage plot: physical layout, wedge mix counts, power drop locations, and 24-channel input patch matrices.",
     keywords: ["band stage plot template", "soundboard input patch list", "what is a stage plot", "audio tech rider requirements", "foh sound engineer specs"],
     category: "Live Sound & Tech",
     author: {
@@ -290,7 +290,7 @@ const BASE_TOUR_ARTICLES: TourArticle[] = [
     publishDate: "2026-10-18",
     updatedDate: "2026-11-03",
     readTimeMinutes: 9,
-    excerpt: "House sound engineers can spot a disaster band the second they open an unprofessional stage plot. Discover how clear monitor mix designations, AC drop markers, and concise channel patch lists get your band the best mix in the house.",
+    excerpt: "House promoters can spot a disaster band the second they open an unprofessional stage plot. Discover how clear monitor mix designations, AC drop markers, and concise channel patch lists get your band the best mix in the house.",
     keyTakeaways: [
       "Orient your stage plot from the audience perspective ('Downstage / To Crowd' at the bottom of the diagram).",
       "Sync written monitor specifications dynamically with the physical wedges drawn on stage (e.g. 4 wedges on stage = exactly 4 monitor sends listed).",
@@ -650,14 +650,14 @@ const BASE_TOUR_ARTICLES: TourArticle[] = [
         content: [
           "Touring acts often ask: 'Can't I just put my input list on the same drawing as my stage plot?' While a combined single-page overview is useful for quick reference, understanding the distinct operational roles of each document is critical.",
           "The Stage Plot is used by the stage manager, backline technicians, and hands who physically set up the room. They need to know: Does the drum kit need a 8x8 riser? Where are the 120V AC power quad-boxes? Where do the vocal boom stands go?",
-          "The Tech Rider is used by the Front-of-House (FOH) and Monitor sound engineers at the mixing console. They need to know: How many channels does this band take on the digital snake? Which channels need phantom power? What are the monitor mix groupings?"
+          "The Tech Rider is used by the Front-of-House (FOH) and Monitor promoters at the mixing console. They need to know: How many channels does this band take on the digital snake? Which channels need phantom power? What are the monitor mix groupings?"
         ]
       },
       {
         id: "channel-patch-standards",
         heading: "2. The 24-Channel Industry Patch Standard",
         content: [
-          "Professional sound engineers memorize standard console patch orders. When an amateur band submits an input list starting with Lead Vocal on Channel 1 and Kick Drum on Channel 14, the engineer has to mentally translate their console layout.",
+          "Professional promoters memorize standard console patch orders. When an amateur band submits an input list starting with Lead Vocal on Channel 1 and Kick Drum on Channel 14, the engineer has to mentally translate their console layout.",
           "Always adhere to conventional soundboard sequencing: Drums → Percussion → Bass → Rhythm Instruments → Guitars → Keyboards → Horns/Strings → Vocals.",
           "Specify the exact preferred microphone model, whether your instrument uses a direct box (Active DI vs Passive DI), and whether the channel requires +48V phantom power from the console preamp."
         ],

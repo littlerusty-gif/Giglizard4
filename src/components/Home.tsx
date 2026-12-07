@@ -853,7 +853,7 @@ export default function Home({
         password: formData.password
       });
 
-      // Auto-inject into venues, available bands, or sound engineers in localStorage & Supabase
+      // Auto-inject into venues, available bands, or promoters in localStorage & Supabase
       if (accountType === "Venue") {
         const saved = localStorage.getItem("custom_venues_v1");
         let list: Venue[] = [];
@@ -1034,7 +1034,7 @@ export default function Home({
               </h1>
 
               <p className="text-sm sm:text-base text-slate-300 leading-relaxed max-w-xl mx-auto lg:mx-0 font-normal [text-wrap:pretty]">
-                GigLizard is a free nationwide independent music venue directory and DIY tour booking platform for touring bands, venues, and sound engineers across the Lower 48.
+                GigLizard is a free nationwide independent music venue directory and DIY tour booking platform for touring bands, venues, and promoters across the Lower 48.
               </p>
             </div>
 
@@ -1708,7 +1708,7 @@ export default function Home({
                   Stage Plot Designer
                 </h3>
                 <p className="text-xs text-gray-500 mt-1 leading-relaxed">
-                  Drag and drop gear to map drum kits, amps, and monitor wedges. Export a sharp PDF so venue sound engineers know your exact stage requirements and soundchecks run smooth.
+                  Drag and drop gear to map drum kits, amps, and monitor wedges. Export a sharp PDF so venue promoters know your exact stage requirements and soundchecks run smooth.
                 </p>
               </div>
 

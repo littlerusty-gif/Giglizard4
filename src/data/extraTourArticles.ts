@@ -630,7 +630,7 @@ export const EXTRA_TOUR_ARTICLES: TourArticle[] = [
         id: "splitter-importance",
         heading: "1. Why is an analog splitter snake essential for an X32 rack in-ear monitor rig?",
         content: [
-          "The greatest fear of venue sound engineers is a band wheeling in a digital rack and attempting to hijack front-of-house mixing authority. If you tell an engineer 'Plug your PA into our outputs,' you will face immediate hostility.",
+          "The greatest fear of venue promoters is a band wheeling in a digital rack and attempting to hijack front-of-house mixing authority. If you tell an engineer 'Plug your PA into our outputs,' you will face immediate hostility.",
           "The professional solution is an analog pass-through splitter snake (such as an ART S8 or a 16-channel Seismic Audio transformer rack splitter). Every microphone and instrument on stage plugs into the front of your rack.",
           "Inside the rack, the signal splits into two completely isolated paths: one trunk connects internally to your IEM mixer, while a 25-foot multi-pair XLR fan-out snake is handed directly to the venue sound tech for their console. The house engineer receives pure, pristine analog mic lines with zero digital latency, and your band controls custom monitor balances from your smartphones."
         ],
@@ -709,7 +709,7 @@ export const EXTRA_TOUR_ARTICLES: TourArticle[] = [
     slug: "how-to-advance-a-show-with-venue-sound-engineers",
     title: "The 2-Week Show Advance: Email Scripts, Parking Logistics & FOH Hospitality",
     seoTitle: "How to Advance a Show with Venues (Templates & Scripts) | GigLizard",
-    metaDescription: "The definitive guide to advancing concerts with venue sound engineers and talent buyers. Includes 14-day email scripts, parking permits, load-in alley logistics, and tech rider attachments.",
+    metaDescription: "The definitive guide to advancing concerts with venue promoters and talent buyers. Includes 14-day email scripts, parking permits, load-in alley logistics, and tech rider attachments.",
     keywords: [
       "how to advance a show with venue",
       "show advance email template band",
@@ -743,7 +743,7 @@ export const EXTRA_TOUR_ARTICLES: TourArticle[] = [
     sections: [
       {
         id: "advance-timeline",
-        heading: "1. When should a touring band advance show logistics with venue sound engineers?",
+        heading: "1. When should a touring band advance show logistics with venue promoters?",
         content: [
           "Venues schedule house engineers, stage hands, security staff, and bar inventory two weeks in advance. If you email a talent buyer 48 hours before the show asking 'Hey, what time is load-in?', you create unnecessary stress for busy venue personnel.",
           "Initiate your production advance between 14 and 10 days out. This gives production managers sufficient lead time to review your channel input count, confirm whether you are bringing custom backline or an IEM splitter, and reserve street parking cones.",
@@ -837,7 +837,7 @@ export const EXTRA_TOUR_ARTICLES: TourArticle[] = [
     publishDate: "2026-10-12",
     updatedDate: "2026-11-02",
     readTimeMinutes: 8,
-    excerpt: "Nothing infuriates sound engineers, venue managers, and co-billing bands faster than an opening act that takes 25 minutes to get off the stage. Master the sacred rules of backline sharing and fast changeovers.",
+    excerpt: "Nothing infuriates promoters, venue managers, and co-billing bands faster than an opening act that takes 25 minutes to get off the stage. Master the sacred rules of backline sharing and fast changeovers.",
     keyTakeaways: [
       "The Golden Rule of Changeovers: clear all guitars, pedalboards, and drum gear off the active stage FIRST, then pack cases in the green room or hallway.",
       "Never stand on stage conversing with friends or signing autographs while the next band is waiting to plug in.",

@@ -172,7 +172,7 @@ export default function CollegeRadioDirectory({
       if ((e.ctrlKey || e.metaKey) && (e.key === "c" || e.key === "C")) {
         if (!hasActivePass) {
           e.preventDefault();
-          setDrmWarning("🔒 Content Protected: Direct online access & CSV export unlock with the 30-Day College Radio Pass ($9.99 + $0.84 PayPal fee).");
+          setDrmWarning("Content Protected: Direct online access & CSV export unlock with the $9.99/mo College Radio Pass (+ $0.84 PayPal fee).");
           setTimeout(() => setDrmWarning(""), 4000);
         }
       }
@@ -498,53 +498,82 @@ export default function CollegeRadioDirectory({
   const totalCountLabel = stations.length > 0 ? `${stations.length}` : "522+";
 
   return (
-    <div className="space-y-6 select-none" id="college-radio-directory-viewport">
+    <div className="space-y-8 select-none" id="college-radio-directory-viewport">
       {/* Anti-Scraping / Status Toast */}
       {drmWarning && (
         <div
-          className="fixed bottom-6 right-6 z-50 bg-slate-950 text-amber-300 border-2 border-amber-500/80 px-4 py-3 rounded-2xl shadow-2xl flex items-center gap-3 animate-fade-in text-xs font-semibold max-w-md"
+          className="fixed bottom-6 right-6 z-50 bg-[#11161C] text-slate-100 border border-[#4ADE80]/60 px-4 py-3 rounded-xl shadow-2xl flex items-center gap-3 animate-fade-in text-xs font-semibold max-w-md"
           id="radio-drm-protection-alert"
         >
-          <Shield className="w-5 h-5 text-amber-400 flex-shrink-0 animate-pulse" />
+          <Shield className="w-5 h-5 text-[#4ADE80] flex-shrink-0" />
           <span>{drmWarning}</span>
         </div>
       )}
 
-      {/* Top Access Gating Status Banner (Mirrors BandDirectory 1:1) */}
+      {/* Hero Header Card */}
+      <div
+        className="bg-[#11161C] border border-white/10 border-t-2 border-t-[#4ADE80] text-white rounded-2xl p-6 sm:p-8 md:p-10 flex flex-col lg:flex-row items-start lg:items-center gap-6 justify-between animate-fade-in"
+        id="college-radio-welcome-card"
+      >
+        <div className="space-y-3">
+          <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#4ADE80]">
+            <Radio className="w-3.5 h-3.5" />
+            <span>College Radio Directory · All {summaryStats.states || 50} US States</span>
+          </div>
+          <h1 className="font-display uppercase text-3xl sm:text-4xl md:text-5xl font-bold text-white tracking-tight leading-[1.05]">
+            {totalCountLabel} US College Radio Contacts
+          </h1>
+          <p className="text-base text-slate-300 max-w-[650px] leading-[1.6]">
+            Pitch your new single, album, or upcoming college-town tour dates directly to verified US college &amp; non-commercial FM stations. Filter by state and verified contact channel—no $1,500 radio promoter retainer required.
+          </p>
+          <p className="text-xs font-mono text-slate-400 pt-1">
+            {summaryStats.emails || 211} Direct Emails · {summaryStats.portals || 325} Submission Portals · {summaryStats.phones || 154} Studio Phone Lines
+          </p>
+        </div>
+
+        {!hasActivePass && (
+          <div className="flex flex-col items-stretch lg:items-end gap-2 w-full lg:w-auto flex-shrink-0">
+            <button
+              type="button"
+              onClick={handleOpenPayment}
+              className="bg-[#4ADE80] hover:bg-[#5CE68F] text-[#0B0E11] font-bold text-sm py-3 px-6 rounded-full transition-colors cursor-pointer flex items-center justify-center gap-2 whitespace-nowrap"
+              id="btn-radio-hero-unlock"
+            >
+              <Lock className="w-4 h-4" />
+              <span>Unlock All Contacts ($9.99/mo)</span>
+            </button>
+            <span className="text-xs text-slate-400 text-center lg:text-right">
+              $9.99/mo + $0.84 PayPal fee ($10.83) · Cancel anytime
+            </span>
+          </div>
+        )}
+      </div>
+
+      {/* Compact Access Status Strip */}
       {!isLoggedIn ? (
         <div
-          className="bg-slate-900 border-2 border-indigo-500/60 text-white rounded-2xl p-4 md:p-5 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-lg animate-fade-in"
+          className="bg-[#11161C] border border-white/10 text-white rounded-2xl p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4"
           id="radio-login-required-top-banner"
         >
-          <div className="flex items-center gap-3.5">
-            <div className="w-10 h-10 rounded-xl bg-indigo-500 text-white flex items-center justify-center flex-shrink-0 shadow-sm">
-              <Lock className="w-5 h-5 text-white" />
-            </div>
-            <div>
-              <div className="flex items-center gap-2">
-                <span className="inline-block w-2.5 h-2.5 rounded-full bg-indigo-400 animate-pulse"></span>
-                <h3 className="text-sm font-black text-indigo-300 tracking-tight">
-                  🔒 Sign Up Free for 2 Free Station Unlocks — Music Director Emails &amp; Submission Portals
-                </h3>
-              </div>
-              <p className="text-xs text-slate-300 font-medium mt-0.5">
-                Station submission emails, portals, websites, and phone numbers stay masked until unlocked. Sign up free to unlock any 2 stations immediately, or get unlimited 30-day access to all {totalCountLabel} US college radio stations for $9.99 (+ $0.84 PayPal fee = $10.83 total).
-              </p>
-            </div>
+          <div className="space-y-1">
+            <h2 className="text-sm font-bold text-white">
+              Sign up free for 2 station unlocks — music director emails &amp; submission portals
+            </h2>
+            <p className="text-xs text-slate-400 max-w-2xl leading-relaxed">
+              Station contacts stay masked until unlocked. Sign up free to unmask any 2 stations immediately, or unlock all {totalCountLabel} US stations for $9.99/mo (+ $0.84 PayPal fee).
+            </p>
           </div>
-
-          <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto flex-shrink-0">
+          <div className="flex flex-wrap items-center gap-2 shrink-0">
             <button
               type="button"
               onClick={() => {
                 setLoginModalMode("signup");
                 setShowLoginModal(true);
               }}
-              className="flex-1 sm:flex-initial bg-emerald-500 hover:bg-emerald-400 active:scale-95 text-slate-950 text-xs font-black py-2.5 px-4 rounded-xl cursor-pointer transition-all shadow-md flex items-center justify-center gap-1.5"
+              className="bg-[#4ADE80] hover:bg-[#5CE68F] text-[#0B0E11] text-xs font-bold py-2.5 px-4 rounded-full cursor-pointer transition-colors"
               id="btn-radio-banner-signup"
             >
-              <Sparkles className="w-3.5 h-3.5" />
-              <span>Sign Up (2 Free Unlocks)</span>
+              Sign Up (2 Free Unlocks)
             </button>
             <button
               type="button"
@@ -552,64 +581,49 @@ export default function CollegeRadioDirectory({
                 setLoginModalMode("login");
                 setShowLoginModal(true);
               }}
-              className="flex-1 sm:flex-initial bg-indigo-600 hover:bg-indigo-500 active:scale-95 text-white text-xs font-black py-2.5 px-4 rounded-xl cursor-pointer transition-all shadow-md flex items-center justify-center gap-1.5"
+              className="bg-white/[0.06] hover:bg-white/[0.12] border border-white/15 text-white text-xs font-semibold py-2.5 px-4 rounded-full cursor-pointer transition-colors"
               id="btn-radio-banner-login"
             >
-              <LogIn className="w-3.5 h-3.5" />
-              <span>Sign In</span>
-            </button>
-            <button
-              type="button"
-              onClick={handleOpenPayment}
-              className="flex-1 sm:flex-initial bg-amber-400 hover:bg-amber-300 active:scale-95 text-slate-950 text-xs font-black py-2.5 px-4 rounded-xl cursor-pointer transition-all shadow-md flex items-center justify-center gap-1.5"
-              id="btn-radio-banner-get-pass"
-            >
-              <Lock className="w-3.5 h-3.5" />
-              <span>Get 30-Day Pass ($9.99)</span>
+              Sign In
             </button>
           </div>
         </div>
       ) : hasActivePass ? (
         <div
-          className="bg-emerald-50 border-2 border-emerald-500/40 text-emerald-950 rounded-2xl p-4 md:p-5 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-sm animate-fade-in"
+          className="bg-[#11161C] border border-[#4ADE80]/40 text-white rounded-2xl p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4"
           id="radio-active-pass-top-banner"
         >
-          <div className="flex items-center gap-3.5">
-            <div className="w-10 h-10 rounded-xl bg-emerald-500 text-white flex items-center justify-center flex-shrink-0 shadow-sm">
-              <CheckCircle2 className="w-6 h-6" />
-            </div>
+          <div className="flex items-start gap-3">
+            <CheckCircle2 className="w-5 h-5 text-[#4ADE80] shrink-0 mt-0.5" />
             <div>
-              <div className="flex items-center gap-2">
-                <span className="inline-block w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
-                <h3 className="text-sm font-black text-emerald-900 tracking-tight">
-                  {isLifetimeOwner
-                    ? "🟢 Lifetime VIP Owner Pass Active (All 522+ College Radio Contacts Unmasked)"
-                    : `🟢 30-Day College Radio Pass Active (${accessDetails.renewsMonthly ? "Renews" : "Expires"} in ${accessDetails.remainingDays} ${
-                        accessDetails.remainingDays === 1 ? "day" : "days"
-                      })`}
-                </h3>
-              </div>
-              <p className="text-xs text-emerald-800 font-medium mt-0.5">
-                Logged in as <span className="font-mono font-bold text-emerald-900">{effectiveAccount?.contactEmail}</span>. Direct music director emails, submission portals, station sites, phone lines, and CSV export are unlocked across all {totalCountLabel} stations.
+              <h2 className="text-sm font-bold text-[#4ADE80]">
+                {isLifetimeOwner
+                  ? "Lifetime VIP Owner Pass Active — All 522+ College Radio Contacts Unmasked"
+                  : `Monthly College Radio Pass Active (${accessDetails.renewsMonthly ? "Renews" : "Expires"} in ${accessDetails.remainingDays} ${
+                      accessDetails.remainingDays === 1 ? "day" : "days"
+                    })`}
+              </h2>
+              <p className="text-xs text-slate-300 mt-0.5">
+                Signed in as <span className="font-mono text-white">{effectiveAccount?.contactEmail}</span>. Direct emails, portals, phone lines, and CSV export are unlocked across all {totalCountLabel} stations.
               </p>
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2 flex-shrink-0">
+          <div className="flex flex-wrap items-center gap-2 shrink-0">
             <button
               type="button"
               onClick={handleExportCsv}
-              className="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-black py-2.5 px-4 rounded-xl cursor-pointer transition-all shadow-sm flex items-center gap-1.5"
+              className="bg-[#4ADE80] hover:bg-[#5CE68F] text-[#0B0E11] text-xs font-bold py-2.5 px-4 rounded-full cursor-pointer transition-colors inline-flex items-center gap-1.5"
               id="btn-radio-export-csv"
             >
               <Download className="w-3.5 h-3.5" />
-              <span>Export Filtered CSV ({filteredStations.length})</span>
+              <span>Export CSV ({filteredStations.length})</span>
             </button>
             {onTriggerEditAccount && (
               <button
                 type="button"
                 onClick={onTriggerEditAccount}
-                className="bg-white hover:bg-emerald-100 text-emerald-900 border border-emerald-300 text-xs font-black py-2.5 px-3.5 rounded-xl cursor-pointer transition-all shadow-2xs"
+                className="bg-white/[0.06] hover:bg-white/[0.12] text-white border border-white/15 text-xs font-semibold py-2.5 px-4 rounded-full cursor-pointer transition-colors"
               >
                 Edit Account
               </button>
@@ -618,43 +632,28 @@ export default function CollegeRadioDirectory({
         </div>
       ) : (
         <div
-          className="bg-slate-900 border-2 border-amber-500/60 text-white rounded-2xl p-4 md:p-5 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-lg animate-fade-in"
+          className="bg-[#11161C] border border-white/10 text-white rounded-2xl p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4"
           id="radio-free-tier-top-banner"
         >
-          <div className="flex items-center gap-3.5">
-            <div className="w-10 h-10 rounded-xl bg-amber-400 text-slate-950 flex items-center justify-center flex-shrink-0 shadow-sm">
-              {freeUnlocks > 0 ? <Sparkles className="w-5 h-5" /> : <Lock className="w-5 h-5" />}
-            </div>
-            <div>
-              <div className="flex flex-wrap items-center gap-2">
-                <span
-                  className={`inline-block w-2.5 h-2.5 rounded-full ${
-                    freeUnlocks > 0 ? "bg-emerald-400 animate-pulse" : "bg-amber-400"
-                  }`}
-                ></span>
-                <h3 className="text-sm font-black text-amber-300 tracking-tight">
-                  {freeUnlocks > 0
-                    ? `🔓 ${freeUnlocks} of 2 Free Station Unlocks Remaining — Click Any Station to Unmask Contacts`
-                    : accessDetails.isExpired
-                    ? "🔒 30-Day College Radio Pass Expired — Renew for Unlimited Station Contacts"
-                    : "🔒 0 Free Station Unlocks Left — Unlock All 522+ Stations ($9.99 / 30-Day Pass)"}
-                </h3>
-                <span className="bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 px-2 py-0.5 rounded-full text-[10px] font-black">
-                  {freeUnlocks} Free Left • {unlockedRadioIds.length} Unlocked
-                </span>
-              </div>
-              <p className="text-xs text-slate-300 font-medium mt-0.5">
-                Logged in as <span className="font-mono text-amber-200">{effectiveAccount?.contactEmail}</span>. Flat $9.99 + $0.84 PayPal fee ($10.83 total) unlocks all {totalCountLabel} US college radio contacts &amp; CSV export for 30 days.
-              </p>
-            </div>
+          <div className="space-y-1">
+            <h2 className="text-sm font-bold text-white">
+              {freeUnlocks > 0
+                ? `${freeUnlocks} of 2 Free Station Unlocks Remaining · ${unlockedRadioIds.length} Unlocked`
+                : accessDetails.isExpired
+                ? "College Radio Pass Expired — Renew for $9.99/mo"
+                : "0 Free Station Unlocks Left — Unlock All 522+ Stations ($9.99/mo)"}
+            </h2>
+            <p className="text-xs text-slate-400">
+              Signed in as <span className="font-mono text-slate-200">{effectiveAccount?.contactEmail}</span>. $9.99/mo (+ $0.84 PayPal fee) unlocks all {totalCountLabel} US college radio contacts &amp; CSV export.
+            </p>
           </div>
 
-          <div className="flex items-center gap-2 flex-shrink-0">
+          <div className="flex items-center gap-2 shrink-0">
             {onTriggerEditAccount && (
               <button
                 type="button"
                 onClick={onTriggerEditAccount}
-                className="bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-bold py-2.5 px-3.5 rounded-xl cursor-pointer transition-all"
+                className="bg-white/[0.06] hover:bg-white/[0.12] text-slate-200 border border-white/15 text-xs font-semibold py-2.5 px-4 rounded-full cursor-pointer transition-colors"
               >
                 Edit Account
               </button>
@@ -662,84 +661,36 @@ export default function CollegeRadioDirectory({
             <button
               type="button"
               onClick={handleOpenPayment}
-              className="bg-amber-400 hover:bg-amber-300 active:scale-95 text-slate-950 text-xs font-black py-2.5 px-5 rounded-xl cursor-pointer transition-all shadow-md flex items-center gap-1.5"
+              className="bg-[#4ADE80] hover:bg-[#5CE68F] text-[#0B0E11] text-xs font-bold py-2.5 px-5 rounded-full cursor-pointer transition-colors inline-flex items-center gap-1.5"
               id="btn-radio-unlock-all-banner"
             >
-              <Lock className="w-4 h-4" />
-              <span>Unlock All {totalCountLabel} Stations ($9.99)</span>
+              <Lock className="w-3.5 h-3.5" />
+              <span>Unlock All ($9.99/mo)</span>
             </button>
           </div>
         </div>
       )}
 
-      {/* Hero Header Card */}
-      <div
-        className="bg-slate-900 text-white rounded-2xl p-6 md:p-8 flex flex-col lg:flex-row items-start lg:items-center gap-6 justify-between border border-slate-950 shadow-md animate-fade-in"
-        id="college-radio-welcome-card"
-      >
-        <div className="space-y-2.5">
-          <div className="inline-flex items-center gap-1.5 bg-indigo-500/25 border border-indigo-400/30 text-indigo-200 text-xs font-bold py-1 px-3 rounded-full">
-            <Radio className="w-3.5 h-3.5 text-amber-400" />
-            <span>Live Radio Promotion Directory • All {summaryStats.states || 50} US States</span>
-          </div>
-          <h1 className="text-xl md:text-3xl font-black text-white tracking-tight">
-            {totalCountLabel} US College Radio Contacts &amp; Music Director Directory
-          </h1>
-          <p className="text-xs sm:text-sm text-slate-300 max-w-2xl leading-relaxed">
-            Pitch your new single, album, or upcoming college-town tour dates directly to verified US college &amp; non-commercial FM stations. Filter by state and verified contact channel—no $1,500 radio promoter retainer required.
-          </p>
-
-          <div className="flex flex-wrap items-center gap-2 pt-1 text-[11px] font-bold">
-            <span className="px-2.5 py-1 rounded-lg bg-slate-800 border border-slate-700 text-slate-200">
-              {summaryStats.emails || 211} Direct Submission Emails
-            </span>
-            <span className="px-2.5 py-1 rounded-lg bg-slate-800 border border-slate-700 text-slate-200">
-              {summaryStats.portals || 325} Online Submission Portals
-            </span>
-            <span className="px-2.5 py-1 rounded-lg bg-slate-800 border border-slate-700 text-slate-200">
-              {summaryStats.phones || 154} Studio &amp; MD Phone Lines
-            </span>
-          </div>
-        </div>
-
-        {!hasActivePass && (
-          <div className="flex flex-col sm:flex-row lg:flex-col items-stretch sm:items-center lg:items-end gap-2.5 w-full lg:w-auto flex-shrink-0">
-            <button
-              type="button"
-              onClick={handleOpenPayment}
-              className="bg-amber-400 hover:bg-amber-300 active:scale-95 text-slate-950 font-black text-xs py-3.5 px-5 rounded-xl transition-all cursor-pointer flex items-center justify-center gap-2 shadow-lg whitespace-nowrap"
-              id="btn-radio-hero-unlock"
-            >
-              <Lock className="w-4 h-4" />
-              <span>Unlock All Contacts ($9.99 / 30 Days)</span>
-            </button>
-            <span className="text-[11px] text-slate-400 font-medium text-center lg:text-right">
-              $9.99 pass + $0.84 PayPal fee = <strong className="text-amber-300">$10.83 total</strong> • No auto-renewal trap
-            </span>
-          </div>
-        )}
-      </div>
-
       {successMsg && (
         <div
-          className="bg-emerald-50 border border-emerald-200 rounded-xl p-4 text-emerald-900 text-xs font-semibold flex items-center gap-2"
+          className="bg-[#4ADE80]/10 border border-[#4ADE80]/40 rounded-xl p-4 text-[#4ADE80] text-xs font-semibold flex items-center gap-2"
           id="radio-success-banner"
         >
-          <Check className="w-4 h-4 text-emerald-600 flex-shrink-0" />
+          <Check className="w-4 h-4 flex-shrink-0" />
           <span>{successMsg}</span>
         </div>
       )}
 
       {loadError && (
-        <div className="bg-rose-50 border border-rose-200 rounded-xl p-4 text-rose-900 text-xs font-semibold flex items-center justify-between gap-3">
+        <div className="bg-rose-500/10 border border-rose-500/30 rounded-xl p-4 text-rose-300 text-xs font-semibold flex items-center justify-between gap-3">
           <div className="flex items-center gap-2">
-            <AlertCircle className="w-4 h-4 text-rose-600 flex-shrink-0" />
+            <AlertCircle className="w-4 h-4 text-rose-400 flex-shrink-0" />
             <span>{loadError}</span>
           </div>
           <button
             type="button"
             onClick={fetchStations}
-            className="px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white font-bold cursor-pointer flex items-center gap-1"
+            className="px-3 py-1.5 rounded-lg bg-rose-500 hover:bg-rose-400 text-white font-bold cursor-pointer flex items-center gap-1"
           >
             <RefreshCw className="w-3.5 h-3.5" />
             <span>Retry</span>
@@ -748,9 +699,8 @@ export default function CollegeRadioDirectory({
       )}
 
       {/* Search & Filter Control Bar */}
-      <div className="bg-white border border-slate-200/80 rounded-2xl p-4 shadow-xs space-y-3" id="radio-filters-bar">
+      <div className="bg-[#11161C] border border-white/10 rounded-2xl p-5 space-y-4" id="radio-filters-bar">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-3">
-          {/* Keyword search */}
           <div className="md:col-span-5 relative">
             <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
@@ -758,17 +708,16 @@ export default function CollegeRadioDirectory({
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               placeholder="Search call letters (KEXP, WFMU), city, state, or format..."
-              className="w-full pl-10 pr-4 py-2.5 text-xs font-medium bg-slate-50 border border-slate-200 rounded-xl text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition-all"
+              className="w-full pl-10 pr-4 py-2.5 text-sm bg-[#0B0E11] border border-white/15 rounded-xl text-white placeholder:text-slate-500 focus:outline-hidden focus:border-[#4ADE80] transition-colors"
               id="radio-search-input"
             />
           </div>
 
-          {/* State dropdown */}
           <div className="md:col-span-4">
             <select
               value={selectedState}
               onChange={(e) => setSelectedState(e.target.value)}
-              className="w-full px-3.5 py-2.5 text-xs font-bold bg-slate-50 border border-slate-200 rounded-xl text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white cursor-pointer"
+              className="w-full px-3.5 py-2.5 text-sm font-medium bg-[#0B0E11] border border-white/15 rounded-xl text-white focus:outline-hidden focus:border-[#4ADE80] cursor-pointer"
               id="radio-state-select"
               aria-label="Filter stations by US state"
             >
@@ -781,12 +730,11 @@ export default function CollegeRadioDirectory({
             </select>
           </div>
 
-          {/* Contact availability filter */}
           <div className="md:col-span-3 flex items-center gap-2">
             <select
               value={contactFilter}
               onChange={(e) => setContactFilter(e.target.value as any)}
-              className="w-full px-3.5 py-2.5 text-xs font-bold bg-slate-50 border border-slate-200 rounded-xl text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white cursor-pointer"
+              className="w-full px-3.5 py-2.5 text-sm font-medium bg-[#0B0E11] border border-white/15 rounded-xl text-white focus:outline-hidden focus:border-[#4ADE80] cursor-pointer"
               id="radio-contact-filter"
               aria-label="Filter by verified contact type"
             >
@@ -799,12 +747,12 @@ export default function CollegeRadioDirectory({
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-slate-100 text-xs">
-          <div className="text-slate-600 font-medium">
-            Showing <span className="font-black text-slate-900">{filteredStations.length}</span> of{" "}
-            <span className="font-black text-slate-900">{stations.length}</span> verified college radio stations
+        <div className="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-white/[0.08] text-xs">
+          <div className="text-slate-400">
+            Showing <span className="font-bold text-white">{filteredStations.length}</span> of{" "}
+            <span className="font-bold text-white">{stations.length}</span> verified college radio stations
             {selectedState !== "All" && (
-              <span className="ml-1.5 text-indigo-700 font-bold">in {selectedState}</span>
+              <span className="ml-1.5 text-[#4ADE80] font-semibold">in {selectedState}</span>
             )}
           </div>
 
@@ -812,7 +760,7 @@ export default function CollegeRadioDirectory({
             <button
               type="button"
               onClick={resetFilters}
-              className="text-indigo-600 hover:text-indigo-800 font-bold flex items-center gap-1 cursor-pointer"
+              className="text-[#4ADE80] hover:underline font-semibold flex items-center gap-1 cursor-pointer"
             >
               <RotateCcw className="w-3.5 h-3.5" />
               <span>Reset Filters</span>
@@ -823,12 +771,12 @@ export default function CollegeRadioDirectory({
 
       {/* Station Cards Grid */}
       {isLoading ? (
-        <div className="bg-white border border-slate-200 rounded-2xl p-12 flex flex-col items-center justify-center gap-3 text-slate-500">
-          <RefreshCw className="w-6 h-6 animate-spin text-indigo-600" />
-          <p className="text-xs font-bold">Loading live college radio station directory from database...</p>
+        <div className="bg-[#11161C] border border-white/10 rounded-2xl p-12 flex flex-col items-center justify-center gap-3 text-slate-300">
+          <RefreshCw className="w-6 h-6 animate-spin text-[#4ADE80]" />
+          <p className="text-sm font-medium">Loading live college radio station directory...</p>
         </div>
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" id="college-radio-listing-grid">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5" id="college-radio-listing-grid">
           {paginatedStations.map((station) => {
             const isFreeUnlockedCard = Boolean(
               station.unlockedByFreeCredit || (isLoggedIn && unlockedRadioIds.includes(station.id))
@@ -852,111 +800,87 @@ export default function CollegeRadioDirectory({
                 handleUnlockWithFreeCredit(station);
               } else {
                 setDrmWarning(
-                  "🔒 0 Free Station Unlocks Left: Unlock all 522+ US college radio contacts with the 30-Day Pass ($9.99 + $0.84 PayPal fee)."
+                  "0 Free Station Unlocks Left: Unlock all 522+ US college radio contacts for $9.99/mo (+ $0.84 PayPal fee)."
                 );
                 setTimeout(() => setDrmWarning(""), 4500);
                 handleOpenPayment();
               }
             };
 
+            const channelList = [
+              station.format,
+              station.hasSubmissionEmail ? "Direct Email" : null,
+              station.hasSubmissionUrl ? "Submit Portal" : null,
+              station.hasWebsite ? "Website" : null,
+              station.hasPhone ? "Phone" : null,
+            ].filter(Boolean);
+
             return (
               <div
                 key={station.id}
-                className="bg-white border border-slate-200/90 hover:border-indigo-300 rounded-2xl p-4 shadow-2xs hover:shadow-md transition-all flex flex-col justify-between gap-3.5"
+                className="bg-[#11161C] border border-white/10 hover:border-white/25 rounded-2xl p-5 transition-colors flex flex-col justify-between gap-4"
                 id={`radio-card-${station.id}`}
               >
-                {/* Header & Location */}
-                <div className="space-y-2">
+                <div className="space-y-2.5">
                   <div className="flex items-start justify-between gap-2">
                     <div className="min-w-0">
                       <div className="flex items-center gap-2 flex-wrap">
-                        <h2 className="text-base font-black text-slate-900 tracking-tight truncate">
+                        <h2 className="font-display uppercase text-xl font-bold text-white tracking-tight truncate">
                           {station.call_letters}
                         </h2>
                         {station.frequency && (
-                          <span className="px-2 py-0.5 rounded-md bg-indigo-50 text-indigo-700 border border-indigo-200 text-[10px] font-black font-mono">
+                          <span className="text-xs font-mono font-semibold text-[#4ADE80]">
                             {station.frequency}
                           </span>
                         )}
                       </div>
-                      <div className="flex items-center gap-1 text-xs text-slate-600 font-semibold mt-0.5">
-                        <MapPin className="w-3.5 h-3.5 text-indigo-500 flex-shrink-0" />
+                      <div className="flex items-center gap-1.5 text-xs text-slate-400 mt-0.5">
+                        <MapPin className="w-3.5 h-3.5 text-[#4ADE80] flex-shrink-0" />
                         <span className="truncate">
                           {station.city}, {station.state}
                         </span>
                       </div>
                     </div>
 
-                    {isFreeUnlockedCard && !hasActivePass ? (
-                      <span className="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300 text-[10px] font-black whitespace-nowrap flex-shrink-0">
-                        Free Unlocked
-                      </span>
-                    ) : hasActivePass ? (
-                      <span className="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-bold whitespace-nowrap flex-shrink-0">
-                        Verified
-                      </span>
-                    ) : (
-                      <span className="px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 border border-slate-200 text-[10px] font-bold whitespace-nowrap flex-shrink-0 flex items-center gap-1">
-                        <Lock className="w-2.5 h-2.5 text-amber-500" />
-                        <span>Locked</span>
-                      </span>
-                    )}
+                    <span className={`text-[11px] font-semibold whitespace-nowrap flex-shrink-0 ${canSeeContacts ? "text-[#4ADE80]" : "text-slate-400"}`}>
+                      {isFreeUnlockedCard && !hasActivePass
+                        ? "Free Unlocked"
+                        : hasActivePass
+                        ? "Verified"
+                        : "Locked"}
+                    </span>
                   </div>
 
-                  {/* Format & Available Channel Badges */}
-                  <div className="flex flex-wrap items-center gap-1.5">
-                    {station.format && (
-                      <span className="px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 text-[10px] font-bold">
-                        {station.format}
-                      </span>
-                    )}
-                    {station.hasSubmissionEmail && (
-                      <span className="px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200/80 text-[10px] font-bold">
-                        Direct Email
-                      </span>
-                    )}
-                    {station.hasSubmissionUrl && (
-                      <span className="px-2 py-0.5 rounded-md bg-indigo-50 text-indigo-700 border border-indigo-200/80 text-[10px] font-bold">
-                        Submit Portal
-                      </span>
-                    )}
-                    {station.hasWebsite && (
-                      <span className="px-2 py-0.5 rounded-md bg-slate-50 text-slate-600 border border-slate-200 text-[10px] font-semibold">
-                        Website
-                      </span>
-                    )}
-                    {station.hasPhone && (
-                      <span className="px-2 py-0.5 rounded-md bg-amber-50 text-amber-800 border border-amber-200 text-[10px] font-bold">
-                        Phone
-                      </span>
-                    )}
-                  </div>
+                  {channelList.length > 0 && (
+                    <p className="text-xs text-slate-400">
+                      {channelList.join(" · ")}
+                    </p>
+                  )}
 
                   {station.notes && (
-                    <p className="text-[11px] text-slate-600 leading-relaxed line-clamp-2 bg-slate-50 rounded-lg px-2.5 py-1.5 border border-slate-100">
+                    <p className="text-xs text-slate-300 leading-relaxed line-clamp-2 bg-[#0B0E11] rounded-lg px-3 py-2 border border-white/[0.06]">
                       {station.notes}
                     </p>
                   )}
                 </div>
 
-                {/* Contact Details Block (Unlocked vs Paywalled) */}
                 {canSeeContacts ? (
-                  <div className="space-y-2 pt-2 border-t border-slate-100 select-text">
+                  <div className="space-y-2.5 pt-3 border-t border-white/[0.08] select-text">
                     {cleanEmail && (
-                      <div className="p-2.5 rounded-xl bg-emerald-50/70 border border-emerald-200/80 space-y-1.5">
+                      <div className="p-3 rounded-xl bg-[#0B0E11] border border-[#4ADE80]/30 space-y-1.5">
                         <div className="flex items-center justify-between gap-2">
-                          <span className="text-[10px] font-black uppercase tracking-wider text-emerald-800 flex items-center gap-1">
+                          <span className="text-[10px] font-semibold uppercase tracking-wider text-[#4ADE80] flex items-center gap-1">
                             <Mail className="w-3 h-3" />
                             <span>Music Submission Email</span>
                           </span>
                           <button
                             type="button"
                             onClick={() => handleCopyText(cleanEmail, `email-${station.id}`)}
-                            className="text-[10px] font-bold text-emerald-800 hover:text-emerald-950 bg-white border border-emerald-200 px-2 py-0.5 rounded-md cursor-pointer inline-flex items-center gap-1"
+                            className="text-[11px] font-semibold text-white hover:text-[#4ADE80] bg-white/[0.06] border border-white/10 px-2 py-0.5 rounded-md cursor-pointer inline-flex items-center gap-1"
                           >
                             {copiedKey === `email-${station.id}` ? (
                               <>
-                                <Check className="w-3 h-3 text-emerald-600" />
+                                <Check className="w-3 h-3 text-[#4ADE80]" />
                                 <span>Copied</span>
                               </>
                             ) : (
@@ -971,24 +895,24 @@ export default function CollegeRadioDirectory({
                           href={`mailto:${encodeURIComponent(cleanEmail)}?subject=${encodeURIComponent(
                             `Music Submission for ${station.call_letters}`
                           )}`}
-                          className="block font-mono text-xs font-bold text-emerald-950 hover:text-indigo-700 hover:underline break-all"
+                          className="block font-mono text-xs font-semibold text-white hover:text-[#4ADE80] hover:underline break-all"
                         >
                           {cleanEmail}
                         </a>
                       </div>
                     )}
 
-                    <div className="flex flex-wrap gap-1.5">
+                    <div className="flex flex-wrap gap-2">
                       {safeSubmissionUrl && (
                         <a
                           href={safeSubmissionUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="flex-1 min-w-[140px] py-2 px-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-black flex items-center justify-center gap-1.5 transition-colors"
+                          className="flex-1 min-w-[140px] py-2 px-3 rounded-xl bg-[#4ADE80] hover:bg-[#5CE68F] text-[#0B0E11] text-xs font-bold flex items-center justify-center gap-1.5 transition-colors"
                         >
                           <Send className="w-3.5 h-3.5" />
                           <span>Submission Portal</span>
-                          <ExternalLink className="w-3 h-3 opacity-80" />
+                          <ExternalLink className="w-3 h-3" />
                         </a>
                       )}
                       {safeWebsiteUrl && (
@@ -996,9 +920,9 @@ export default function CollegeRadioDirectory({
                           href={safeWebsiteUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="flex-1 min-w-[120px] py-2 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-200 text-[11px] font-bold flex items-center justify-center gap-1.5 transition-colors"
+                          className="flex-1 min-w-[120px] py-2 px-3 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] text-white border border-white/15 text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors"
                         >
-                          <Globe className="w-3.5 h-3.5 text-indigo-600" />
+                          <Globe className="w-3.5 h-3.5 text-[#4ADE80]" />
                           <span>Station Site</span>
                           <ExternalLink className="w-3 h-3 opacity-70" />
                         </a>
@@ -1006,14 +930,14 @@ export default function CollegeRadioDirectory({
                     </div>
 
                     {cleanPhone && (
-                      <div className="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg bg-slate-50 border border-slate-200/80 text-xs">
-                        <span className="text-[11px] font-bold text-slate-600 flex items-center gap-1.5">
-                          <Phone className="w-3.5 h-3.5 text-amber-600" />
-                          <span>Studio / MD Phone</span>
+                      <div className="flex items-center justify-between gap-2 px-3 py-2 rounded-lg bg-[#0B0E11] border border-white/10 text-xs">
+                        <span className="text-slate-400 flex items-center gap-1.5">
+                          <Phone className="w-3.5 h-3.5 text-[#4ADE80]" />
+                          <span>Studio Phone</span>
                         </span>
                         <a
                           href={`tel:${cleanPhone.replace(/[^\d+]/g, "")}`}
-                          className="font-mono font-bold text-slate-900 hover:text-indigo-600 hover:underline"
+                          className="font-mono font-semibold text-white hover:text-[#4ADE80] hover:underline"
                         >
                           {cleanPhone}
                         </a>
@@ -1021,27 +945,26 @@ export default function CollegeRadioDirectory({
                     )}
 
                     {!cleanEmail && !safeSubmissionUrl && !safeWebsiteUrl && !cleanPhone && (
-                      <p className="text-[11px] text-slate-500 italic px-1">
+                      <p className="text-xs text-slate-500 italic px-1">
                         Station profile verified; contact info currently updating.
                       </p>
                     )}
                   </div>
                 ) : (
-                  <div className="space-y-2.5 pt-2 border-t border-slate-100">
-                    {/* Dark Slate Masked Contact Box (Exact BandDirectory Paywall Style) */}
-                    <div className="bg-slate-900 border border-slate-800 rounded-xl p-3 space-y-1.5 text-[11px]">
+                  <div className="space-y-3 pt-3 border-t border-white/[0.08]">
+                    <div className="bg-[#0B0E11] border border-white/[0.08] rounded-xl p-3 space-y-2 text-xs">
                       {station.hasSubmissionEmail && (
                         <div className="flex items-center justify-between gap-2">
-                          <span className="text-slate-400 font-semibold flex items-center gap-1.5">
-                            <Mail className="w-3 h-3 text-emerald-400" />
+                          <span className="text-slate-400 flex items-center gap-1.5">
+                            <Mail className="w-3 h-3 text-[#4ADE80]" />
                             <span>Submit Email:</span>
                           </span>
                           <button
                             type="button"
                             onClick={handleLockedFieldClick}
-                            className="font-mono text-slate-300 font-bold bg-slate-950 hover:border-amber-400/60 px-2 py-0.5 rounded border border-slate-800 inline-flex items-center gap-1 cursor-pointer transition-colors"
+                            className="font-mono text-slate-300 bg-white/[0.05] hover:border-[#4ADE80]/60 px-2 py-0.5 rounded border border-white/10 inline-flex items-center gap-1 cursor-pointer transition-colors"
                           >
-                            <Lock className="w-2.5 h-2.5 text-amber-400" />
+                            <Lock className="w-2.5 h-2.5 text-[#4ADE80]" />
                             <span>--****</span>
                           </button>
                         </div>
@@ -1049,16 +972,16 @@ export default function CollegeRadioDirectory({
 
                       {station.hasSubmissionUrl && (
                         <div className="flex items-center justify-between gap-2">
-                          <span className="text-slate-400 font-semibold flex items-center gap-1.5">
-                            <FileText className="w-3 h-3 text-indigo-400" />
+                          <span className="text-slate-400 flex items-center gap-1.5">
+                            <FileText className="w-3 h-3 text-[#4ADE80]" />
                             <span>Submit Portal:</span>
                           </span>
                           <button
                             type="button"
                             onClick={handleLockedFieldClick}
-                            className="font-mono text-slate-300 font-bold bg-slate-950 hover:border-amber-400/60 px-2 py-0.5 rounded border border-slate-800 inline-flex items-center gap-1 cursor-pointer transition-colors"
+                            className="font-mono text-slate-300 bg-white/[0.05] hover:border-[#4ADE80]/60 px-2 py-0.5 rounded border border-white/10 inline-flex items-center gap-1 cursor-pointer transition-colors"
                           >
-                            <Lock className="w-2.5 h-2.5 text-amber-400" />
+                            <Lock className="w-2.5 h-2.5 text-[#4ADE80]" />
                             <span>--****</span>
                           </button>
                         </div>
@@ -1066,16 +989,16 @@ export default function CollegeRadioDirectory({
 
                       {station.hasWebsite && (
                         <div className="flex items-center justify-between gap-2">
-                          <span className="text-slate-400 font-semibold flex items-center gap-1.5">
-                            <Globe className="w-3 h-3 text-sky-400" />
+                          <span className="text-slate-400 flex items-center gap-1.5">
+                            <Globe className="w-3 h-3 text-[#4ADE80]" />
                             <span>Station Site:</span>
                           </span>
                           <button
                             type="button"
                             onClick={handleLockedFieldClick}
-                            className="font-mono text-slate-300 font-bold bg-slate-950 hover:border-amber-400/60 px-2 py-0.5 rounded border border-slate-800 inline-flex items-center gap-1 cursor-pointer transition-colors"
+                            className="font-mono text-slate-300 bg-white/[0.05] hover:border-[#4ADE80]/60 px-2 py-0.5 rounded border border-white/10 inline-flex items-center gap-1 cursor-pointer transition-colors"
                           >
-                            <Lock className="w-2.5 h-2.5 text-amber-400" />
+                            <Lock className="w-2.5 h-2.5 text-[#4ADE80]" />
                             <span>--****</span>
                           </button>
                         </div>
@@ -1083,23 +1006,22 @@ export default function CollegeRadioDirectory({
 
                       {station.hasPhone && (
                         <div className="flex items-center justify-between gap-2">
-                          <span className="text-slate-400 font-semibold flex items-center gap-1.5">
-                            <Phone className="w-3 h-3 text-amber-400" />
+                          <span className="text-slate-400 flex items-center gap-1.5">
+                            <Phone className="w-3 h-3 text-[#4ADE80]" />
                             <span>Studio Phone:</span>
                           </span>
                           <button
                             type="button"
                             onClick={handleLockedFieldClick}
-                            className="font-mono text-slate-300 font-bold bg-slate-950 hover:border-amber-400/60 px-2 py-0.5 rounded border border-slate-800 inline-flex items-center gap-1 cursor-pointer transition-colors"
+                            className="font-mono text-slate-300 bg-white/[0.05] hover:border-[#4ADE80]/60 px-2 py-0.5 rounded border border-white/10 inline-flex items-center gap-1 cursor-pointer transition-colors"
                           >
-                            <Lock className="w-2.5 h-2.5 text-amber-400" />
+                            <Lock className="w-2.5 h-2.5 text-[#4ADE80]" />
                             <span>--****</span>
                           </button>
                         </div>
                       )}
                     </div>
 
-                    {/* 3-State Unlock CTA Button */}
                     {!isLoggedIn ? (
                       <button
                         type="button"
@@ -1107,33 +1029,35 @@ export default function CollegeRadioDirectory({
                           setLoginModalMode("signup");
                           setShowLoginModal(true);
                         }}
-                        className="w-full py-2.5 px-3 text-xs font-black rounded-xl bg-indigo-600 hover:bg-indigo-500 active:scale-98 text-white transition-all cursor-pointer flex items-center justify-center gap-1.5 shadow-sm"
+                        className="w-full py-2.5 px-3 text-xs font-bold rounded-full bg-[#4ADE80] hover:bg-[#5CE68F] text-[#0B0E11] transition-colors cursor-pointer flex items-center justify-center gap-1.5"
                         id={`btn-unlock-radio-${station.id}`}
                       >
-                        <span>🔒 Unlock Station Contacts (2 Free on Signup)</span>
+                        <Lock className="w-3.5 h-3.5" />
+                        <span>Unlock Contacts (2 Free on Signup)</span>
                       </button>
                     ) : freeUnlocks > 0 ? (
                       <button
                         type="button"
                         disabled={unlockingStationId === station.id}
                         onClick={() => handleUnlockWithFreeCredit(station)}
-                        className="w-full py-2.5 px-3 text-xs font-black rounded-xl bg-emerald-500 hover:bg-emerald-400 active:scale-98 disabled:opacity-60 text-slate-950 transition-all cursor-pointer flex items-center justify-center gap-1.5 shadow-sm"
+                        className="w-full py-2.5 px-3 text-xs font-bold rounded-full bg-[#4ADE80] hover:bg-[#5CE68F] disabled:opacity-60 text-[#0B0E11] transition-colors cursor-pointer flex items-center justify-center gap-1.5"
                         id={`btn-unlock-radio-${station.id}`}
                       >
                         <span>
                           {unlockingStationId === station.id
                             ? "Unlocking Station..."
-                            : `🔒 Unlock Station Contacts (${freeUnlocks} Free Left)`}
+                            : `Unlock Station Contacts (${freeUnlocks} Free Left)`}
                         </span>
                       </button>
                     ) : (
                       <button
                         type="button"
                         onClick={handleOpenPayment}
-                        className="w-full py-2.5 px-3 text-xs font-black rounded-xl bg-amber-400 hover:bg-amber-300 active:scale-98 text-slate-950 transition-all cursor-pointer flex items-center justify-center gap-1.5 shadow-sm"
+                        className="w-full py-2.5 px-3 text-xs font-bold rounded-full bg-[#4ADE80] hover:bg-[#5CE68F] text-[#0B0E11] transition-colors cursor-pointer flex items-center justify-center gap-1.5"
                         id={`btn-unlock-radio-${station.id}`}
                       >
-                        <span>🔒 Unlock All {totalCountLabel} Stations ($9.99 / 30-Day Pass)</span>
+                        <Lock className="w-3.5 h-3.5" />
+                        <span>Unlock All {totalCountLabel} Stations ($9.99/mo)</span>
                       </button>
                     )}
                   </div>
@@ -1143,14 +1067,14 @@ export default function CollegeRadioDirectory({
           })}
 
           {filteredStations.length === 0 && (
-            <div className="col-span-full bg-white border border-slate-200 rounded-2xl p-8 text-center space-y-2">
-              <p className="text-slate-600 text-xs font-bold">
+            <div className="col-span-full bg-[#11161C] border border-white/10 rounded-2xl p-8 text-center space-y-3">
+              <p className="text-slate-300 text-sm">
                 No college radio stations match your current search and filters.
               </p>
               <button
                 type="button"
                 onClick={resetFilters}
-                className="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold cursor-pointer"
+                className="px-5 py-2.5 rounded-full bg-[#4ADE80] hover:bg-[#5CE68F] text-[#0B0E11] text-xs font-bold cursor-pointer transition-colors"
               >
                 Show All {stations.length} Stations
               </button>
@@ -1162,15 +1086,15 @@ export default function CollegeRadioDirectory({
       {/* Pagination Controls */}
       {totalPages > 1 && (
         <div
-          className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-4 border-t border-slate-200"
+          className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-5 border-t border-white/10"
           id="radio-directory-pagination"
         >
-          <p className="text-xs text-slate-500 font-medium">
-            Showing <span className="font-extrabold text-slate-900">{(currentPage - 1) * itemsPerPage + 1}</span> to{" "}
-            <span className="font-extrabold text-slate-900">
+          <p className="text-xs text-slate-400">
+            Showing <span className="font-bold text-white">{(currentPage - 1) * itemsPerPage + 1}</span> to{" "}
+            <span className="font-bold text-white">
               {Math.min(currentPage * itemsPerPage, filteredStations.length)}
             </span>{" "}
-            of <span className="font-extrabold text-slate-900">{filteredStations.length}</span> college radio stations
+            of <span className="font-bold text-white">{filteredStations.length}</span> college radio stations
           </p>
 
           <div className="flex items-center gap-1.5">
@@ -1181,7 +1105,7 @@ export default function CollegeRadioDirectory({
                 setCurrentPage((p) => Math.max(p - 1, 1));
                 document.getElementById("college-radio-listing-grid")?.scrollIntoView({ behavior: "smooth", block: "start" });
               }}
-              className="p-2 border border-slate-200 rounded-lg hover:bg-slate-50 transition-all text-slate-700 disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed"
+              className="p-2 border border-white/15 rounded-lg hover:bg-white/[0.08] transition-colors text-slate-300 disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed"
               title="Previous Page"
             >
               <ChevronLeft className="w-4 h-4" />
@@ -1203,10 +1127,10 @@ export default function CollegeRadioDirectory({
                     setCurrentPage(pageNum);
                     document.getElementById("college-radio-listing-grid")?.scrollIntoView({ behavior: "smooth", block: "start" });
                   }}
-                  className={`w-8 h-8 rounded-lg text-xs font-black transition-all cursor-pointer ${
+                  className={`w-8 h-8 rounded-lg text-xs font-bold transition-colors cursor-pointer ${
                     currentPage === pageNum
-                      ? "bg-indigo-600 text-white shadow-sm"
-                      : "border border-slate-200 hover:bg-slate-50 text-slate-700"
+                      ? "bg-[#4ADE80] text-[#0B0E11]"
+                      : "border border-white/15 hover:bg-white/[0.08] text-slate-300"
                   }`}
                 >
                   {pageNum}
@@ -1221,7 +1145,7 @@ export default function CollegeRadioDirectory({
                 setCurrentPage((p) => Math.min(p + 1, totalPages));
                 document.getElementById("college-radio-listing-grid")?.scrollIntoView({ behavior: "smooth", block: "start" });
               }}
-              className="p-2 border border-slate-200 rounded-lg hover:bg-slate-50 transition-all text-slate-700 disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed"
+              className="p-2 border border-white/15 rounded-lg hover:bg-white/[0.08] transition-colors text-slate-300 disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed"
               title="Next Page"
             >
               <ChevronRight className="w-4 h-4" />
@@ -1240,13 +1164,13 @@ export default function CollegeRadioDirectory({
           if (onUpdateAccount) {
             onUpdateAccount(normalizedAccount);
           }
-          setSuccessMsg(`✅ Welcome, ${normalizedAccount.name}! You can now use your 2 Free College Radio Unlocks or get the 30-Day Pass.`);
+          setSuccessMsg(`Welcome, ${normalizedAccount.name}! You can now use your 2 Free College Radio Unlocks or get the $9.99/mo Pass.`);
           setTimeout(() => setSuccessMsg(""), 5000);
         }}
         onOpenCheckout={handleOpenPayment}
       />
 
-      {/* PayPal Access Modal (Dedicated College Radio Pass: $9.99 + $0.84 PayPal fee = $10.83) */}
+      {/* PayPal Access Modal (Dedicated College Radio Pass: $9.99/mo + $0.84 PayPal fee = $10.83) */}
       <PayPalAccessModal
         isOpen={showPayPalModal}
         onClose={() => setShowPayPalModal(false)}
@@ -1257,7 +1181,7 @@ export default function CollegeRadioDirectory({
             onUpdateAccount(updatedAccount);
           }
           setShowPayPalModal(false);
-          setSuccessMsg("✅ College Radio 30-Day Pass Active! All 522+ station contacts & CSV export are now unlocked.");
+          setSuccessMsg("College Radio Pass ($9.99/mo) Active! All 522+ station contacts & CSV export are now unlocked.");
           setTimeout(() => setSuccessMsg(""), 6000);
         }}
       />

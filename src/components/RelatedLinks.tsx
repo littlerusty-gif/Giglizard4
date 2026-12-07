@@ -8,23 +8,23 @@ export interface BreadcrumbItem {
 
 export function Breadcrumbs({ items }: { items: BreadcrumbItem[] }) {
   return (
-    <nav aria-label="Breadcrumb" className="mb-4 text-xs text-slate-500">
+    <nav aria-label="Breadcrumb" className="mb-6 text-xs text-slate-400">
       <ol className="flex flex-wrap items-center gap-1.5 list-none p-0 m-0">
         <li>
-          <a href="/" className="hover:text-indigo-600 transition-colors font-medium">Home</a>
+          <a href="/" className="hover:text-[#4ADE80] transition-colors font-medium">Home</a>
         </li>
         {items.map((item, idx) => {
           const isLast = idx === items.length - 1;
           return (
             <React.Fragment key={item.path}>
-              <li aria-hidden="true" className="text-slate-400">
+              <li aria-hidden="true" className="text-slate-600">
                 <ChevronRight className="w-3.5 h-3.5 inline" />
               </li>
               <li>
                 {isLast ? (
-                  <span className="font-semibold text-slate-800" aria-current="page">{item.label}</span>
+                  <span className="font-semibold text-white" aria-current="page">{item.label}</span>
                 ) : (
-                  <a href={item.path} className="hover:text-indigo-600 transition-colors font-medium">{item.label}</a>
+                  <a href={item.path} className="hover:text-[#4ADE80] transition-colors font-medium">{item.label}</a>
                 )}
               </li>
             </React.Fragment>
@@ -45,7 +45,7 @@ export interface RelatedLinkItem {
 const DEFAULT_RELATED_LINKS: RelatedLinkItem[] = [
   {
     title: "Free Music Venue Directory",
-    description: "Search 650+ independent clubs with direct talent buyer emails across all 48 lower states.",
+    description: "Search 650+ independent stages with direct talent buyer emails across all 48 lower states.",
     path: "/venues",
     icon: "venue"
   },
@@ -62,32 +62,32 @@ const DEFAULT_RELATED_LINKS: RelatedLinkItem[] = [
     icon: "rider"
   },
   {
-    title: "AI Tour Route Planner & Gas Calculator",
+    title: "Tour Planner & Gas Calculator",
     description: "Calculate driving routes, fuel costs, lodging, and corridor stop suggestions between gigs.",
     path: "/tour",
     icon: "tour"
   },
   {
     title: "Transparent DIY Tour Pricing",
-    description: "Free venue discovery forever and an optional $9.99 flat 30-day band contacts pass.",
+    description: "Free venue discovery forever and an optional $9.99/mo band & college radio contacts pass.",
     path: "/pricing",
     icon: "pricing"
   },
   {
     title: "GigLizard vs Sonicbids & Rivals",
-    description: "Compare GigLizard against Sonicbids, Prism.fm, and Gigwell with zero recurring subscription traps.",
+    description: "Compare GigLizard against Sonicbids, Prism.fm, and Gigwell with $0 venue search and cancel-anytime passes.",
     path: "/compare",
     icon: "compare"
   },
   {
     title: "Practical DIY Tour Playbook",
-    description: "Read expert strategies for booking club dates, pitching bookers, and budgeting van fuel.",
+    description: "Read expert strategies for booking stage dates, pitching bookers, and budgeting van fuel.",
     path: "/touring-guide",
     icon: "guide"
   },
   {
     title: "About Little Rusty from Portland",
-    description: "Learn the origin story behind GigLizard, built by a touring musician and live sound engineer.",
+    description: "Learn the origin story behind GigLizard, built by a touring musician and live promoter.",
     path: "/about",
     icon: "about"
   }
@@ -109,15 +109,15 @@ export function RelatedLinks({
 
   const getIcon = (type?: string) => {
     switch (type) {
-      case "venue": return <MapPin className="w-4 h-4 text-rose-500" />;
-      case "plot": return <Sliders className="w-4 h-4 text-orange-500" />;
-      case "rider": return <FileText className="w-4 h-4 text-blue-500" />;
-      case "tour": return <Compass className="w-4 h-4 text-indigo-500" />;
-      case "pricing": return <DollarSign className="w-4 h-4 text-emerald-500" />;
-      case "compare": return <Scale className="w-4 h-4 text-amber-500" />;
-      case "guide": return <BookOpen className="w-4 h-4 text-emerald-600" />;
-      case "about": return <Heart className="w-4 h-4 text-rose-500" />;
-      default: return <ArrowRight className="w-4 h-4 text-indigo-500" />;
+      case "venue": return <MapPin className="w-4 h-4 text-[#4ADE80]" />;
+      case "plot": return <Sliders className="w-4 h-4 text-[#4ADE80]" />;
+      case "rider": return <FileText className="w-4 h-4 text-[#4ADE80]" />;
+      case "tour": return <Compass className="w-4 h-4 text-[#4ADE80]" />;
+      case "pricing": return <DollarSign className="w-4 h-4 text-[#4ADE80]" />;
+      case "compare": return <Scale className="w-4 h-4 text-[#4ADE80]" />;
+      case "guide": return <BookOpen className="w-4 h-4 text-[#4ADE80]" />;
+      case "about": return <Heart className="w-4 h-4 text-[#4ADE80]" />;
+      default: return <ArrowRight className="w-4 h-4 text-[#4ADE80]" />;
     }
   };
 
@@ -137,34 +137,34 @@ export function RelatedLinks({
   };
 
   return (
-    <aside aria-label="Related" className="mt-12 pt-8 border-t border-slate-200/80 space-y-4">
-      <div className="flex items-center justify-between">
-        <h2 className="text-base font-black text-slate-900 tracking-tight flex items-center gap-2">
-          <span>{heading}</span>
+    <aside aria-label="Related" className="mt-16 pt-10 border-t border-white/10 space-y-5">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <h2 className="font-display text-lg uppercase tracking-wide font-bold text-white">
+          {heading}
         </h2>
         <span className="text-xs text-slate-400">Independent live music workspace</span>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {filtered.map((item) => (
           <a
             key={item.path}
             href={item.path}
             onClick={(e) => handleClick(e, item.path)}
-            className="group block p-4 bg-white rounded-2xl border border-gray-200/90 hover:border-indigo-300 hover:shadow-md transition-all text-left"
+            className="group block p-5 bg-[#11161C] rounded-2xl border border-white/10 hover:border-[#4ADE80]/50 transition-all text-left"
           >
-            <div className="flex items-center gap-2 mb-1.5">
-              <div className="p-1.5 rounded-lg bg-slate-50 group-hover:bg-indigo-50 transition-colors">
+            <div className="flex items-center gap-2.5 mb-2">
+              <div className="p-1.5 rounded-lg bg-[#4ADE80]/10 border border-[#4ADE80]/20">
                 {getIcon(item.icon)}
               </div>
-              <span className="font-bold text-xs text-slate-900 group-hover:text-indigo-600 transition-colors line-clamp-1">
+              <span className="font-bold text-xs text-white group-hover:text-[#4ADE80] transition-colors line-clamp-1">
                 {item.title}
               </span>
             </div>
-            <p className="text-[11.5px] text-slate-500 leading-snug line-clamp-2">
+            <p className="text-xs text-slate-400 leading-relaxed line-clamp-2">
               {item.description}
             </p>
-            <div className="mt-2 text-[10.5px] font-bold text-indigo-600 flex items-center gap-1 group-hover:translate-x-0.5 transition-transform">
+            <div className="mt-3 text-[11px] font-semibold text-[#4ADE80] flex items-center gap-1 group-hover:translate-x-0.5 transition-transform">
               Explore →
             </div>
           </a>

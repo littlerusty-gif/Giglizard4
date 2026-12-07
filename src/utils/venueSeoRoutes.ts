@@ -50,7 +50,7 @@ export const POPULAR_TOURING_CITIES: Array<{
   { city: "Eugene", state: "OR", slug: "eugene-or", corridor: "Willamette Valley (Portland · Ashland)", tagline: "College Town Tour Stop" },
   { city: "Bend", state: "OR", slug: "bend-or", corridor: "Central Oregon (Portland · Boise)", tagline: "High Desert Music Venues" },
   { city: "Los Angeles", state: "CA", slug: "los-angeles-ca", corridor: "Southern California (San Diego · Santa Ana)", tagline: "Sunset Strip & West Coast Venues" },
-  { city: "San Diego", state: "CA", slug: "san-diego-ca", corridor: "SoCal Coastal Run (LA · Orange County)", tagline: "Coastal Clubs & Open-Air Amphitheaters" },
+  { city: "San Diego", state: "CA", slug: "san-diego-ca", corridor: "SoCal Coastal Run (LA · Orange County)", tagline: "Coastal Stages & Open-Air Amphitheaters" },
   { city: "San Francisco", state: "CA", slug: "san-francisco-ca", corridor: "Bay Area Corridor (Oakland · San Jose)", tagline: "Historic Bay Area Music Halls" },
 
   // Midwest & Rocky Mountains
@@ -63,7 +63,7 @@ export const POPULAR_TOURING_CITIES: Array<{
   { city: "Indianapolis", state: "IN", slug: "indianapolis-in", corridor: "Crossroads Corridor (Chicago · Louisville)", tagline: "Fountain Square Indie Hub" },
 
   // South & Tennessee Valley
-  { city: "Nashville", state: "TN", slug: "nashville-tn", corridor: "Southeast Circuit (Atlanta · Louisville · Memphis)", tagline: "Music City Listening Rooms & Clubs" },
+  { city: "Nashville", state: "TN", slug: "nashville-tn", corridor: "Southeast Circuit (Atlanta · Louisville · Memphis)", tagline: "Music City Listening Rooms & Stages" },
   { city: "Memphis", state: "TN", slug: "memphis-tn", corridor: "Mississippi Delta Run (Nashville · New Orleans)", tagline: "Beale Street & Stax Soul Heritage" },
   { city: "Atlanta", state: "GA", slug: "atlanta-ga", corridor: "Southeast Corridor (Athens · Charlotte · Nashville)", tagline: "Hip-Hop, Indie Rock & Punk Bastion" },
   { city: "New Orleans", state: "LA", slug: "new-orleans-la", corridor: "Gulf Coast Run (Houston · Mobile · Pensacola)", tagline: "Frenchmen Street Jazz, Funk & Brass" },
@@ -88,20 +88,20 @@ export const POPULAR_GENRE_CITY_ROUTES: Array<{
   slug: string;
   metaSummary: string;
 }> = [
-  { genre: "Rock", genreSlug: "rock", city: "Chicago", state: "IL", slug: "rock/chicago", metaSummary: "legendary rock clubs, dive bars, and mid-sized music halls" },
+  { genre: "Rock", genreSlug: "rock", city: "Chicago", state: "IL", slug: "rock/chicago", metaSummary: "legendary rock stages, dive bars, and mid-sized music halls" },
   { genre: "Punk", genreSlug: "punk", city: "Seattle", state: "WA", slug: "punk/seattle", metaSummary: "gritty underground punk basements, historic dive bars, and DIY rooms" },
   { genre: "Indie", genreSlug: "indie", city: "Austin", state: "TX", slug: "indie/austin", metaSummary: "Red River Cultural District rooms, patio stages, and indie listening lounges" },
   { genre: "Folk", genreSlug: "folk", city: "Nashville", state: "TN", slug: "folk/nashville", metaSummary: "acoustic listening rooms, intimate singer-songwriter halls, and Americana stages" },
-  { genre: "Metal", genreSlug: "metal", city: "Portland", state: "OR", slug: "metal/portland", metaSummary: "heavy metal dives, loud monitor rooms, and independent rock clubs" },
+  { genre: "Metal", genreSlug: "metal", city: "Portland", state: "OR", slug: "metal/portland", metaSummary: "heavy metal dives, loud monitor rooms, and independent rock stages" },
   { genre: "Electronic", genreSlug: "electronic", city: "Denver", state: "CO", slug: "electronic/denver", metaSummary: "warehouse venues, synth lounges, and bass-heavy performance spaces" },
   { genre: "Alternative Rock", genreSlug: "alternative-rock", city: "Seattle", state: "WA", slug: "alternative-rock/seattle", metaSummary: "iconic Belltown and Capitol Hill stages for touring alternative acts" },
-  { genre: "Blues", genreSlug: "blues", city: "Chicago", state: "IL", slug: "blues/chicago", metaSummary: "historic Chicago blues basements, soul clubs, and intimate stages" },
+  { genre: "Blues", genreSlug: "blues", city: "Chicago", state: "IL", slug: "blues/chicago", metaSummary: "historic Chicago blues basements, soul stages, and intimate stages" },
   { genre: "Rock", genreSlug: "rock", city: "New York", state: "NY", slug: "rock/new-york", metaSummary: "historic East Village, Bowery, and Lower East Side live rock venues" },
   { genre: "Indie", genreSlug: "indie", city: "Brooklyn", state: "NY", slug: "indie/brooklyn", metaSummary: "Williamsburg, Bushwick, and Greenpoint indie rooms, lofts, and warehouses" },
-  { genre: "Punk", genreSlug: "punk", city: "Philadelphia", state: "PA", slug: "punk/philadelphia", metaSummary: "Fishtown basements, underground punk clubs, and DIY dive stages" },
+  { genre: "Punk", genreSlug: "punk", city: "Philadelphia", state: "PA", slug: "punk/philadelphia", metaSummary: "Fishtown basements, underground punk stages, and DIY dive stages" },
   { genre: "Hip-Hop", genreSlug: "hip-hop", city: "Atlanta", state: "GA", slug: "hip-hop/atlanta", metaSummary: "East Atlanta Village, Little Five Points, and Midtown performance venues" },
-  { genre: "Jazz", genreSlug: "jazz", city: "New Orleans", state: "LA", slug: "jazz/new-orleans", metaSummary: "Frenchmen Street jazz clubs, preservation halls, and brass venues" },
-  { genre: "Rock", genreSlug: "rock", city: "Los Angeles", state: "CA", slug: "rock/los-angeles", metaSummary: "Sunset Strip clubs, Silver Lake stages, and Hollywood live music rooms" }
+  { genre: "Jazz", genreSlug: "jazz", city: "New Orleans", state: "LA", slug: "jazz/new-orleans", metaSummary: "Frenchmen Street jazz stages, preservation halls, and brass venues" },
+  { genre: "Rock", genreSlug: "rock", city: "Los Angeles", state: "CA", slug: "rock/los-angeles", metaSummary: "Sunset Strip stages, Silver Lake stages, and Hollywood live music rooms" }
 ];
 
 // Map state abbreviation to full name
@@ -404,9 +404,9 @@ export function parseProgrammaticVenuePath(
         stateSlug,
         canonicalPath,
         title: `Live Music Venues in ${stateName} (${stateCode}) — Booking Contacts & Specs | GigLizard`,
-        description: `Browse verified live music venues, independent clubs, and direct booking emails across ${stateName}. Filter by city, room capacity, genres, and PA specs for free.`,
+        description: `Browse verified live music venues, independent stages, and direct booking emails across ${stateName}. Filter by city, room capacity, genres, and PA specs for free.`,
         heading: `Live Music Venues & Booking Contacts in ${stateName}`,
-        subhead: `Explore independent clubs, historic theaters, and DIY stages across ${stateName} (${stateCode}) with verified talent buyer inboxes, capacities, and sound specs.`,
+        subhead: `Explore independent stages, historic theaters, and DIY stages across ${stateName} (${stateCode}) with verified talent buyer inboxes, capacities, and sound specs.`,
         breadcrumb: [
           { name: "Home", url: `${CANONICAL_DOMAIN}/` },
           { name: "Venues", url: `${CANONICAL_DOMAIN}/venues` },
@@ -483,7 +483,7 @@ export function parseProgrammaticVenuePath(
 
     const locationSuffix = stateCode ? `${city}, ${stateCode}` : city;
     const title = `${genre} Venues in ${locationSuffix} | GigLizard`;
-    const description = `Find verified ${genre.toLowerCase()} music venues in ${locationSuffix}. Direct talent buyer booking emails, club sound specs, and room capacities for DIY touring bands.`;
+    const description = `Find verified ${genre.toLowerCase()} music venues in ${locationSuffix}. Direct talent buyer booking emails, stage sound specs, and room capacities for DIY touring bands.`;
     const heading = `${genre} Music Venues in ${locationSuffix}`;
     const subhead = `Explore bookable ${genre.toLowerCase()} stages, live audio specs, and verified booking emails across ${locationSuffix} for independent touring acts.`;
 
@@ -525,7 +525,7 @@ export function parseProgrammaticVenuePath(
       const title = `Music Venues in ${city}, ${stateCode} | Booking & Production Specs - GigLizard`;
       const description = `Find and contact verified music venues in ${city}, ${stateCode}. View stage specs, capacities, and DIY booking guidelines for touring bands.`;
       const heading = `Live Music Venues & Booking Specs in ${city}, ${stateCode}`;
-      const subhead = `Explore verified live stages, club capacities, soundboard specs, and direct talent buyer inboxes across ${city}, ${stateName}.`;
+      const subhead = `Explore verified live stages, stage capacities, soundboard specs, and direct talent buyer inboxes across ${city}, ${stateName}.`;
 
       return {
         isProgrammatic: true,
@@ -570,7 +570,7 @@ export function parseProgrammaticVenuePath(
         title: `Music Venues in ${city}, ${stateCode} | Booking & Production Specs - GigLizard`,
         description: `Find and contact verified music venues in ${city}, ${stateCode}. View stage specs, capacities, and DIY booking guidelines for touring bands.`,
         heading: `Live Music Venues & Booking Specs in ${city}, ${stateCode}`,
-        subhead: `Explore verified live stages, club capacities, soundboard specs, and direct talent buyer inboxes across ${city}, ${stateName}.`,
+        subhead: `Explore verified live stages, stage capacities, soundboard specs, and direct talent buyer inboxes across ${city}, ${stateName}.`,
         breadcrumb: [
           { name: "Home", url: "https://www.giglizard.us/" },
           { name: "Venues", url: "https://www.giglizard.us/venues" },
@@ -589,8 +589,8 @@ export function parseProgrammaticVenuePath(
         type: "genre-only",
         genre,
         canonicalPath: `/venues/${param}`,
-        title: `${genre} Music Venues & Clubs Directory | GigLizard`,
-        description: `Search verified ${genre.toLowerCase()} music clubs, listening rooms, and live stages across the USA with direct booking emails and sound specs.`,
+        title: `${genre} Music Venues & Stages Directory | GigLizard`,
+        description: `Search verified ${genre.toLowerCase()} music stages, listening rooms, and live stages across the USA with direct booking emails and sound specs.`,
         heading: `${genre} Music Venues Across the USA`,
         subhead: `Browse live stages catering to ${genre.toLowerCase()} acts across all 48 continental states with free booking contacts.`,
         breadcrumb: [

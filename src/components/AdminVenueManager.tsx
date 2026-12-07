@@ -257,13 +257,13 @@ export default function AdminVenueManager({ userEmail }: AdminVenueManagerProps)
 
   if (!isOwner) {
     return (
-      <div className="max-w-xl mx-auto my-12 p-8 bg-white border border-rose-200 rounded-3xl shadow-xl text-center space-y-4">
-        <div className="w-16 h-16 bg-rose-100 text-rose-600 rounded-2xl flex items-center justify-center mx-auto shadow-inner">
+      <div className="max-w-xl mx-auto my-12 p-8 bg-[#11161C] border border-rose-500/30 rounded-3xl shadow-xl text-center space-y-4">
+        <div className="w-16 h-16 bg-rose-500/15 text-rose-600 rounded-2xl flex items-center justify-center mx-auto shadow-inner">
           <Lock className="w-8 h-8" />
         </div>
-        <h2 className="text-2xl font-black text-slate-900 tracking-tight">Access Denied</h2>
-        <p className="text-sm text-slate-600 leading-relaxed">
-          The Venue Directory Editor is strictly restricted to <strong className="text-slate-900 font-mono bg-slate-100 px-2 py-0.5 rounded">{AUTHORIZED_OWNER_EMAIL}</strong> only. No other users are permitted.
+        <h2 className="text-2xl font-black text-white tracking-tight">Access Denied</h2>
+        <p className="text-sm text-slate-300 leading-relaxed">
+          The Venue Directory Editor is strictly restricted to <strong className="text-white font-mono bg-white/[0.06] px-2 py-0.5 rounded">{AUTHORIZED_OWNER_EMAIL}</strong> only. No other users are permitted.
         </p>
       </div>
     );
@@ -297,7 +297,7 @@ export default function AdminVenueManager({ userEmail }: AdminVenueManagerProps)
               type="button"
               onClick={() => setShowExportModal(true)}
               id="owner-export-venues-btn"
-              className="px-4 py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl text-xs font-black transition-all shadow-md flex items-center gap-2 cursor-pointer"
+              className="px-4 py-2.5 bg-[#4ADE80] hover:bg-[#5CE68F] text-[#0B0E11] rounded-xl text-xs font-black transition-all shadow-md flex items-center gap-2 cursor-pointer"
               title="Download complete directory spreadsheet (.xlsx with Bands & Venues tabs, or PDF)"
             >
               <FileSpreadsheet className="w-4 h-4 text-white" />
@@ -318,9 +318,9 @@ export default function AdminVenueManager({ userEmail }: AdminVenueManagerProps)
             type="button"
             onClick={handleOpenCreate}
             id="owner-add-venue-btn"
-            className="px-4 py-2.5 bg-amber-400 hover:bg-amber-300 text-slate-950 rounded-xl text-xs font-black transition-all shadow-md flex items-center gap-2 cursor-pointer"
+            className="px-4 py-2.5 bg-amber-400 hover:bg-amber-300 text-[#0B0E11] rounded-xl text-xs font-black transition-all shadow-md flex items-center gap-2 cursor-pointer"
           >
-            <Plus className="w-4 h-4 text-slate-950" />
+            <Plus className="w-4 h-4 text-white" />
             <span>Add New Venue</span>
           </button>
         </div>
@@ -330,11 +330,11 @@ export default function AdminVenueManager({ userEmail }: AdminVenueManagerProps)
       {statusMessage && (
         <div className={`p-4 rounded-2xl border text-xs font-bold flex items-center gap-2.5 ${
           statusMessage.type === "success" 
-            ? "bg-emerald-50 text-emerald-900 border-emerald-200" 
-            : "bg-rose-50 text-rose-900 border-rose-200"
+            ? "bg-[#4ADE80]/10 text-[#4ADE80] border-[#4ADE80]/30" 
+            : "bg-rose-500/10 text-rose-300 border-rose-500/30"
         }`}>
           {statusMessage.type === "success" ? (
-            <Check className="w-4 h-4 text-emerald-600 shrink-0" />
+            <Check className="w-4 h-4 text-[#4ADE80] shrink-0" />
           ) : (
             <AlertCircle className="w-4 h-4 text-rose-600 shrink-0" />
           )}
@@ -343,7 +343,7 @@ export default function AdminVenueManager({ userEmail }: AdminVenueManagerProps)
       )}
 
       {/* Search & Filter Strip */}
-      <div className="bg-white border border-slate-200 rounded-2xl p-4 shadow-xs space-y-3">
+      <div className="bg-[#11161C] border border-white/10 rounded-2xl p-4 shadow-xs space-y-3">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
           {/* Search Box */}
           <div className="relative">
@@ -356,20 +356,20 @@ export default function AdminVenueManager({ userEmail }: AdminVenueManagerProps)
                 setCurrentPage(1);
               }}
               placeholder="Search venue name, address, email..."
-              className="w-full pl-9 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-amber-500 font-medium"
+              className="w-full pl-9 pr-4 py-2.5 bg-[#0B0E11] border border-white/10 rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-amber-500 font-medium"
             />
           </div>
 
           {/* City Filter */}
           <div className="flex items-center gap-2">
-            <label className="text-[11px] font-bold text-slate-500 uppercase tracking-wider shrink-0">City:</label>
+            <label className="text-[11px] font-bold text-slate-400 uppercase tracking-wider shrink-0">City:</label>
             <select
               value={selectedCity}
               onChange={(e) => {
                 setSelectedCity(e.target.value);
                 setCurrentPage(1);
               }}
-              className="w-full py-2.5 px-3 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-amber-500"
+              className="w-full py-2.5 px-3 bg-[#0B0E11] border border-white/10 rounded-xl text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-amber-500"
             >
               {availableCities.map(c => (
                 <option key={c} value={c}>{c === "All" ? "All Cities & Regions" : c}</option>
@@ -379,32 +379,32 @@ export default function AdminVenueManager({ userEmail }: AdminVenueManagerProps)
 
           {/* Capacity Filter */}
           <div className="flex items-center gap-2">
-            <label className="text-[11px] font-bold text-slate-500 uppercase tracking-wider shrink-0">Capacity:</label>
+            <label className="text-[11px] font-bold text-slate-400 uppercase tracking-wider shrink-0">Capacity:</label>
             <select
               value={selectedCapFilter}
               onChange={(e) => {
                 setSelectedCapFilter(e.target.value);
                 setCurrentPage(1);
               }}
-              className="w-full py-2.5 px-3 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-amber-500"
+              className="w-full py-2.5 px-3 bg-[#0B0E11] border border-white/10 rounded-xl text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-amber-500"
             >
               <option value="All">All Sizes</option>
               <option value="small">Under 200 (Intimate / DIY)</option>
-              <option value="medium">200 - 500 (Mid-Sized Club)</option>
+              <option value="medium">200 - 500 (Mid-Sized Stage)</option>
               <option value="large">500+ (Concert Hall / Theater)</option>
             </select>
           </div>
 
           {/* Production Rig Filter */}
           <div className="flex items-center gap-2">
-            <label className="text-[11px] font-bold text-slate-500 uppercase tracking-wider shrink-0">Rig:</label>
+            <label className="text-[11px] font-bold text-slate-400 uppercase tracking-wider shrink-0">Rig:</label>
             <select
               value={selectedProduction}
               onChange={(e) => {
                 setSelectedProduction(e.target.value);
                 setCurrentPage(1);
               }}
-              className="w-full py-2.5 px-3 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-amber-500"
+              className="w-full py-2.5 px-3 bg-[#0B0E11] border border-white/10 rounded-xl text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-amber-500"
             >
               <option value="All">All Production Types</option>
               <option value="pa">Has PA System</option>
@@ -414,18 +414,18 @@ export default function AdminVenueManager({ userEmail }: AdminVenueManagerProps)
           </div>
         </div>
 
-        <div className="flex items-center justify-between text-xs text-slate-500 pt-1 border-t border-slate-100">
-          <span>Showing <strong className="text-slate-900 font-bold">{filteredVenues.length}</strong> matching music venues</span>
+        <div className="flex items-center justify-between text-xs text-slate-400 pt-1 border-t border-white/10">
+          <span>Showing <strong className="text-white font-bold">{filteredVenues.length}</strong> matching music venues</span>
           <span>Page {currentPage} of {totalPages}</span>
         </div>
       </div>
 
       {/* Venues Table */}
-      <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-xs">
+      <div className="bg-[#11161C] border border-white/10 rounded-2xl overflow-hidden shadow-xs">
         <div className="overflow-x-auto max-h-[580px]">
           <table className="w-full text-left text-xs border-collapse">
-            <thead className="bg-slate-50 border-b border-slate-200 sticky top-0 z-10">
-              <tr className="text-[11px] font-black uppercase tracking-wider text-slate-600">
+            <thead className="bg-[#0B0E11] border-b border-white/10 sticky top-0 z-10">
+              <tr className="text-[11px] font-black uppercase tracking-wider text-slate-300">
                 <th className="py-3 px-4">Venue & Capacity</th>
                 <th className="py-3 px-4">Location & Address</th>
                 <th className="py-3 px-4">Genres / Style</th>
@@ -434,24 +434,24 @@ export default function AdminVenueManager({ userEmail }: AdminVenueManagerProps)
                 <th className="py-3 px-4 text-right">Owner Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100 font-medium text-slate-700">
+            <tbody className="divide-y divide-white/[0.08] font-medium text-slate-200">
               {paginatedVenues.map((venue) => {
                 const isModified = Boolean(ownerEditsMap[venue.id] || ownerEditsMap[venue.name.toLowerCase()]);
 
                 return (
-                  <tr key={venue.id || venue.name} className="hover:bg-slate-50/80 transition-colors">
+                  <tr key={venue.id || venue.name} className="hover:bg-[#0B0E11] transition-colors">
                     <td className="py-3.5 px-4">
-                      <div className="font-extrabold text-slate-900 flex items-center gap-2">
+                      <div className="font-extrabold text-white flex items-center gap-2">
                         <Building className="w-3.5 h-3.5 text-amber-600 shrink-0" />
                         <span>{venue.name}</span>
                         {isModified && (
-                          <span className="bg-amber-100 text-amber-900 border border-amber-300 text-[10px] font-black px-1.5 py-0.2 rounded-md">
+                          <span className="bg-amber-500/15 text-amber-300 border border-amber-500/30 text-[10px] font-black px-1.5 py-0.2 rounded-md">
                             Edited by Owner
                           </span>
                         )}
                       </div>
                       <div className="flex items-center gap-2 mt-1">
-                        <span className="inline-flex items-center gap-1 bg-amber-50 text-amber-800 border border-amber-200/80 px-2 py-0.5 rounded-md text-[10px] font-black">
+                        <span className="inline-flex items-center gap-1 bg-amber-500/10 text-amber-300 border border-amber-500/30/80 px-2 py-0.5 rounded-md text-[10px] font-black">
                           <Users className="w-3 h-3" />
                           {venue.capacity} cap
                         </span>
@@ -460,12 +460,12 @@ export default function AdminVenueManager({ userEmail }: AdminVenueManagerProps)
 
                     <td className="py-3.5 px-4">
                       <div className="space-y-0.5">
-                        <div className="flex items-center gap-1.5 text-slate-900 font-bold">
+                        <div className="flex items-center gap-1.5 text-white font-bold">
                           <MapPin className="w-3.5 h-3.5 text-slate-400 shrink-0" />
                           <span>{venue.city}</span>
                         </div>
                         {venue.address && (
-                          <p className="text-[11px] text-slate-500 truncate max-w-[200px]" title={venue.address}>
+                          <p className="text-[11px] text-slate-400 truncate max-w-[200px]" title={venue.address}>
                             {venue.address}
                           </p>
                         )}
@@ -475,7 +475,7 @@ export default function AdminVenueManager({ userEmail }: AdminVenueManagerProps)
                     <td className="py-3.5 px-4">
                       <div className="flex flex-wrap gap-1 max-w-[180px]">
                         {Array.isArray(venue.genres) && venue.genres.slice(0, 3).map((g, idx) => (
-                          <span key={idx} className="bg-slate-100 text-slate-700 text-[10px] font-semibold px-2 py-0.5 rounded-md">
+                          <span key={idx} className="bg-white/[0.06] text-slate-200 text-[10px] font-semibold px-2 py-0.5 rounded-md">
                             {g}
                           </span>
                         ))}
@@ -486,8 +486,8 @@ export default function AdminVenueManager({ userEmail }: AdminVenueManagerProps)
                       <div className="flex items-center gap-1.5">
                         <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-bold ${
                           venue.hasPA 
-                            ? "bg-emerald-50 text-emerald-700 border border-emerald-200" 
-                            : "bg-slate-100 text-slate-400"
+                            ? "bg-[#4ADE80]/10 text-[#4ADE80] border border-[#4ADE80]/30" 
+                            : "bg-white/[0.06] text-slate-400"
                         }`}>
                           <Volume2 className="w-3 h-3" />
                           {venue.hasPA ? "PA Ready" : "No House PA"}
@@ -495,8 +495,8 @@ export default function AdminVenueManager({ userEmail }: AdminVenueManagerProps)
 
                         <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-bold ${
                           venue.hasLighting 
-                            ? "bg-indigo-50 text-indigo-700 border border-indigo-200" 
-                            : "bg-slate-100 text-slate-400"
+                            ? "bg-[#4ADE80]/10 text-[#4ADE80] border border-[#4ADE80]/30" 
+                            : "bg-white/[0.06] text-slate-400"
                         }`}>
                           <Sun className="w-3 h-3" />
                           {venue.hasLighting ? "Stage Lights" : "No Lights"}
@@ -507,13 +507,13 @@ export default function AdminVenueManager({ userEmail }: AdminVenueManagerProps)
                     <td className="py-3.5 px-4">
                       <div className="space-y-0.5 font-mono text-[11px]">
                         {venue.contactEmail && (
-                          <div className="flex items-center gap-1 text-indigo-600">
+                          <div className="flex items-center gap-1 text-[#4ADE80]">
                             <Mail className="w-3 h-3 shrink-0" />
                             <span className="truncate max-w-[180px]">{venue.contactEmail}</span>
                           </div>
                         )}
                         {venue.contactPhone && (
-                          <div className="flex items-center gap-1 text-slate-600">
+                          <div className="flex items-center gap-1 text-slate-300">
                             <Phone className="w-3 h-3 shrink-0 text-slate-400" />
                             <span>{venue.contactPhone}</span>
                           </div>
@@ -527,17 +527,17 @@ export default function AdminVenueManager({ userEmail }: AdminVenueManagerProps)
                           type="button"
                           onClick={() => handleOpenEdit(venue)}
                           id={`edit-venue-btn-${venue.name.toLowerCase().replace(/[^a-z0-9]/g, "-")}`}
-                          className="px-3 py-1.5 bg-amber-50 hover:bg-amber-100 text-amber-900 font-extrabold rounded-lg text-xs transition-all border border-amber-300 flex items-center gap-1 cursor-pointer"
+                          className="px-3 py-1.5 bg-amber-500/10 hover:bg-amber-500/15 text-amber-300 font-extrabold rounded-lg text-xs transition-all border border-amber-500/30 flex items-center gap-1 cursor-pointer"
                           title="Edit Venue Information"
                         >
-                          <Edit3 className="w-3.5 h-3.5 text-amber-700" />
+                          <Edit3 className="w-3.5 h-3.5 text-amber-300" />
                           <span>Edit</span>
                         </button>
 
                         <button
                           type="button"
                           onClick={() => setDeleteConfirmVenue(venue)}
-                          className="p-1.5 hover:bg-rose-50 text-rose-500 hover:text-rose-700 font-extrabold rounded-lg transition-all cursor-pointer"
+                          className="p-1.5 hover:bg-rose-500/10 text-rose-500 hover:text-rose-300 font-extrabold rounded-lg transition-all cursor-pointer"
                           title="Remove Venue"
                         >
                           <Trash2 className="w-3.5 h-3.5" />
@@ -562,18 +562,18 @@ export default function AdminVenueManager({ userEmail }: AdminVenueManagerProps)
 
         {/* Pagination Bar */}
         {totalPages > 1 && (
-          <div className="p-4 bg-slate-50 border-t border-slate-200 flex items-center justify-between text-xs">
+          <div className="p-4 bg-[#0B0E11] border-t border-white/10 flex items-center justify-between text-xs">
             <button
               type="button"
               disabled={currentPage === 1}
               onClick={() => setCurrentPage(p => Math.max(1, p - 1))}
-              className="px-3 py-1.5 bg-white border border-slate-200 rounded-lg font-bold text-slate-700 hover:bg-slate-100 disabled:opacity-40 disabled:cursor-not-allowed flex items-center gap-1 cursor-pointer"
+              className="px-3 py-1.5 bg-[#11161C] border border-white/10 rounded-lg font-bold text-slate-200 hover:bg-white/[0.06] disabled:opacity-40 disabled:cursor-not-allowed flex items-center gap-1 cursor-pointer"
             >
               <ChevronLeft className="w-3.5 h-3.5" />
               <span>Previous</span>
             </button>
 
-            <span className="font-extrabold text-slate-700">
+            <span className="font-extrabold text-slate-200">
               Page {currentPage} of {totalPages}
             </span>
 
@@ -581,7 +581,7 @@ export default function AdminVenueManager({ userEmail }: AdminVenueManagerProps)
               type="button"
               disabled={currentPage === totalPages}
               onClick={() => setCurrentPage(p => Math.min(totalPages, p + 1))}
-              className="px-3 py-1.5 bg-white border border-slate-200 rounded-lg font-bold text-slate-700 hover:bg-slate-100 disabled:opacity-40 disabled:cursor-not-allowed flex items-center gap-1 cursor-pointer"
+              className="px-3 py-1.5 bg-[#11161C] border border-white/10 rounded-lg font-bold text-slate-200 hover:bg-white/[0.06] disabled:opacity-40 disabled:cursor-not-allowed flex items-center gap-1 cursor-pointer"
             >
               <span>Next</span>
               <ChevronRight className="w-3.5 h-3.5" />
@@ -593,18 +593,18 @@ export default function AdminVenueManager({ userEmail }: AdminVenueManagerProps)
       {/* Edit / Create Venue Modal */}
       {editingVenue && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs overflow-y-auto">
-          <div className="bg-white rounded-3xl max-w-xl w-full p-6 sm:p-8 shadow-2xl border border-slate-200 space-y-6 animate-in fade-in zoom-in-95">
-            <div className="flex items-center justify-between border-b border-slate-100 pb-4">
+          <div className="bg-[#11161C] rounded-3xl max-w-xl w-full p-6 sm:p-8 shadow-2xl border border-white/10 space-y-6 animate-in fade-in zoom-in-95">
+            <div className="flex items-center justify-between border-b border-white/10 pb-4">
               <div className="flex items-center gap-2.5">
-                <div className="p-2 bg-amber-50 rounded-xl text-amber-700 border border-amber-200">
+                <div className="p-2 bg-amber-500/10 rounded-xl text-amber-300 border border-amber-500/30">
                   <Edit3 className="w-5 h-5" />
                 </div>
                 <div>
-                  <h3 className="text-lg font-black text-slate-900">
+                  <h3 className="text-lg font-black text-white">
                     {isNewVenue ? "Add New Venue (Owner)" : `Edit Venue: ${editingVenue.name}`}
                   </h3>
-                  <p className="text-xs text-slate-500">
-                    Modifications are saved with Master Owner privileges (<strong className="text-amber-700">{AUTHORIZED_OWNER_EMAIL}</strong>).
+                  <p className="text-xs text-slate-400">
+                    Modifications are saved with Master Owner privileges (<strong className="text-amber-300">{AUTHORIZED_OWNER_EMAIL}</strong>).
                   </p>
                 </div>
               </div>
@@ -612,7 +612,7 @@ export default function AdminVenueManager({ userEmail }: AdminVenueManagerProps)
               <button
                 type="button"
                 onClick={() => setEditingVenue(null)}
-                className="p-1.5 hover:bg-slate-100 rounded-full text-slate-400 hover:text-slate-700 cursor-pointer"
+                className="p-1.5 hover:bg-white/[0.06] rounded-full text-slate-400 hover:text-slate-200 cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -621,8 +621,8 @@ export default function AdminVenueManager({ userEmail }: AdminVenueManagerProps)
             {statusMessage && (
               <div className={`p-3 rounded-xl border text-xs font-bold ${
                 statusMessage.type === "success" 
-                  ? "bg-emerald-50 text-emerald-900 border-emerald-200" 
-                  : "bg-rose-50 text-rose-900 border-rose-200"
+                  ? "bg-[#4ADE80]/10 text-[#4ADE80] border-[#4ADE80]/30" 
+                  : "bg-rose-500/10 text-rose-300 border-rose-500/30"
               }`}>
                 {statusMessage.text}
               </div>
@@ -631,19 +631,19 @@ export default function AdminVenueManager({ userEmail }: AdminVenueManagerProps)
             <form onSubmit={handleSaveEdit} className="space-y-4 text-xs">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-1 sm:col-span-2">
-                  <label className="font-extrabold text-slate-700">Venue Name *</label>
+                  <label className="font-extrabold text-slate-200">Venue Name *</label>
                   <input
                     type="text"
                     required
                     value={editFormData.name}
                     onChange={(e) => setEditFormData({ ...editFormData, name: e.target.value })}
                     placeholder="e.g. The Showbox"
-                    className="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl font-medium focus:ring-2 focus:ring-amber-500 focus:outline-none"
+                    className="w-full p-2.5 bg-[#0B0E11] border border-white/10 rounded-xl font-medium focus:ring-2 focus:ring-amber-500 focus:outline-none"
                   />
                 </div>
 
                 <div className="space-y-1">
-                  <label className="font-extrabold text-slate-700">Audience Capacity *</label>
+                  <label className="font-extrabold text-slate-200">Audience Capacity *</label>
                   <input
                     type="number"
                     required
@@ -652,80 +652,80 @@ export default function AdminVenueManager({ userEmail }: AdminVenueManagerProps)
                     value={editFormData.capacity}
                     onChange={(e) => setEditFormData({ ...editFormData, capacity: parseInt(e.target.value) || 0 })}
                     placeholder="250"
-                    className="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl font-medium focus:ring-2 focus:ring-amber-500 focus:outline-none"
+                    className="w-full p-2.5 bg-[#0B0E11] border border-white/10 rounded-xl font-medium focus:ring-2 focus:ring-amber-500 focus:outline-none"
                   />
                 </div>
 
                 <div className="space-y-1">
-                  <label className="font-extrabold text-slate-700">City & State *</label>
+                  <label className="font-extrabold text-slate-200">City & State *</label>
                   <input
                     type="text"
                     required
                     value={editFormData.city}
                     onChange={(e) => setEditFormData({ ...editFormData, city: e.target.value })}
                     placeholder="Seattle, WA"
-                    className="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl font-medium focus:ring-2 focus:ring-amber-500 focus:outline-none"
+                    className="w-full p-2.5 bg-[#0B0E11] border border-white/10 rounded-xl font-medium focus:ring-2 focus:ring-amber-500 focus:outline-none"
                   />
                 </div>
 
                 <div className="space-y-1 sm:col-span-2">
-                  <label className="font-extrabold text-slate-700">Street Address *</label>
+                  <label className="font-extrabold text-slate-200">Street Address *</label>
                   <input
                     type="text"
                     required
                     value={editFormData.address}
                     onChange={(e) => setEditFormData({ ...editFormData, address: e.target.value })}
                     placeholder="1426 1st Ave, Seattle, WA 98101"
-                    className="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl font-medium focus:ring-2 focus:ring-amber-500 focus:outline-none"
+                    className="w-full p-2.5 bg-[#0B0E11] border border-white/10 rounded-xl font-medium focus:ring-2 focus:ring-amber-500 focus:outline-none"
                   />
                 </div>
 
                 <div className="space-y-1 sm:col-span-2">
-                  <label className="font-extrabold text-slate-700">Genres / Music Styles (Comma separated)</label>
+                  <label className="font-extrabold text-slate-200">Genres / Music Styles (Comma separated)</label>
                   <input
                     type="text"
                     value={editFormData.genres}
                     onChange={(e) => setEditFormData({ ...editFormData, genres: e.target.value })}
                     placeholder="Indie Rock, Alternative, Punk, Folk"
-                    className="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl font-medium focus:ring-2 focus:ring-amber-500 focus:outline-none"
+                    className="w-full p-2.5 bg-[#0B0E11] border border-white/10 rounded-xl font-medium focus:ring-2 focus:ring-amber-500 focus:outline-none"
                   />
                 </div>
 
                 <div className="space-y-1">
-                  <label className="font-extrabold text-slate-700">Booking Contact Email</label>
+                  <label className="font-extrabold text-slate-200">Booking Contact Email</label>
                   <input
                     type="email"
                     value={editFormData.contactEmail}
                     onChange={(e) => setEditFormData({ ...editFormData, contactEmail: e.target.value })}
                     placeholder="booking@venue.com"
-                    className="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl font-medium focus:ring-2 focus:ring-amber-500 focus:outline-none"
+                    className="w-full p-2.5 bg-[#0B0E11] border border-white/10 rounded-xl font-medium focus:ring-2 focus:ring-amber-500 focus:outline-none"
                   />
                 </div>
 
                 <div className="space-y-1">
-                  <label className="font-extrabold text-slate-700">Booking Phone Number</label>
+                  <label className="font-extrabold text-slate-200">Booking Phone Number</label>
                   <input
                     type="text"
                     value={editFormData.contactPhone}
                     onChange={(e) => setEditFormData({ ...editFormData, contactPhone: e.target.value })}
                     placeholder="(206) 555-0142"
-                    className="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl font-medium focus:ring-2 focus:ring-amber-500 focus:outline-none"
+                    className="w-full p-2.5 bg-[#0B0E11] border border-white/10 rounded-xl font-medium focus:ring-2 focus:ring-amber-500 focus:outline-none"
                   />
                 </div>
 
                 <div className="space-y-1 sm:col-span-2">
-                  <label className="font-extrabold text-slate-700">Official Website</label>
+                  <label className="font-extrabold text-slate-200">Official Website</label>
                   <input
                     type="text"
                     value={editFormData.website}
                     onChange={(e) => setEditFormData({ ...editFormData, website: e.target.value })}
                     placeholder="www.venuename.com"
-                    className="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl font-medium focus:ring-2 focus:ring-amber-500 focus:outline-none"
+                    className="w-full p-2.5 bg-[#0B0E11] border border-white/10 rounded-xl font-medium focus:ring-2 focus:ring-amber-500 focus:outline-none"
                   />
                 </div>
 
                 {/* Production Toggles */}
-                <div className="sm:col-span-2 p-3.5 bg-slate-50 border border-slate-200 rounded-2xl flex flex-wrap items-center justify-between gap-4">
+                <div className="sm:col-span-2 p-3.5 bg-[#0B0E11] border border-white/10 rounded-2xl flex flex-wrap items-center justify-between gap-4">
                   <label className="flex items-center gap-2 cursor-pointer select-none">
                     <input
                       type="checkbox"
@@ -733,8 +733,8 @@ export default function AdminVenueManager({ userEmail }: AdminVenueManagerProps)
                       onChange={(e) => setEditFormData({ ...editFormData, hasPA: e.target.checked })}
                       className="w-4 h-4 rounded text-amber-600 focus:ring-amber-500"
                     />
-                    <span className="font-bold text-slate-800 flex items-center gap-1">
-                      <Volume2 className="w-3.5 h-3.5 text-indigo-600" />
+                    <span className="font-bold text-slate-100 flex items-center gap-1">
+                      <Volume2 className="w-3.5 h-3.5 text-[#4ADE80]" />
                       In-House PA Sound System
                     </span>
                   </label>
@@ -746,7 +746,7 @@ export default function AdminVenueManager({ userEmail }: AdminVenueManagerProps)
                       onChange={(e) => setEditFormData({ ...editFormData, hasLighting: e.target.checked })}
                       className="w-4 h-4 rounded text-amber-600 focus:ring-amber-500"
                     />
-                    <span className="font-bold text-slate-800 flex items-center gap-1">
+                    <span className="font-bold text-slate-100 flex items-center gap-1">
                       <Sun className="w-3.5 h-3.5 text-amber-600" />
                       Stage Lighting Rig
                     </span>
@@ -754,22 +754,22 @@ export default function AdminVenueManager({ userEmail }: AdminVenueManagerProps)
                 </div>
 
                 <div className="space-y-1 sm:col-span-2">
-                  <label className="font-extrabold text-slate-700">Venue Overview & Technical Specs</label>
+                  <label className="font-extrabold text-slate-200">Venue Overview & Technical Specs</label>
                   <textarea
                     rows={3}
                     value={editFormData.description}
                     onChange={(e) => setEditFormData({ ...editFormData, description: e.target.value })}
                     placeholder="Stage dimensions, monitor setup, load-in directions, sound engineer details..."
-                    className="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl font-medium focus:ring-2 focus:ring-amber-500 focus:outline-none"
+                    className="w-full p-2.5 bg-[#0B0E11] border border-white/10 rounded-xl font-medium focus:ring-2 focus:ring-amber-500 focus:outline-none"
                   />
                 </div>
               </div>
 
-              <div className="flex items-center justify-end gap-3 pt-4 border-t border-slate-100">
+              <div className="flex items-center justify-end gap-3 pt-4 border-t border-white/10">
                 <button
                   type="button"
                   onClick={() => setEditingVenue(null)}
-                  className="px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-xl cursor-pointer"
+                  className="px-4 py-2.5 bg-white/[0.06] hover:bg-white/[0.08] text-slate-200 font-bold rounded-xl cursor-pointer"
                 >
                   Cancel
                 </button>
@@ -790,28 +790,28 @@ export default function AdminVenueManager({ userEmail }: AdminVenueManagerProps)
       {/* Delete Confirmation Modal */}
       {deleteConfirmVenue && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
-          <div className="bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl border border-slate-200 space-y-5 animate-in fade-in zoom-in-95 text-xs">
+          <div className="bg-[#11161C] rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl border border-white/10 space-y-5 animate-in fade-in zoom-in-95 text-xs">
             <div className="flex items-center gap-3 text-rose-600">
-              <div className="p-2.5 bg-rose-50 rounded-2xl border border-rose-200">
+              <div className="p-2.5 bg-rose-500/10 rounded-2xl border border-rose-500/30">
                 <AlertTriangle className="w-6 h-6" />
               </div>
               <div>
-                <h4 className="text-base font-black text-slate-900">Remove Venue from Directory</h4>
-                <p className="text-slate-500 font-medium">Are you sure you want to remove this venue?</p>
+                <h4 className="text-base font-black text-white">Remove Venue from Directory</h4>
+                <p className="text-slate-400 font-medium">Are you sure you want to remove this venue?</p>
               </div>
             </div>
 
-            <div className="p-3.5 bg-slate-50 border border-slate-200 rounded-2xl space-y-1">
-              <p className="font-extrabold text-slate-900">{deleteConfirmVenue.name}</p>
-              <p className="text-slate-500">{deleteConfirmVenue.city} • Capacity: {deleteConfirmVenue.capacity}</p>
-              <p className="text-[11px] font-mono text-slate-600">{deleteConfirmVenue.contactEmail}</p>
+            <div className="p-3.5 bg-[#0B0E11] border border-white/10 rounded-2xl space-y-1">
+              <p className="font-extrabold text-white">{deleteConfirmVenue.name}</p>
+              <p className="text-slate-400">{deleteConfirmVenue.city} • Capacity: {deleteConfirmVenue.capacity}</p>
+              <p className="text-[11px] font-mono text-slate-300">{deleteConfirmVenue.contactEmail}</p>
             </div>
 
             <div className="flex items-center justify-end gap-3 pt-2">
               <button
                 type="button"
                 onClick={() => setDeleteConfirmVenue(null)}
-                className="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-xl cursor-pointer"
+                className="px-4 py-2 bg-white/[0.06] hover:bg-white/[0.08] text-slate-200 font-bold rounded-xl cursor-pointer"
               >
                 Cancel
               </button>

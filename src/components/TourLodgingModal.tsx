@@ -529,7 +529,7 @@ Parking Details: Pull-through trailer parking spaces available on ground level.`
       id="in-app-lodging-booking-modal"
     >
       <div 
-        className="relative w-full max-w-5xl bg-white border border-slate-200 rounded-3xl shadow-2xl overflow-hidden my-auto max-h-[94vh] flex flex-col"
+        className="relative w-full max-w-5xl bg-[#11161C] border border-white/10 rounded-3xl shadow-2xl overflow-hidden my-auto max-h-[94vh] flex flex-col"
         role="dialog"
         aria-modal="true"
         aria-labelledby="modal-lodging-title"
@@ -542,7 +542,7 @@ Parking Details: Pull-through trailer parking spaces available on ground level.`
                 <Hotel className="w-3 h-3" />
                 <span>Stop {stopIndex + 1} Lodging Hub</span>
               </span>
-              <span className="px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-emerald-400 text-slate-900 flex items-center gap-1">
+              <span className="px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-emerald-400 text-[#0B0E11] flex items-center gap-1">
                 <ShieldCheck className="w-3 h-3" />
                 <span>Van &amp; Trailer Secure</span>
               </span>
@@ -573,42 +573,42 @@ Parking Details: Pull-through trailer parking spaces available on ground level.`
         </div>
 
         {/* Date & Location Quick-Control Bar */}
-        <div className="bg-amber-50/90 border-b border-amber-200/80 px-5 py-3 shrink-0 flex flex-wrap items-center justify-between gap-3 text-xs">
+        <div className="bg-amber-500/10 border-b border-amber-500/30/80 px-5 py-3 shrink-0 flex flex-wrap items-center justify-between gap-3 text-xs">
           <div className="flex flex-wrap items-center gap-4">
             <div className="flex items-center gap-2">
-              <Calendar className="w-4 h-4 text-amber-700" />
+              <Calendar className="w-4 h-4 text-amber-300" />
               <div>
-                <span className="text-[10px] font-black uppercase text-amber-800 block">Check-In (Show Night)</span>
+                <span className="text-[10px] font-black uppercase text-amber-300 block">Check-In (Show Night)</span>
                 <input
                   type="date"
                   value={checkInDate}
                   onChange={(e) => setCheckInDate(e.target.value)}
-                  className="bg-white border border-amber-300 rounded px-2 py-0.5 text-xs font-bold text-slate-800"
+                  className="bg-[#11161C] border border-amber-500/30 rounded px-2 py-0.5 text-xs font-bold text-slate-100"
                 />
               </div>
             </div>
 
             <div className="flex items-center gap-2">
-              <Clock className="w-4 h-4 text-amber-700" />
+              <Clock className="w-4 h-4 text-amber-300" />
               <div>
-                <span className="text-[10px] font-black uppercase text-amber-800 block">Check-Out (Morning After)</span>
+                <span className="text-[10px] font-black uppercase text-amber-300 block">Check-Out (Morning After)</span>
                 <input
                   type="date"
                   value={checkOutDate}
                   onChange={(e) => setCheckOutDate(e.target.value)}
-                  className="bg-white border border-amber-300 rounded px-2 py-0.5 text-xs font-bold text-slate-800"
+                  className="bg-[#11161C] border border-amber-500/30 rounded px-2 py-0.5 text-xs font-bold text-slate-100"
                 />
               </div>
             </div>
 
-            <div className="bg-white px-2.5 py-1 rounded-lg border border-amber-200 text-[11px] font-bold text-slate-700">
+            <div className="bg-[#11161C] px-2.5 py-1 rounded-lg border border-amber-500/30 text-[11px] font-bold text-slate-200">
               <span>Duration: <strong>{numberOfNights} {numberOfNights === 1 ? "Night" : "Nights"}</strong></span>
             </div>
           </div>
 
           <div className="flex items-center gap-2">
-            <span className="bg-emerald-100 text-emerald-800 border border-emerald-300 px-2.5 py-1 rounded-lg text-[11px] font-black flex items-center gap-1.5">
-              <Car className="w-3.5 h-3.5 text-emerald-600" />
+            <span className="bg-[#4ADE80]/15 text-[#4ADE80] border border-[#4ADE80]/30 px-2.5 py-1 rounded-lg text-[11px] font-black flex items-center gap-1.5">
+              <Car className="w-3.5 h-3.5 text-[#4ADE80]" />
               <span>14ft Van &amp; Gear Trailer Filter Active</span>
             </span>
           </div>
@@ -618,12 +618,12 @@ Parking Details: Pull-through trailer parking spaces available on ground level.`
         <div className="flex-1 overflow-y-auto p-5 sm:p-6 space-y-6">
 
           {/* Prominent Clear, Honest Lodging Disclaimer Banner */}
-          <div className="bg-amber-50 border-2 border-amber-300 rounded-2xl p-4 sm:p-5 flex items-start gap-3.5 shadow-xs">
-            <div className="p-2 rounded-xl bg-amber-500/20 text-amber-800 shrink-0 mt-0.5">
-              <Info className="w-5 h-5 text-amber-800" />
+          <div className="bg-amber-500/10 border-2 border-amber-500/30 rounded-2xl p-4 sm:p-5 flex items-start gap-3.5 shadow-xs">
+            <div className="p-2 rounded-xl bg-amber-500/20 text-amber-300 shrink-0 mt-0.5">
+              <Info className="w-5 h-5 text-amber-300" />
             </div>
             <div className="space-y-1">
-              <h4 className="text-xs font-black uppercase tracking-wider text-amber-900">
+              <h4 className="text-xs font-black uppercase tracking-wider text-amber-300">
                 Direct Hotel Booking Policy
               </h4>
               <p className="text-xs sm:text-sm text-amber-950 leading-relaxed font-medium">
@@ -633,14 +633,14 @@ Parking Details: Pull-through trailer parking spaces available on ground level.`
           </div>
 
           {/* Provider Selection Tabs */}
-          <div className="flex items-center gap-2 overflow-x-auto pb-1 border-b border-slate-200">
+          <div className="flex items-center gap-2 overflow-x-auto pb-1 border-b border-white/10">
             <button
               type="button"
               onClick={() => setActiveProvider("engine")}
               className={`px-3.5 py-2 rounded-xl text-xs font-black shrink-0 flex items-center gap-1.5 cursor-pointer transition-all ${
                 activeProvider === "engine"
                   ? "bg-amber-600 text-white shadow-sm"
-                  : "bg-slate-100 text-slate-700 hover:bg-slate-200"
+                  : "bg-white/[0.06] text-slate-200 hover:bg-white/[0.08]"
               }`}
             >
               <Hotel className="w-3.5 h-3.5" />
@@ -653,7 +653,7 @@ Parking Details: Pull-through trailer parking spaces available on ground level.`
               className={`px-3.5 py-2 rounded-xl text-xs font-black shrink-0 flex items-center gap-1.5 cursor-pointer transition-all ${
                 activeProvider === "booking"
                   ? "bg-indigo-600 text-white shadow-sm"
-                  : "bg-slate-100 text-slate-700 hover:bg-slate-200"
+                  : "bg-white/[0.06] text-slate-200 hover:bg-white/[0.08]"
               }`}
             >
               <span>Booking.com (Free Parking)</span>
@@ -666,7 +666,7 @@ Parking Details: Pull-through trailer parking spaces available on ground level.`
               className={`px-3.5 py-2 rounded-xl text-xs font-black shrink-0 flex items-center gap-1.5 cursor-pointer transition-all ${
                 activeProvider === "hotels"
                   ? "bg-rose-600 text-white shadow-sm"
-                  : "bg-slate-100 text-slate-700 hover:bg-slate-200"
+                  : "bg-white/[0.06] text-slate-200 hover:bg-white/[0.08]"
               }`}
             >
               <span>Hotels.com (Low Rates)</span>
@@ -679,7 +679,7 @@ Parking Details: Pull-through trailer parking spaces available on ground level.`
               className={`px-3.5 py-2 rounded-xl text-xs font-black shrink-0 flex items-center gap-1.5 cursor-pointer transition-all ${
                 activeProvider === "google"
                   ? "bg-teal-600 text-white shadow-sm"
-                  : "bg-slate-100 text-slate-700 hover:bg-slate-200"
+                  : "bg-white/[0.06] text-slate-200 hover:bg-white/[0.08]"
               }`}
             >
               <span>Google Hotels (Lot Satellite)</span>
@@ -688,19 +688,19 @@ Parking Details: Pull-through trailer parking spaces available on ground level.`
           </div>
 
           {/* Iframe Fallback Banner directly above the booking window */}
-          <div className="bg-amber-50/95 border-2 border-amber-400 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-xs">
+          <div className="bg-amber-500/10 border-2 border-amber-400 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-xs">
             <div className="flex items-start gap-3">
-              <div className="p-2 rounded-xl bg-amber-500/15 text-amber-800 shrink-0 mt-0.5">
-                <AlertCircle className="w-5 h-5 text-amber-700" />
+              <div className="p-2 rounded-xl bg-amber-500/15 text-amber-300 shrink-0 mt-0.5">
+                <AlertCircle className="w-5 h-5 text-amber-300" />
               </div>
               <div className="space-y-1">
                 <div className="text-xs sm:text-sm font-black text-amber-950 flex items-center gap-2 flex-wrap">
                   <span>Iframe Checkout Fallback</span>
-                  <span className="text-[10px] font-black uppercase px-2 py-0.5 rounded-full bg-amber-200 text-amber-900 font-bold">
+                  <span className="text-[10px] font-black uppercase px-2 py-0.5 rounded-full bg-amber-200 text-amber-300 font-bold">
                     {currentProviderName} Live Query
                   </span>
                 </div>
-                <p className="text-xs text-amber-900 leading-relaxed font-medium">
+                <p className="text-xs text-amber-300 leading-relaxed font-medium">
                   If the booking partner blocks embedded checkout on your device, tap{" "}
                   <a
                     href={currentProviderUrl}
@@ -728,10 +728,10 @@ Parking Details: Pull-through trailer parking spaces available on ground level.`
 
           {/* 1. Band-Friendly Motels & Outbound Booking View */}
           {activeProvider === "engine" && (
-            <div className="bg-slate-50 border border-slate-200 rounded-2xl p-4 sm:p-5 space-y-4">
+            <div className="bg-[#0B0E11] border border-white/10 rounded-2xl p-4 sm:p-5 space-y-4">
               
               {/* Search Engine Header & Quick Filters */}
-              <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-2xs space-y-3">
+              <div className="bg-[#11161C] p-4 rounded-xl border border-white/10 shadow-2xs space-y-3">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <div className="flex items-center gap-2 flex-1">
                     <Search className="w-4 h-4 text-slate-400 shrink-0" />
@@ -740,17 +740,17 @@ Parking Details: Pull-through trailer parking spaces available on ground level.`
                       value={searchDestination}
                       onChange={(e) => setSearchDestination(e.target.value)}
                       placeholder="Destination city or venue location"
-                      className="w-full text-xs font-bold text-slate-900 bg-transparent focus:outline-none placeholder:text-slate-400"
+                      className="w-full text-xs font-bold text-white bg-transparent focus:outline-none placeholder:text-slate-400"
                     />
                   </div>
 
-                  <span className="text-[11px] font-bold text-slate-500 shrink-0">
+                  <span className="text-[11px] font-bold text-slate-400 shrink-0">
                     Showing verified rooms in <strong>{searchDestination}</strong>
                   </span>
                 </div>
 
                 {/* Filter Badges */}
-                <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-slate-100">
+                <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-white/10">
                   <span className="text-[10px] font-black uppercase text-slate-400 flex items-center gap-1 mr-1">
                     <SlidersHorizontal className="w-3 h-3" />
                     <span>Filters:</span>
@@ -761,8 +761,8 @@ Parking Details: Pull-through trailer parking spaces available on ground level.`
                     onClick={() => setFilterGroundParking(!filterGroundParking)}
                     className={`text-[11px] font-bold px-2.5 py-1 rounded-lg border transition-all cursor-pointer flex items-center gap-1 ${
                       filterGroundParking
-                        ? "bg-emerald-50 text-emerald-800 border-emerald-300 font-black shadow-2xs"
-                        : "bg-white text-slate-600 border-slate-200 hover:bg-slate-50"
+                        ? "bg-[#4ADE80]/10 text-[#4ADE80] border-[#4ADE80]/30 font-black shadow-2xs"
+                        : "bg-[#11161C] text-slate-300 border-white/10 hover:bg-[#0B0E11]"
                     }`}
                   >
                     <Car className="w-3 h-3" />
@@ -775,8 +775,8 @@ Parking Details: Pull-through trailer parking spaces available on ground level.`
                     onClick={() => setFilterUnder100(!filterUnder100)}
                     className={`text-[11px] font-bold px-2.5 py-1 rounded-lg border transition-all cursor-pointer flex items-center gap-1 ${
                       filterUnder100
-                        ? "bg-amber-50 text-amber-800 border-amber-300 font-black shadow-2xs"
-                        : "bg-white text-slate-600 border-slate-200 hover:bg-slate-50"
+                        ? "bg-amber-500/10 text-amber-300 border-amber-500/30 font-black shadow-2xs"
+                        : "bg-[#11161C] text-slate-300 border-white/10 hover:bg-[#0B0E11]"
                     }`}
                   >
                     <DollarSign className="w-3 h-3" />
@@ -789,8 +789,8 @@ Parking Details: Pull-through trailer parking spaces available on ground level.`
                     onClick={() => setFilterLateCheckin(!filterLateCheckin)}
                     className={`text-[11px] font-bold px-2.5 py-1 rounded-lg border transition-all cursor-pointer flex items-center gap-1 ${
                       filterLateCheckin
-                        ? "bg-indigo-50 text-indigo-800 border-indigo-300 font-black shadow-2xs"
-                        : "bg-white text-slate-600 border-slate-200 hover:bg-slate-50"
+                        ? "bg-[#4ADE80]/10 text-[#4ADE80] border-[#4ADE80]/30 font-black shadow-2xs"
+                        : "bg-[#11161C] text-slate-300 border-white/10 hover:bg-[#0B0E11]"
                     }`}
                   >
                     <Clock className="w-3 h-3" />
@@ -810,24 +810,24 @@ Parking Details: Pull-through trailer parking spaces available on ground level.`
                   return (
                     <div
                       key={lodging.name || idx}
-                      className={`p-4 rounded-2xl border transition-all flex flex-col justify-between space-y-3 relative bg-white ${
+                      className={`p-4 rounded-2xl border transition-all flex flex-col justify-between space-y-3 relative bg-[#11161C] ${
                         isSelected
                           ? "border-amber-500 ring-2 ring-amber-500/20 shadow-xs"
-                          : "border-slate-200 hover:border-slate-300 hover:shadow-xs"
+                          : "border-white/10 hover:border-white/10 hover:shadow-xs"
                       }`}
                     >
                       <div className="flex items-start justify-between gap-2">
                         <div className="space-y-1">
                           <div className="flex items-center gap-1.5 flex-wrap">
-                            <span className="font-black text-slate-900 text-sm">
+                            <span className="font-black text-white text-sm">
                               {lodging.name}
                             </span>
-                            <span className="text-[10px] font-black uppercase px-2 py-0.5 rounded-full bg-slate-100 text-slate-700">
+                            <span className="text-[10px] font-black uppercase px-2 py-0.5 rounded-full bg-white/[0.06] text-slate-200">
                               {lodging.type || "Band Motel"}
                             </span>
                           </div>
 
-                          <div className="text-[11px] text-slate-500 flex items-center gap-1">
+                          <div className="text-[11px] text-slate-400 flex items-center gap-1">
                             <MapPin className="w-3.5 h-3.5 text-slate-400 shrink-0" />
                             <span>{lodging.address || `${stop.city}, ${stop.state}`}</span>
                             {lodging.distanceToVenues && (
@@ -837,7 +837,7 @@ Parking Details: Pull-through trailer parking spaces available on ground level.`
                         </div>
 
                         <div className="text-right shrink-0">
-                          <span className="text-sm font-black text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-xl border border-emerald-200 block">
+                          <span className="text-sm font-black text-[#4ADE80] bg-[#4ADE80]/10 px-2.5 py-1 rounded-xl border border-[#4ADE80]/30 block">
                             ${nightlyRate}/nt
                           </span>
                           <span className="text-[10px] text-slate-400 font-bold block pt-0.5">
@@ -848,29 +848,29 @@ Parking Details: Pull-through trailer parking spaces available on ground level.`
 
                       {/* Amenities Badges */}
                       <div className="flex flex-wrap gap-1.5 text-[10px]">
-                        <span className="bg-emerald-50 text-emerald-800 font-bold px-2 py-0.5 rounded-md border border-emerald-200 flex items-center gap-1">
-                          <Car className="w-3 h-3 text-emerald-600" />
+                        <span className="bg-[#4ADE80]/10 text-[#4ADE80] font-bold px-2 py-0.5 rounded-md border border-[#4ADE80]/30 flex items-center gap-1">
+                          <Car className="w-3 h-3 text-[#4ADE80]" />
                           <span>Van &amp; Trailer Parking</span>
                         </span>
-                        <span className="bg-slate-100 text-slate-700 font-bold px-2 py-0.5 rounded-md flex items-center gap-1">
-                          <Clock className="w-3 h-3 text-slate-500" />
+                        <span className="bg-white/[0.06] text-slate-200 font-bold px-2 py-0.5 rounded-md flex items-center gap-1">
+                          <Clock className="w-3 h-3 text-slate-400" />
                           <span>Late Check-in</span>
                         </span>
-                        <span className="bg-slate-100 text-slate-700 font-bold px-2 py-0.5 rounded-md flex items-center gap-1">
-                          <BedDouble className="w-3 h-3 text-slate-500" />
+                        <span className="bg-white/[0.06] text-slate-200 font-bold px-2 py-0.5 rounded-md flex items-center gap-1">
+                          <BedDouble className="w-3 h-3 text-slate-400" />
                           <span>2 Queen Beds</span>
                         </span>
                       </div>
 
                       {lodging.gearSecurityNote && (
-                        <div className="bg-slate-50 p-2.5 rounded-xl border border-slate-100 text-[11px] text-slate-600 flex items-start gap-1.5">
-                          <ShieldCheck className="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" />
+                        <div className="bg-[#0B0E11] p-2.5 rounded-xl border border-white/10 text-[11px] text-slate-300 flex items-start gap-1.5">
+                          <ShieldCheck className="w-3.5 h-3.5 text-[#4ADE80] shrink-0 mt-0.5" />
                           <span className="line-clamp-2">{lodging.gearSecurityNote}</span>
                         </div>
                       )}
 
                       {/* Action Bar */}
-                      <div className="flex items-center justify-between pt-2 border-t border-slate-100 text-xs gap-2">
+                      <div className="flex items-center justify-between pt-2 border-t border-white/10 text-xs gap-2">
                         <button
                           type="button"
                           onClick={() => {
@@ -878,7 +878,7 @@ Parking Details: Pull-through trailer parking spaces available on ground level.`
                             setTotalCost(String(cardTotalCost));
                             if (lodging.gearSecurityNote) setParkingSpecs(lodging.gearSecurityNote);
                           }}
-                          className="text-[11px] font-bold text-slate-600 hover:text-slate-900 cursor-pointer"
+                          className="text-[11px] font-bold text-slate-300 hover:text-white cursor-pointer"
                         >
                           {isSelected ? "✓ Selected in Import Form" : "Fill details below ↓"}
                         </button>
@@ -887,7 +887,7 @@ Parking Details: Pull-through trailer parking spaces available on ground level.`
                           href={getOutboundHotelUrl(lodging)}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="text-xs font-black px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white cursor-pointer shadow-xs hover:shadow-emerald-600/20 flex items-center gap-1.5 transition-all shrink-0"
+                          className="text-xs font-black px-4 py-2 rounded-xl bg-[#4ADE80] hover:bg-[#5CE68F] text-[#0B0E11] cursor-pointer shadow-xs hover:shadow-emerald-600/20 flex items-center gap-1.5 transition-all shrink-0"
                         >
                           <span>Book on {getProviderDisplayName(lodging)} ↗</span>
                           <ExternalLink className="w-3.5 h-3.5" />
@@ -903,18 +903,18 @@ Parking Details: Pull-through trailer parking spaces available on ground level.`
 
           {/* External Partner Sandbox Webview Container */}
           {activeProvider !== "engine" && (
-            <div className="bg-slate-50 border border-slate-200 rounded-2xl p-4 sm:p-5 space-y-4">
+            <div className="bg-[#0B0E11] border border-white/10 rounded-2xl p-4 sm:p-5 space-y-4">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <div>
-                  <h4 className="font-black text-slate-900 text-sm flex items-center gap-1.5">
-                    <Hotel className="w-4 h-4 text-indigo-600" />
+                  <h4 className="font-black text-white text-sm flex items-center gap-1.5">
+                    <Hotel className="w-4 h-4 text-[#4ADE80]" />
                     <span>
                       {activeProvider === "booking" && `Booking.com Partner Portal — ${stop.city}`}
                       {activeProvider === "hotels" && `Hotels.com Partner Portal — ${stop.city}`}
                       {activeProvider === "google" && `Google Hotels Satellite Lot Search — ${stop.city}`}
                     </span>
                   </h4>
-                  <p className="text-[11px] text-slate-500">
+                  <p className="text-[11px] text-slate-400">
                     Pre-applied query: <strong>{fullCity}</strong> • Check-in: <strong>{checkInDate}</strong> • Check-out: <strong>{checkOutDate}</strong> • Van parking filters active
                   </p>
                 </div>
@@ -923,7 +923,7 @@ Parking Details: Pull-through trailer parking spaces available on ground level.`
                   href={currentProviderUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-xs font-black text-indigo-600 hover:text-indigo-800 flex items-center gap-1.5 bg-white px-3.5 py-2 rounded-xl border border-slate-200 shadow-2xs hover:border-indigo-300 transition-all cursor-pointer"
+                  className="text-xs font-black text-[#4ADE80] hover:text-[#4ADE80] flex items-center gap-1.5 bg-[#11161C] px-3.5 py-2 rounded-xl border border-white/10 shadow-2xs hover:border-[#4ADE80]/30 transition-all cursor-pointer"
                 >
                   <span>Open Provider in New Window ↗</span>
                   <ExternalLink className="w-3.5 h-3.5" />
@@ -931,7 +931,7 @@ Parking Details: Pull-through trailer parking spaces available on ground level.`
               </div>
 
               {/* Embedded Webview / Iframe Frame */}
-              <div className="relative w-full h-[450px] sm:h-[500px] rounded-2xl overflow-hidden border border-slate-300 bg-slate-900 shadow-inner flex flex-col">
+              <div className="relative w-full h-[450px] sm:h-[500px] rounded-2xl overflow-hidden border border-white/10 bg-slate-900 shadow-inner flex flex-col">
                 {/* Browser-style address / status bar */}
                 <div className="bg-slate-800 px-4 py-2 border-b border-slate-700 flex items-center justify-between text-xs text-slate-300 shrink-0">
                   <div className="flex items-center gap-2 truncate max-w-[70%]">
@@ -957,7 +957,7 @@ Parking Details: Pull-through trailer parking spaces available on ground level.`
                 <iframe
                   src={currentProviderUrl}
                   title={`${currentProviderName} Booking Portal`}
-                  className="w-full flex-1 border-0 bg-white"
+                  className="w-full flex-1 border-0 bg-[#11161C]"
                   sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-modals"
                   loading="lazy"
                 />
@@ -985,23 +985,23 @@ Parking Details: Pull-through trailer parking spaces available on ground level.`
           )}
 
           {/* 2. Streamlined Itinerary Import */}
-          <div className="bg-slate-50 border-2 border-slate-200 rounded-2xl p-5 sm:p-6 space-y-5" id="itinerary-import-section">
+          <div className="bg-[#0B0E11] border-2 border-white/10 rounded-2xl p-5 sm:p-6 space-y-5" id="itinerary-import-section">
             <div className="space-y-1">
               <div className="flex items-center gap-2">
-                <Receipt className="w-5 h-5 text-emerald-600 shrink-0" />
-                <h4 className="text-sm sm:text-base font-black text-slate-900">
+                <Receipt className="w-5 h-5 text-[#4ADE80] shrink-0" />
+                <h4 className="text-sm sm:text-base font-black text-white">
                   Already booked your room? Enter your details below to save them to your master tour itinerary.
                 </h4>
               </div>
-              <p className="text-xs text-slate-500">
+              <p className="text-xs text-slate-400">
                 Paste your confirmation email snippet or enter your details manually. These save straight to your tour route data in Supabase.
               </p>
             </div>
 
             {/* Instant Confirmation Email / Text Reader */}
-            <div className="bg-white p-4 rounded-xl border border-amber-300 space-y-3 shadow-2xs">
+            <div className="bg-[#11161C] p-4 rounded-xl border border-amber-500/30 space-y-3 shadow-2xs">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                <span className="text-xs font-black uppercase tracking-wider text-slate-800 flex items-center gap-1.5">
+                <span className="text-xs font-black uppercase tracking-wider text-slate-100 flex items-center gap-1.5">
                   <Clipboard className="w-4 h-4 text-amber-600" />
                   <span>Instant Confirmation Email / Text Reader</span>
                 </span>
@@ -1012,21 +1012,21 @@ Parking Details: Pull-through trailer parking spaces available on ground level.`
                   <button
                     type="button"
                     onClick={() => handleLoadSample("booking")}
-                    className="text-[10px] font-black px-2 py-0.5 rounded bg-slate-50 border border-amber-200 text-amber-800 hover:bg-amber-100 cursor-pointer transition-colors"
+                    className="text-[10px] font-black px-2 py-0.5 rounded bg-[#0B0E11] border border-amber-500/30 text-amber-300 hover:bg-amber-500/15 cursor-pointer transition-colors"
                   >
                     Booking.com
                   </button>
                   <button
                     type="button"
                     onClick={() => handleLoadSample("motel6")}
-                    className="text-[10px] font-black px-2 py-0.5 rounded bg-slate-50 border border-amber-200 text-amber-800 hover:bg-amber-100 cursor-pointer transition-colors"
+                    className="text-[10px] font-black px-2 py-0.5 rounded bg-[#0B0E11] border border-amber-500/30 text-amber-300 hover:bg-amber-500/15 cursor-pointer transition-colors"
                   >
                     Motel 6
                   </button>
                   <button
                     type="button"
                     onClick={() => handleLoadSample("hotels")}
-                    className="text-[10px] font-black px-2 py-0.5 rounded bg-slate-50 border border-amber-200 text-amber-800 hover:bg-amber-100 cursor-pointer transition-colors"
+                    className="text-[10px] font-black px-2 py-0.5 rounded bg-[#0B0E11] border border-amber-500/30 text-amber-300 hover:bg-amber-500/15 cursor-pointer transition-colors"
                   >
                     Hotels.com
                   </button>
@@ -1039,13 +1039,13 @@ Parking Details: Pull-through trailer parking spaces available on ground level.`
                   value={pastedEmailSnippet}
                   onChange={(e) => setPastedEmailSnippet(e.target.value)}
                   placeholder="Paste booking confirmation snippet from Booking.com, Hotels.com, Airbnb, or motel email to auto-extract fields..."
-                  className="w-full p-2.5 bg-slate-50 border border-slate-300 rounded-xl text-xs font-mono text-slate-800 placeholder:text-slate-400 focus:outline-none focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600"
+                  className="w-full p-2.5 bg-[#0B0E11] border border-white/10 rounded-xl text-xs font-mono text-slate-100 placeholder:text-slate-400 focus:outline-none focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600"
                 />
                 {pastedEmailSnippet && (
                   <button
                     type="button"
                     onClick={() => setPastedEmailSnippet("")}
-                    className="absolute right-2.5 top-2.5 text-[10px] font-bold text-slate-400 hover:text-slate-700 bg-white px-1.5 py-0.5 rounded border border-slate-200 cursor-pointer"
+                    className="absolute right-2.5 top-2.5 text-[10px] font-bold text-slate-400 hover:text-slate-200 bg-[#11161C] px-1.5 py-0.5 rounded border border-white/10 cursor-pointer"
                   >
                     Clear
                   </button>
@@ -1053,8 +1053,8 @@ Parking Details: Pull-through trailer parking spaces available on ground level.`
               </div>
 
               {parsedPreview && (parsedPreview.hotelName || parsedPreview.confirmationNumber || parsedPreview.totalCost) && (
-                <div className="flex items-center gap-1.5 text-xs text-emerald-700 font-bold">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                <div className="flex items-center gap-1.5 text-xs text-[#4ADE80] font-bold">
+                  <CheckCircle2 className="w-3.5 h-3.5 text-[#4ADE80] shrink-0" />
                   <span>Fields auto-extracted below from confirmation snippet!</span>
                 </div>
               )}
@@ -1065,7 +1065,7 @@ Parking Details: Pull-through trailer parking spaces available on ground level.`
               
               {/* Hotel Name */}
               <div className="space-y-1">
-                <label className="text-[11px] font-black uppercase tracking-wider text-slate-700">
+                <label className="text-[11px] font-black uppercase tracking-wider text-slate-200">
                   Hotel Name *
                 </label>
                 <div className="relative">
@@ -1074,7 +1074,7 @@ Parking Details: Pull-through trailer parking spaces available on ground level.`
                     value={propertyName}
                     onChange={(e) => setPropertyName(e.target.value)}
                     placeholder="e.g. Motel 6 Central"
-                    className="w-full p-2.5 pl-8 bg-white border border-slate-300 rounded-xl text-xs font-bold text-slate-900 focus:outline-none focus:border-emerald-600"
+                    className="w-full p-2.5 pl-8 bg-[#11161C] border border-white/10 rounded-xl text-xs font-bold text-white focus:outline-none focus:border-emerald-600"
                   />
                   <Hotel className="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-3 pointer-events-none" />
                 </div>
@@ -1082,7 +1082,7 @@ Parking Details: Pull-through trailer parking spaces available on ground level.`
 
               {/* Confirmed Reservation # */}
               <div className="space-y-1">
-                <label className="text-[11px] font-black uppercase tracking-wider text-slate-700">
+                <label className="text-[11px] font-black uppercase tracking-wider text-slate-200">
                   Confirmed Reservation # *
                 </label>
                 <div className="relative">
@@ -1091,7 +1091,7 @@ Parking Details: Pull-through trailer parking spaces available on ground level.`
                     value={confirmationNumber}
                     onChange={(e) => setConfirmationNumber(e.target.value)}
                     placeholder="e.g. CONF-8924192"
-                    className="w-full p-2.5 pl-8 bg-white border border-slate-300 rounded-xl text-xs font-mono font-bold text-slate-900 focus:outline-none focus:border-emerald-600"
+                    className="w-full p-2.5 pl-8 bg-[#11161C] border border-white/10 rounded-xl text-xs font-mono font-bold text-white focus:outline-none focus:border-emerald-600"
                   />
                   <KeyRound className="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-3 pointer-events-none" />
                 </div>
@@ -1099,7 +1099,7 @@ Parking Details: Pull-through trailer parking spaces available on ground level.`
 
               {/* Cost ($) */}
               <div className="space-y-1">
-                <label className="text-[11px] font-black uppercase tracking-wider text-slate-700">
+                <label className="text-[11px] font-black uppercase tracking-wider text-slate-200">
                   Cost ($) *
                 </label>
                 <div className="relative">
@@ -1108,7 +1108,7 @@ Parking Details: Pull-through trailer parking spaces available on ground level.`
                     value={totalCost}
                     onChange={(e) => setTotalCost(e.target.value)}
                     placeholder="e.g. 85 or 120"
-                    className="w-full p-2.5 pl-8 bg-white border border-slate-300 rounded-xl text-xs font-bold text-slate-900 focus:outline-none focus:border-emerald-600"
+                    className="w-full p-2.5 pl-8 bg-[#11161C] border border-white/10 rounded-xl text-xs font-bold text-white focus:outline-none focus:border-emerald-600"
                   />
                   <DollarSign className="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-3 pointer-events-none" />
                 </div>
@@ -1116,7 +1116,7 @@ Parking Details: Pull-through trailer parking spaces available on ground level.`
 
               {/* Trailer Parking Notes */}
               <div className="sm:col-span-2 lg:col-span-3 space-y-1">
-                <label className="text-[11px] font-black uppercase tracking-wider text-slate-700">
+                <label className="text-[11px] font-black uppercase tracking-wider text-slate-200">
                   Trailer Parking Notes *
                 </label>
                 <div className="relative">
@@ -1125,7 +1125,7 @@ Parking Details: Pull-through trailer parking spaces available on ground level.`
                     value={parkingSpecs}
                     onChange={(e) => setParkingSpecs(e.target.value)}
                     placeholder="e.g. Ground lot with 14ft clearance, lighted rear parking under spotlight"
-                    className="w-full p-2.5 pl-8 bg-white border border-slate-300 rounded-xl text-xs font-bold text-slate-900 focus:outline-none focus:border-emerald-600"
+                    className="w-full p-2.5 pl-8 bg-[#11161C] border border-white/10 rounded-xl text-xs font-bold text-white focus:outline-none focus:border-emerald-600"
                   />
                   <Car className="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-3 pointer-events-none" />
                 </div>
@@ -1133,7 +1133,7 @@ Parking Details: Pull-through trailer parking spaces available on ground level.`
 
               {/* Crew Notes & Late Check-In */}
               <div className="sm:col-span-2 lg:col-span-3 space-y-1">
-                <label className="text-[11px] font-black uppercase tracking-wider text-slate-700">
+                <label className="text-[11px] font-black uppercase tracking-wider text-slate-200">
                   Crew Notes &amp; Late Check-In (Optional)
                 </label>
                 <textarea
@@ -1141,7 +1141,7 @@ Parking Details: Pull-through trailer parking spaces available on ground level.`
                   value={roomNotes}
                   onChange={(e) => setRoomNotes(e.target.value)}
                   placeholder="e.g. Late arrival after load-out. 2 double beds reserved."
-                  className="w-full p-2.5 bg-white border border-slate-300 rounded-xl text-xs text-slate-800 focus:outline-none focus:border-emerald-600"
+                  className="w-full p-2.5 bg-[#11161C] border border-white/10 rounded-xl text-xs text-slate-100 focus:outline-none focus:border-emerald-600"
                 />
               </div>
 
@@ -1149,14 +1149,14 @@ Parking Details: Pull-through trailer parking spaces available on ground level.`
 
             {/* Commit Button */}
             <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-2">
-              <span className="text-[11px] text-slate-500">
+              <span className="text-[11px] text-slate-400">
                 Saves directly into your tour route_data in Supabase.
               </span>
               <button
                 type="button"
                 onClick={handleManualSaveAndImport}
                 disabled={isSubmitting || !propertyName.trim()}
-                className="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs shadow-md hover:shadow-emerald-600/30 transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+                className="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-[#4ADE80] hover:bg-[#5CE68F] text-[#0B0E11] font-black text-xs shadow-md hover:shadow-emerald-600/30 transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
               >
                 <Check className="w-4 h-4 stroke-[3]" />
                 <span>Save Reservation to Master Tour Itinerary</span>
@@ -1167,9 +1167,9 @@ Parking Details: Pull-through trailer parking spaces available on ground level.`
         </div>
 
         {/* Modal Bottom Bar */}
-        <div className="p-4 sm:p-5 bg-slate-50 border-t border-slate-200 shrink-0 flex flex-col sm:flex-row items-center justify-between gap-3">
-          <div className="text-xs text-slate-500 flex items-center gap-1.5">
-            <Info className="w-4 h-4 text-indigo-600 shrink-0" />
+        <div className="p-4 sm:p-5 bg-[#0B0E11] border-t border-white/10 shrink-0 flex flex-col sm:flex-row items-center justify-between gap-3">
+          <div className="text-xs text-slate-400 flex items-center gap-1.5">
+            <Info className="w-4 h-4 text-[#4ADE80] shrink-0" />
             <span>Reservations automatically update financial gas/lodging totals and mark this stop as <strong>Booked &amp; Confirmed</strong>.</span>
           </div>
 
@@ -1177,7 +1177,7 @@ Parking Details: Pull-through trailer parking spaces available on ground level.`
             <button
               type="button"
               onClick={onClose}
-              className="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 font-bold text-xs cursor-pointer transition-colors"
+              className="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-[#11161C] hover:bg-white/[0.06] text-slate-200 border border-white/10 font-bold text-xs cursor-pointer transition-colors"
             >
               Close
             </button>

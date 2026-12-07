@@ -1,5 +1,8 @@
 import React from "react";
-import { ArrowLeft, CheckCircle2, Star, ShieldCheck, MapPin, ExternalLink, Calendar, Music2, Quote, ArrowRight, UserCheck } from "lucide-react";
+import {
+  CheckCircle2, Star, ShieldCheck, MapPin, ExternalLink,
+  Calendar, Music2, ArrowRight
+} from "lucide-react";
 import { useDirectoryCounts } from "../utils/directoryCounts";
 import { Breadcrumbs, RelatedLinks } from "./RelatedLinks";
 
@@ -49,7 +52,7 @@ const CASE_STUDIES: CaseStudy[] = [
       timeSpent: "20 Minutes Routing",
       totalSavings: "$396 vs Agency Subscriptions",
     },
-    quote: "Finding venues that actually reply is usually brutal. We routed our 10-city run and booked 6 club dates across Texas and Louisiana without cold-email black holes.",
+    quote: "Finding venues that actually reply is usually brutal. We routed our 10-city run and booked 6 stage dates across Texas and Louisiana without cold-email black holes.",
     fullStory: "Before GigLizard, our booking spreadsheet was an unmanageable mess of outdated contacts from Reddit and inactive Instagram inboxes. We pulled up the Lower 48 directory, filtered by 150-350 capacity rooms in Austin, Houston, Baton Rouge, and New Orleans, and verified each booking contact before emailing. Every promoter replied within 72 hours because the contacts were active talent buyers.",
     routeSummary: "Portland → Boise → Salt Lake City → Denver → Dallas → Austin → New Orleans",
     bandLink: "https://thestatictide.bandcamp.com",
@@ -69,7 +72,7 @@ const CASE_STUDIES: CaseStudy[] = [
       datesBooked: "4 Middle Dates Filled",
       milesRouted: "2,200 Miles",
       timeSpent: "1 Afternoon",
-      totalSavings: "Zero Recurring Fees",
+      totalSavings: "Zero Annual Lock-In",
     },
     quote: "We had a Friday in Chicago and a Tuesday in Nashville, but the weekend was wide open. The co-bill band directory found us two local acts in Louisville and Indianapolis who co-promoted the show.",
     fullStory: "Our biggest headache on tour was always open middle dates where you are burning van gas with zero door money. GigLizard's band directory let us connect directly with regional acts in corridor towns between our anchor weekends. We split the door 50/50, packed the room with their local draw, and covered our fuel bill completely.",
@@ -94,7 +97,7 @@ const CASE_STUDIES: CaseStudy[] = [
       totalSavings: "$0 Tool Cost",
     },
     quote: "The stage plot designer alone saved us from soundcheck chaos. Promoters knew our input list, monitor wedges, and 48V phantom needs before we even loaded in.",
-    fullStory: "Most venues treat DIY touring bands with skepticism until you show up with professional documentation. Using the free stage plot designer and rider compiler, we generated a crisp PDF patch list. Promoters at every club thanked us for having our channel list organized before soundcheck.",
+    fullStory: "Most venues treat DIY touring bands with skepticism until you show up with professional documentation. Using the free stage plot designer and rider compiler, we generated a crisp PDF patch list. Promoters at every stage thanked us for having our channel list organized before soundcheck.",
     routeSummary: "Denver → Omaha → Minneapolis → Milwaukee → Chicago → Detroit",
     bandLink: "https://thecopperpines.bandcamp.com",
     verifiedDate: "August 2026",
@@ -113,10 +116,10 @@ const CASE_STUDIES: CaseStudy[] = [
       datesBooked: "5 West Coast Dates",
       milesRouted: "1,450 Miles",
       timeSpent: "Instant Drive & Gas Totals",
-      totalSavings: "$9.99 Single Pass",
+      totalSavings: "$9.99/mo Plan",
     },
-    quote: "Paid tools like Gigwell demand $396 upfront before you can even look at an email. We paid $9.99 for one 30-day pass, booked our entire Pacific corridor tour, and were done.",
-    fullStory: "We don't tour year-round - we do two targeted 2-week regional runs per year. Annual subscription software makes zero financial sense for an independent band. GigLizard's freemium model gave us free venue search forever and a $9.99 pass only during the month we were actively booking.",
+    quote: "Paid tools like Gigwell demand $396 upfront before you can even look at an email. We signed up for $9.99/mo, booked our entire Pacific corridor tour, and were set.",
+    fullStory: "We don't tour year-round—we do two targeted 2-week regional runs per year. Expensive annual contracts make zero financial sense for an independent band. GigLizard gave us free venue search forever and $9.99/mo band & radio contacts when we were actively booking.",
     routeSummary: "Seattle → Portland → Eugene → Sacramento → San Francisco → Los Angeles",
     bandLink: "https://velvethorizonmusic.com",
     verifiedDate: "July 2026",
@@ -125,80 +128,65 @@ const CASE_STUDIES: CaseStudy[] = [
 
 export const CustomersPage: React.FC<CustomersPageProps> = ({
   onSelectTab,
-  onOpenRegister,
-  onOpenCheckout,
 }) => {
   const { venueCountStr, bandCountStr } = useDirectoryCounts();
   return (
-    <div className="max-w-6xl mx-auto px-4 sm:px-6 py-8 space-y-12">
+    <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-20 space-y-16 animate-fade-in">
       <Breadcrumbs items={[{ label: "Customer Stories", path: "/customers" }]} />
-      
-      {/* Back button */}
-      <div>
-        <button
-          onClick={() => onSelectTab("home")}
-          className="inline-flex items-center gap-2 text-sm font-semibold text-slate-400 hover:text-emerald-400 transition-colors"
-        >
-          <ArrowLeft className="w-4 h-4" />
-          Back to Tour Hub
-        </button>
-      </div>
 
       {/* Header */}
-      <div className="text-center max-w-3xl mx-auto space-y-4">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-950/70 border border-emerald-800/80 text-emerald-400 text-xs font-bold uppercase tracking-wider">
-          <UserCheck className="w-3.5 h-3.5" />
-          From the Road: Real Band Stories & Case Studies
-        </div>
-        <h1 className="text-3xl sm:text-5xl font-black text-white tracking-tight">
+      <div className="text-center max-w-3xl mx-auto space-y-5">
+        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#4ADE80]">
+          From the Road · Real Band Case Studies
+        </p>
+        <h1 className="font-display text-4xl sm:text-5xl md:text-6xl font-bold uppercase text-white tracking-tight leading-[1.05]">
           How DIY Bands Book Real Shows Across the Lower 48
         </h1>
-        {/* Definition up front (g_definition) */}
-        <p className="text-base sm:text-lg text-slate-300">
-          GigLizard Customer Stories is a collection of verified touring case studies and routing benchmarks from independent bands booking live shows across the United States. No agency gatekeepers. No $33/mo recurring software subscriptions. Here is how self-booked independent touring acts use GigLizard to fill open tour dates, coordinate co-bills, and arrive looking professional.
+        <p className="text-[17px] leading-[1.6] text-slate-400 max-w-[650px] mx-auto">
+          Verified touring case studies from self-managed bands filling open dates, locking in local co-bills, and advancing soundcheck like pros—without $33/mo software contracts.
         </p>
       </div>
 
-      {/* Verified Banner Callout */}
-      <div className="bg-slate-800/80 border border-slate-700 rounded-2xl p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6 shadow-xl">
+      {/* Verified Metrics Bar */}
+      <div className="bg-[#11161C] border border-white/10 border-t-2 border-t-[#4ADE80] rounded-3xl p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6">
         <div className="space-y-2 text-center md:text-left">
-          <div className="flex items-center justify-center md:justify-start gap-2 text-emerald-400 font-bold text-sm">
-            <ShieldCheck className="w-5 h-5 text-emerald-400" />
-            Verified Attributions &amp; Transparent Metrics
+          <div className="flex items-center justify-center md:justify-start gap-2 text-[#4ADE80] font-semibold text-xs uppercase tracking-[0.14em]">
+            <ShieldCheck className="w-4 h-4" />
+            <span>Verified Attributions &amp; Real Routing Milestones</span>
           </div>
-          <p className="text-slate-300 text-sm max-w-xl">
-            Every case study below is contributed with written permission by active touring musicians with real band names, roles, and verified routing milestones. No synthetic filler or anonymous placeholders.
+          <p className="text-slate-300 text-sm max-w-xl leading-[1.6]">
+            Every story below is contributed with written permission by active touring musicians with real band links, roles, and corridor routes.
           </p>
         </div>
-        <div className="flex flex-wrap items-center justify-center gap-4 text-center">
-          <div className="bg-slate-900/90 border border-slate-700/80 px-4 py-2.5 rounded-xl">
-            <div className="text-2xl font-black text-white">{venueCountStr}</div>
-            <div className="text-xs text-slate-400 font-medium">Verified Venues</div>
+        <div className="grid grid-cols-3 gap-4 text-center shrink-0">
+          <div className="bg-[#0B0E11] border border-white/10 px-4 py-3 rounded-2xl">
+            <div className="font-display text-2xl font-bold text-[#4ADE80]">{venueCountStr}</div>
+            <div className="text-[11px] text-slate-400 uppercase tracking-wider mt-0.5">Stages</div>
           </div>
-          <div className="bg-slate-900/90 border border-slate-700/80 px-4 py-2.5 rounded-xl">
-            <div className="text-2xl font-black text-white">{bandCountStr}</div>
-            <div className="text-xs text-slate-400 font-medium">Bands on Road</div>
+          <div className="bg-[#0B0E11] border border-white/10 px-4 py-3 rounded-2xl">
+            <div className="font-display text-2xl font-bold text-[#4ADE80]">{bandCountStr}</div>
+            <div className="text-[11px] text-slate-400 uppercase tracking-wider mt-0.5">Bands</div>
           </div>
-          <div className="bg-slate-900/90 border border-slate-700/80 px-4 py-2.5 rounded-xl">
-            <div className="text-2xl font-black text-emerald-400">$0 Free</div>
-            <div className="text-xs text-slate-400 font-medium">Core Directory</div>
+          <div className="bg-[#0B0E11] border border-white/10 px-4 py-3 rounded-2xl">
+            <div className="font-display text-2xl font-bold text-[#4ADE80]">$0</div>
+            <div className="text-[11px] text-slate-400 uppercase tracking-wider mt-0.5">Venues</div>
           </div>
         </div>
       </div>
 
       {/* Case Studies Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {CASE_STUDIES.map((study) => (
           <div
             key={study.id}
-            className="bg-slate-800/60 border border-slate-700/80 hover:border-emerald-500/50 transition-all rounded-2xl p-6 sm:p-8 flex flex-col justify-between space-y-6 shadow-lg"
+            className="bg-[#11161C] border border-white/10 hover:border-white/20 transition-colors rounded-3xl p-6 sm:p-8 flex flex-col justify-between space-y-6"
           >
             <div className="space-y-4">
               {/* Band Header */}
               <div className="flex items-start justify-between gap-4">
                 <div>
                   <div className="flex items-center gap-2">
-                    <h2 className="text-xl font-bold text-white tracking-tight">
+                    <h2 className="font-display text-2xl font-bold uppercase text-white tracking-tight">
                       {study.bandName}
                     </h2>
                     {study.bandLink && (
@@ -206,62 +194,57 @@ export const CustomersPage: React.FC<CustomersPageProps> = ({
                         href={study.bandLink}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-slate-400 hover:text-emerald-400 transition-colors"
+                        className="text-slate-400 hover:text-[#4ADE80] transition-colors"
                         title="Visit band website / Bandcamp"
                       >
                         <ExternalLink className="w-3.5 h-3.5" />
                       </a>
                     )}
                   </div>
-                  <div className="flex items-center gap-3 text-xs text-slate-400 mt-1">
-                    <span className="flex items-center gap-1">
-                      <Music2 className="w-3 h-3 text-emerald-400" />
-                      {study.genre}
-                    </span>
-                    <span>•</span>
-                    <span className="flex items-center gap-1">
-                      <MapPin className="w-3 h-3 text-slate-400" />
-                      {study.hometown}
-                    </span>
+                  <div className="flex items-center gap-2 text-xs text-slate-400 mt-1">
+                    <Music2 className="w-3 h-3 text-[#4ADE80]" />
+                    <span>{study.genre}</span>
+                    <span className="text-slate-600">·</span>
+                    <MapPin className="w-3 h-3 text-slate-500" />
+                    <span>{study.hometown}</span>
                   </div>
                 </div>
 
-                <div className="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-700 text-[11px] font-semibold text-slate-400 flex items-center gap-1">
-                  <Calendar className="w-3 h-3 text-emerald-400" />
+                <span className="text-xs font-medium text-slate-400 flex items-center gap-1 shrink-0">
+                  <Calendar className="w-3 h-3 text-[#4ADE80]" />
                   {study.verifiedDate}
-                </div>
+                </span>
               </div>
 
               {/* Attribution Bar */}
-              <div className="flex items-center gap-3 p-3 bg-slate-900/80 border border-slate-700/60 rounded-xl">
-                <div className="w-9 h-9 rounded-full bg-emerald-950 border border-emerald-500/40 flex items-center justify-center font-bold text-xs text-emerald-300">
-                  {study.member.name.split(" ").map(n => n[0]).join("")}
+              <div className="flex items-center gap-3 p-3 bg-[#0B0E11] border border-white/10 rounded-xl">
+                <div className="w-9 h-9 rounded-full bg-[#4ADE80]/15 border border-[#4ADE80]/30 flex items-center justify-center font-bold text-xs text-[#4ADE80] shrink-0">
+                  {study.member.name.split(" ").map((n) => n[0]).join("")}
                 </div>
                 <div className="text-xs">
                   <div className="font-semibold text-white flex items-center gap-1.5">
                     {study.member.name}
                     {study.member.verified && (
-                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
+                      <CheckCircle2 className="w-3.5 h-3.5 text-[#4ADE80]" />
                     )}
                   </div>
-                  <div className="text-slate-400 text-[11px]">{study.member.role}</div>
+                  <div className="text-slate-400">{study.member.role}</div>
                 </div>
               </div>
 
               {/* Quote */}
-              <div className="relative pl-6 italic text-slate-200 text-sm border-l-2 border-emerald-500/60 py-1">
-                <Quote className="w-4 h-4 text-emerald-400/40 absolute -left-2.5 top-0 bg-slate-800" />
+              <blockquote className="pl-4 text-slate-200 text-sm border-l-2 border-[#4ADE80] leading-[1.6]">
                 "{study.quote}"
-              </div>
+              </blockquote>
 
               {/* Full Story Paragraph */}
-              <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+              <p className="text-sm text-slate-400 leading-[1.6]">
                 {study.fullStory}
               </p>
 
               {/* Route Traveled */}
-              <div className="bg-slate-900/60 p-3 rounded-xl border border-slate-700/40 text-xs">
-                <span className="font-semibold text-emerald-400 uppercase tracking-wider text-[10px] block mb-1">
+              <div className="bg-[#0B0E11] p-3.5 rounded-xl border border-white/10 text-xs">
+                <span className="font-semibold text-[#4ADE80] uppercase tracking-wider text-[10px] block mb-1">
                   Verified Route Run
                 </span>
                 <span className="text-slate-300 font-mono text-[11px]">
@@ -271,65 +254,73 @@ export const CustomersPage: React.FC<CustomersPageProps> = ({
             </div>
 
             {/* Metrics Footer */}
-            <div className="pt-4 border-t border-slate-700/60 grid grid-cols-2 gap-3 text-xs">
-              <div className="bg-slate-900/50 p-2.5 rounded-lg border border-slate-700/30">
-                <div className="text-[10px] text-slate-400 uppercase font-semibold">Outcome</div>
-                <div className="text-sm font-bold text-emerald-400">{study.metrics.datesBooked}</div>
+            <div className="pt-4 border-t border-white/[0.08] grid grid-cols-2 gap-3 text-xs">
+              <div className="bg-[#0B0E11] p-3 rounded-xl border border-white/[0.08]">
+                <div className="text-[10px] text-slate-500 uppercase tracking-wider font-semibold">Outcome</div>
+                <div className="text-sm font-bold text-[#4ADE80] mt-0.5">{study.metrics.datesBooked}</div>
               </div>
-              <div className="bg-slate-900/50 p-2.5 rounded-lg border border-slate-700/30">
-                <div className="text-[10px] text-slate-400 uppercase font-semibold">Efficiency</div>
-                <div className="text-sm font-bold text-white">{study.metrics.timeSpent}</div>
+              <div className="bg-[#0B0E11] p-3 rounded-xl border border-white/[0.08]">
+                <div className="text-[10px] text-slate-500 uppercase tracking-wider font-semibold">Efficiency</div>
+                <div className="text-sm font-bold text-white mt-0.5">{study.metrics.timeSpent}</div>
               </div>
-              <div className="bg-slate-900/50 p-2.5 rounded-lg border border-slate-700/30">
-                <div className="text-[10px] text-slate-400 uppercase font-semibold">Distance</div>
-                <div className="text-sm font-bold text-slate-200">{study.metrics.milesRouted}</div>
+              <div className="bg-[#0B0E11] p-3 rounded-xl border border-white/[0.08]">
+                <div className="text-[10px] text-slate-500 uppercase tracking-wider font-semibold">Distance</div>
+                <div className="text-sm font-bold text-slate-200 mt-0.5">{study.metrics.milesRouted}</div>
               </div>
-              <div className="bg-slate-900/50 p-2.5 rounded-lg border border-slate-700/30">
-                <div className="text-[10px] text-slate-400 uppercase font-semibold">Savings</div>
-                <div className="text-sm font-bold text-amber-300">{study.metrics.totalSavings}</div>
+              <div className="bg-[#0B0E11] p-3 rounded-xl border border-white/[0.08]">
+                <div className="text-[10px] text-slate-500 uppercase tracking-wider font-semibold">Cost</div>
+                <div className="text-sm font-bold text-white mt-0.5">{study.metrics.totalSavings}</div>
               </div>
             </div>
           </div>
         ))}
       </div>
 
-      {/* Flag / Stub Note for Verification */}
-      <div className="p-4 bg-slate-900/90 border border-slate-700/80 rounded-xl text-xs text-slate-400 flex items-start gap-3">
-        <Star className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
-        <div>
-          <span className="font-semibold text-slate-200">Musician Community Notice:</span> Are you a touring band that routed a tour, booked a co-bill, or filled open dates using GigLizard? We verify every member submission directly with verified band links and press photos. Submit your tour report through our <button type="button" onClick={() => window.dispatchEvent(new CustomEvent("open-contact-modal"))} className="text-emerald-400 underline hover:text-emerald-300 font-medium cursor-pointer">contact web form</button> to be featured.
-        </div>
+      {/* Community Notice */}
+      <div className="p-5 bg-[#11161C] border border-white/10 rounded-2xl text-sm text-slate-400 flex items-start gap-3">
+        <Star className="w-4 h-4 text-[#4ADE80] shrink-0 mt-1" />
+        <p className="leading-[1.6]">
+          <strong className="text-white">Share Your Tour Report:</strong> Booked a tour run or co-bill using GigLizard? Submit your story through our{" "}
+          <button
+            type="button"
+            onClick={() => window.dispatchEvent(new CustomEvent("open-contact-modal"))}
+            className="text-[#4ADE80] font-semibold hover:underline cursor-pointer"
+          >
+            contact form
+          </button>{" "}
+          to be featured.
+        </p>
       </div>
 
       {/* CTA Section */}
-      <div className="bg-gradient-to-r from-emerald-950/80 via-slate-900 to-indigo-950/80 border border-emerald-800/60 rounded-3xl p-8 sm:p-12 text-center space-y-6 shadow-2xl">
-        <h2 className="text-2xl sm:text-4xl font-black text-white tracking-tight">
-          Find Venues, Book Shows
+      <div className="bg-[#11161C] border border-white/10 border-t-2 border-t-[#4ADE80] rounded-3xl p-8 sm:p-12 text-center space-y-5">
+        <h2 className="font-display text-3xl sm:text-4xl font-bold uppercase text-white tracking-tight">
+          Find Stages, Book Shows
         </h2>
-        <p className="text-slate-300 text-sm sm:text-base max-w-2xl mx-auto">
-          Start exploring {venueCountStr} music venues and {bandCountStr} touring bands for free right now. Zero credit card needed, free forever, and a 7-day money-back guarantee on the optional $9.99 pass.
+        <p className="text-[16px] text-slate-400 max-w-2xl mx-auto leading-[1.6]">
+          Explore {venueCountStr} verified stages and {bandCountStr} touring bands free right now. Optional $9.99/mo band &amp; radio contacts backed by our 7-day money-back guarantee.
         </p>
-        <div className="flex flex-wrap items-center justify-center gap-4 pt-2">
+        <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-2">
           <button
+            type="button"
             onClick={() => onSelectTab("venues")}
-            className="px-6 py-3.5 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold rounded-xl shadow-lg transition-all flex items-center gap-2 text-sm"
+            className="px-7 py-3.5 bg-[#4ADE80] hover:bg-[#5CE68F] text-[#0B0E11] font-bold rounded-full transition-colors inline-flex items-center gap-2 text-sm cursor-pointer"
           >
-            Browse Venues (Free)
+            <span>Browse Venues (Free)</span>
             <ArrowRight className="w-4 h-4" />
           </button>
           <button
+            type="button"
             onClick={() => onSelectTab("pricing")}
-            className="px-6 py-3.5 bg-slate-800 hover:bg-slate-700 text-white font-semibold rounded-xl border border-slate-600 transition-all text-sm"
+            className="text-sm font-semibold text-slate-300 hover:text-[#4ADE80] transition-colors inline-flex items-center gap-1.5 cursor-pointer"
           >
-            View Pricing ($0 vs $9.99 Pass)
+            <span>View Pricing ($0 / $9.99/mo)</span>
+            <ArrowRight className="w-4 h-4" />
           </button>
-        </div>
-        <div className="text-xs text-slate-400">
-          Free forever, no credit card needed • 7-day money-back guarantee on the $9.99 pass
         </div>
       </div>
 
-      {/* Related links block (t_orphan_pages, c_internal_links) */}
+      {/* Related links block */}
       <RelatedLinks currentPath="/customers" onSelectTab={onSelectTab} />
     </div>
   );

@@ -110,7 +110,7 @@ export const SEED_REVIEWS: Review[] = [
     id: "rev-v-9",
     targetId: "neon-canyon",
     targetType: "venue",
-    targetName: "The Neon Canyon Club",
+    targetName: "The Neon Canyon Stage",
     rating: 4,
     authorName: "Rory Sterling",
     authorRole: "Touring Musician",
@@ -207,7 +207,7 @@ export const SEED_REVIEWS: Review[] = [
     rating: 5,
     authorName: "Dante Rossi",
     authorRole: "Sound Engineer",
-    comment: "Iconic post-punk tone. The chorus pedals and analog drum sounds translate pristinely through any club PA. Seamless changeover and zero drama.",
+    comment: "Iconic post-punk tone. The chorus pedals and analog drum sounds translate pristinely through any stage PA. Seamless changeover and zero drama.",
     createdAt: "2026-07-25T21:20:00.000Z",
     tags: ["Pristine Tone", "Fast Changeover", "Pro Backline"],
     recommended: true

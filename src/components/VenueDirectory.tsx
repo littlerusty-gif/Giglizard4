@@ -501,30 +501,30 @@ export default function VenueDirectory({
   const shouldShowVenues = isSearchActive || showAllVenuesExplicitly;
 
   const renderExploreSection = () => (
-    <section className="bg-white rounded-2xl border border-gray-200/90 p-6 md:p-8 space-y-6 shadow-xs" id="programmatic-venue-seo-index">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-gray-100 pb-4">
+    <section className="bg-[#11161C] rounded-2xl border border-white/10 p-6 md:p-8 space-y-6" id="programmatic-venue-seo-index">
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-white/[0.08] pb-4">
         <div>
-          <div className="text-xs font-semibold text-indigo-600 tracking-wide uppercase">
+          <div className="text-xs font-semibold text-[#4ADE80] tracking-[0.18em] uppercase">
             Touring Market Directory · Lower 48 Stages
           </div>
-          <h3 className="text-lg md:text-xl font-black text-slate-900 tracking-tight mt-0.5">
-            Explore Live Music Venues by City &amp; Genre
-          </h3>
-          <p className="text-xs text-gray-500 mt-0.5">
+          <h2 className="font-display uppercase text-2xl font-bold text-white tracking-tight mt-1">
+            Explore Live Music Stages by City &amp; Genre
+          </h2>
+          <p className="text-sm text-slate-400 mt-1">
             Targeted booking directories with room specs, talent buyer contacts, and corridor runs.
           </p>
         </div>
-        <span className="text-xs font-mono text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-200/60 font-semibold self-start sm:self-auto">
-          {venueCountStr} Stages &amp; {bandCountStr} Bands
+        <span className="text-xs font-mono text-[#4ADE80] font-semibold">
+          {venueCountStr} Stages · {bandCountStr} Bands
         </span>
       </div>
 
       {/* City Markets Grid */}
       <div className="space-y-3">
-        <h4 className="text-xs font-bold text-slate-700 uppercase tracking-wider flex items-center gap-1.5">
-          <MapPin className="w-3.5 h-3.5 text-indigo-600" />
-          <span>Top Touring Hubs (City Directories)</span>
-        </h4>
+        <h3 className="text-xs font-semibold text-slate-400 uppercase tracking-[0.16em] flex items-center gap-1.5">
+          <MapPin className="w-3.5 h-3.5 text-[#4ADE80]" />
+          <span>Top Touring Hubs</span>
+        </h3>
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-7 gap-2.5 text-xs">
           {POPULAR_TOURING_CITIES.map((c) => {
             const url = `/venues/${c.slug}`;
@@ -540,23 +540,23 @@ export default function VenueDirectory({
                     onNavigateProgrammaticRoute(route, url);
                   }
                 }}
-                className={`p-3 rounded-xl border transition-all flex flex-col justify-between cursor-pointer group ${
+                className={`p-3 rounded-xl border transition-colors flex flex-col justify-between cursor-pointer group ${
                   isCurrent
-                    ? "bg-indigo-50/90 border-indigo-400 text-indigo-900 shadow-xs"
-                    : "bg-slate-50/60 hover:bg-indigo-50/40 border-gray-200/80 hover:border-indigo-300 text-slate-800"
+                    ? "bg-[#4ADE80]/15 border-[#4ADE80] text-white"
+                    : "bg-[#0B0E11] hover:bg-white/[0.04] border-white/10 hover:border-[#4ADE80]/50 text-slate-200"
                 }`}
               >
                 <div>
-                  <span className="font-bold block text-slate-900 group-hover:text-indigo-600 transition-colors">
+                  <span className="font-bold block text-white group-hover:text-[#4ADE80] transition-colors">
                     {c.city}, {c.state}
                   </span>
-                  <span className="text-[10.5px] text-gray-500 line-clamp-1 mt-0.5">
+                  <span className="text-[11px] text-slate-400 line-clamp-1 mt-0.5">
                     {c.tagline}
                   </span>
                 </div>
-                <span className="text-[10px] text-indigo-600 font-semibold mt-2 inline-flex items-center gap-0.5 group-hover:translate-x-0.5 transition-transform">
+                <span className="text-[11px] text-[#4ADE80] font-semibold mt-2 inline-flex items-center gap-0.5">
                   <span>View Stages</span>
-                  <ArrowRight className="w-2.5 h-2.5" />
+                  <ArrowRight className="w-3 h-3" />
                 </span>
               </a>
             );
@@ -565,11 +565,11 @@ export default function VenueDirectory({
       </div>
 
       {/* Genre + City Circuit Grid */}
-      <div className="space-y-3 pt-4 border-t border-gray-100">
-        <h4 className="text-xs font-bold text-slate-700 uppercase tracking-wider flex items-center gap-1.5">
-          <Volume2 className="w-3.5 h-3.5 text-indigo-600" />
+      <div className="space-y-3 pt-4 border-t border-white/[0.08]">
+        <h3 className="text-xs font-semibold text-slate-400 uppercase tracking-[0.16em] flex items-center gap-1.5">
+          <Volume2 className="w-3.5 h-3.5 text-[#4ADE80]" />
           <span>Popular Genre Circuits</span>
-        </h4>
+        </h3>
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-2.5 text-xs">
           {POPULAR_GENRE_CITY_ROUTES.map((g) => {
             const url = `/venues/${g.slug}`;
@@ -585,26 +585,26 @@ export default function VenueDirectory({
                     onNavigateProgrammaticRoute(route, url);
                   }
                 }}
-                className={`p-3 rounded-xl border transition-all flex flex-col justify-between cursor-pointer group ${
+                className={`p-3.5 rounded-xl border transition-colors flex flex-col justify-between cursor-pointer group ${
                   isCurrent
-                    ? "bg-amber-50/90 border-amber-400 text-amber-950 shadow-xs"
-                    : "bg-slate-50/60 hover:bg-amber-50/40 border-gray-200/80 hover:border-amber-300 text-slate-800"
+                    ? "bg-[#4ADE80]/15 border-[#4ADE80] text-white"
+                    : "bg-[#0B0E11] hover:bg-white/[0.04] border-white/10 hover:border-[#4ADE80]/50 text-slate-200"
                 }`}
               >
                 <div>
                   <div className="flex items-center justify-between">
-                    <span className="font-bold text-slate-900 group-hover:text-amber-700 transition-colors">
+                    <span className="font-bold text-white group-hover:text-[#4ADE80] transition-colors">
                       {g.genre} in {g.city}
                     </span>
-                    <span className="text-[10px] font-mono text-gray-400">{g.state}</span>
+                    <span className="text-[10px] font-mono text-slate-500">{g.state}</span>
                   </div>
-                  <p className="text-[11px] text-gray-500 mt-1 leading-snug">
+                  <p className="text-[11px] text-slate-400 mt-1 leading-snug">
                     Verified {g.metaSummary}
                   </p>
                 </div>
-                <span className="text-[10.5px] text-amber-700 font-semibold mt-2 inline-flex items-center gap-0.5 group-hover:translate-x-0.5 transition-transform">
-                  <span>Explore {g.genre} Venues</span>
-                  <ArrowRight className="w-2.5 h-2.5" />
+                <span className="text-[11px] text-[#4ADE80] font-semibold mt-2 inline-flex items-center gap-0.5">
+                  <span>Explore {g.genre} Stages</span>
+                  <ArrowRight className="w-3 h-3" />
                 </span>
               </a>
             );
@@ -613,11 +613,11 @@ export default function VenueDirectory({
       </div>
 
       {/* Browse Live Music Venues by State (All 48 State Hubs) */}
-      <div className="space-y-3 pt-4 border-t border-gray-100">
-        <h4 className="text-xs font-bold text-slate-700 uppercase tracking-wider flex items-center gap-1.5">
-          <Compass className="w-3.5 h-3.5 text-indigo-600" />
-          <span>Browse Live Music Venues by State (All {getVenueStateHubs(MUSIC_VENUES).length} States)</span>
-        </h4>
+      <div className="space-y-3 pt-4 border-t border-white/[0.08]">
+        <h3 className="text-xs font-semibold text-slate-400 uppercase tracking-[0.16em] flex items-center gap-1.5">
+          <Compass className="w-3.5 h-3.5 text-[#4ADE80]" />
+          <span>Browse by State (All {getVenueStateHubs(MUSIC_VENUES).length} States)</span>
+        </h3>
         <div className="flex flex-wrap gap-1.5 text-xs">
           {getVenueStateHubs(MUSIC_VENUES).map((hub) => {
             const isCurrent = programmaticRoute?.type === "state" && programmaticRoute.stateCode === hub.stateCode;
@@ -632,14 +632,14 @@ export default function VenueDirectory({
                     onNavigateProgrammaticRoute(route, hub.path);
                   }
                 }}
-                className={`px-3 py-1.5 rounded-lg border text-xs font-bold transition-all cursor-pointer inline-flex items-center gap-1.5 ${
+                className={`px-3 py-1.5 rounded-lg border text-xs font-semibold transition-colors cursor-pointer inline-flex items-center gap-1.5 ${
                   isCurrent
-                    ? "bg-indigo-600 text-white border-indigo-600 shadow-xs"
-                    : "bg-slate-50 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 border-slate-200"
+                    ? "bg-[#4ADE80] text-[#0B0E11] border-[#4ADE80]"
+                    : "bg-[#0B0E11] hover:bg-white/[0.06] text-slate-300 hover:text-white border-white/10 hover:border-[#4ADE80]/50"
                 }`}
               >
                 <span>{hub.stateName}</span>
-                <span className={`text-[10px] font-mono ${isCurrent ? "text-indigo-200" : "text-slate-400"}`}>
+                <span className={`text-[10px] font-mono ${isCurrent ? "text-[#0B0E11]/80" : "text-[#4ADE80]"}`}>
                   {hub.venueCount}
                 </span>
               </a>
@@ -671,16 +671,16 @@ export default function VenueDirectory({
   }
 
   return (
-    <div className="space-y-6" id="venues-directory-panel">
+    <div className="space-y-8" id="venues-directory-panel">
       {/* Bot Verification Gate if Suspicious Headless Activity Detected */}
       {isBotSuspicious && !captchaPassed && (
-        <div className="bg-slate-900 border-2 border-amber-500/80 rounded-2xl p-6 shadow-2xl text-white space-y-4 animate-scale-up" id="bot-challenge-venue-gate">
+        <div className="bg-[#11161C] border border-[#4ADE80]/50 rounded-2xl p-6 text-white space-y-4 animate-scale-up" id="bot-challenge-venue-gate">
           <div className="flex items-start gap-3">
-            <div className="p-3 bg-amber-500/20 text-amber-400 border border-amber-500/30 rounded-xl flex-shrink-0">
+            <div className="p-3 bg-[#4ADE80]/15 text-[#4ADE80] border border-[#4ADE80]/30 rounded-xl flex-shrink-0">
               <ShieldAlert className="w-6 h-6" />
             </div>
             <div>
-              <h3 className="text-base font-black text-white">
+              <h3 className="font-display uppercase text-lg font-bold text-white">
                 Automated Crawler Shield Verification
               </h3>
               <p className="text-xs text-slate-300 mt-1 leading-relaxed">
@@ -689,7 +689,7 @@ export default function VenueDirectory({
             </div>
           </div>
 
-          <div className="bg-slate-950 p-4 rounded-xl border border-slate-800">
+          <div className="bg-[#0B0E11] p-4 rounded-xl border border-white/10">
             <CaptchaChallenge
               onVerified={(isValid) => {
                 if (isValid) {
@@ -703,287 +703,15 @@ export default function VenueDirectory({
         </div>
       )}
 
-      {/* Anti-Scraping Active Status Banner */}
-      <div className="bg-gradient-to-r from-slate-950 via-slate-900 to-indigo-950 text-white rounded-2xl p-4 md:p-5 flex flex-wrap items-center justify-between gap-4 border border-indigo-500/30 shadow-md">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 rounded-xl">
-            <ShieldCheck className="w-5 h-5" />
-          </div>
-          <div>
-            <div className="flex items-center gap-2">
-              <span className="text-xs font-black uppercase tracking-wider text-emerald-400">
-                Anti-Scraping Armor: 100% Active
-              </span>
-              <span className="bg-emerald-500/10 text-emerald-300 text-[10px] font-bold px-2 py-0.5 rounded-full border border-emerald-500/20">
-                Protected Directory
-              </span>
-            </div>
-            <p className="text-[11px] text-slate-300 mt-0.5">
-              Venue contacts are shielded with DOM deconstruction, honeytoken traps, and bad bot firewalls to stop automated harvesters.
-            </p>
-          </div>
-        </div>
-
-        <button
-          type="button"
-          onClick={() => setShowSecurityModal(true)}
-          className="bg-slate-800 hover:bg-slate-700 text-slate-200 hover:text-white text-xs font-bold py-2 px-3.5 rounded-xl border border-slate-700 flex items-center gap-1.5 transition-all cursor-pointer shadow-xs"
-        >
-          <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
-          <span>View Security Shield Diagnostics</span>
-        </button>
-      </div>
-
-      {/* Dynamic CTA wrapper for registration */}
-      <div className="bg-slate-900 text-white rounded-2xl p-6 md:p-8 flex flex-col md:flex-row items-center gap-6 justify-between border border-slate-950 shadow-md" id="venues-cta-panel">
-        <div className="space-y-1.5 text-center md:text-left">
-          <div className="inline-flex items-center gap-1 bg-indigo-500/30 text-indigo-200 text-xs font-bold py-1 px-3 rounded-full">
-            <Volume2 className="w-3.5 h-3.5" />
-            Coordinated Venues Circle
-          </div>
-          <h2 className="text-xl md:text-2xl font-black text-white tracking-tight">
-            Are you a Venue Owner or Promoter?
-          </h2>
-          <p className="text-xs text-slate-300 max-w-2xl leading-relaxed">
-            Register your live music spaces, stages, or DIY basement rooms to our booking directory so active bands can instantly find details, compile riders, and design stunning concert posters for your venue.
-          </p>
-        </div>
-
-        <button
-          type="button"
-          onClick={() => setShowAddForm(!showAddForm)}
-          className="flex-shrink-0 bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-xs py-3 px-5 rounded-xl transition-all cursor-pointer flex items-center gap-2 shadow-lg"
-        >
-          <PlusCircle className="w-4 h-4" />
-          {showAddForm ? "Cancel Space Add" : "Register Your Venue"}
-        </button>
-      </div>
-
-      {successMsg && (
-        <div className="bg-emerald-50 border border-emerald-200 rounded-xl p-4 text-emerald-900 text-xs font-semibold flex items-center gap-2" id="success-banner-venue">
-          <Check className="w-4 h-4 text-emerald-600 flex-shrink-0" />
-          <span>{successMsg}</span>
-        </div>
-      )}
-
-      {formErrorMsg && (
-        <div className="bg-amber-50 border border-amber-300 rounded-xl p-4 text-amber-900 text-xs font-semibold flex items-center justify-between gap-2 shadow-xs" id="error-banner-venue">
-          <div className="flex items-center gap-2">
-            <AlertTriangle className="w-4 h-4 text-amber-600 flex-shrink-0" />
-            <span>{formErrorMsg}</span>
-          </div>
-          <button
-            type="button"
-            onClick={() => setFormErrorMsg("")}
-            className="text-amber-700 hover:text-amber-950 p-1 cursor-pointer"
-            title="Dismiss error notice"
-          >
-            <X className="w-4 h-4" />
-          </button>
-        </div>
-      )}
-
-      {/* Show collapsible add venue form */}
-      {showAddForm && (
-        <div className="bg-white border border-gray-100 rounded-2xl p-6 shadow-md space-y-4 animate-slide-down" id="add-venue-form-layout">
-          <div className="border-b border-gray-100 pb-3">
-            <h4 className="text-sm font-black text-slate-900 uppercase tracking-wider">
-              Add Your Live Music Venue
-            </h4>
-            <p className="text-[11px] text-gray-400">
-              Provide your stage layouts and contact info to appear instantly in this independent bookable space list.
-            </p>
-          </div>
-
-          <form onSubmit={handleAddVenueSubmit} className="space-y-4 text-xs">
-            {/* Honeypot Bot Trap Field */}
-            <div style={{ position: "absolute", left: "-9999px", opacity: 0, height: 0, width: 0, overflow: "hidden" }}>
-              <label htmlFor="hp-field-bot">Leave this field blank to confirm human:</label>
-              <input
-                id="hp-field-bot"
-                type="text"
-                tabIndex={-1}
-                value={honeypotBot}
-                onChange={(e) => setHoneypotBot(e.target.value)}
-                autoComplete="off"
-              />
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div>
-                <label className="block text-gray-700 font-bold mb-1">Venue Name <span className="text-rose-500">*</span></label>
-                <input
-                  type="text"
-                  required
-                  placeholder="E.g., Starry Heavens lounge"
-                  value={form.name}
-                  onChange={(e) => setForm({ ...form, name: e.target.value })}
-                  className="w-full p-2.5 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
-                />
-              </div>
-
-              <div>
-                <label className="block text-gray-700 font-bold mb-1">Max Capacity Audience <span className="text-rose-500">*</span></label>
-                <input
-                  type="number"
-                  required
-                  placeholder="E.g., 200"
-                  value={form.capacity}
-                  onChange={(e) => setForm({ ...form, capacity: Number(e.target.value) || 0 })}
-                  className="w-full p-2.5 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
-                />
-              </div>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div>
-                <label className="block text-gray-700 font-bold mb-1">Street Address <span className="text-rose-500">*</span></label>
-                <input
-                  type="text"
-                  required
-                  placeholder="E.g., 555 Velvet Highway"
-                  value={form.address}
-                  onChange={(e) => setForm({ ...form, address: e.target.value })}
-                  className="w-full p-2.5 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
-                />
-              </div>
-
-              <div>
-                <label className="block text-gray-700 font-bold mb-1">City & State <span className="text-rose-500">*</span></label>
-                <input
-                  type="text"
-                  required
-                  placeholder="E.g., Seattle, WA"
-                  value={form.city}
-                  onChange={(e) => setForm({ ...form, city: e.target.value })}
-                  className="w-full p-2.5 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
-                />
-              </div>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div>
-                <label className="block text-gray-700 font-bold mb-1">Vibe/Genres <span className="text-gray-400 font-normal">(Comma separated tags)</span></label>
-                <input
-                  type="text"
-                  placeholder="E.g., Alternative Rock, Folk, Acoustic"
-                  value={form.genres}
-                  onChange={(e) => setForm({ ...form, genres: e.target.value })}
-                  className="w-full p-2.5 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
-                />
-              </div>
-
-            <div className="grid grid-cols-2 gap-2 pt-5">
-                <label className="flex items-center gap-2 cursor-pointer font-semibold text-gray-700">
-                  <input
-                    type="checkbox"
-                    checked={form.hasPA}
-                    onChange={(e) => setForm({ ...form, hasPA: e.target.checked })}
-                    className="w-4 h-4 text-indigo-600 rounded border-gray-300"
-                  />
-                  Has house PA System
-                </label>
-
-                <label className="flex items-center gap-2 cursor-pointer font-semibold text-gray-700">
-                  <input
-                    type="checkbox"
-                    checked={form.hasLighting}
-                    onChange={(e) => setForm({ ...form, hasLighting: e.target.checked })}
-                    className="w-4 h-4 text-indigo-600 rounded border-gray-300"
-                  />
-                  Has Stage Lighting
-                </label>
-              </div>
-            </div>
-
-            <div>
-              <label className="block text-gray-700 font-bold mb-1">Short Stage/Vibe Description</label>
-              <textarea
-                placeholder="Give details about your staging, floor dimensions, or load-in directives..."
-                value={form.description}
-                onChange={(e) => setForm({ ...form, description: e.target.value })}
-                className="w-full p-2.5 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 min-h-[70px]"
-              />
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              <div>
-                <label className="block text-gray-700 font-bold mb-1">Booking Email <span className="text-rose-500">*</span></label>
-                <input
-                  type="email"
-                  required
-                  placeholder="E.g., bookings@myvenue.com"
-                  value={form.contactEmail}
-                  onChange={(e) => setForm({ ...form, contactEmail: e.target.value })}
-                  className="w-full p-2.5 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
-                />
-              </div>
-
-              <div>
-                <label className="block text-gray-700 font-bold mb-1">Contact Phone</label>
-                <input
-                  type="text"
-                  placeholder="E.g., (206) 628-3151"
-                  value={form.contactPhone}
-                  onChange={(e) => setForm({ ...form, contactPhone: e.target.value })}
-                  className="w-full p-2.5 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
-                />
-              </div>
-
-              <div>
-                <label className="block text-gray-700 font-bold mb-1">Official Website</label>
-                <input
-                  type="text"
-                  placeholder="E.g., www.myvenue.com"
-                  value={form.website}
-                  onChange={(e) => setForm({ ...form, website: e.target.value })}
-                  className="w-full p-2.5 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
-                />
-              </div>
-            </div>
-
-            {formErrorMsg && (
-              <div className="bg-amber-50 border border-amber-300 rounded-lg p-3 text-amber-900 text-xs font-semibold flex items-center gap-2">
-                <AlertTriangle className="w-4 h-4 text-amber-600 flex-shrink-0" />
-                <span>{formErrorMsg}</span>
-              </div>
-            )}
-
-            <div className="flex justify-end gap-2 pt-2 border-t border-gray-100">
-              <button
-                type="button"
-                onClick={() => {
-                  setShowAddForm(false);
-                  setFormErrorMsg("");
-                }}
-                disabled={isSubmitting}
-                className="py-2 px-4 rounded-lg bg-slate-100 hover:bg-slate-200 font-bold cursor-pointer disabled:opacity-50"
-              >
-                Close Form
-              </button>
-              <button
-                type="submit"
-                disabled={isSubmitting}
-                className="py-2 px-5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold cursor-pointer disabled:opacity-60 flex items-center gap-2"
-              >
-                {isSubmitting && <RefreshCw className="w-3.5 h-3.5 animate-spin" />}
-                <span>{isSubmitting ? "Registering Venue..." : "Register My Venue Space"}</span>
-              </button>
-            </div>
-          </form>
-        </div>
-      )}
-
-      {/* Programmatic SEO Landing Page Hero Banner (e.g. /venues/austin-tx, /venues/rock/chicago, /venues/seattle-wa) */}
-      {programmaticRoute && (
-        <div className="bg-slate-900 text-white rounded-2xl p-6 md:p-8 border border-indigo-500/30 shadow-lg space-y-4" id="programmatic-seo-venue-header">
-          {/* Breadcrumb Navigation */}
+      {/* Programmatic SEO Landing Page Hero Banner */}
+      {programmaticRoute ? (
+        <div className="bg-[#11161C] border border-white/10 border-t-2 border-t-[#4ADE80] text-white rounded-2xl p-6 sm:p-8 md:p-10 space-y-4" id="programmatic-seo-venue-header">
           <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs text-slate-400 flex-wrap">
             {programmaticRoute.breadcrumb.map((crumb, idx) => (
               <React.Fragment key={crumb.url}>
                 {idx > 0 && <span className="text-slate-600">/</span>}
                 {idx === programmaticRoute.breadcrumb.length - 1 ? (
-                  <span className="text-indigo-300 font-bold">{crumb.name}</span>
+                  <span className="text-[#4ADE80] font-semibold">{crumb.name}</span>
                 ) : (
                   <a
                     href={crumb.url.replace("https://www.giglizard.us", "") || "/"}
@@ -993,7 +721,7 @@ export default function VenueDirectory({
                         onNavigateProgrammaticRoute(null, crumb.url.replace("https://www.giglizard.us", "") || "/");
                       }
                     }}
-                    className="hover:text-white transition-colors underline"
+                    className="hover:text-[#4ADE80] transition-colors"
                   >
                     {crumb.name}
                   </a>
@@ -1003,15 +731,15 @@ export default function VenueDirectory({
           </nav>
 
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-            <div className="space-y-2">
-              <div className="inline-flex items-center gap-1.5 text-xs text-emerald-400 font-semibold tracking-wide">
+            <div className="space-y-2.5">
+              <div className="flex items-center gap-2 text-xs text-[#4ADE80] font-semibold uppercase tracking-[0.18em]">
                 <Compass className="w-3.5 h-3.5" />
                 <span>Touring Market Directory · Lower 48</span>
               </div>
-              <h1 className="text-2xl md:text-3xl font-black text-white tracking-tight">
+              <h1 className="font-display uppercase text-3xl sm:text-4xl font-bold text-white tracking-tight leading-[1.05]">
                 {programmaticRoute.heading}
               </h1>
-              <p className="text-xs md:text-sm text-slate-300 max-w-2xl leading-relaxed">
+              <p className="text-base text-slate-300 max-w-[650px] leading-[1.6]">
                 {programmaticRoute.subhead}
               </p>
             </div>
@@ -1026,82 +754,295 @@ export default function VenueDirectory({
                 setSelectedState("All");
                 setSelectedGenre("All");
               }}
-              className="px-4 py-2.5 bg-slate-800 hover:bg-slate-700 text-slate-200 hover:text-white font-bold text-xs rounded-xl border border-slate-700 transition-all flex items-center gap-1.5 self-start md:self-auto shrink-0 cursor-pointer"
+              className="px-4 py-2.5 bg-white/[0.06] hover:bg-white/[0.12] text-white font-semibold text-xs rounded-full border border-white/15 transition-colors flex items-center gap-1.5 self-start md:self-auto shrink-0 cursor-pointer"
             >
-              <X className="w-3.5 h-3.5 text-rose-400" />
-              <span>Reset &amp; View All {venueCountStr} USA Venues &amp; {bandCountStr} Bands</span>
+              <X className="w-3.5 h-3.5 text-slate-400" />
+              <span>View All {venueCountStr} Stages</span>
             </button>
           </div>
 
-          <div className="pt-3 border-t border-slate-800 flex flex-wrap items-center gap-3 text-xs text-slate-300">
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-indigo-950/70 text-indigo-300 border border-indigo-500/30 font-semibold font-mono">
-              <span>{filteredVenues.length} Stages Listed</span>
-            </span>
-            <span className="text-slate-400">·</span>
-            <span className="text-slate-300">Verified Direct Talent Buyer Contacts</span>
-            <span className="text-slate-400">·</span>
-            <span className="text-emerald-400 font-semibold">100% Free Forever</span>
+          <p className="pt-3 border-t border-white/[0.08] text-xs font-mono text-slate-400">
+            <span className="text-[#4ADE80] font-semibold">{filteredVenues.length} Stages Listed</span> · Verified Direct Talent Buyer Contacts · Free Forever
             {programmaticRoute.city && (
-              <>
-                <span className="text-slate-400">·</span>
-                <span className="text-amber-300">
-                  {POPULAR_TOURING_CITIES.find(c => c.city.toLowerCase() === programmaticRoute.city?.toLowerCase())?.corridor || `Tour Stop: ${programmaticRoute.city}`}
-                </span>
-              </>
+              <> · {POPULAR_TOURING_CITIES.find(c => c.city.toLowerCase() === programmaticRoute.city?.toLowerCase())?.corridor || `Tour Stop: ${programmaticRoute.city}`}</>
             )}
-          </div>
-        </div>
-      )}
-
-      {/* Main /venues Header Banner (c_h1_single, g_definition) */}
-      {!programmaticRoute && (
-        <div className="bg-slate-900 text-white rounded-2xl p-6 md:p-8 border border-slate-800 shadow-md space-y-3" id="main-venues-header-banner">
-          <div className="inline-flex items-center gap-1.5 text-xs text-emerald-400 font-semibold tracking-wide">
-            <Compass className="w-3.5 h-3.5" />
-            <span>Nationwide Music Venue Directory · Lower 48</span>
-          </div>
-          <h1 className="text-2xl md:text-4xl font-black text-white tracking-tight">
-            650+ Live Music Clubs &amp; Verified Venue Booking Inboxes
-          </h1>
-          <p className="text-xs md:text-sm text-slate-300 max-w-2xl leading-relaxed">
-            GigLizard's Venue Directory is a free nationwide database of {venueCountStr} independent live music venues across the Lower 48, providing verified talent buyer emails, room capacities, age restrictions, and house audio specs.
           </p>
         </div>
+      ) : (
+        /* Main /venues Unified Hero Banner */
+        <div className="bg-[#11161C] border border-white/10 border-t-2 border-t-[#4ADE80] text-white rounded-2xl p-6 sm:p-8 md:p-10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6" id="main-venues-header-banner">
+          <div className="space-y-3">
+            <div className="flex items-center gap-2 text-xs text-[#4ADE80] font-semibold uppercase tracking-[0.18em]">
+              <Compass className="w-3.5 h-3.5" />
+              <span>Nationwide Stage Directory · Lower 48 · Free Forever</span>
+            </div>
+            <h1 className="font-display uppercase text-3xl sm:text-4xl md:text-5xl font-bold text-white tracking-tight leading-[1.05]">
+              650+ Live Music Stages &amp; Verified Booking Inboxes
+            </h1>
+            <p className="text-base text-slate-300 max-w-[650px] leading-[1.6]">
+              Browse {venueCountStr} independent live music stages across the Lower 48 with direct talent buyer emails, capacities, age policies, and house PA specs.
+            </p>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-3 shrink-0" id="venues-cta-panel">
+            <button
+              type="button"
+              onClick={() => setShowAddForm(!showAddForm)}
+              className="bg-[#4ADE80] hover:bg-[#5CE68F] text-[#0B0E11] font-bold text-sm py-3 px-6 rounded-full transition-colors cursor-pointer flex items-center gap-2"
+            >
+              <PlusCircle className="w-4 h-4" />
+              <span>{showAddForm ? "Cancel Form" : "Register Your Stage"}</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setShowSecurityModal(true)}
+              className="bg-white/[0.06] hover:bg-white/[0.12] text-slate-200 hover:text-white text-xs font-semibold py-2.5 px-4 rounded-full border border-white/15 flex items-center gap-1.5 transition-colors cursor-pointer"
+            >
+              <ShieldCheck className="w-3.5 h-3.5 text-[#4ADE80]" />
+              <span>Anti-Scrape Shield</span>
+            </button>
+          </div>
+        </div>
       )}
 
-      {/* Search and Filters heading row */}
-      <div className="bg-white rounded-xl border border-gray-100 shadow-xs p-5 space-y-4" id="venue-filter-box">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2" id="dir-filter-title-row">
-          <h3 className="text-sm font-extrabold text-slate-900 tracking-tight" id="dir-filter-title">
-            Music Booking & Venues Locator
-          </h3>
-          <div className="flex items-center gap-1.5 text-[11px] text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-lg border border-emerald-200/60 font-semibold select-none">
-            <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
-            <span>Anti-Scraping Active • Safe Contact Channel</span>
+      {successMsg && (
+        <div className="bg-[#4ADE80]/10 border border-[#4ADE80]/40 rounded-xl p-4 text-[#4ADE80] text-xs font-semibold flex items-center gap-2" id="success-banner-venue">
+          <Check className="w-4 h-4 flex-shrink-0" />
+          <span>{successMsg}</span>
+        </div>
+      )}
+
+      {formErrorMsg && (
+        <div className="bg-amber-500/10 border border-amber-500/30 rounded-xl p-4 text-amber-300 text-xs font-semibold flex items-center justify-between gap-2" id="error-banner-venue">
+          <div className="flex items-center gap-2">
+            <AlertTriangle className="w-4 h-4 text-amber-400 flex-shrink-0" />
+            <span>{formErrorMsg}</span>
           </div>
+          <button
+            type="button"
+            onClick={() => setFormErrorMsg("")}
+            className="text-amber-300 hover:text-white p-1 cursor-pointer"
+            title="Dismiss error notice"
+          >
+            <X className="w-4 h-4" />
+          </button>
+        </div>
+      )}
+
+      {/* Show collapsible add venue form */}
+      {showAddForm && (
+        <div className="bg-[#11161C] border border-white/15 rounded-2xl p-6 space-y-5 animate-slide-down" id="add-venue-form-layout">
+          <div className="border-b border-white/[0.08] pb-3">
+            <h2 className="font-display uppercase text-xl font-bold text-white tracking-tight">
+              Add Your Live Music Stage
+            </h2>
+            <p className="text-xs text-slate-400 mt-1">
+              Provide your stage layouts and contact info to appear in the nationwide independent booking directory.
+            </p>
+          </div>
+
+          <form onSubmit={handleAddVenueSubmit} className="space-y-4 text-xs">
+            <div style={{ position: "absolute", left: "-9999px", opacity: 0, height: 0, width: 0, overflow: "hidden" }}>
+              <label htmlFor="hp-field-bot">Leave this field blank to confirm human:</label>
+              <input
+                id="hp-field-bot"
+                type="text"
+                tabIndex={-1}
+                value={honeypotBot}
+                onChange={(e) => setHoneypotBot(e.target.value)}
+                autoComplete="off"
+              />
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <label className="block text-slate-300 font-semibold mb-1.5">Venue / Stage Name <span className="text-[#4ADE80]">*</span></label>
+                <input
+                  type="text"
+                  required
+                  placeholder="E.g., Starry Heavens Lounge"
+                  value={form.name}
+                  onChange={(e) => setForm({ ...form, name: e.target.value })}
+                  className="w-full p-2.5 bg-[#0B0E11] border border-white/15 rounded-xl text-white placeholder:text-slate-500 focus:outline-hidden focus:border-[#4ADE80]"
+                />
+              </div>
+
+              <div>
+                <label className="block text-slate-300 font-semibold mb-1.5">Max Capacity Audience <span className="text-[#4ADE80]">*</span></label>
+                <input
+                  type="number"
+                  required
+                  placeholder="E.g., 200"
+                  value={form.capacity}
+                  onChange={(e) => setForm({ ...form, capacity: Number(e.target.value) || 0 })}
+                  className="w-full p-2.5 bg-[#0B0E11] border border-white/15 rounded-xl text-white placeholder:text-slate-500 focus:outline-hidden focus:border-[#4ADE80]"
+                />
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <label className="block text-slate-300 font-semibold mb-1.5">Street Address <span className="text-[#4ADE80]">*</span></label>
+                <input
+                  type="text"
+                  required
+                  placeholder="E.g., 555 Velvet Highway"
+                  value={form.address}
+                  onChange={(e) => setForm({ ...form, address: e.target.value })}
+                  className="w-full p-2.5 bg-[#0B0E11] border border-white/15 rounded-xl text-white placeholder:text-slate-500 focus:outline-hidden focus:border-[#4ADE80]"
+                />
+              </div>
+
+              <div>
+                <label className="block text-slate-300 font-semibold mb-1.5">City &amp; State <span className="text-[#4ADE80]">*</span></label>
+                <input
+                  type="text"
+                  required
+                  placeholder="E.g., Seattle, WA"
+                  value={form.city}
+                  onChange={(e) => setForm({ ...form, city: e.target.value })}
+                  className="w-full p-2.5 bg-[#0B0E11] border border-white/15 rounded-xl text-white placeholder:text-slate-500 focus:outline-hidden focus:border-[#4ADE80]"
+                />
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <label className="block text-slate-300 font-semibold mb-1.5">Vibe / Genres <span className="text-slate-500 font-normal">(Comma separated)</span></label>
+                <input
+                  type="text"
+                  placeholder="E.g., Alternative Rock, Folk, Acoustic"
+                  value={form.genres}
+                  onChange={(e) => setForm({ ...form, genres: e.target.value })}
+                  className="w-full p-2.5 bg-[#0B0E11] border border-white/15 rounded-xl text-white placeholder:text-slate-500 focus:outline-hidden focus:border-[#4ADE80]"
+                />
+              </div>
+
+              <div className="grid grid-cols-2 gap-2 pt-5">
+                <label className="flex items-center gap-2 cursor-pointer font-semibold text-slate-200">
+                  <input
+                    type="checkbox"
+                    checked={form.hasPA}
+                    onChange={(e) => setForm({ ...form, hasPA: e.target.checked })}
+                    className="w-4 h-4 accent-[#4ADE80] rounded"
+                  />
+                  Has House PA System
+                </label>
+
+                <label className="flex items-center gap-2 cursor-pointer font-semibold text-slate-200">
+                  <input
+                    type="checkbox"
+                    checked={form.hasLighting}
+                    onChange={(e) => setForm({ ...form, hasLighting: e.target.checked })}
+                    className="w-4 h-4 accent-[#4ADE80] rounded"
+                  />
+                  Has Stage Lighting
+                </label>
+              </div>
+            </div>
+
+            <div>
+              <label className="block text-slate-300 font-semibold mb-1.5">Short Stage / Vibe Description</label>
+              <textarea
+                placeholder="Give details about your staging, floor dimensions, or load-in directives..."
+                value={form.description}
+                onChange={(e) => setForm({ ...form, description: e.target.value })}
+                className="w-full p-2.5 bg-[#0B0E11] border border-white/15 rounded-xl text-white placeholder:text-slate-500 focus:outline-hidden focus:border-[#4ADE80] min-h-[76px]"
+              />
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div>
+                <label className="block text-slate-300 font-semibold mb-1.5">Booking Email <span className="text-[#4ADE80]">*</span></label>
+                <input
+                  type="email"
+                  required
+                  placeholder="E.g., bookings@myvenue.com"
+                  value={form.contactEmail}
+                  onChange={(e) => setForm({ ...form, contactEmail: e.target.value })}
+                  className="w-full p-2.5 bg-[#0B0E11] border border-white/15 rounded-xl text-white placeholder:text-slate-500 focus:outline-hidden focus:border-[#4ADE80]"
+                />
+              </div>
+
+              <div>
+                <label className="block text-slate-300 font-semibold mb-1.5">Contact Phone</label>
+                <input
+                  type="text"
+                  placeholder="E.g., (206) 628-3151"
+                  value={form.contactPhone}
+                  onChange={(e) => setForm({ ...form, contactPhone: e.target.value })}
+                  className="w-full p-2.5 bg-[#0B0E11] border border-white/15 rounded-xl text-white placeholder:text-slate-500 focus:outline-hidden focus:border-[#4ADE80]"
+                />
+              </div>
+
+              <div>
+                <label className="block text-slate-300 font-semibold mb-1.5">Official Website</label>
+                <input
+                  type="text"
+                  placeholder="E.g., www.myvenue.com"
+                  value={form.website}
+                  onChange={(e) => setForm({ ...form, website: e.target.value })}
+                  className="w-full p-2.5 bg-[#0B0E11] border border-white/15 rounded-xl text-white placeholder:text-slate-500 focus:outline-hidden focus:border-[#4ADE80]"
+                />
+              </div>
+            </div>
+
+            <div className="flex justify-end gap-2 pt-3 border-t border-white/[0.08]">
+              <button
+                type="button"
+                onClick={() => {
+                  setShowAddForm(false);
+                  setFormErrorMsg("");
+                }}
+                disabled={isSubmitting}
+                className="py-2.5 px-4 rounded-full bg-white/[0.06] hover:bg-white/[0.12] border border-white/15 text-slate-200 font-semibold cursor-pointer disabled:opacity-50"
+              >
+                Close Form
+              </button>
+              <button
+                type="submit"
+                disabled={isSubmitting}
+                className="py-2.5 px-6 rounded-full bg-[#4ADE80] hover:bg-[#5CE68F] text-[#0B0E11] font-bold cursor-pointer disabled:opacity-60 flex items-center gap-2"
+              >
+                {isSubmitting && <RefreshCw className="w-3.5 h-3.5 animate-spin" />}
+                <span>{isSubmitting ? "Registering Stage..." : "Register My Stage"}</span>
+              </button>
+            </div>
+          </form>
+        </div>
+      )}
+
+      {/* Search and Filters Bar */}
+      <div className="bg-[#11161C] rounded-2xl border border-white/10 p-5 space-y-4" id="venue-filter-box">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2" id="dir-filter-title-row">
+          <h2 className="font-display uppercase text-lg font-bold text-white tracking-tight" id="dir-filter-title">
+            Filter Live Stages
+          </h2>
+          <span className="text-xs text-slate-400 flex items-center gap-1.5 select-none">
+            <ShieldCheck className="w-3.5 h-3.5 text-[#4ADE80]" />
+            <span>Anti-Scraping Active · Verified Direct Inboxes</span>
+          </span>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3" id="filters-layout">
-          {/* Keyword Search */}
           <div className="relative" id="search-input-wrap">
-            <Search className="w-4 h-4 text-gray-400 absolute left-3 top-3" />
+            <Search className="w-4 h-4 text-slate-400 absolute left-3 top-3" />
             <input
               type="text"
               id="venue-keyword-search"
-              placeholder="Search venue name, city, vibe..."
+              placeholder="Search stage name, city, vibe..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full text-xs pl-9 pr-3 py-2.5 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 bg-slate-50/50"
+              className="w-full text-sm pl-9 pr-3 py-2.5 bg-[#0B0E11] border border-white/15 rounded-xl text-white placeholder:text-slate-500 focus:outline-hidden focus:border-[#4ADE80]"
             />
           </div>
 
-          {/* State / Region filter */}
           <div id="state-select-wrap">
             <select
               id="venue-state-select"
               value={selectedState}
               onChange={(e) => setSelectedState(e.target.value)}
-              className="w-full text-xs p-2.5 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white font-medium text-slate-800"
+              className="w-full text-sm p-2.5 bg-[#0B0E11] border border-white/15 rounded-xl text-white focus:outline-hidden focus:border-[#4ADE80]"
             >
               <option value="All">All 48 States (+ DC)</option>
               {CONTINENTAL_US_STATES.map((st) => (
@@ -1112,77 +1053,70 @@ export default function VenueDirectory({
             </select>
           </div>
 
-          {/* Genre drop down */}
           <div id="genre-select-wrap">
             <select
               id="venue-genre-select"
               value={selectedGenre}
               onChange={(e) => setSelectedGenre(e.target.value)}
-              className="w-full text-xs p-2.5 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white"
+              className="w-full text-sm p-2.5 bg-[#0B0E11] border border-white/15 rounded-xl text-white focus:outline-hidden focus:border-[#4ADE80]"
             >
-              <option value="All">All Genre Directives</option>
+              <option value="All">All Genres</option>
               {genres.slice(1).map((g) => (
                 <option key={g} value={g}>{g}</option>
               ))}
             </select>
           </div>
 
-          {/* Capacity selection */}
           <div id="capacity-select-wrap">
             <select
               id="venue-capacity-select"
               value={selectedCapacity}
               onChange={(e) => setSelectedCapacity(e.target.value)}
-              className="w-full text-xs p-2.5 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white"
+              className="w-full text-sm p-2.5 bg-[#0B0E11] border border-white/15 rounded-xl text-white focus:outline-hidden focus:border-[#4ADE80]"
             >
               <option value="All">All Capacities</option>
-              <option value="small">Small Dive (&lt; 150)</option>
+              <option value="small">Small Room (&lt; 150)</option>
               <option value="medium">Medium (150 - 300)</option>
               <option value="large">Large (300+)</option>
             </select>
           </div>
 
-          {/* Star Rating selection */}
           <div id="rating-select-wrap">
             <select
               id="venue-rating-select"
               value={selectedRatingFilter}
               onChange={(e) => setSelectedRatingFilter(e.target.value)}
-              className="w-full text-xs p-2.5 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500 bg-white font-medium text-slate-700"
+              className="w-full text-sm p-2.5 bg-[#0B0E11] border border-white/15 rounded-xl text-white focus:outline-hidden focus:border-[#4ADE80]"
             >
-              <option value="All">★ All Ratings</option>
-              <option value="4.8">★ 4.8+ Stars</option>
-              <option value="4.5">★ 4.5+ Stars</option>
-              <option value="4.0">★ 4.0+ Stars</option>
+              <option value="All">All Ratings</option>
+              <option value="4.8">4.8+ Stars</option>
+              <option value="4.5">4.5+ Stars</option>
+              <option value="4.0">4.0+ Stars</option>
             </select>
           </div>
         </div>
       </div>
 
-      {/* 1. Default State: Don't automatically list venues. Show Explore by City & Genre and search prompt */}
+      {/* 1. Default State: Show Explore by City & Genre and Browse All button */}
       {!shouldShowVenues && (
         <div className="space-y-6 animate-fade-in" id="explore-before-search-block">
-          <div className="bg-gradient-to-r from-indigo-50/70 via-white to-slate-50 border border-indigo-100/90 rounded-2xl p-5 md:p-6 shadow-2xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="bg-[#11161C] border border-white/10 rounded-2xl p-5 md:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="space-y-1">
-              <div className="inline-flex items-center gap-1.5 text-xs font-black text-indigo-700 uppercase tracking-wider">
-                <Search className="w-3.5 h-3.5 text-indigo-600" />
-                <span>Search by Criteria or Pick a City Hub</span>
-              </div>
-              <h3 className="text-base font-extrabold text-slate-900 tracking-tight">
-                Explore Verified Stages by City &amp; Genre
+              <h3 className="font-display uppercase text-xl font-bold text-white tracking-tight">
+                Pick a City Hub or Browse Every Stage
               </h3>
-              <p className="text-xs text-slate-600 max-w-xl leading-relaxed">
-                Choose a touring city or genre circuit below to view curated room listings with house PA and lighting specs. Or use the locator above to filter by state, vibe, or capacity.
+              <p className="text-sm text-slate-400 max-w-xl leading-relaxed">
+                Choose a touring city, genre circuit, or state below—or open the full searchable Lower 48 directory.
               </p>
             </div>
             <button
               type="button"
               id="btn-browse-all-stages"
               onClick={() => setShowAllVenuesExplicitly(true)}
-              className="px-4 py-2.5 rounded-xl bg-white hover:bg-slate-50 text-slate-800 text-xs font-bold border border-slate-300 transition-all shadow-2xs flex items-center gap-1.5 shrink-0 self-start sm:self-auto cursor-pointer"
+              className="px-5 py-2.5 rounded-full bg-[#4ADE80] hover:bg-[#5CE68F] text-[#0B0E11] text-sm font-bold transition-colors flex items-center gap-1.5 shrink-0 self-start sm:self-auto cursor-pointer"
             >
               <span>Browse All {venueCountStr} Stages</span>
-              <ArrowRight className="w-3.5 h-3.5 text-indigo-600" />
+              <ArrowRight className="w-4 h-4" />
             </button>
           </div>
 
@@ -1190,23 +1124,19 @@ export default function VenueDirectory({
         </div>
       )}
 
-      {/* 2. When a Search is Performed or "Browse All" is Clicked: Show Search Results and Venues Grid */}
+      {/* 2. Active Search Results Grid */}
       {shouldShowVenues && (
         <div className="space-y-6 animate-fade-in" id="active-search-results-block">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white border border-slate-200/90 rounded-2xl p-4 md:px-5 text-xs shadow-2xs">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-[#11161C] border border-white/10 rounded-2xl p-4 md:px-5 text-xs">
             <div className="flex items-center gap-2.5 flex-wrap">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-indigo-50 text-indigo-800 font-black border border-indigo-200">
-                <span>{filteredVenues.length} {filteredVenues.length === 1 ? "Stage" : "Stages"} Found</span>
+              <span className="font-mono font-bold text-[#4ADE80] text-sm">
+                {filteredVenues.length} {filteredVenues.length === 1 ? "Stage" : "Stages"} Found
               </span>
-              {isSearchActive ? (
-                <span className="text-slate-600 font-medium text-xs">
-                  matching your search filters
-                </span>
-              ) : (
-                <span className="text-slate-600 font-medium text-xs">
-                  showing all continental USA live music stages
-                </span>
-              )}
+              <span className="text-slate-400">
+                {isSearchActive
+                  ? "matching your search filters"
+                  : "showing all continental USA live music stages"}
+              </span>
             </div>
 
             <button
@@ -1220,27 +1150,25 @@ export default function VenueDirectory({
                 setSelectedRatingFilter("All");
                 setShowAllVenuesExplicitly(false);
               }}
-              className="px-3.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs flex items-center gap-1.5 transition-colors self-start sm:self-auto cursor-pointer"
+              className="px-4 py-1.5 rounded-full bg-white/[0.06] hover:bg-white/[0.12] border border-white/15 text-slate-200 font-semibold text-xs flex items-center gap-1.5 transition-colors self-start sm:self-auto cursor-pointer"
             >
-              <X className="w-3.5 h-3.5 text-rose-500" />
+              <X className="w-3.5 h-3.5 text-slate-400" />
               <span>Back to City &amp; Genre Hubs</span>
             </button>
           </div>
 
           {/* Grid of searchable venues */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6" id="venues-listing-grid">
-            
-            {/* Invisible Honeypot Canary Venue Card to catch automated DOM scrapers */}
-            <div 
-              aria-hidden="true" 
-              style={{ 
-                position: "absolute", 
-                left: "-9999px", 
-                width: "1px", 
-                height: "1px", 
-                overflow: "hidden", 
-                opacity: 0, 
-                pointerEvents: "none" 
+            <div
+              aria-hidden="true"
+              style={{
+                position: "absolute",
+                left: "-9999px",
+                width: "1px",
+                height: "1px",
+                overflow: "hidden",
+                opacity: 0,
+                pointerEvents: "none"
               }}
               className="venue-card-canary-honeypot"
             >
@@ -1250,26 +1178,151 @@ export default function VenueDirectory({
               <span>(206) 019-9999</span>
             </div>
 
-        {filteredVenues.map((v) => {
-          const isChosen = selectedVenueId === v.id;
-          const stats = getRatingStats(v.id, v.name, "venue");
-          const canonicalVenuePath = buildCanonicalVenuePath(v);
+            {filteredVenues.map((v) => {
+              const isChosen = selectedVenueId === v.id;
+              const stats = getRatingStats(v.id, v.name, "venue");
+              const canonicalVenuePath = buildCanonicalVenuePath(v);
 
-          return (
-            <div
-              key={v.id}
-              id={`venue-card-${v.id}`}
-              className={`bg-white rounded-xl border p-5 flex flex-col justify-between transition-all ${
-                isChosen
-                  ? "border-indigo-600 ring-2 ring-indigo-500/5 shadow-xs"
-                  : "border-gray-100 hover:border-gray-200 shadow-xs"
-              }`}
-            >
-              <div className="space-y-3" id={`venue-main-body-${v.id}`}>
-                {/* Visual Header */}
-                <div className="flex justify-between items-start" id={`venue-title-row-${v.id}`}>
-                  <div>
-                    <h4 className="text-base font-black text-gray-900 tracking-tight" id={`venue-name-${v.id}`}>
+              return (
+                <div
+                  key={v.id}
+                  id={`venue-card-${v.id}`}
+                  className={`bg-[#11161C] rounded-2xl border p-6 flex flex-col justify-between transition-colors ${
+                    isChosen
+                      ? "border-[#4ADE80]"
+                      : "border-white/10 hover:border-white/25"
+                  }`}
+                >
+                  <div className="space-y-3.5" id={`venue-main-body-${v.id}`}>
+                    <div className="flex justify-between items-start gap-3" id={`venue-title-row-${v.id}`}>
+                      <div className="min-w-0">
+                        <h3 className="font-display uppercase text-xl font-bold text-white tracking-tight" id={`venue-name-${v.id}`}>
+                          <a
+                            href={canonicalVenuePath}
+                            onClick={(e) => {
+                              if (onNavigateProgrammaticRoute) {
+                                e.preventDefault();
+                                onNavigateProgrammaticRoute(buildVenueProfileSeoRoute(v), canonicalVenuePath);
+                              }
+                            }}
+                            className="hover:text-[#4ADE80] transition-colors"
+                          >
+                            {v.name}
+                          </a>
+                        </h3>
+                        <p className="text-xs text-slate-400 flex items-center gap-1 mt-1" id={`venue-loc-${v.id}`}>
+                          <MapPin className="w-3.5 h-3.5 text-[#4ADE80] shrink-0" />
+                          <span className="truncate">{v.city} · {v.address}</span>
+                        </p>
+                      </div>
+                      <span className="text-xs font-mono font-bold text-[#4ADE80] shrink-0" id={`venue-cap-${v.id}`}>
+                        {v.capacity} Cap
+                      </span>
+                    </div>
+
+                    <div className="flex items-center justify-between bg-[#0B0E11] border border-white/[0.08] px-3 py-2 rounded-xl">
+                      <RatingStars
+                        rating={stats.average}
+                        size="sm"
+                        showNumber={true}
+                        reviewCount={stats.count}
+                        onClickReviewBadge={() => setReviewModalVenue(v)}
+                      />
+                      <button
+                        type="button"
+                        onClick={() => setReviewModalVenue(v)}
+                        className="text-xs font-semibold text-slate-300 hover:text-[#4ADE80] transition-colors flex items-center gap-1 cursor-pointer"
+                      >
+                        <MessageSquare className="w-3.5 h-3.5" />
+                        <span>Reviews ({stats.count})</span>
+                      </button>
+                    </div>
+
+                    <p className="text-xs text-slate-400" id={`venue-genres-${v.id}`}>
+                      {v.genres.join(" · ")}
+                    </p>
+
+                    <p className="text-sm text-slate-300 leading-relaxed" id={`venue-desc-${v.id}`}>
+                      {v.description}
+                    </p>
+
+                    <div className="grid grid-cols-2 gap-2 py-2.5 border-y border-white/[0.08] text-xs text-slate-300" id={`venue-tech-specs-${v.id}`}>
+                      <div className="flex items-center gap-1.5" id={`venue-pa-${v.id}`}>
+                        <Volume2 className={`w-4 h-4 ${v.hasPA ? "text-[#4ADE80]" : "text-amber-400"}`} />
+                        <span>PA: <strong className="text-white">{v.hasPA ? "Supplied" : "Inquire"}</strong></span>
+                      </div>
+                      <div className="flex items-center gap-1.5" id={`venue-lights-${v.id}`}>
+                        <Lightbulb className={`w-4 h-4 ${v.hasLighting ? "text-[#4ADE80]" : "text-amber-400"}`} />
+                        <span>Lights: <strong className="text-white">{v.hasLighting ? "Installed" : "DIY"}</strong></span>
+                      </div>
+                    </div>
+
+                    {!v.hasPA && (
+                      <div className="bg-amber-500/10 text-amber-200 px-3 py-2 rounded-xl text-xs flex items-start gap-2 border border-amber-500/25" id={`venue-warning-${v.id}`}>
+                        <AlertTriangle className="w-4 h-4 text-amber-400 flex-shrink-0 mt-0.5" />
+                        <span><strong>House PA Note:</strong> Bring a portable vocal system or confirm PA with the promoter.</span>
+                      </div>
+                    )}
+
+                    <div className="bg-[#0B0E11] p-3.5 rounded-xl text-xs space-y-2 border border-white/10 select-none" id={`venue-contacts-${v.id}`}>
+                      <div className="flex flex-col gap-1.5" id={`venue-email-${v.id}`}>
+                        <span className="text-[10px] uppercase font-semibold tracking-wider text-slate-400 flex items-center justify-between">
+                          <span>Booking Contact</span>
+                          <span className="text-[#4ADE80] flex items-center gap-1">
+                            <ShieldCheck className="w-3 h-3" /> Protected
+                          </span>
+                        </span>
+                        <ProtectedContact
+                          type="email"
+                          value={v.contactEmail}
+                          isUnlocked={true}
+                          sourceContext="venue"
+                        />
+                      </div>
+                      {v.contactPhone && (
+                        <div className="flex flex-col gap-1 pt-2 border-t border-white/[0.08]" id={`venue-phone-${v.id}`}>
+                          <span className="text-[10px] uppercase font-semibold tracking-wider text-slate-400">Direct Phone</span>
+                          <ProtectedContact
+                            type="phone"
+                            value={v.contactPhone}
+                            isUnlocked={true}
+                            sourceContext="venue"
+                          />
+                        </div>
+                      )}
+                      {v.website && (
+                        <div className="flex items-center gap-2 text-slate-300 pt-2 border-t border-white/[0.08]" id={`venue-site-${v.id}`}>
+                          <Globe className="w-3.5 h-3.5 text-[#4ADE80]" />
+                          <a
+                            href={v.website.startsWith("http") ? v.website : `https://${v.website}`}
+                            target="_blank"
+                            rel="noopener noreferrer nofollow"
+                            className="font-mono text-xs text-slate-200 hover:text-[#4ADE80] hover:underline cursor-pointer truncate"
+                          >
+                            {v.website}
+                          </a>
+                        </div>
+                      )}
+                    </div>
+                  </div>
+
+                  {/* Cleaned-up Actions Footer */}
+                  <div className="mt-5 pt-4 border-t border-white/[0.08] space-y-2.5" id={`venue-actions-${v.id}`}>
+                    <button
+                      type="button"
+                      id={`btn-select-venue-${v.id}`}
+                      onClick={() => onSelectVenueForPoster(v)}
+                      className={`w-full py-2.5 px-4 text-xs font-bold rounded-full transition-colors cursor-pointer flex items-center justify-center gap-1.5 ${
+                        isChosen
+                          ? "bg-white/[0.1] text-[#4ADE80] border border-[#4ADE80]/40"
+                          : "bg-[#4ADE80] hover:bg-[#5CE68F] text-[#0B0E11]"
+                      }`}
+                    >
+                      <Ticket className="w-3.5 h-3.5" />
+                      <span>{isChosen ? "Selected for Gig Flyer" : "Select Stage for Gig Plan"}</span>
+                    </button>
+
+                    <div className="flex items-center justify-between gap-2 text-xs pt-0.5">
                       <a
                         href={canonicalVenuePath}
                         onClick={(e) => {
@@ -1278,193 +1331,50 @@ export default function VenueDirectory({
                             onNavigateProgrammaticRoute(buildVenueProfileSeoRoute(v), canonicalVenuePath);
                           }
                         }}
-                        className="hover:text-indigo-600 transition-colors"
+                        className="font-semibold text-slate-300 hover:text-[#4ADE80] inline-flex items-center gap-1 transition-colors"
                       >
-                        {v.name}
+                        <span>View Stage Specs</span>
+                        <ArrowRight className="w-3.5 h-3.5" />
                       </a>
-                    </h4>
-                    <p className="text-xs text-gray-400 font-medium flex items-center gap-1 mt-0.5" id={`venue-loc-${v.id}`}>
-                      <MapPin className="w-3.5 h-3.5 text-rose-500" />
-                      {v.city} • {v.address}
-                    </p>
-                  </div>
-                  <span className="bg-slate-100 text-slate-800 text-[10px] font-extrabold px-2 py-1 rounded flex items-center gap-1" id={`venue-cap-${v.id}`}>
-                    <Users className="w-3 h-3 text-slate-500" />
-                    {v.capacity} Cap
-                  </span>
-                </div>
-
-                {/* 5-Star Rating Badge & Review Launcher */}
-                <div className="flex items-center justify-between bg-amber-50/60 border border-amber-200/60 px-3 py-1.5 rounded-lg">
-                  <RatingStars
-                    rating={stats.average}
-                    size="sm"
-                    showNumber={true}
-                    reviewCount={stats.count}
-                    onClickReviewBadge={() => setReviewModalVenue(v)}
-                  />
-                  <button
-                    type="button"
-                    onClick={() => setReviewModalVenue(v)}
-                    className="text-[11px] font-black text-amber-900 hover:text-amber-700 bg-amber-200/70 hover:bg-amber-200 px-2.5 py-0.5 rounded transition-all flex items-center gap-1 cursor-pointer"
-                  >
-                    <MessageSquare className="w-3 h-3" />
-                    <span>Reviews ({stats.count})</span>
-                  </button>
-                </div>
-
-                {/* Genres list */}
-                <div className="flex flex-wrap gap-1" id={`venue-genres-${v.id}`}>
-                  {v.genres.map((g) => (
-                    <span
-                      key={g}
-                      className="bg-indigo-50 text-indigo-700 text-[10px] font-bold px-2 py-0.5 rounded"
-                      id={`venue-genre-tag-${g}`}
-                    >
-                      {g}
-                    </span>
-                  ))}
-                </div>
-
-                {/* Room description info */}
-                <p className="text-xs text-gray-600 leading-relaxed" id={`venue-desc-${v.id}`}>
-                  {v.description}
-                </p>
-
-                {/* Tech specifications bar */}
-                <div className="grid grid-cols-2 gap-2 py-2 border-y border-gray-50 text-[11px] font-semibold text-gray-500" id={`venue-tech-specs-${v.id}`}>
-                  <div className="flex items-center gap-1.5" id={`venue-pa-${v.id}`}>
-                    <Volume2 className={`w-4 h-4 ${v.hasPA ? "text-emerald-500" : "text-amber-500"}`} />
-                    <span>Active House PA: <strong>{v.hasPA ? "Supplied" : "None (Inquire)"}</strong></span>
-                  </div>
-                  <div className="flex items-center gap-1.5" id={`venue-lights-${v.id}`}>
-                    <Lightbulb className={`w-4 h-4 ${v.hasLighting ? "text-emerald-500" : "text-amber-500"}`} />
-                    <span>Stage Lights: <strong>{v.hasLighting ? "Installed" : "None / DIY"}</strong></span>
-                  </div>
-                </div>
-
-                {/* Warning message if no PA */}
-                {!v.hasPA && (
-                  <div className="bg-amber-50 text-amber-900 px-3 py-2 rounded-lg text-[10px] flex items-start gap-1.5 border border-amber-100" id={`venue-warning-${v.id}`}>
-                    <AlertTriangle className="w-4 h-4 text-amber-500 flex-shrink-0" />
-                    <span><strong>House PA Alert:</strong> This location does not offer a physical vocal system setup. You'll need to coordinate a portable sound column or speakers.</span>
-                  </div>
-                )}
-
-                {/* Booking contact channels - Protected with Anti-Scraping Deconstructed DOM */}
-                <div className="bg-slate-50/90 p-3 rounded-xl text-xs space-y-2 border border-slate-200/70 select-none" id={`venue-contacts-${v.id}`}>
-                  <div className="flex flex-col gap-1.5" id={`venue-email-${v.id}`}>
-                    <span className="text-[10px] uppercase font-bold text-slate-400 flex items-center justify-between">
-                      <span>Booking Contact:</span>
-                      <span className="text-[9px] text-emerald-600 font-semibold flex items-center gap-0.5">
-                        <ShieldCheck className="w-2.5 h-2.5" /> Anti-Scrape Protected
-                      </span>
-                    </span>
-                    <ProtectedContact
-                      type="email"
-                      value={v.contactEmail}
-                      isUnlocked={true}
-                      sourceContext="venue"
-                    />
-                  </div>
-                  {v.contactPhone && (
-                    <div className="flex flex-col gap-1 pt-1 border-t border-slate-200/50" id={`venue-phone-${v.id}`}>
-                      <span className="text-[10px] uppercase font-bold text-slate-400">Direct Phone:</span>
-                      <ProtectedContact
-                        type="phone"
-                        value={v.contactPhone}
-                        isUnlocked={true}
-                        sourceContext="venue"
-                      />
-                    </div>
-                  )}
-                  {v.website && (
-                    <div className="flex items-center gap-2 text-slate-700 pt-1 border-t border-slate-200/50" id={`venue-site-${v.id}`}>
-                      <Globe className="w-3.5 h-3.5 text-gray-400" />
-                      <a 
-                        href={v.website.startsWith("http") ? v.website : `https://${v.website}`} 
-                        target="_blank" 
-                        rel="noopener noreferrer nofollow" 
-                        className="font-mono text-[11px] text-indigo-600 hover:underline cursor-pointer"
+                      <button
+                        type="button"
+                        id={`btn-review-venue-${v.id}`}
+                        onClick={() => setReviewModalVenue(v)}
+                        className="font-semibold text-slate-400 hover:text-white inline-flex items-center gap-1 cursor-pointer transition-colors"
                       >
-                        {v.website}
-                      </a>
+                        <Star className="w-3.5 h-3.5 text-[#4ADE80]" />
+                        <span>Reviews ({stats.count})</span>
+                      </button>
                     </div>
-                  )}
+                  </div>
                 </div>
-              </div>
+              );
+            })}
 
-              {/* Selection and Review buttons */}
-              <div className="mt-4 border-t border-gray-50 pt-3 flex flex-col gap-2" id={`venue-actions-${v.id}`}>
+            {filteredVenues.length === 0 && (
+              <div className="col-span-full bg-[#11161C] border border-white/10 rounded-2xl p-8 text-center text-slate-300 text-sm space-y-3" id="no-venues-state">
+                <p>No live stages match your search filters.</p>
                 <button
                   type="button"
-                  id={`btn-review-venue-${v.id}`}
-                  onClick={() => setReviewModalVenue(v)}
-                  className="w-full py-2 px-3 text-xs font-bold rounded-lg transition-all cursor-pointer bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200/80 flex items-center justify-center gap-1.5"
-                >
-                  <Star className="w-3.5 h-3.5 text-amber-500 fill-amber-400" />
-                  Rate & View Community Reviews ({stats.count})
-                </button>
-
-                <a
-                  href={canonicalVenuePath}
-                  onClick={(e) => {
-                    if (onNavigateProgrammaticRoute) {
-                      e.preventDefault();
-                      onNavigateProgrammaticRoute(buildVenueProfileSeoRoute(v), canonicalVenuePath);
-                    }
+                  onClick={() => {
+                    setSearchTerm("");
+                    setSelectedState("All");
+                    setSelectedGenre("All");
+                    setSelectedCapacity("All");
+                    setSelectedRatingFilter("All");
+                    setShowAllVenuesExplicitly(false);
                   }}
-                  className="w-full py-2 px-3 text-xs font-bold rounded-lg transition-all cursor-pointer bg-slate-50 hover:bg-slate-100 text-slate-700 border border-slate-200 flex items-center justify-center gap-1.5"
+                  className="px-5 py-2.5 bg-[#4ADE80] hover:bg-[#5CE68F] text-[#0B0E11] font-bold text-xs rounded-full transition-colors cursor-pointer"
                 >
-                  <ArrowRight className="w-3.5 h-3.5 text-indigo-600" />
-                  View Venue Page &amp; Specs
-                </a>
-
-                <button
-                  type="button"
-                  id={`btn-select-venue-${v.id}`}
-                  onClick={() => onSelectVenueForPoster(v)}
-                  className={`w-full py-2 px-3 text-xs font-bold rounded-lg transition-all cursor-pointer flex items-center justify-center gap-1.5 ${
-                    isChosen
-                      ? "bg-slate-100 text-slate-800 border border-slate-200"
-                      : "bg-indigo-600 hover:bg-indigo-700 text-white shadow-xs"
-                  }`}
-                >
-                  <Ticket className="w-3.5 h-3.5" />
-                  {isChosen 
-                    ? "Selected Venue for Promotional Materials" 
-                    : "Select Venue for Gig Plan"}
+                  Clear Filters &amp; Return to City Hubs
                 </button>
               </div>
-            </div>
-          );
-        })}
-
-        {filteredVenues.length === 0 && (
-          <div className="col-span-full bg-white border border-gray-100 rounded-xl p-8 text-center text-gray-500 text-xs font-semibold space-y-3" id="no-venues-state">
-            <p>No booking venues fit your search terms. Open options and clear search variables.</p>
-            <button
-              type="button"
-              onClick={() => {
-                setSearchTerm("");
-                setSelectedState("All");
-                setSelectedGenre("All");
-                setSelectedCapacity("All");
-                setSelectedRatingFilter("All");
-                setShowAllVenuesExplicitly(false);
-              }}
-              className="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-lg transition-colors cursor-pointer"
-            >
-              Clear Filters &amp; Return to City Hubs
-            </button>
+            )}
           </div>
-        )}
-      </div>
 
-      {/* Explore Section below search results */}
-      {renderExploreSection()}
-    </div>
-  )}
+          {renderExploreSection()}
+        </div>
+      )}
 
       {/* Security Shield Diagnostic Modal */}
       <SecurityShieldModal

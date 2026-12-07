@@ -36,7 +36,7 @@ export const WASHINGTON_VENUES: Venue[] = [
     "contactPhone": "(206) 441-4618",
     "hasPA": true,
     "hasLighting": true,
-    "description": "[Capacity: 300 guests] Intimate basement club inside The Crocodile complex with punchy sound and vintage neon.",
+    "description": "[Capacity: 300 guests] Intimate basement stage inside The Crocodile complex with punchy sound and vintage neon.",
     "website": "www.madamelous.com"
   },
   {
@@ -55,7 +55,7 @@ export const WASHINGTON_VENUES: Venue[] = [
     "contactPhone": "(206) 709-9442",
     "hasPA": true,
     "hasLighting": true,
-    "description": "[Capacity: 650 guests] Capitol Hill's premier live music club with wraparound balcony, high-output sound, and mezzanine sightlines.",
+    "description": "[Capacity: 650 guests] Capitol Hill's premier live music stage with wraparound balcony, high-output sound, and mezzanine sightlines.",
     "website": "www.neumos.com"
   },
   {
@@ -74,7 +74,7 @@ export const WASHINGTON_VENUES: Venue[] = [
     "contactPhone": "(206) 709-9442",
     "hasPA": true,
     "hasLighting": true,
-    "description": "[Capacity: 200 guests] Subterranean club below Neumos. Intimate room vibe with heavy sub bass and craft cocktail bar.",
+    "description": "[Capacity: 200 guests] Subterranean stage below Neumos. Intimate room vibe with heavy sub bass and craft cocktail bar.",
     "website": "www.barboza.com"
   },
   {
@@ -170,7 +170,7 @@ export const WASHINGTON_VENUES: Venue[] = [
     "contactPhone": "(206) 784-4880",
     "hasPA": true,
     "hasLighting": true,
-    "description": "[Capacity: 150 guests] Intimate Ballard rock club with cozy backroom stage, bamboo cocktail lounge, and loud monitor mixes.",
+    "description": "[Capacity: 150 guests] Intimate Ballard rock stage with cozy backroom stage, bamboo cocktail lounge, and loud monitor mixes.",
     "website": "www.thesunsettavern.com"
   },
   {
@@ -610,7 +610,7 @@ export const WASHINGTON_VENUES: Venue[] = [
     "contactPhone": "(360) 778-1067",
     "hasPA": true,
     "hasLighting": true,
-    "description": "[Capacity: 220 guests] Bellingham's premiere rock club with top notch audio, pinball next door, and artist hospitality.",
+    "description": "[Capacity: 220 guests] Bellingham's premiere rock stage with top notch audio, pinball next door, and artist hospitality.",
     "website": "www.theshakedown.com"
   },
   {

@@ -1,10 +1,10 @@
 import React, { useState, useEffect } from "react";
-import { 
-  HeyCatchArticleListItem, 
-  fetchAllHeyCatchArticles, 
-  HEYCATCH_API_KEY 
+import {
+  HeyCatchArticleListItem,
+  fetchAllHeyCatchArticles,
+  HEYCATCH_API_KEY
 } from "../utils/heycatchBlog";
-import { Clock, Calendar, ArrowRight, BookOpen, RefreshCw, Sparkles, ChevronRight } from "lucide-react";
+import { Clock, Calendar, ArrowRight, BookOpen, RefreshCw } from "lucide-react";
 
 interface BlogIndexProps {
   onSelectArticle: (slug: string) => void;
@@ -17,7 +17,6 @@ export default function BlogIndex({ onSelectArticle, onNavigateHome }: BlogIndex
   const [isLoading, setIsLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
 
-  // Pagination state via query param ?page=X (Guide requirement: "If you split the index into pages, do it with a query parameter on /blog (?page=2), never a new path.")
   const [page, setPage] = useState<number>(() => {
     try {
       const urlParams = new URLSearchParams(window.location.search);
@@ -35,13 +34,13 @@ export default function BlogIndex({ onSelectArticle, onNavigateHome }: BlogIndex
     setIsLoading(true);
 
     fetchAllHeyCatchArticles(HEYCATCH_API_KEY)
-      .then(res => {
+      .then((res) => {
         if (!isMounted) return;
         setArticles(res.articles || []);
         setTotal(res.total || 0);
         setIsLoading(false);
       })
-      .catch(err => {
+      .catch((err) => {
         if (!isMounted) return;
         console.warn("[Blog] Fetch error:", err);
         setError("Could not load articles at this time.");
@@ -66,64 +65,64 @@ export default function BlogIndex({ onSelectArticle, onNavigateHome }: BlogIndex
   };
 
   return (
-    <div className="max-w-4xl mx-auto space-y-8 animate-fade-in py-4" id="blog-index-page">
+    <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-20 space-y-10 animate-fade-in" id="blog-index-page">
       {/* Breadcrumb Navigation */}
-      <nav aria-label="Breadcrumb" className="text-xs text-slate-500 flex items-center gap-1.5 font-medium">
-        <a 
-          href="/" 
+      <nav aria-label="Breadcrumb" className="text-xs text-slate-400 flex items-center gap-2 font-medium">
+        <a
+          href="/"
           onClick={(e) => { e.preventDefault(); onNavigateHome(); }}
-          className="hover:text-slate-900 transition-colors"
+          className="hover:text-[#4ADE80] transition-colors"
         >
           Home
         </a>
-        <span aria-hidden="true">/</span>
-        <span className="text-slate-900 font-bold">Blog</span>
+        <span aria-hidden="true" className="text-slate-600">/</span>
+        <span className="text-slate-200 font-semibold">Blog</span>
       </nav>
 
       {/* Header Block */}
-      <div className="space-y-3 border-b border-slate-200/80 pb-6 text-left">
-        <div className="inline-flex items-center gap-2 text-indigo-600 text-xs font-bold uppercase tracking-wider">
+      <div className="space-y-4 border-b border-white/[0.08] pb-8 text-left">
+        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#4ADE80] flex items-center gap-2">
           <BookOpen className="w-3.5 h-3.5" />
           <span>Touring &amp; Live Music Playbooks</span>
-        </div>
-        <h1 className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight [text-wrap:balance]">
+        </p>
+        <h1 className="font-display text-4xl sm:text-5xl font-bold uppercase text-white tracking-tight [text-wrap:balance]">
           GigLizard Touring &amp; Production Blog
         </h1>
-        <p className="text-sm sm:text-base text-slate-600 max-w-2xl font-normal leading-relaxed">
-          In-depth guides on routing DIY tours, cold-emailing club bookers, optimizing soundboard riders, and filling live music rooms across the Lower 48.
+        <p className="text-[17px] text-slate-400 max-w-[650px] leading-[1.6]">
+          In-depth guides on routing DIY tours, pitching stage bookers, optimizing soundboard riders, and filling live music rooms across the Lower 48.
         </p>
       </div>
 
       {/* Loading State */}
       {isLoading && (
         <div className="py-20 text-center space-y-3">
-          <RefreshCw className="w-6 h-6 animate-spin text-indigo-600 mx-auto" />
-          <p className="text-xs text-slate-500 font-medium">Loading articles...</p>
+          <RefreshCw className="w-6 h-6 animate-spin text-[#4ADE80] mx-auto" />
+          <p className="text-xs text-slate-400 font-medium">Loading articles...</p>
         </div>
       )}
 
-      {/* Empty State (Guide requirement: "No articles yet? Still answer 200 with a short line, such as 'No articles yet'.") */}
+      {/* Empty State */}
       {!isLoading && articles.length === 0 && (
-        <div className="py-16 text-center space-y-3 bg-white rounded-2xl border border-slate-200 p-8 shadow-xs">
-          <div className="w-12 h-12 rounded-full bg-slate-100 flex items-center justify-center mx-auto text-slate-500">
+        <div className="py-16 text-center space-y-3 bg-[#11161C] rounded-2xl border border-white/10 p-8">
+          <div className="w-12 h-12 rounded-full bg-white/[0.06] flex items-center justify-center mx-auto text-[#4ADE80]">
             <BookOpen className="w-6 h-6" />
           </div>
-          <p className="text-sm font-semibold text-slate-700">No articles yet</p>
-          <p className="text-xs text-slate-500 max-w-md mx-auto">
-            Our touring guides and venue dispatches will be published here soon. Check back shortly!
+          <p className="text-sm font-semibold text-white">No articles yet</p>
+          <p className="text-xs text-slate-400 max-w-md mx-auto">
+            {error || "Our touring guides and venue dispatches will be published here soon. Check back shortly!"}
           </p>
         </div>
       )}
 
-      {/* Articles List (Guide Rule: One entry per article: title (linking to /blog/{slug}), published date and read time. Nothing else - no meta_description excerpt or summary.) */}
+      {/* Articles List */}
       {!isLoading && articles.length > 0 && (
-        <div className="divide-y divide-slate-100 bg-white rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden" id="blog-article-list">
+        <div className="divide-y divide-white/[0.08] bg-[#11161C] rounded-2xl border border-white/10 overflow-hidden" id="blog-article-list">
           {currentArticles.map((article) => {
             const dateStr = article.published || (article.published_at ? article.published_at.split("T")[0] : "");
             return (
-              <article 
+              <article
                 key={article.id || article.slug}
-                className="p-5 sm:p-6 hover:bg-slate-50/80 transition-colors group flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-left"
+                className="p-5 sm:p-6 hover:bg-white/[0.03] transition-colors group flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-left"
               >
                 <div className="space-y-1.5 flex-1 pr-4">
                   <a
@@ -135,23 +134,22 @@ export default function BlogIndex({ onSelectArticle, onNavigateHome }: BlogIndex
                         window.history.pushState({ slug: article.slug }, "", `/blog/${article.slug}`);
                       } catch (_) {}
                     }}
-                    className="text-base sm:text-lg font-bold text-slate-900 group-hover:text-indigo-600 transition-colors cursor-pointer block leading-snug"
+                    className="text-base sm:text-lg font-bold text-white group-hover:text-[#4ADE80] transition-colors cursor-pointer block leading-snug"
                   >
                     {article.title}
                   </a>
 
-                  {/* Clean unboxed metadata: published date & read time */}
-                  <div className="flex items-center gap-2 text-xs text-slate-500 font-medium">
+                  <div className="flex items-center gap-2 text-xs text-slate-400 font-medium">
                     {dateStr && (
                       <span className="flex items-center gap-1">
-                        <Calendar className="w-3.5 h-3.5 text-slate-400" />
+                        <Calendar className="w-3.5 h-3.5 text-slate-500" />
                         <time dateTime={dateStr}>{dateStr}</time>
                       </span>
                     )}
-                    {dateStr && article.read_time > 0 && <span aria-hidden="true">·</span>}
+                    {dateStr && article.read_time > 0 && <span aria-hidden="true" className="text-slate-600">·</span>}
                     {article.read_time > 0 && (
                       <span className="flex items-center gap-1">
-                        <Clock className="w-3.5 h-3.5 text-slate-400" />
+                        <Clock className="w-3.5 h-3.5 text-slate-500" />
                         <span>{article.read_time} min read</span>
                       </span>
                     )}
@@ -167,7 +165,7 @@ export default function BlogIndex({ onSelectArticle, onNavigateHome }: BlogIndex
                       window.history.pushState({ slug: article.slug }, "", `/blog/${article.slug}`);
                     } catch (_) {}
                   }}
-                  className="inline-flex items-center gap-1 text-xs font-bold text-indigo-600 group-hover:text-indigo-700 shrink-0 self-start sm:self-center"
+                  className="inline-flex items-center gap-1 text-xs font-semibold text-[#4ADE80] shrink-0 self-start sm:self-center"
                 >
                   <span>Read article</span>
                   <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
@@ -180,23 +178,23 @@ export default function BlogIndex({ onSelectArticle, onNavigateHome }: BlogIndex
 
       {/* Pagination Controls */}
       {totalPages > 1 && (
-        <div className="flex items-center justify-center gap-2 pt-4">
+        <div className="flex items-center justify-center gap-3 pt-4">
           <button
             type="button"
             disabled={page <= 1}
             onClick={() => handlePageChange(page - 1)}
-            className="px-3 py-1.5 rounded-lg border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+            className="px-4 py-2 rounded-full border border-white/15 text-xs font-semibold text-slate-200 hover:bg-white/[0.06] disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
           >
             Previous
           </button>
-          <span className="text-xs font-medium text-slate-600 px-2">
-            Page {page} of {totalPages}
+          <span className="text-xs font-medium text-slate-400 px-2">
+            Page {page} of {totalPages} ({total || articles.length} total)
           </span>
           <button
             type="button"
             disabled={page >= totalPages}
             onClick={() => handlePageChange(page + 1)}
-            className="px-3 py-1.5 rounded-lg border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+            className="px-4 py-2 rounded-full border border-white/15 text-xs font-semibold text-slate-200 hover:bg-white/[0.06] disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
           >
             Next
           </button>

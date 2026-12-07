@@ -524,9 +524,9 @@ export const TourMap: React.FC<TourMapProps> = ({
 
   return (
     <div 
-      className={`bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col transition-all ${
+      className={`bg-[#11161C] rounded-2xl border border-white/10 shadow-sm overflow-hidden flex flex-col transition-all ${
         isFullscreen 
-          ? "fixed inset-4 z-50 shadow-2xl rounded-2xl border-slate-300" 
+          ? "fixed inset-4 z-50 shadow-2xl rounded-2xl border-white/10" 
           : className
       }`}
     >
@@ -603,7 +603,7 @@ export const TourMap: React.FC<TourMapProps> = ({
             href={googleMapsRouteUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold rounded-lg shadow-xs transition-colors"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#4ADE80] hover:bg-[#5CE68F] text-[#0B0E11] text-xs font-bold rounded-lg shadow-xs transition-colors"
             title="Open turn-by-turn mobile GPS directions"
           >
             <Navigation className="w-3.5 h-3.5" />
@@ -625,8 +625,8 @@ export const TourMap: React.FC<TourMapProps> = ({
 
       {/* Quick Stop Jump Carousel Strip */}
       {stops.length > 0 && (
-        <div className="bg-slate-100 border-b border-slate-200 px-4 py-2 overflow-x-auto scrollbar-none flex items-center gap-2">
-          <span className="text-[10px] font-black uppercase text-slate-500 tracking-wider shrink-0 flex items-center gap-1">
+        <div className="bg-white/[0.06] border-b border-white/10 px-4 py-2 overflow-x-auto scrollbar-none flex items-center gap-2">
+          <span className="text-[10px] font-black uppercase text-slate-400 tracking-wider shrink-0 flex items-center gap-1">
             <MapPin className="w-3 h-3 text-slate-400" />
             <span>Jump to Stop:</span>
           </span>
@@ -641,11 +641,11 @@ export const TourMap: React.FC<TourMapProps> = ({
                   className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold whitespace-nowrap transition-all cursor-pointer border ${
                     isActive 
                       ? "bg-indigo-600 text-white border-indigo-700 shadow-xs scale-102" 
-                      : "bg-white text-slate-700 border-slate-300 hover:bg-slate-50 hover:border-slate-400"
+                      : "bg-[#11161C] text-slate-200 border-white/10 hover:bg-[#0B0E11] hover:border-white/20"
                   }`}
                 >
                   <span className={`w-4 h-4 rounded-full text-[10px] flex items-center justify-center font-black ${
-                    isActive ? "bg-white/20 text-white" : "bg-slate-100 text-slate-600"
+                    isActive ? "bg-white/20 text-white" : "bg-white/[0.06] text-slate-300"
                   }`}>
                     {idx + 1}
                   </span>
@@ -659,7 +659,7 @@ export const TourMap: React.FC<TourMapProps> = ({
 
       {/* Leaflet Map Canvas */}
       <div 
-        className={`w-full relative bg-slate-100 ${isFullscreen ? "flex-1 min-h-[500px]" : "h-64 sm:h-80 md:h-96"}`}
+        className={`w-full relative bg-white/[0.06] ${isFullscreen ? "flex-1 min-h-[500px]" : "h-64 sm:h-80 md:h-96"}`}
         style={{ touchAction: "pan-x pan-y" }}
       >
         <div 
@@ -669,25 +669,25 @@ export const TourMap: React.FC<TourMapProps> = ({
         />
 
         {/* Legend / Route Summary Overlay */}
-        <div className="absolute bottom-3 left-3 z-1000 bg-white/95 backdrop-blur-xs p-2.5 rounded-xl border border-slate-200/90 shadow-md text-xs space-y-1.5 max-w-xs pointer-events-auto">
+        <div className="absolute bottom-3 left-3 z-1000 bg-white/95 backdrop-blur-xs p-2.5 rounded-xl border border-white/10 shadow-md text-xs space-y-1.5 max-w-xs pointer-events-auto">
           <div className="flex items-center gap-2">
             <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 ring-2 ring-emerald-200" />
-            <span className="text-[11px] font-bold text-slate-700">Origin: {stops[0]?.city || "Start"}</span>
+            <span className="text-[11px] font-bold text-slate-200">Origin: {stops[0]?.city || "Start"}</span>
           </div>
           {stops.length > 2 && (
             <div className="flex items-center gap-2">
               <span className="w-2.5 h-2.5 rounded-full bg-indigo-500 ring-2 ring-indigo-200" />
-              <span className="text-[11px] font-bold text-slate-700">{stops.length - 2} Tour Stages</span>
+              <span className="text-[11px] font-bold text-slate-200">{stops.length - 2} Tour Stages</span>
             </div>
           )}
           <div className="flex items-center gap-2">
             <span className="w-2.5 h-2.5 rounded-full bg-rose-500 ring-2 ring-rose-200" />
-            <span className="text-[11px] font-bold text-slate-700">Destination: {stops[stops.length - 1]?.city || "End"}</span>
+            <span className="text-[11px] font-bold text-slate-200">Destination: {stops[stops.length - 1]?.city || "End"}</span>
           </div>
           {totalDistanceMiles !== undefined && (
-            <div className="pt-1 border-t border-slate-100 flex items-center justify-between gap-3 text-[10px] text-slate-500">
+            <div className="pt-1 border-t border-white/10 flex items-center justify-between gap-3 text-[10px] text-slate-400">
               <span>{totalDistanceMiles} total driving miles</span>
-              {totalDriveTime && <span className="font-semibold text-slate-700">{totalDriveTime}</span>}
+              {totalDriveTime && <span className="font-semibold text-slate-200">{totalDriveTime}</span>}
             </div>
           )}
         </div>

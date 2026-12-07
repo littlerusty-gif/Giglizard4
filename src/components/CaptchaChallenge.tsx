@@ -229,7 +229,7 @@ export default function CaptchaChallenge({
       className={`rounded-xl border p-3 space-y-2.5 transition-all select-none ${
         isDark 
           ? "bg-slate-900/90 border-slate-800 text-slate-200" 
-          : "bg-slate-50 border-gray-200 text-slate-800"
+          : "bg-[#0B0E11] border-white/10 text-slate-100"
       }`}
       id={`${idPrefix}-captcha-container`}
     >
@@ -263,7 +263,7 @@ export default function CaptchaChallenge({
               onVerified(false);
             }}
             className={`text-[8.5px] px-1.5 py-0.5 rounded cursor-pointer font-bold transition-all ${
-              isDark ? "bg-slate-800 hover:bg-slate-700 text-slate-300" : "bg-gray-200 hover:bg-gray-300 text-slate-700"
+              isDark ? "bg-slate-800 hover:bg-slate-700 text-slate-300" : "bg-white/[0.08] hover:bg-gray-300 text-slate-200"
             }`}
             title="Toggle between distorted visual code and math puzzle"
           >
@@ -300,7 +300,7 @@ export default function CaptchaChallenge({
             onClick={refreshCaptcha}
             disabled={lockoutTimer > 0}
             className={`p-2 rounded-lg cursor-pointer transition-all ${
-              isDark ? "bg-slate-800 hover:bg-slate-700 text-slate-300" : "bg-white hover:bg-gray-100 text-gray-700 border border-gray-200"
+              isDark ? "bg-slate-800 hover:bg-slate-700 text-slate-300" : "bg-[#11161C] hover:bg-white/[0.06] text-slate-200 border border-white/10"
             }`}
             title="Generate new Captcha code"
             id={`${idPrefix}-captcha-refresh-btn`}
@@ -315,7 +315,7 @@ export default function CaptchaChallenge({
             className={`p-2 rounded-lg cursor-pointer transition-all ${
               isSpeaking 
                 ? "bg-indigo-600 text-white animate-pulse" 
-                : isDark ? "bg-slate-800 hover:bg-slate-700 text-slate-300" : "bg-white hover:bg-gray-100 text-gray-700 border border-gray-200"
+                : isDark ? "bg-slate-800 hover:bg-slate-700 text-slate-300" : "bg-[#11161C] hover:bg-white/[0.06] text-slate-200 border border-white/10"
             }`}
             title="Listen to audio captcha"
             id={`${idPrefix}-captcha-audio-btn`}
@@ -361,8 +361,8 @@ export default function CaptchaChallenge({
                 isVerified
                   ? "bg-emerald-950/40 border-emerald-500 text-emerald-300"
                   : isDark
-                  ? "bg-slate-950 border-slate-700 text-white placeholder-slate-500 focus:border-indigo-500"
-                  : "bg-white border-gray-300 text-slate-900 placeholder-gray-400 focus:border-indigo-500"
+                  ? "bg-slate-950 border-slate-700 text-white placeholder-slate-500 focus:border-[#4ADE80]"
+                  : "bg-[#11161C] border-white/10 text-white placeholder-gray-400 focus:border-[#4ADE80]"
               }`}
               id={`${idPrefix}-captcha-input`}
               maxLength={captchaMode === "visual" ? 6 : 4}

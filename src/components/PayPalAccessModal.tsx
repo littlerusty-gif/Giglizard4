@@ -71,13 +71,13 @@ function PayPalButtonsWrapper({
           <span>PayPal SDK Gateway Notice</span>
         </div>
         <p className="text-slate-300 text-[11px] leading-relaxed">
-          The external PayPal client ID could not be loaded directly by PayPal's servers. You can load the verified sandbox gateway or finalize your 30-day all-access pass instantly.
+          The external PayPal client ID could not be loaded directly by PayPal's servers. You can load the verified sandbox gateway or finalize your $9.99/mo membership instantly.
         </p>
         <div className="flex flex-wrap items-center gap-2 pt-1">
           <button
             type="button"
             onClick={onSwitchToTestKey}
-            className="bg-amber-500 hover:bg-amber-400 text-slate-950 font-black px-3 py-1.5 rounded-lg text-xs transition-all cursor-pointer flex items-center gap-1 shadow-xs"
+            className="bg-[#4ADE80] hover:bg-[#5CE68F] text-[#0B0E11] font-bold px-3.5 py-1.5 rounded-full text-xs transition-colors cursor-pointer flex items-center gap-1"
           >
             <RefreshCw className="w-3 h-3" />
             <span>Load Sandbox Gateway ("test")</span>
@@ -85,9 +85,9 @@ function PayPalButtonsWrapper({
           <button
             type="button"
             onClick={onUseDirectCheckout}
-            className="bg-indigo-600 hover:bg-indigo-500 text-white font-bold px-3 py-1.5 rounded-lg text-xs transition-all cursor-pointer flex items-center gap-1 shadow-xs"
+            className="bg-white/[0.08] hover:bg-white/[0.15] border border-white/15 text-white font-semibold px-3.5 py-1.5 rounded-full text-xs transition-colors cursor-pointer flex items-center gap-1"
           >
-            <CreditCard className="w-3 h-3" />
+            <CreditCard className="w-3 h-3 text-[#4ADE80]" />
             <span>Direct Card / PayPal Checkout ($10.83)</span>
           </button>
         </div>
@@ -98,10 +98,10 @@ function PayPalButtonsWrapper({
   return (
     <div className="w-full">
       <PayPalButtons
-        style={{ 
-          layout: "vertical", 
-          color: "gold", 
-          shape: "rect", 
+        style={{
+          layout: "vertical",
+          color: "gold",
+          shape: "rect",
           label: "pay"
         }}
         disabled={isProcessing}
@@ -110,7 +110,7 @@ function PayPalButtonsWrapper({
             intent: "CAPTURE",
             purchase_units: [
               {
-                description: orderDescription || `30-Day All-Access Band Directory Pass + Platform Fee ($${totalAmount} total)`,
+                description: orderDescription || `Monthly Band & Radio Contacts Pass ($9.99/mo + Platform Fee, $${totalAmount} total)`,
                 amount: {
                   currency_code: "USD",
                   value: totalAmount
@@ -279,8 +279,8 @@ export default function PayPalAccessModal({
 
       setSuccessMessage(
         isCollegeRadio
-          ? "✅ Payment Successful! All 522+ College Radio station contacts & submission links are unlocked for 30 days."
-          : "✅ Payment Successful! Full contact information is unlocked for 30 days."
+          ? "Payment Successful! Your $9.99/mo College Radio Directory membership is now active."
+          : "Payment Successful! Your $9.99/mo Band & Radio Contacts membership is now active."
       );
       setTimeout(() => {
         onPaymentSuccess(updatedAccount);
@@ -300,15 +300,15 @@ export default function PayPalAccessModal({
       className="fixed inset-0 z-50 overflow-y-auto flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-fade-in" 
       id="paypal-access-gate-overlay"
     >
-      <div 
-        className="bg-slate-900 border border-slate-700/80 rounded-3xl max-w-lg w-full p-6 md:p-7 space-y-5 shadow-2xl relative animate-scale-up text-white"
+      <div
+        className="bg-[#11161C] border border-white/15 border-t-2 border-t-[#4ADE80] rounded-3xl max-w-lg w-full p-6 md:p-7 space-y-5 shadow-2xl relative animate-scale-up text-white"
         id="paypal-access-gate-modal"
       >
         {/* Clean Close Button (X) */}
         <button
           type="button"
           onClick={onClose}
-          className="absolute top-5 right-5 p-2 text-slate-400 hover:text-white hover:bg-slate-800 rounded-full transition-all cursor-pointer"
+          className="absolute top-5 right-5 p-2 text-slate-400 hover:text-white hover:bg-white/[0.08] rounded-full transition-colors cursor-pointer"
           title="Close Modal"
           id="btn-close-checkout-modal"
         >
@@ -317,93 +317,88 @@ export default function PayPalAccessModal({
 
         {/* Header Icon & Title */}
         <div className="text-center space-y-2 pt-1">
-          <div className="w-12 h-12 rounded-2xl bg-amber-400/15 text-amber-400 border border-amber-400/30 flex items-center justify-center mx-auto shadow-inner">
-            <Lock className="w-6 h-6 text-amber-400" />
+          <div className="w-12 h-12 rounded-2xl bg-[#4ADE80]/15 text-[#4ADE80] border border-[#4ADE80]/30 flex items-center justify-center mx-auto">
+            <Lock className="w-6 h-6" />
           </div>
           <div>
-            <div className="inline-flex items-center gap-1.5 bg-amber-400/15 text-amber-300 border border-amber-400/30 text-[10.5px] font-black uppercase tracking-wider px-3 py-0.5 rounded-full">
-              <Zap className="w-3 h-3 text-amber-400" />
-              <span>30-Day Pass • $9.99 + $0.84 PayPal Fee ($10.83 Total)</span>
-            </div>
-            <h3 className="text-xl font-black text-white tracking-tight mt-1.5">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#4ADE80]">
+              $9.99/mo · + $0.84 PayPal Fee ($10.83 Total)
+            </p>
+            <h3 className="font-display text-2xl font-bold uppercase text-white tracking-tight mt-1">
               {isCollegeRadio
-                ? "30-Day College Radio Directory Pass"
-                : "30-Day All-Access Band Directory Pass"}
+                ? "College Radio Contacts ($9.99/mo)"
+                : "Band & Radio Contacts ($9.99/mo)"}
             </h3>
-            <p className="text-xs text-slate-300 max-w-md mx-auto mt-0.5 leading-relaxed">
+            <p className="text-xs text-slate-400 max-w-md mx-auto mt-1 leading-relaxed">
               {isCollegeRadio
                 ? "Unmask direct music director submission emails, submission portals, station websites, and studio phones across 522+ US college radio stations."
-                : "Unmask direct band booking emails, official websites, and stage riders across all registered live bands."}
+                : "Unmask direct band booking emails, official websites, and college radio contacts across all registered acts."}
             </p>
           </div>
         </div>
 
         {/* Current status alert if expired or active */}
         {accessDetails.isExpired && (
-          <div className="p-3 bg-rose-950/50 border border-rose-500/50 rounded-xl flex items-center gap-2.5 text-xs text-rose-200 font-semibold">
+          <div className="p-3 bg-rose-950/50 border border-rose-500/40 rounded-xl flex items-center gap-2.5 text-xs text-rose-200 font-semibold">
             <AlertCircle className="w-4 h-4 text-rose-400 flex-shrink-0" />
-            <span>Your previous 30-day access has expired. Complete payment below to immediately restore unmasked contact visibility.</span>
+            <span>Your previous monthly membership has expired. Complete payment below to restore unmasked contact visibility.</span>
           </div>
         )}
 
         {accessDetails.isActive && (
-          <div className="p-3 bg-emerald-950/50 border border-emerald-500/50 rounded-xl flex items-center gap-2.5 text-xs text-emerald-200 font-semibold">
-            <CheckCircle2 className="w-4 h-4 text-emerald-400 flex-shrink-0" />
-            <span>Pass currently active ({accessDetails.remainingDays} days remaining). Purchasing adds 30 days to your access window.</span>
+          <div className="p-3 bg-[#4ADE80]/10 border border-[#4ADE80]/30 rounded-xl flex items-center gap-2.5 text-xs text-[#4ADE80] font-semibold">
+            <CheckCircle2 className="w-4 h-4 flex-shrink-0" />
+            <span>Membership currently active ({accessDetails.remainingDays} days remaining). Purchasing extends your access by another month.</span>
           </div>
         )}
 
         {/* Account Info Box */}
         {isLoggedIn ? (
-          <div className="p-3 bg-slate-950/70 border border-slate-800 rounded-xl flex items-center justify-between text-xs">
+          <div className="p-3 bg-[#0B0E11] border border-white/10 rounded-xl flex items-center justify-between text-xs">
             <div className="flex items-center gap-2 text-slate-300">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Subscribing Account:</span>
-              <span className="font-mono text-emerald-400 font-bold">{currentAccount?.contactEmail}</span>
+              <span className="text-[10px] font-semibold uppercase tracking-wider text-slate-500">Account:</span>
+              <span className="font-mono text-[#4ADE80] font-semibold">{currentAccount?.contactEmail}</span>
             </div>
-            <span className="text-[10px] text-emerald-400 font-bold bg-emerald-950/80 px-2 py-0.5 rounded-full border border-emerald-800/60">
-              Logged In
-            </span>
+            <span className="text-[10px] text-[#4ADE80] font-semibold uppercase">Signed In</span>
           </div>
         ) : (
-          <div className="p-3.5 bg-slate-950/80 border border-indigo-500/40 rounded-xl space-y-2 text-xs">
+          <div className="p-3.5 bg-[#0B0E11] border border-white/15 rounded-xl space-y-2 text-xs">
             <div className="flex items-center justify-between">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-indigo-300">Account Email for Subscription:</span>
-              <span className="text-[10px] text-amber-400 font-semibold">Login Required to View</span>
+              <span className="text-[10px] font-semibold uppercase tracking-wider text-slate-300">Account Email for Membership:</span>
+              <span className="text-[10px] text-[#4ADE80] font-semibold">Required to Unlock</span>
             </div>
             <input
               type="email"
               value={guestEmail}
               onChange={(e) => setGuestEmail(e.target.value)}
-              placeholder="Enter your email to link your paid subscription"
-              className="w-full p-2 bg-slate-900 border border-slate-700 rounded-lg text-xs text-white placeholder-slate-500 outline-none focus:border-indigo-500 font-mono"
+              placeholder="Enter your email to link your $9.99/mo membership"
+              className="w-full p-2.5 bg-[#11161C] border border-white/15 rounded-lg text-xs text-white placeholder-slate-500 outline-hidden focus:border-[#4ADE80] font-mono"
             />
-            <p className="text-[10.5px] text-slate-400">
-              Your 30-day pass will be linked to this account. Band contacts will unlock whenever you are logged in.
+            <p className="text-[11px] text-slate-400">
+              Your $9.99/mo plan will be linked to this email. Contacts unlock automatically whenever you sign in.
             </p>
           </div>
         )}
 
         {/* Order Summary Section */}
-        <div className="bg-slate-950/80 rounded-2xl p-4.5 border border-slate-800 space-y-3" id="checkout-order-summary">
-          <div className="flex items-center justify-between pb-2 border-b border-slate-800/80">
-            <span className="text-xs font-black uppercase tracking-wider text-slate-400">Order Summary</span>
-            <span className="text-[11px] font-mono text-emerald-400 font-bold bg-emerald-950/60 px-2 py-0.5 rounded-full border border-emerald-800/50">
-              Verified Tier
-            </span>
+        <div className="bg-[#0B0E11] rounded-2xl p-4 border border-white/10 space-y-3" id="checkout-order-summary">
+          <div className="flex items-center justify-between pb-2 border-b border-white/[0.08]">
+            <span className="text-xs font-semibold uppercase tracking-wider text-slate-400">Order Summary</span>
+            <span className="text-[11px] font-mono text-[#4ADE80] font-semibold">Verified Tier</span>
           </div>
 
           <div className="space-y-2 text-xs">
             <div className="flex justify-between items-center text-slate-300">
               <span className="font-semibold text-white">
-                {isCollegeRadio ? "30-Day College Radio Directory Pass" : "30-Day All-Access Band Directory Pass"}
+                {isCollegeRadio ? "College Radio Contacts ($9.99/mo)" : "Band & Radio Contacts ($9.99/mo)"}
               </span>
               <span className={`font-mono font-bold ${promoApplied ? "line-through text-slate-500" : "text-white"}`}>$9.99 USD</span>
             </div>
 
             {promoApplied && (
-              <div className="flex justify-between items-center text-emerald-400 font-semibold text-[11.5px]">
+              <div className="flex justify-between items-center text-[#4ADE80] font-semibold text-xs">
                 <span className="flex items-center gap-1">
-                  <Tag className="w-3 h-3 text-emerald-400" /> Co-Bill Tour Promo (COBILL20)
+                  <Tag className="w-3 h-3" /> Co-Bill Tour Promo (COBILL20)
                 </span>
                 <span className="font-mono font-bold">-$2.00 USD</span>
               </div>
@@ -411,28 +406,28 @@ export default function PayPalAccessModal({
 
             <div className="flex justify-between items-center text-slate-400 text-[11px]">
               <span className="flex items-center gap-1">
-                <Check className="w-3 h-3 text-emerald-400" /> PayPal / Platform Transaction Fee
+                <Check className="w-3 h-3 text-[#4ADE80]" /> PayPal / Platform Transaction Fee
               </span>
-              <span className="font-mono text-slate-300 font-bold">$0.84 USD</span>
+              <span className="font-mono text-slate-300 font-semibold">$0.84 USD</span>
             </div>
 
             <div className="flex justify-between items-center text-slate-400 text-[11px]">
               <span className="flex items-center gap-1">
-                <Check className="w-3 h-3 text-emerald-400" /> {isCollegeRadio ? "522+ Unmasked College Radio Contacts & Links" : "Unmasked Band Booking Emails"}
+                <Check className="w-3 h-3 text-[#4ADE80]" /> {isCollegeRadio ? "522+ Unmasked College Radio Contacts" : "Unmasked Band & College Radio Contacts"}
               </span>
               <span className="text-slate-300 font-semibold">Included</span>
             </div>
 
             <div className="flex justify-between items-center text-slate-400 text-[11px]">
               <span className="flex items-center gap-1">
-                <Check className="w-3 h-3 text-emerald-400" /> Instant Digital Activation
+                <Check className="w-3 h-3 text-[#4ADE80]" /> Instant Digital Activation
               </span>
               <span className="text-slate-300 font-semibold">Included</span>
             </div>
           </div>
 
-          {/* Promo Code Input Field (D4.3) */}
-          <div className="pt-2 border-t border-slate-800/80 space-y-1.5">
+          {/* Promo Code Input Field */}
+          <div className="pt-2 border-t border-white/[0.08] space-y-1.5">
             <div className="flex items-center gap-2">
               <input
                 type="text"
@@ -440,58 +435,78 @@ export default function PayPalAccessModal({
                 value={promoCodeInput}
                 onChange={(e) => setPromoCodeInput(e.target.value)}
                 disabled={promoApplied}
-                className="flex-1 px-3 py-1.5 bg-slate-900 border border-slate-700 rounded-lg text-xs text-white placeholder-slate-500 outline-none uppercase font-mono"
+                className="flex-1 px-3 py-1.5 bg-[#11161C] border border-white/15 rounded-lg text-xs text-white placeholder-slate-500 outline-hidden focus:border-[#4ADE80] uppercase font-mono"
               />
               <button
                 type="button"
                 onClick={() => handleApplyPromo()}
                 disabled={promoApplied}
-                className="px-3 py-1.5 bg-indigo-600 hover:bg-indigo-500 disabled:bg-emerald-700 text-white font-bold text-xs rounded-lg transition-all cursor-pointer"
+                className="px-3.5 py-1.5 bg-[#4ADE80] hover:bg-[#5CE68F] disabled:opacity-70 text-[#0B0E11] font-bold text-xs rounded-lg transition-colors cursor-pointer"
               >
-                {promoApplied ? "Applied ✓" : "Apply"}
+                {promoApplied ? "Applied" : "Apply"}
               </button>
             </div>
             {promoError && (
-              <p className="text-[10.5px] text-rose-400 font-medium">{promoError}</p>
+              <p className="text-[11px] text-rose-400 font-medium">{promoError}</p>
             )}
             {promoApplied && (
-              <p className="text-[10.5px] text-emerald-400 font-medium">20% discount applied to your 30-day band pass!</p>
+              <p className="text-[11px] text-[#4ADE80] font-medium">20% discount applied to your first month!</p>
             )}
           </div>
 
           {/* Itemized Total */}
-          <div className="flex justify-between items-center pt-3 border-t border-slate-800">
+          <div className="flex justify-between items-center pt-3 border-t border-white/[0.08]">
             <div>
-              <span className="text-xs font-black text-white block">Total Due Today:</span>
+              <span className="text-xs font-bold text-white block">Total Due Today:</span>
               <span className="text-[10px] text-slate-400">
-                {isCollegeRadio ? "College Radio Pass" : "Band Pass"} (${passPrice.toFixed(2)}) + PayPal Fee ($0.84)
+                {isCollegeRadio ? "College Radio Plan" : "Monthly Plan"} (${passPrice.toFixed(2)}) + PayPal Fee ($0.84)
               </span>
             </div>
-            <span className="text-xl font-black text-amber-400 font-mono">${totalAmount} USD</span>
+            <span className="font-display text-2xl font-bold text-[#4ADE80]">${totalAmount} USD</span>
           </div>
         </div>
 
-        {/* Auto Renew on Checkout (Checked by default) */}
-        <div className="p-3.5 bg-slate-950/60 rounded-2xl border border-indigo-500/30 flex items-start gap-3">
-          <input
-            id="recurring-monthly-checkbox"
-            type="checkbox"
-            checked={autoRenew}
-            onChange={(e) => setAutoRenew(e.target.checked)}
-            className="mt-0.5 w-4 h-4 text-indigo-500 bg-slate-800 border-slate-600 rounded focus:ring-indigo-500 cursor-pointer accent-indigo-500"
-          />
-          <label htmlFor="recurring-monthly-checkbox" className="text-xs text-slate-300 leading-snug cursor-pointer select-none">
-            <span className="font-black text-white flex items-center gap-2">
-              <span>Enable auto renew ($9.99 every 30 days)</span>
-              <span className="text-[10px] font-bold text-emerald-400 bg-emerald-500/15 px-2 py-0.5 rounded-full border border-emerald-500/30">
-                Active by default
+        {/* Auto Renewal Toggle Button on Checkout (Checked by default) */}
+        <button
+          id="btn-checkout-auto-renew"
+          type="button"
+          role="checkbox"
+          aria-checked={autoRenew}
+          onClick={() => setAutoRenew((prev) => !prev)}
+          className={`w-full text-left p-3.5 rounded-2xl border transition-colors cursor-pointer flex items-start gap-3 ${
+            autoRenew
+              ? "bg-[#4ADE80]/10 border-[#4ADE80]/50"
+              : "bg-[#0B0E11] border-white/15 hover:border-white/25"
+          }`}
+        >
+          <span
+            aria-hidden="true"
+            className={`mt-0.5 w-5 h-5 rounded-md flex items-center justify-center flex-shrink-0 border transition-colors ${
+              autoRenew
+                ? "bg-[#4ADE80] border-[#4ADE80] text-[#0B0E11]"
+                : "bg-[#11161C] border-white/25 text-transparent"
+            }`}
+          >
+            <Check className="w-3.5 h-3.5 stroke-[3]" />
+          </span>
+          <span className="text-xs text-slate-300 leading-snug select-none flex-1">
+            <span className="font-bold text-white flex flex-wrap items-center justify-between gap-2">
+              <span>Auto-Renew ($9.99/mo)</span>
+              <span
+                className={`text-[10px] font-bold px-2 py-0.5 rounded-full border ${
+                  autoRenew
+                    ? "text-[#4ADE80] bg-[#4ADE80]/15 border-[#4ADE80]/40"
+                    : "text-slate-400 bg-white/[0.05] border-white/15"
+                }`}
+              >
+                {autoRenew ? "Checked · Auto-Renew ON" : "Auto-Renew OFF"}
               </span>
             </span>
-            <span className="text-[11px] text-slate-400 font-medium block mt-1">
-              Automatically maintains your unmasked band directory access each month. You can manage or cancel any time from your account settings.
+            <span className="text-[11px] text-slate-400 block mt-1">
+              Automatically renews your {isCollegeRadio ? "college radio" : "band & radio"} contacts at $9.99/mo so your tour outreach stays uninterrupted. Click to toggle off or cancel anytime in Account Settings.
             </span>
-          </label>
-        </div>
+          </span>
+        </button>
 
         {/* Feedback Messages */}
         {errorMessage && (
@@ -558,8 +573,8 @@ export default function PayPalAccessModal({
                 totalAmount={totalAmount}
                 orderDescription={
                   isCollegeRadio
-                    ? `30-Day College Radio Directory Pass + PayPal Fee ($${totalAmount} total)`
-                    : `30-Day All-Access Band Directory Pass + PayPal Fee ($${totalAmount} total)`
+                    ? `College Radio Contacts ($9.99/mo + PayPal Fee, $${totalAmount} total)`
+                    : `Band & Radio Contacts ($9.99/mo + PayPal Fee, $${totalAmount} total)`
                 }
                 onSuccess={(orderId) => handleCompleteAccessUpgrade(orderId)}
                 onError={(msg) => setErrorMessage(msg)}
@@ -577,28 +592,28 @@ export default function PayPalAccessModal({
             type="button"
             disabled={isProcessing}
             onClick={onClose}
-            className="w-full py-2.5 px-4 bg-slate-800/80 hover:bg-slate-700 active:bg-slate-800 text-slate-300 hover:text-white font-bold rounded-xl text-xs transition-all cursor-pointer flex items-center justify-center gap-2 border border-slate-700 shadow-xs"
+            className="w-full py-2.5 px-4 bg-white/[0.06] hover:bg-white/[0.12] text-slate-300 hover:text-white font-semibold rounded-full text-xs transition-colors cursor-pointer flex items-center justify-center gap-2 border border-white/15"
             id="btn-cancel-paypal-checkout"
           >
             <X className="w-4 h-4 text-slate-400" />
-            <span>Cancel & Return</span>
+            <span>Cancel &amp; Return</span>
           </button>
         </div>
 
         {/* Security / Live Key Settings Accordion */}
-        <div className="pt-2 border-t border-slate-800">
+        <div className="pt-2 border-t border-white/[0.08]">
           <button
             type="button"
             onClick={() => setShowKeySettings(!showKeySettings)}
-            className="text-[11px] text-slate-400 hover:text-amber-300 font-bold flex items-center gap-1 cursor-pointer"
+            className="text-[11px] text-slate-400 hover:text-[#4ADE80] font-semibold flex items-center gap-1 cursor-pointer"
           >
             <Settings className="w-3.5 h-3.5" />
             <span>{showKeySettings ? "Hide PayPal Credentials Settings" : "Admin Settings (Optional Custom Client ID)"}</span>
           </button>
 
           {showKeySettings && (
-            <form onSubmit={handleSaveCustomKey} className="mt-2.5 p-3 bg-slate-950 rounded-xl border border-slate-800 space-y-2 text-xs">
-              <label className="block text-[10px] font-bold text-slate-300">
+            <form onSubmit={handleSaveCustomKey} className="mt-2.5 p-3 bg-[#0B0E11] rounded-xl border border-white/10 space-y-2 text-xs">
+              <label className="block text-[10px] font-semibold text-slate-300">
                 Custom PayPal REST Client ID (Overrides REACT_APP_PAYPAL_CLIENT_ID):
               </label>
               <input
@@ -606,13 +621,13 @@ export default function PayPalAccessModal({
                 placeholder="e.g. A21AA... or Sandbox Client ID"
                 value={customClientId}
                 onChange={(e) => setCustomClientId(e.target.value)}
-                className="w-full text-xs p-2 bg-slate-900 border border-slate-700 rounded-lg font-mono text-white focus:ring-1 focus:ring-amber-500 focus:outline-none"
+                className="w-full text-xs p-2 bg-[#11161C] border border-white/15 rounded-lg font-mono text-white focus:border-[#4ADE80] focus:outline-hidden"
               />
               <div className="flex justify-between items-center pt-1">
                 <span className="text-[10px] text-slate-400">Current Key: {effectiveClientId.slice(0, 12)}...</span>
                 <button
                   type="submit"
-                  className="bg-amber-500 hover:bg-amber-400 text-slate-950 font-black px-3 py-1 rounded-lg text-xs cursor-pointer transition-all"
+                  className="bg-[#4ADE80] hover:bg-[#5CE68F] text-[#0B0E11] font-bold px-3 py-1 rounded-full text-xs cursor-pointer transition-colors"
                 >
                   Save Key
                 </button>
@@ -622,13 +637,13 @@ export default function PayPalAccessModal({
         </div>
 
         {/* 256-Bit SSL Encryption Badge Footer */}
-        <div className="flex items-center justify-between text-[11px] text-slate-400 pt-1.5 border-t border-slate-800">
-          <span className="flex items-center gap-1.5 text-emerald-400 font-semibold">
-            <ShieldCheck className="w-4 h-4 text-emerald-400" />
-            256-Bit SSL Bank-Grade Encryption
+        <div className="flex items-center justify-between text-[11px] text-slate-400 pt-2 border-t border-white/[0.08]">
+          <span className="flex items-center gap-1.5 text-[#4ADE80] font-semibold">
+            <ShieldCheck className="w-4 h-4" />
+            256-Bit SSL Encryption
           </span>
           <span className="text-slate-400 font-medium">
-            30-Day Strict Access Guard
+            Cancel Anytime · $9.99/mo
           </span>
         </div>
       </div>

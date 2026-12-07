@@ -29,7 +29,7 @@ export const POPULAR_BOOKING_AGENCIES: PopularAgencyPreset[] = [
     email: "staff@intrepidartists.com",
     phone: "(704) 358-4501",
     website: "https://intrepidartists.com",
-    description: "Premier agency for touring blues, rock, roots, funk, and live club & festival acts worldwide."
+    description: "Premier agency for touring blues, rock, roots, funk, and live stage & festival acts worldwide."
   },
   {
     name: "Ground Control Touring",
@@ -541,7 +541,7 @@ export function resolveBandAgency(band: Partial<AvailableBand>): BookingAgencyIn
       phone: intrepidMatch.phone || "(704) 358-4501",
       website: intrepidMatch.website || "https://intrepidartists.com",
       isOfficialAgency: true,
-      notes: "Official Booking Agency: Intrepid Artists International. All live performance inquiries, club bookings, and co-bills route directly to Intrepid Artists."
+      notes: "Official Booking Agency: Intrepid Artists International. All live performance inquiries, stage bookings, and co-bills route directly to Intrepid Artists."
     };
   }
 

@@ -592,7 +592,7 @@ export default function AdminDashboard({ currentAccount, onOpenLoginModal }: Adm
   const handleRunCalendarIngest = async () => {
     if (isIngestingCalendar) return;
     setIsIngestingCalendar(true);
-    setCalendarIngestProgress("Crawling Verified Club Calendars & Extracting Lineups...");
+    setCalendarIngestProgress("Crawling Verified Stage Calendars & Extracting Lineups...");
     try {
       const summary = await executeCalendarIngestion((progress) => {
         setCalendarIngestProgress(progress);
@@ -601,7 +601,7 @@ export default function AdminDashboard({ currentAccount, onOpenLoginModal }: Adm
       setCalendarSyncStatus(getCalendarSyncStatus());
       setShowCalendarSummaryModal(true);
       showToast(
-        `30-Day Calendar Ingestion complete: scanned ${summary.scannedVenuesCount} clubs, added +${summary.newBandsAddedCount} verified acts.`,
+        `Monthly Calendar Ingestion complete: scanned ${summary.scannedVenuesCount} stages, added +${summary.newBandsAddedCount} verified acts.`,
         "success",
         6000
       );
@@ -618,8 +618,8 @@ export default function AdminDashboard({ currentAccount, onOpenLoginModal }: Adm
   if (authStatus === "checking") {
     return (
       <div className="max-w-lg mx-auto py-20 text-center space-y-3">
-        <RefreshCw className="w-8 h-8 text-indigo-600 animate-spin mx-auto" />
-        <p className="text-sm font-bold text-slate-600">Verifying authenticated owner session...</p>
+        <RefreshCw className="w-8 h-8 text-[#4ADE80] animate-spin mx-auto" />
+        <p className="text-sm font-bold text-slate-300">Verifying authenticated owner session...</p>
       </div>
     );
   }
@@ -627,21 +627,21 @@ export default function AdminDashboard({ currentAccount, onOpenLoginModal }: Adm
   if (authStatus !== "authorized") {
     return (
       <div className="max-w-lg mx-auto py-12 px-4 sm:px-6" id="owner-admin-auth-gate">
-        <div className="bg-white border border-slate-200 rounded-3xl p-6 sm:p-8 shadow-xl space-y-5 text-center">
+        <div className="bg-[#11161C] border border-white/10 rounded-3xl p-6 sm:p-8 shadow-xl space-y-5 text-center">
           <div className="w-16 h-16 bg-slate-900 text-amber-400 rounded-2xl flex items-center justify-center mx-auto shadow-md">
             <Lock className="w-8 h-8" />
           </div>
           <div className="space-y-1.5">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-rose-50 text-rose-700 border border-rose-200 text-xs font-black rounded-full">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-rose-500/10 text-rose-300 border border-rose-500/30 text-xs font-black rounded-full">
               <ShieldAlert className="w-3.5 h-3.5" />
               <span>Owner-Only Live Telemetry</span>
             </span>
-            <h2 className="text-2xl font-black text-slate-900 tracking-tight">
+            <h2 className="text-2xl font-black text-white tracking-tight">
               Sign In Required
             </h2>
-            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
               This real-time GA4 &amp; Supabase analytics console is strictly locked to an active authenticated Supabase session for{" "}
-              <strong className="font-mono text-slate-900 bg-slate-100 px-1.5 py-0.5 rounded">{AUTHORIZED_OWNER_EMAIL}</strong>.
+              <strong className="font-mono text-white bg-white/[0.06] px-1.5 py-0.5 rounded">{AUTHORIZED_OWNER_EMAIL}</strong>.
             </p>
             {verifiedEmail && verifiedEmail !== AUTHORIZED_OWNER_EMAIL && (
               <p className="text-xs font-bold text-rose-600 pt-1">
@@ -664,7 +664,7 @@ export default function AdminDashboard({ currentAccount, onOpenLoginModal }: Adm
             <button
               type="button"
               onClick={() => window.location.reload()}
-              className="w-full sm:w-auto px-5 py-3 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs rounded-xl transition-all cursor-pointer"
+              className="w-full sm:w-auto px-5 py-3 bg-white/[0.06] hover:bg-white/[0.08] text-slate-200 font-bold text-xs rounded-xl transition-all cursor-pointer"
             >
               Recheck Session
             </button>
@@ -755,7 +755,7 @@ export default function AdminDashboard({ currentAccount, onOpenLoginModal }: Adm
               type="button"
               onClick={() => fetchLiveAnalytics()}
               disabled={isLoadingAnalytics}
-              className="px-4 py-2 bg-indigo-600 hover:bg-indigo-500 text-white rounded-xl text-xs font-black transition-all shadow-md flex items-center gap-1.5 cursor-pointer disabled:opacity-60"
+              className="px-4 py-2 bg-[#4ADE80] hover:bg-[#5CE68F] text-[#0B0E11] rounded-xl text-xs font-black transition-all shadow-md flex items-center gap-1.5 cursor-pointer disabled:opacity-60"
             >
               <RefreshCw className={`w-3.5 h-3.5 ${isLoadingAnalytics ? "animate-spin" : ""}`} />
               <span>{isLoadingAnalytics ? "Refreshing..." : "Refresh Now"}</span>
@@ -773,7 +773,7 @@ export default function AdminDashboard({ currentAccount, onOpenLoginModal }: Adm
             <button
               type="button"
               onClick={handleExportSubscribersExcel}
-              className="px-3.5 py-2 bg-amber-400 hover:bg-amber-300 text-slate-950 rounded-xl text-xs font-black transition-all shadow-md flex items-center gap-1.5 cursor-pointer"
+              className="px-3.5 py-2 bg-amber-400 hover:bg-amber-300 text-[#0B0E11] rounded-xl text-xs font-black transition-all shadow-md flex items-center gap-1.5 cursor-pointer"
             >
               <Download className="w-3.5 h-3.5" />
               <span>Subscribers (.xlsx)</span>
@@ -870,7 +870,7 @@ export default function AdminDashboard({ currentAccount, onOpenLoginModal }: Adm
 
       {/* Live Analytics Fetch Error */}
       {analyticsError && (
-        <div className="bg-rose-50 border border-rose-200 text-rose-900 rounded-2xl p-4 flex items-center justify-between gap-3 text-xs">
+        <div className="bg-rose-500/10 border border-rose-500/30 text-rose-300 rounded-2xl p-4 flex items-center justify-between gap-3 text-xs">
           <div className="flex items-center gap-2.5">
             <AlertTriangle className="w-4 h-4 text-rose-600 shrink-0" />
             <span className="font-bold">{analyticsError}</span>
@@ -887,17 +887,17 @@ export default function AdminDashboard({ currentAccount, onOpenLoginModal }: Adm
 
       {/* Non-Secret Setup Checklist when GA4 or Supabase page_visits is not yet configured */}
       {analyticsData && (!ga4Connected || !analyticsData.supabase.visitsTableAvailable || !analyticsData.supabase.hasServiceRoleKey) && (
-        <div className="bg-amber-50/90 border border-amber-200 rounded-2xl p-4 sm:p-5 space-y-3">
+        <div className="bg-amber-500/10 border border-amber-500/30 rounded-2xl p-4 sm:p-5 space-y-3">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div className="flex items-start gap-2.5">
-              <AlertTriangle className="w-4 h-4 text-amber-700 shrink-0 mt-0.5" />
+              <AlertTriangle className="w-4 h-4 text-amber-300 shrink-0 mt-0.5" />
               <div className="text-xs text-amber-950 space-y-0.5">
                 <p className="font-black">
                   {!ga4Connected
                     ? "Connect Your GA4 Credentials to Stream Google Analytics Real-Time & Marketing Reports"
                     : "Optional: Enable Persistent Supabase Page Visit Logging"}
                 </p>
-                <p className="text-amber-800">
+                <p className="text-amber-300">
                   {analyticsData.ga4.error
                     ? `GA4 API notice: ${analyticsData.ga4.error}`
                     : !ga4Connected
@@ -917,31 +917,31 @@ export default function AdminDashboard({ currentAccount, onOpenLoginModal }: Adm
           </div>
 
           {showSetupGuide && (
-            <div className="pt-3 border-t border-amber-200/80 grid grid-cols-1 lg:grid-cols-2 gap-4 text-xs text-slate-800">
-              <div className="bg-white border border-amber-200 rounded-xl p-4 space-y-2">
-                <h4 className="font-black text-slate-900">1. Add Server Secrets in Hosting / Vercel Environment Variables</h4>
-                <ul className="space-y-1.5 text-[11px] text-slate-700 font-mono">
+            <div className="pt-3 border-t border-amber-500/30/80 grid grid-cols-1 lg:grid-cols-2 gap-4 text-xs text-slate-100">
+              <div className="bg-[#11161C] border border-amber-500/30 rounded-xl p-4 space-y-2">
+                <h4 className="font-black text-white">1. Add Server Secrets in Hosting / Vercel Environment Variables</h4>
+                <ul className="space-y-1.5 text-[11px] text-slate-200 font-mono">
                   <li>
-                    <strong className="text-slate-900">VITE_GA4_MEASUREMENT_ID</strong> — Your GA4 stream ID (e.g. G-XXXXXXXXXX)
+                    <strong className="text-white">VITE_GA4_MEASUREMENT_ID</strong> — Your GA4 stream ID (e.g. G-XXXXXXXXXX)
                   </li>
                   <li>
-                    <strong className="text-slate-900">GA4_PROPERTY_ID</strong> — Numeric GA4 Property ID (Admin → Property Details)
+                    <strong className="text-white">GA4_PROPERTY_ID</strong> — Numeric GA4 Property ID (Admin → Property Details)
                   </li>
                   <li>
-                    <strong className="text-slate-900">GA4_CLIENT_EMAIL</strong> — Google Cloud service account email (grant <em>Viewer</em> role in GA4 Property Access Management)
+                    <strong className="text-white">GA4_CLIENT_EMAIL</strong> — Google Cloud service account email (grant <em>Viewer</em> role in GA4 Property Access Management)
                   </li>
                   <li>
-                    <strong className="text-slate-900">GA4_PRIVATE_KEY</strong> — Service account PEM private key (keep server-side only)
+                    <strong className="text-white">GA4_PRIVATE_KEY</strong> — Service account PEM private key (keep server-side only)
                   </li>
                   <li>
-                    <strong className="text-slate-900">SUPABASE_SERVICE_ROLE_KEY</strong> — Full read access to all <code className="bg-slate-100 px-1 rounded">profiles</code> &amp; <code className="bg-slate-100 px-1 rounded">page_visits</code>
+                    <strong className="text-white">SUPABASE_SERVICE_ROLE_KEY</strong> — Full read access to all <code className="bg-white/[0.06] px-1 rounded">profiles</code> &amp; <code className="bg-white/[0.06] px-1 rounded">page_visits</code>
                   </li>
                 </ul>
               </div>
 
-              <div className="bg-white border border-amber-200 rounded-xl p-4 space-y-2">
+              <div className="bg-[#11161C] border border-amber-500/30 rounded-xl p-4 space-y-2">
                 <div className="flex items-center justify-between">
-                  <h4 className="font-black text-slate-900">2. Optional: Supabase page_visits Table SQL</h4>
+                  <h4 className="font-black text-white">2. Optional: Supabase page_visits Table SQL</h4>
                   <button
                     type="button"
                     onClick={() => {
@@ -965,14 +965,14 @@ export default function AdminDashboard({ currentAccount, onOpenLoginModal }: Adm
       )}
 
       {/* Owner Navigation Tabs */}
-      <div className="flex items-center gap-2 bg-slate-100 p-1.5 rounded-2xl border border-slate-200 overflow-x-auto" id="owner-dashboard-tabs">
+      <div className="flex items-center gap-2 bg-white/[0.06] p-1.5 rounded-2xl border border-white/10 overflow-x-auto" id="owner-dashboard-tabs">
         <button
           type="button"
           onClick={() => setDashboardTab("analytics")}
           className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-black transition-all cursor-pointer shrink-0 ${
             dashboardTab === "analytics"
               ? "bg-slate-900 text-white shadow-sm"
-              : "bg-transparent text-slate-600 hover:text-slate-900 hover:bg-slate-200/60"
+              : "bg-transparent text-slate-300 hover:text-white hover:bg-white/[0.08]"
           }`}
         >
           <BarChart3 className="w-4 h-4 text-indigo-400" />
@@ -985,7 +985,7 @@ export default function AdminDashboard({ currentAccount, onOpenLoginModal }: Adm
           className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-black transition-all cursor-pointer shrink-0 ${
             dashboardTab === "bands"
               ? "bg-indigo-600 text-white shadow-sm"
-              : "bg-transparent text-slate-600 hover:text-slate-900 hover:bg-slate-200/60"
+              : "bg-transparent text-slate-300 hover:text-white hover:bg-white/[0.08]"
           }`}
         >
           <Music className="w-4 h-4 text-amber-300" />
@@ -997,11 +997,11 @@ export default function AdminDashboard({ currentAccount, onOpenLoginModal }: Adm
           onClick={() => setDashboardTab("venues")}
           className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-black transition-all cursor-pointer shrink-0 ${
             dashboardTab === "venues"
-              ? "bg-amber-500 text-slate-950 shadow-sm"
-              : "bg-transparent text-slate-600 hover:text-slate-900 hover:bg-slate-200/60"
+              ? "bg-amber-500 text-[#0B0E11] shadow-sm"
+              : "bg-transparent text-slate-300 hover:text-white hover:bg-white/[0.08]"
           }`}
         >
-          <Building className="w-4 h-4 text-slate-950" />
+          <Building className="w-4 h-4 text-white" />
           <span>3. Manage &amp; Edit Venues ({(supabaseVenuesCount ?? allVenues.length).toLocaleString()})</span>
         </button>
       </div>
@@ -1026,59 +1026,59 @@ export default function AdminDashboard({ currentAccount, onOpenLoginModal }: Adm
             </div>
 
             {/* KPI 2: Today's Pageviews */}
-            <div className="bg-white border border-slate-200/80 rounded-2xl p-4 shadow-xs space-y-1">
-              <div className="flex items-center justify-between text-slate-500">
+            <div className="bg-[#11161C] border border-white/10 rounded-2xl p-4 shadow-xs space-y-1">
+              <div className="flex items-center justify-between text-slate-400">
                 <span className="text-[11px] font-bold uppercase tracking-wider">Views Today</span>
-                <Activity className="w-4 h-4 text-indigo-600" />
+                <Activity className="w-4 h-4 text-[#4ADE80]" />
               </div>
-              <p className="text-2xl font-black text-slate-900 tracking-tight">{todayMetric.visits.toLocaleString()}</p>
-              <p className="text-[11px] font-bold text-indigo-700">{visitsDeltaText}</p>
+              <p className="text-2xl font-black text-white tracking-tight">{todayMetric.visits.toLocaleString()}</p>
+              <p className="text-[11px] font-bold text-[#4ADE80]">{visitsDeltaText}</p>
             </div>
 
             {/* KPI 3: Today's Real Signups */}
-            <div className="bg-white border border-slate-200/80 rounded-2xl p-4 shadow-xs space-y-1">
-              <div className="flex items-center justify-between text-slate-500">
+            <div className="bg-[#11161C] border border-white/10 rounded-2xl p-4 shadow-xs space-y-1">
+              <div className="flex items-center justify-between text-slate-400">
                 <span className="text-[11px] font-bold uppercase tracking-wider">Signups Today</span>
                 <Users className="w-4 h-4 text-amber-500" />
               </div>
-              <p className="text-2xl font-black text-slate-900 tracking-tight">{todayMetric.signups.toLocaleString()}</p>
-              <p className="text-[11px] font-semibold text-slate-500">
-                Conv: <strong className="text-slate-800">{todayMetric.conversionRate}%</strong>
+              <p className="text-2xl font-black text-white tracking-tight">{todayMetric.signups.toLocaleString()}</p>
+              <p className="text-[11px] font-semibold text-slate-400">
+                Conv: <strong className="text-slate-100">{todayMetric.conversionRate}%</strong>
               </p>
             </div>
 
             {/* KPI 4: Period Sessions & Views */}
-            <div className="bg-white border border-slate-200/80 rounded-2xl p-4 shadow-xs space-y-1">
-              <div className="flex items-center justify-between text-slate-500">
+            <div className="bg-[#11161C] border border-white/10 rounded-2xl p-4 shadow-xs space-y-1">
+              <div className="flex items-center justify-between text-slate-400">
                 <span className="text-[11px] font-bold uppercase tracking-wider">{timeRangeDays}D Views</span>
-                <BarChart3 className="w-4 h-4 text-blue-600" />
+                <BarChart3 className="w-4 h-4 text-[#4ADE80]" />
               </div>
-              <p className="text-2xl font-black text-slate-900 tracking-tight">{totalVisitsPeriod.toLocaleString()}</p>
-              <p className="text-[11px] font-semibold text-slate-500">
+              <p className="text-2xl font-black text-white tracking-tight">{totalVisitsPeriod.toLocaleString()}</p>
+              <p className="text-[11px] font-semibold text-slate-400">
                 {totalSessionsPeriod.toLocaleString()} sessions
               </p>
             </div>
 
             {/* KPI 5: Period Signups */}
-            <div className="bg-white border border-slate-200/80 rounded-2xl p-4 shadow-xs space-y-1">
-              <div className="flex items-center justify-between text-slate-500">
+            <div className="bg-[#11161C] border border-white/10 rounded-2xl p-4 shadow-xs space-y-1">
+              <div className="flex items-center justify-between text-slate-400">
                 <span className="text-[11px] font-bold uppercase tracking-wider">{timeRangeDays}D Signups</span>
                 <Award className="w-4 h-4 text-purple-600" />
               </div>
-              <p className="text-2xl font-black text-slate-900 tracking-tight">{totalSignupsPeriod.toLocaleString()}</p>
-              <p className="text-[11px] font-semibold text-slate-500">
-                Total DB: <strong className="text-slate-800">{subscribers.length}</strong>
+              <p className="text-2xl font-black text-white tracking-tight">{totalSignupsPeriod.toLocaleString()}</p>
+              <p className="text-[11px] font-semibold text-slate-400">
+                Total DB: <strong className="text-slate-100">{subscribers.length}</strong>
               </p>
             </div>
 
             {/* KPI 6: Real Paid Passes & Revenue */}
-            <div className="bg-white border border-slate-200/80 rounded-2xl p-4 shadow-xs space-y-1">
-              <div className="flex items-center justify-between text-slate-500">
+            <div className="bg-[#11161C] border border-white/10 rounded-2xl p-4 shadow-xs space-y-1">
+              <div className="flex items-center justify-between text-slate-400">
                 <span className="text-[11px] font-bold uppercase tracking-wider">Paid Passes</span>
-                <DollarSign className="w-4 h-4 text-emerald-600" />
+                <DollarSign className="w-4 h-4 text-[#4ADE80]" />
               </div>
-              <p className="text-2xl font-black text-emerald-700 tracking-tight">{paidPassesCount}</p>
-              <p className="text-[11px] font-semibold text-slate-500">
+              <p className="text-2xl font-black text-[#4ADE80] tracking-tight">{paidPassesCount}</p>
+              <p className="text-[11px] font-semibold text-slate-400">
                 ${estimatedRevenueUsd.toFixed(2)} est. rev
               </p>
             </div>
@@ -1106,29 +1106,29 @@ export default function AdminDashboard({ currentAccount, onOpenLoginModal }: Adm
           )}
 
           {/* Primary Traffic & Signups Chart */}
-          <div className="bg-white border border-slate-200 rounded-3xl p-5 sm:p-7 shadow-sm space-y-6" id="traffic-signups-chart-card">
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-100 pb-5">
+          <div className="bg-[#11161C] border border-white/10 rounded-3xl p-5 sm:p-7 shadow-sm space-y-6" id="traffic-signups-chart-card">
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-white/10 pb-5">
               <div className="space-y-1">
                 <div className="flex items-center gap-2 flex-wrap">
-                  <h2 className="text-lg sm:text-xl font-black text-slate-900 tracking-tight">
+                  <h2 className="text-lg sm:text-xl font-black text-white tracking-tight">
                     Daily Real Traffic &amp; Supabase Account Signups
                   </h2>
-                  <span className="bg-indigo-50 text-indigo-700 border border-indigo-200 text-[10px] font-black px-2 py-0.5 rounded-full">
+                  <span className="bg-[#4ADE80]/10 text-[#4ADE80] border border-[#4ADE80]/30 text-[10px] font-black px-2 py-0.5 rounded-full">
                     {trafficSourceLabel}
                   </span>
                 </div>
-                <p className="text-xs text-slate-500">
+                <p className="text-xs text-slate-400">
                   Real daily pageviews and sessions correlated directly with verified Supabase <code className="font-mono">profiles</code> registrations.
                 </p>
               </div>
 
               <div className="flex flex-wrap items-center gap-2">
-                <div className="bg-slate-100 p-1 rounded-xl flex items-center text-xs font-bold text-slate-600 border border-slate-200/80">
+                <div className="bg-white/[0.06] p-1 rounded-xl flex items-center text-xs font-bold text-slate-300 border border-white/10">
                   <button
                     type="button"
                     onClick={() => setChartViewMode("combined")}
                     className={`px-3 py-1.5 rounded-lg transition-all cursor-pointer ${
-                      chartViewMode === "combined" ? "bg-white text-slate-900 shadow-xs" : "hover:text-slate-900"
+                      chartViewMode === "combined" ? "bg-[#11161C] text-white shadow-xs" : "hover:text-white"
                     }`}
                   >
                     Combined
@@ -1137,7 +1137,7 @@ export default function AdminDashboard({ currentAccount, onOpenLoginModal }: Adm
                     type="button"
                     onClick={() => setChartViewMode("visits")}
                     className={`px-3 py-1.5 rounded-lg transition-all cursor-pointer ${
-                      chartViewMode === "visits" ? "bg-white text-slate-900 shadow-xs" : "hover:text-slate-900"
+                      chartViewMode === "visits" ? "bg-[#11161C] text-white shadow-xs" : "hover:text-white"
                     }`}
                   >
                     Traffic Only
@@ -1146,21 +1146,21 @@ export default function AdminDashboard({ currentAccount, onOpenLoginModal }: Adm
                     type="button"
                     onClick={() => setChartViewMode("signups")}
                     className={`px-3 py-1.5 rounded-lg transition-all cursor-pointer ${
-                      chartViewMode === "signups" ? "bg-white text-slate-900 shadow-xs" : "hover:text-slate-900"
+                      chartViewMode === "signups" ? "bg-[#11161C] text-white shadow-xs" : "hover:text-white"
                     }`}
                   >
                     Signups Only
                   </button>
                 </div>
 
-                <div className="bg-slate-100 p-1 rounded-xl flex items-center text-xs font-bold text-slate-600 border border-slate-200/80">
+                <div className="bg-white/[0.06] p-1 rounded-xl flex items-center text-xs font-bold text-slate-300 border border-white/10">
                   {([7, 14, 30] as const).map((days) => (
                     <button
                       key={days}
                       type="button"
                       onClick={() => setTimeRangeDays(days)}
                       className={`px-2.5 py-1.5 rounded-lg transition-all cursor-pointer ${
-                        timeRangeDays === days ? "bg-indigo-600 text-white shadow-xs" : "hover:text-slate-900"
+                        timeRangeDays === days ? "bg-indigo-600 text-white shadow-xs" : "hover:text-white"
                       }`}
                     >
                       {days}D
@@ -1268,23 +1268,23 @@ export default function AdminDashboard({ currentAccount, onOpenLoginModal }: Adm
             </div>
 
             {/* Dynamic Real Summary Strip (zero hardcoded stats) */}
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4 border-t border-slate-100 bg-slate-50/70 p-4 rounded-2xl">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4 border-t border-white/10 bg-[#0B0E11] p-4 rounded-2xl">
               <div className="space-y-0.5">
-                <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Peak Traffic Day ({timeRangeDays}D)</span>
-                <p className="text-sm font-extrabold text-slate-900">
+                <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Peak Traffic Day ({timeRangeDays}D)</span>
+                <p className="text-sm font-extrabold text-white">
                   {peakTrafficDay ? (
                     <>
-                      {peakTrafficDay.label} &bull; <span className="text-indigo-600">{peakTrafficDay.visits.toLocaleString()} views</span> ({peakTrafficDay.signups} signups)
+                      {peakTrafficDay.label} &bull; <span className="text-[#4ADE80]">{peakTrafficDay.visits.toLocaleString()} views</span> ({peakTrafficDay.signups} signups)
                     </>
                   ) : (
-                    <span className="text-slate-500 font-semibold">No visits recorded in this window yet</span>
+                    <span className="text-slate-400 font-semibold">No visits recorded in this window yet</span>
                   )}
                 </p>
               </div>
 
               <div className="space-y-0.5">
-                <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Session-to-Signup Rate</span>
-                <p className="text-sm font-extrabold text-emerald-700">
+                <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Session-to-Signup Rate</span>
+                <p className="text-sm font-extrabold text-[#4ADE80]">
                   {totalSessionsPeriod > 0 || totalVisitsPeriod > 0
                     ? `${avgConversionRate}% (${totalSignupsPeriod} signups / ${(totalSessionsPeriod || totalVisitsPeriod).toLocaleString()} sessions)`
                     : "0% (awaiting visitor sessions)"}
@@ -1292,8 +1292,8 @@ export default function AdminDashboard({ currentAccount, onOpenLoginModal }: Adm
               </div>
 
               <div className="space-y-0.5">
-                <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">GA4 Engagement / Unlocks</span>
-                <p className="text-sm font-extrabold text-amber-700">
+                <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">GA4 Engagement / Unlocks</span>
+                <p className="text-sm font-extrabold text-amber-300">
                   {ga4Connected && analyticsData?.ga4?.totals ? (
                     <>
                       {analyticsData.ga4.totals.engagementRate}% engaged &bull; Avg {formatDuration(analyticsData.ga4.totals.avgSessionDuration)}
@@ -1311,13 +1311,13 @@ export default function AdminDashboard({ currentAccount, onOpenLoginModal }: Adm
           {/* Marketing Analytics Breakdown Grid (Acquisition Channels, Top Pages, Geo & Devices) */}
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6" id="marketing-analytics-grid">
             {/* Panel 1: Traffic Acquisition & Marketing Sources */}
-            <div className="bg-white border border-slate-200 rounded-3xl p-6 shadow-xs space-y-4">
-              <div className="flex items-center justify-between border-b border-slate-100 pb-3">
-                <h3 className="text-sm font-extrabold text-slate-900 flex items-center gap-2">
-                  <TrendingUp className="w-4 h-4 text-indigo-600" />
+            <div className="bg-[#11161C] border border-white/10 rounded-3xl p-6 shadow-xs space-y-4">
+              <div className="flex items-center justify-between border-b border-white/10 pb-3">
+                <h3 className="text-sm font-extrabold text-white flex items-center gap-2">
+                  <TrendingUp className="w-4 h-4 text-[#4ADE80]" />
                   <span>Marketing Channels &amp; Sources</span>
                 </h3>
-                <span className="text-[10px] font-bold bg-indigo-50 text-indigo-700 px-2 py-0.5 rounded">
+                <span className="text-[10px] font-bold bg-[#4ADE80]/10 text-[#4ADE80] px-2 py-0.5 rounded">
                   {ga4Connected ? "GA4" : "Referrers & UTM"}
                 </span>
               </div>
@@ -1325,25 +1325,25 @@ export default function AdminDashboard({ currentAccount, onOpenLoginModal }: Adm
               {ga4Connected && (analyticsData?.ga4?.sources?.length || 0) > 0 ? (
                 <div className="space-y-2.5 text-xs">
                   {analyticsData!.ga4.channels.slice(0, 5).length > 0 && (
-                    <div className="flex flex-wrap gap-1.5 pb-2 border-b border-slate-100">
+                    <div className="flex flex-wrap gap-1.5 pb-2 border-b border-white/10">
                       {analyticsData!.ga4.channels.slice(0, 5).map((ch) => (
                         <span
                           key={ch.channel}
-                          className="inline-flex items-center gap-1 px-2 py-0.5 bg-slate-100 text-slate-700 rounded-md text-[11px] font-bold"
+                          className="inline-flex items-center gap-1 px-2 py-0.5 bg-white/[0.06] text-slate-200 rounded-md text-[11px] font-bold"
                         >
                           <span>{ch.channel}:</span>
-                          <strong className="text-indigo-700">{ch.sessions}</strong>
+                          <strong className="text-[#4ADE80]">{ch.sessions}</strong>
                         </span>
                       ))}
                     </div>
                   )}
                   <div className="space-y-2 max-h-[260px] overflow-y-auto pr-1">
                     {analyticsData!.ga4.sources.map((src) => (
-                      <div key={src.sourceMedium} className="flex items-center justify-between p-2.5 bg-slate-50 rounded-xl">
-                        <span className="font-bold text-slate-800 truncate pr-2">{src.sourceMedium}</span>
+                      <div key={src.sourceMedium} className="flex items-center justify-between p-2.5 bg-[#0B0E11] rounded-xl">
+                        <span className="font-bold text-slate-100 truncate pr-2">{src.sourceMedium}</span>
                         <div className="text-right shrink-0">
-                          <strong className="text-slate-900 font-extrabold">{src.sessions}</strong>
-                          <span className="text-[10px] text-slate-500 ml-1">sess</span>
+                          <strong className="text-white font-extrabold">{src.sessions}</strong>
+                          <span className="text-[10px] text-slate-400 ml-1">sess</span>
                         </div>
                       </div>
                     ))}
@@ -1353,42 +1353,42 @@ export default function AdminDashboard({ currentAccount, onOpenLoginModal }: Adm
                 <div className="space-y-3 text-xs">
                   {(analyticsData?.supabase?.firstPartyVisits?.utmCampaigns?.length || 0) > 0 && (
                     <div className="space-y-1.5">
-                      <p className="text-[11px] font-black uppercase tracking-wider text-indigo-700">UTM Campaigns</p>
+                      <p className="text-[11px] font-black uppercase tracking-wider text-[#4ADE80]">UTM Campaigns</p>
                       {analyticsData!.supabase.firstPartyVisits.utmCampaigns.slice(0, 5).map((c, idx) => (
-                        <div key={idx} className="flex items-center justify-between p-2 bg-indigo-50/70 rounded-xl">
+                        <div key={idx} className="flex items-center justify-between p-2 bg-[#4ADE80]/10 rounded-xl">
                           <span className="font-bold text-indigo-950 truncate pr-2">
                             {c.source} / {c.medium} ({c.campaign})
                           </span>
-                          <strong className="text-indigo-700 shrink-0">{c.sessions} sess</strong>
+                          <strong className="text-[#4ADE80] shrink-0">{c.sessions} sess</strong>
                         </div>
                       ))}
                     </div>
                   )}
                   <div className="space-y-1.5">
-                    <p className="text-[11px] font-black uppercase tracking-wider text-slate-500">Top Referrers</p>
+                    <p className="text-[11px] font-black uppercase tracking-wider text-slate-400">Top Referrers</p>
                     {analyticsData!.supabase.firstPartyVisits.topReferrers.slice(0, 8).map((r) => (
-                      <div key={r.source} className="flex items-center justify-between p-2 bg-slate-50 rounded-xl">
-                        <span className="font-bold text-slate-800 truncate pr-2">{r.source}</span>
-                        <strong className="text-slate-900 shrink-0">{r.sessions} sess ({r.pageViews} views)</strong>
+                      <div key={r.source} className="flex items-center justify-between p-2 bg-[#0B0E11] rounded-xl">
+                        <span className="font-bold text-slate-100 truncate pr-2">{r.source}</span>
+                        <strong className="text-white shrink-0">{r.sessions} sess ({r.pageViews} views)</strong>
                       </div>
                     ))}
                   </div>
                 </div>
               ) : (
-                <p className="text-xs text-slate-500 py-8 text-center">
+                <p className="text-xs text-slate-400 py-8 text-center">
                   No acquisition source hits recorded in the last {timeRangeDays} days yet.
                 </p>
               )}
             </div>
 
             {/* Panel 2: Top Performing Pages */}
-            <div className="bg-white border border-slate-200 rounded-3xl p-6 shadow-xs space-y-4">
-              <div className="flex items-center justify-between border-b border-slate-100 pb-3">
-                <h3 className="text-sm font-extrabold text-slate-900 flex items-center gap-2">
-                  <Globe className="w-4 h-4 text-emerald-600" />
+            <div className="bg-[#11161C] border border-white/10 rounded-3xl p-6 shadow-xs space-y-4">
+              <div className="flex items-center justify-between border-b border-white/10 pb-3">
+                <h3 className="text-sm font-extrabold text-white flex items-center gap-2">
+                  <Globe className="w-4 h-4 text-[#4ADE80]" />
                   <span>Top Performing Pages</span>
                 </h3>
-                <span className="text-[10px] font-bold bg-emerald-50 text-emerald-700 px-2 py-0.5 rounded">
+                <span className="text-[10px] font-bold bg-[#4ADE80]/10 text-[#4ADE80] px-2 py-0.5 rounded">
                   Last {timeRangeDays}D
                 </span>
               </div>
@@ -1396,37 +1396,37 @@ export default function AdminDashboard({ currentAccount, onOpenLoginModal }: Adm
               {topPagesRows.length > 0 ? (
                 <div className="space-y-2 text-xs max-h-[300px] overflow-y-auto pr-1">
                   {topPagesRows.map((row) => (
-                    <div key={row.path} className="flex items-center justify-between gap-2 p-2.5 bg-slate-50 rounded-xl">
-                      <span className="font-mono font-bold text-slate-800 truncate" title={row.path}>
+                    <div key={row.path} className="flex items-center justify-between gap-2 p-2.5 bg-[#0B0E11] rounded-xl">
+                      <span className="font-mono font-bold text-slate-100 truncate" title={row.path}>
                         {row.path}
                       </span>
                       <div className="flex items-center gap-2.5 shrink-0 text-[11px]">
-                        <span className="font-extrabold text-slate-900">{row.views.toLocaleString()} views</span>
-                        <span className="text-slate-500">{row.usersOrSessions} {ga4Connected ? "users" : "sess"}</span>
+                        <span className="font-extrabold text-white">{row.views.toLocaleString()} views</span>
+                        <span className="text-slate-400">{row.usersOrSessions} {ga4Connected ? "users" : "sess"}</span>
                       </div>
                     </div>
                   ))}
                 </div>
               ) : (
-                <p className="text-xs text-slate-500 py-8 text-center">
+                <p className="text-xs text-slate-400 py-8 text-center">
                   No pageview records yet for this time range.
                 </p>
               )}
             </div>
 
             {/* Panel 3: Devices & Top Markets */}
-            <div className="bg-white border border-slate-200 rounded-3xl p-6 shadow-xs space-y-5">
-              <div className="flex items-center justify-between border-b border-slate-100 pb-3">
-                <h3 className="text-sm font-extrabold text-slate-900 flex items-center gap-2">
+            <div className="bg-[#11161C] border border-white/10 rounded-3xl p-6 shadow-xs space-y-5">
+              <div className="flex items-center justify-between border-b border-white/10 pb-3">
+                <h3 className="text-sm font-extrabold text-white flex items-center gap-2">
                   <MapPin className="w-4 h-4 text-amber-600" />
                   <span>Devices &amp; Top Markets</span>
                 </h3>
-                <span className="text-[10px] font-bold bg-amber-50 text-amber-800 px-2 py-0.5 rounded">Audience</span>
+                <span className="text-[10px] font-bold bg-amber-500/10 text-amber-300 px-2 py-0.5 rounded">Audience</span>
               </div>
 
               {/* Device Breakdown */}
               <div className="space-y-2">
-                <p className="text-[11px] font-black uppercase tracking-wider text-slate-500">Device Split</p>
+                <p className="text-[11px] font-black uppercase tracking-wider text-slate-400">Device Split</p>
                 {deviceRows.length > 0 ? (
                   <div className="space-y-2 text-xs">
                     {deviceRows.map((d) => {
@@ -1434,20 +1434,20 @@ export default function AdminDashboard({ currentAccount, onOpenLoginModal }: Adm
                       const devLower = d.device.toLowerCase();
                       return (
                         <div key={d.device} className="space-y-1">
-                          <div className="flex items-center justify-between font-bold text-slate-800">
+                          <div className="flex items-center justify-between font-bold text-slate-100">
                             <span className="flex items-center gap-1.5 capitalize">
                               {devLower === "mobile" ? (
-                                <Smartphone className="w-3.5 h-3.5 text-indigo-600" />
+                                <Smartphone className="w-3.5 h-3.5 text-[#4ADE80]" />
                               ) : devLower === "tablet" ? (
                                 <Tablet className="w-3.5 h-3.5 text-amber-600" />
                               ) : (
-                                <Monitor className="w-3.5 h-3.5 text-emerald-600" />
+                                <Monitor className="w-3.5 h-3.5 text-[#4ADE80]" />
                               )}
                               {d.device}
                             </span>
                             <span>{pct}% ({d.sessions.toLocaleString()})</span>
                           </div>
-                          <div className="w-full bg-slate-100 h-1.5 rounded-full overflow-hidden">
+                          <div className="w-full bg-white/[0.06] h-1.5 rounded-full overflow-hidden">
                             <div className="bg-indigo-600 h-full rounded-full" style={{ width: `${pct}%` }} />
                           </div>
                         </div>
@@ -1460,8 +1460,8 @@ export default function AdminDashboard({ currentAccount, onOpenLoginModal }: Adm
               </div>
 
               {/* Top Cities (GA4 Visitor Cities OR Real Supabase Registered Member Cities) */}
-              <div className="space-y-2 pt-2 border-t border-slate-100">
-                <p className="text-[11px] font-black uppercase tracking-wider text-slate-500">
+              <div className="space-y-2 pt-2 border-t border-white/10">
+                <p className="text-[11px] font-black uppercase tracking-wider text-slate-400">
                   {ga4Connected && (analyticsData?.ga4?.topCities?.length || 0) > 0
                     ? "Top Visitor Cities (GA4)"
                     : "Top Registered Member Cities (Supabase)"}
@@ -1469,20 +1469,20 @@ export default function AdminDashboard({ currentAccount, onOpenLoginModal }: Adm
                 {ga4Connected && (analyticsData?.ga4?.topCities?.length || 0) > 0 ? (
                   <div className="space-y-1.5 text-xs">
                     {analyticsData!.ga4.topCities.slice(0, 6).map((c) => (
-                      <div key={`${c.city}-${c.region}`} className="flex items-center justify-between text-slate-700">
+                      <div key={`${c.city}-${c.region}`} className="flex items-center justify-between text-slate-200">
                         <span className="font-semibold truncate pr-2">
                           {c.city}{c.region ? `, ${c.region}` : ""}
                         </span>
-                        <strong className="text-slate-900 shrink-0">{c.activeUsers} users</strong>
+                        <strong className="text-white shrink-0">{c.activeUsers} users</strong>
                       </div>
                     ))}
                   </div>
                 ) : (analyticsData?.supabase?.topMemberCities?.length || 0) > 0 ? (
                   <div className="space-y-1.5 text-xs">
                     {analyticsData!.supabase.topMemberCities.slice(0, 6).map((c) => (
-                      <div key={c.city} className="flex items-center justify-between text-slate-700">
+                      <div key={c.city} className="flex items-center justify-between text-slate-200">
                         <span className="font-semibold truncate pr-2">{c.city}</span>
-                        <strong className="text-slate-900 shrink-0">{c.count} accounts</strong>
+                        <strong className="text-white shrink-0">{c.count} accounts</strong>
                       </div>
                     ))}
                   </div>
@@ -1495,88 +1495,88 @@ export default function AdminDashboard({ currentAccount, onOpenLoginModal }: Adm
 
           {/* Live Supabase Platform Breakdown + Real Server Security Counters */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            <div className="bg-white border border-slate-200 rounded-3xl p-6 shadow-xs space-y-4">
-              <div className="flex items-center justify-between border-b border-slate-100 pb-3">
-                <h3 className="text-sm font-extrabold text-slate-900 flex items-center gap-2">
-                  <Database className="w-4 h-4 text-indigo-600" />
+            <div className="bg-[#11161C] border border-white/10 rounded-3xl p-6 shadow-xs space-y-4">
+              <div className="flex items-center justify-between border-b border-white/10 pb-3">
+                <h3 className="text-sm font-extrabold text-white flex items-center gap-2">
+                  <Database className="w-4 h-4 text-[#4ADE80]" />
                   <span>Live Supabase Platform Inventory</span>
                 </h3>
-                <span className="text-[10px] font-bold bg-slate-100 text-slate-600 px-2 py-0.5 rounded">Exact Counts</span>
+                <span className="text-[10px] font-bold bg-white/[0.06] text-slate-300 px-2 py-0.5 rounded">Exact Counts</span>
               </div>
 
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 text-xs">
-                <div className="p-3 bg-slate-50 rounded-2xl space-y-0.5">
-                  <span className="text-slate-500 font-semibold">Registered Bands</span>
-                  <p className="text-lg font-black text-slate-900">
+                <div className="p-3 bg-[#0B0E11] rounded-2xl space-y-0.5">
+                  <span className="text-slate-400 font-semibold">Registered Bands</span>
+                  <p className="text-lg font-black text-white">
                     {(analyticsData?.supabase?.roleCounts?.Band ?? 0).toLocaleString()}
                   </p>
                 </div>
-                <div className="p-3 bg-slate-50 rounded-2xl space-y-0.5">
-                  <span className="text-slate-500 font-semibold">Registered Venues</span>
-                  <p className="text-lg font-black text-slate-900">
+                <div className="p-3 bg-[#0B0E11] rounded-2xl space-y-0.5">
+                  <span className="text-slate-400 font-semibold">Registered Venues</span>
+                  <p className="text-lg font-black text-white">
                     {(analyticsData?.supabase?.roleCounts?.Venue ?? 0).toLocaleString()}
                   </p>
                 </div>
-                <div className="p-3 bg-slate-50 rounded-2xl space-y-0.5">
-                  <span className="text-slate-500 font-semibold">Promoters</span>
-                  <p className="text-lg font-black text-slate-900">
+                <div className="p-3 bg-[#0B0E11] rounded-2xl space-y-0.5">
+                  <span className="text-slate-400 font-semibold">Promoters</span>
+                  <p className="text-lg font-black text-white">
                     {(analyticsData?.supabase?.roleCounts?.["Sound Engineer"] ?? 0).toLocaleString()}
                   </p>
                 </div>
-                <div className="p-3 bg-slate-50 rounded-2xl space-y-0.5">
-                  <span className="text-slate-500 font-semibold">DB Bands Table</span>
-                  <p className="text-lg font-black text-indigo-700">
+                <div className="p-3 bg-[#0B0E11] rounded-2xl space-y-0.5">
+                  <span className="text-slate-400 font-semibold">DB Bands Table</span>
+                  <p className="text-lg font-black text-[#4ADE80]">
                     {supabaseBandsCount !== null && supabaseBandsCount !== undefined ? supabaseBandsCount.toLocaleString() : "—"}
                   </p>
                 </div>
-                <div className="p-3 bg-slate-50 rounded-2xl space-y-0.5">
-                  <span className="text-slate-500 font-semibold">DB Venues Table</span>
-                  <p className="text-lg font-black text-amber-700">
+                <div className="p-3 bg-[#0B0E11] rounded-2xl space-y-0.5">
+                  <span className="text-slate-400 font-semibold">DB Venues Table</span>
+                  <p className="text-lg font-black text-amber-300">
                     {supabaseVenuesCount !== null && supabaseVenuesCount !== undefined ? supabaseVenuesCount.toLocaleString() : "—"}
                   </p>
                 </div>
-                <div className="p-3 bg-slate-50 rounded-2xl space-y-0.5">
-                  <span className="text-slate-500 font-semibold">Saved Reviews</span>
-                  <p className="text-lg font-black text-slate-900">
+                <div className="p-3 bg-[#0B0E11] rounded-2xl space-y-0.5">
+                  <span className="text-slate-400 font-semibold">Saved Reviews</span>
+                  <p className="text-lg font-black text-white">
                     {actualReviewsStats.count} ({actualReviewsStats.avg}★)
                   </p>
                 </div>
               </div>
             </div>
 
-            <div className="bg-white border border-slate-200 rounded-3xl p-6 shadow-xs space-y-4">
-              <div className="flex items-center justify-between border-b border-slate-100 pb-3">
-                <h3 className="text-sm font-extrabold text-slate-900 flex items-center gap-2">
-                  <Shield className="w-4 h-4 text-emerald-600" />
+            <div className="bg-[#11161C] border border-white/10 rounded-3xl p-6 shadow-xs space-y-4">
+              <div className="flex items-center justify-between border-b border-white/10 pb-3">
+                <h3 className="text-sm font-extrabold text-white flex items-center gap-2">
+                  <Shield className="w-4 h-4 text-[#4ADE80]" />
                   <span>Live Server Security Telemetry</span>
                 </h3>
-                <span className="text-[10px] font-bold bg-emerald-50 text-emerald-700 px-2 py-0.5 rounded">
+                <span className="text-[10px] font-bold bg-[#4ADE80]/10 text-[#4ADE80] px-2 py-0.5 rounded">
                   Uptime: {formatUptime(analyticsData?.security?.uptimeSeconds ?? 0)}
                 </span>
               </div>
 
               <div className="grid grid-cols-2 gap-3 text-xs">
-                <div className="p-3 bg-emerald-50/70 border border-emerald-200/60 rounded-2xl space-y-0.5">
-                  <span className="text-emerald-800 font-semibold">Scrapers Blocked</span>
+                <div className="p-3 bg-[#4ADE80]/10 border border-[#4ADE80]/30/60 rounded-2xl space-y-0.5">
+                  <span className="text-[#4ADE80] font-semibold">Scrapers Blocked</span>
                   <p className="text-lg font-black text-emerald-950">
                     {(analyticsData?.security?.blockedScrapers ?? 0).toLocaleString()}
                   </p>
                 </div>
-                <div className="p-3 bg-amber-50/70 border border-amber-200/60 rounded-2xl space-y-0.5">
-                  <span className="text-amber-800 font-semibold">Honeypot Triggers</span>
+                <div className="p-3 bg-amber-500/10 border border-amber-500/30/60 rounded-2xl space-y-0.5">
+                  <span className="text-amber-300 font-semibold">Honeypot Triggers</span>
                   <p className="text-lg font-black text-amber-950">
                     {(analyticsData?.security?.honeypotTriggers ?? 0).toLocaleString()}
                   </p>
                 </div>
-                <div className="p-3 bg-indigo-50/70 border border-indigo-200/60 rounded-2xl space-y-0.5">
-                  <span className="text-indigo-800 font-semibold">Rate Limit Hits</span>
+                <div className="p-3 bg-[#4ADE80]/10 border border-[#4ADE80]/30/60 rounded-2xl space-y-0.5">
+                  <span className="text-[#4ADE80] font-semibold">Rate Limit Hits</span>
                   <p className="text-lg font-black text-indigo-950">
                     {(analyticsData?.security?.rateLimitHits ?? 0).toLocaleString()}
                   </p>
                 </div>
-                <div className="p-3 bg-slate-50 border border-slate-200 rounded-2xl space-y-0.5">
-                  <span className="text-slate-600 font-semibold">Free Band Unlocks Used</span>
-                  <p className="text-lg font-black text-slate-900">
+                <div className="p-3 bg-[#0B0E11] border border-white/10 rounded-2xl space-y-0.5">
+                  <span className="text-slate-300 font-semibold">Free Band Unlocks Used</span>
+                  <p className="text-lg font-black text-white">
                     {totalFreeUnlocksUsed.toLocaleString()}
                   </p>
                 </div>
@@ -1585,18 +1585,18 @@ export default function AdminDashboard({ currentAccount, onOpenLoginModal }: Adm
           </div>
 
           {/* Real Supabase Subscriber Directory & Broadcast Hub */}
-          <div className="bg-white border border-slate-200 rounded-3xl p-5 sm:p-7 shadow-sm space-y-6" id="subscriber-email-hub">
-            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-slate-100 pb-5">
+          <div className="bg-[#11161C] border border-white/10 rounded-3xl p-5 sm:p-7 shadow-sm space-y-6" id="subscriber-email-hub">
+            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-white/10 pb-5">
               <div className="space-y-1">
                 <div className="flex items-center gap-2">
-                  <h2 className="text-lg sm:text-xl font-black text-slate-900 tracking-tight">
+                  <h2 className="text-lg sm:text-xl font-black text-white tracking-tight">
                     Live Supabase Subscriber Directory &amp; Outreach
                   </h2>
-                  <span className="bg-amber-100 text-amber-800 text-[10px] font-black px-2 py-0.5 rounded-full">
+                  <span className="bg-amber-500/15 text-amber-300 text-[10px] font-black px-2 py-0.5 rounded-full">
                     {filteredSubscribers.length} Real Accounts
                   </span>
                 </div>
-                <p className="text-xs text-slate-500">
+                <p className="text-xs text-slate-400">
                   100% live accounts fetched directly from your Supabase <code className="font-mono">profiles</code> table (zero mock seed accounts).
                 </p>
               </div>
@@ -1606,7 +1606,7 @@ export default function AdminDashboard({ currentAccount, onOpenLoginModal }: Adm
                   href={gmailBroadcastHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="px-3.5 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-black transition-all shadow-xs flex items-center gap-1.5"
+                  className="px-3.5 py-2 bg-[#4ADE80] hover:bg-[#5CE68F] text-[#0B0E11] rounded-xl text-xs font-black transition-all shadow-xs flex items-center gap-1.5"
                 >
                   <Send className="w-3.5 h-3.5 text-white" />
                   <span>Open Gmail BCC Broadcast</span>
@@ -1615,16 +1615,16 @@ export default function AdminDashboard({ currentAccount, onOpenLoginModal }: Adm
                 <button
                   type="button"
                   onClick={handleCopyEmails}
-                  className="px-3.5 py-2 bg-slate-100 hover:bg-slate-200 text-slate-800 rounded-xl text-xs font-bold transition-all border border-slate-200 flex items-center gap-1.5 cursor-pointer"
+                  className="px-3.5 py-2 bg-white/[0.06] hover:bg-white/[0.08] text-slate-100 rounded-xl text-xs font-bold transition-all border border-white/10 flex items-center gap-1.5 cursor-pointer"
                 >
                   {copiedEmails ? (
                     <>
-                      <Check className="w-3.5 h-3.5 text-emerald-600" />
-                      <span className="text-emerald-700">Copied!</span>
+                      <Check className="w-3.5 h-3.5 text-[#4ADE80]" />
+                      <span className="text-[#4ADE80]">Copied!</span>
                     </>
                   ) : (
                     <>
-                      <Copy className="w-3.5 h-3.5 text-slate-600" />
+                      <Copy className="w-3.5 h-3.5 text-slate-300" />
                       <span>Copy Emails</span>
                     </>
                   )}
@@ -1633,22 +1633,22 @@ export default function AdminDashboard({ currentAccount, onOpenLoginModal }: Adm
                 <button
                   type="button"
                   onClick={handleExportCSV}
-                  className="px-3.5 py-2 bg-slate-100 hover:bg-slate-200 text-slate-800 rounded-xl text-xs font-bold transition-all border border-slate-200 flex items-center gap-1.5 cursor-pointer"
+                  className="px-3.5 py-2 bg-white/[0.06] hover:bg-white/[0.08] text-slate-100 rounded-xl text-xs font-bold transition-all border border-white/10 flex items-center gap-1.5 cursor-pointer"
                 >
-                  <Download className="w-3.5 h-3.5 text-slate-600" />
+                  <Download className="w-3.5 h-3.5 text-slate-300" />
                   <span>Export CSV</span>
                 </button>
               </div>
             </div>
 
             {/* Quick Broadcast Composer */}
-            <div className="bg-slate-50 border border-slate-200/80 rounded-2xl p-4 sm:p-5 space-y-3">
+            <div className="bg-[#0B0E11] border border-white/10 rounded-2xl p-4 sm:p-5 space-y-3">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                <h3 className="text-xs font-black uppercase tracking-wider text-slate-800 flex items-center gap-1.5">
-                  <Mail className="w-4 h-4 text-indigo-600" />
+                <h3 className="text-xs font-black uppercase tracking-wider text-slate-100 flex items-center gap-1.5">
+                  <Mail className="w-4 h-4 text-[#4ADE80]" />
                   <span>BCC Broadcast Composer</span>
                 </h3>
-                <span className="text-[11px] text-slate-500">
+                <span className="text-[11px] text-slate-400">
                   Populates all {filteredSubscribers.length} filtered accounts in <strong>BCC</strong>.
                 </span>
               </div>
@@ -1659,7 +1659,7 @@ export default function AdminDashboard({ currentAccount, onOpenLoginModal }: Adm
                   value={broadcastSubject}
                   onChange={(e) => setBroadcastSubject(e.target.value)}
                   placeholder="Email subject line"
-                  className="w-full text-xs p-2.5 bg-white border border-slate-200 rounded-xl focus:ring-2 focus:ring-indigo-500 font-medium"
+                  className="w-full text-xs p-2.5 bg-[#11161C] border border-white/10 rounded-xl focus:ring-2 focus:ring-[#4ADE80] font-medium"
                 />
                 <select
                   onChange={(e) => {
@@ -1668,15 +1668,15 @@ export default function AdminDashboard({ currentAccount, onOpenLoginModal }: Adm
                       setBroadcastSubject("GigLizard: Plan your next regional tour with AI Routing");
                       setBroadcastBody(`Hello Artists & Bookers,\n\nMap out multi-city routes, estimate van gas costs, and match indie venues in seconds:\nhttps://www.giglizard.us/tour\n\nBest,\nRusty (giglizard.us@gmail.com)`);
                     } else if (val === "renewal") {
-                      setBroadcastSubject("GigLizard: 30-Day All-Access Band Directory Pass");
+                      setBroadcastSubject("GigLizard: $9.99/mo Band & Radio Contacts Access");
                       setBroadcastBody(`Hi there,\n\nUnlock direct booking contacts and listen links across our touring band directory:\nhttps://www.giglizard.us/bands\n\nThanks for supporting independent live music!`);
                     }
                   }}
-                  className="w-full text-xs p-2.5 bg-white border border-slate-200 rounded-xl focus:ring-2 focus:ring-indigo-500 font-medium text-slate-700"
+                  className="w-full text-xs p-2.5 bg-[#11161C] border border-white/10 rounded-xl focus:ring-2 focus:ring-[#4ADE80] font-medium text-slate-200"
                 >
                   <option value="">Choose Preset Template...</option>
                   <option value="tour">Template: AI Tour Routing</option>
-                  <option value="renewal">Template: 30-Day Band Pass</option>
+                  <option value="renewal">Template: $9.99/mo Contacts Access</option>
                 </select>
               </div>
 
@@ -1684,7 +1684,7 @@ export default function AdminDashboard({ currentAccount, onOpenLoginModal }: Adm
                 rows={3}
                 value={broadcastBody}
                 onChange={(e) => setBroadcastBody(e.target.value)}
-                className="w-full text-xs p-2.5 bg-white border border-slate-200 rounded-xl focus:ring-2 focus:ring-indigo-500 font-medium"
+                className="w-full text-xs p-2.5 bg-[#11161C] border border-white/10 rounded-xl focus:ring-2 focus:ring-[#4ADE80] font-medium"
               />
             </div>
 
@@ -1697,7 +1697,7 @@ export default function AdminDashboard({ currentAccount, onOpenLoginModal }: Adm
                   value={searchSubscriber}
                   onChange={(e) => setSearchSubscriber(e.target.value)}
                   placeholder="Search real accounts by name, email, or city..."
-                  className="w-full pl-9 pr-4 py-2.5 bg-white border border-slate-200 rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500 font-medium"
+                  className="w-full pl-9 pr-4 py-2.5 bg-[#11161C] border border-white/10 rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-[#4ADE80] font-medium"
                 />
               </div>
 
@@ -1706,7 +1706,7 @@ export default function AdminDashboard({ currentAccount, onOpenLoginModal }: Adm
                   type="button"
                   onClick={() => setSubscriberFilter("all")}
                   className={`px-3 py-2 text-xs font-bold rounded-xl cursor-pointer shrink-0 ${
-                    subscriberFilter === "all" ? "bg-slate-900 text-white" : "bg-slate-100 text-slate-600 hover:bg-slate-200"
+                    subscriberFilter === "all" ? "bg-slate-900 text-white" : "bg-white/[0.06] text-slate-300 hover:bg-white/[0.08]"
                   }`}
                 >
                   All ({subscribers.length})
@@ -1715,7 +1715,7 @@ export default function AdminDashboard({ currentAccount, onOpenLoginModal }: Adm
                   type="button"
                   onClick={() => setSubscriberFilter("paid")}
                   className={`px-3 py-2 text-xs font-bold rounded-xl cursor-pointer shrink-0 ${
-                    subscriberFilter === "paid" ? "bg-emerald-600 text-white" : "bg-emerald-50 text-emerald-800 hover:bg-emerald-100"
+                    subscriberFilter === "paid" ? "bg-emerald-600 text-white" : "bg-[#4ADE80]/10 text-[#4ADE80] hover:bg-[#4ADE80]/15"
                   }`}
                 >
                   Paid ({subscribers.filter((s) => s.isPaid).length})
@@ -1724,7 +1724,7 @@ export default function AdminDashboard({ currentAccount, onOpenLoginModal }: Adm
                   type="button"
                   onClick={() => setSubscriberFilter("free")}
                   className={`px-3 py-2 text-xs font-bold rounded-xl cursor-pointer shrink-0 ${
-                    subscriberFilter === "free" ? "bg-amber-600 text-white" : "bg-amber-50 text-amber-800 hover:bg-amber-100"
+                    subscriberFilter === "free" ? "bg-amber-600 text-white" : "bg-amber-500/10 text-amber-300 hover:bg-amber-500/15"
                   }`}
                 >
                   Free ({subscribers.filter((s) => !s.isPaid).length})
@@ -1733,7 +1733,7 @@ export default function AdminDashboard({ currentAccount, onOpenLoginModal }: Adm
                   type="button"
                   onClick={() => setSubscriberFilter("bands")}
                   className={`px-3 py-2 text-xs font-bold rounded-xl cursor-pointer shrink-0 ${
-                    subscriberFilter === "bands" ? "bg-indigo-600 text-white" : "bg-indigo-50 text-indigo-800 hover:bg-indigo-100"
+                    subscriberFilter === "bands" ? "bg-indigo-600 text-white" : "bg-[#4ADE80]/10 text-[#4ADE80] hover:bg-[#4ADE80]/15"
                   }`}
                 >
                   Bands ({subscribers.filter((s) => s.type === "Band").length})
@@ -1742,7 +1742,7 @@ export default function AdminDashboard({ currentAccount, onOpenLoginModal }: Adm
                   type="button"
                   onClick={() => setSubscriberFilter("venues")}
                   className={`px-3 py-2 text-xs font-bold rounded-xl cursor-pointer shrink-0 ${
-                    subscriberFilter === "venues" ? "bg-purple-600 text-white" : "bg-purple-50 text-purple-800 hover:bg-purple-100"
+                    subscriberFilter === "venues" ? "bg-purple-600 text-white" : "bg-[#4ADE80]/10 text-[#4ADE80] hover:bg-[#4ADE80]/15"
                   }`}
                 >
                   Venues ({subscribers.filter((s) => s.type === "Venue").length})
@@ -1751,11 +1751,11 @@ export default function AdminDashboard({ currentAccount, onOpenLoginModal }: Adm
             </div>
 
             {/* Subscribers Table */}
-            <div className="border border-slate-200 rounded-2xl overflow-hidden shadow-2xs">
+            <div className="border border-white/10 rounded-2xl overflow-hidden shadow-2xs">
               <div className="overflow-x-auto max-h-[420px]">
                 <table className="w-full text-left text-xs border-collapse">
-                  <thead className="bg-slate-50 border-b border-slate-200 sticky top-0 z-10">
-                    <tr className="text-[11px] font-black uppercase tracking-wider text-slate-600">
+                  <thead className="bg-[#0B0E11] border-b border-white/10 sticky top-0 z-10">
+                    <tr className="text-[11px] font-black uppercase tracking-wider text-slate-300">
                       <th className="py-3 px-4">Member</th>
                       <th className="py-3 px-4">Email</th>
                       <th className="py-3 px-4">Role</th>
@@ -1765,10 +1765,10 @@ export default function AdminDashboard({ currentAccount, onOpenLoginModal }: Adm
                       <th className="py-3 px-4 text-right">Actions</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-100 bg-white font-medium text-slate-700">
+                  <tbody className="divide-y divide-white/[0.08] bg-[#11161C] font-medium text-slate-200">
                     {filteredSubscribers.length === 0 ? (
                       <tr>
-                        <td colSpan={7} className="py-10 text-center text-slate-500">
+                        <td colSpan={7} className="py-10 text-center text-slate-400">
                           {isLoadingAnalytics
                             ? "Loading live Supabase profiles..."
                             : "No Supabase accounts match this filter."}
@@ -1779,12 +1779,12 @@ export default function AdminDashboard({ currentAccount, onOpenLoginModal }: Adm
                         const isCopied = copiedSingleEmail === sub.contactEmail;
                         const isOwner = sub.contactEmail.trim().toLowerCase() === AUTHORIZED_OWNER_EMAIL;
                         return (
-                          <tr key={sub.id} className="hover:bg-slate-50/80 transition-colors">
+                          <tr key={sub.id} className="hover:bg-[#0B0E11] transition-colors">
                             <td className="py-3 px-4">
-                              <div className="font-extrabold text-slate-900 flex items-center gap-1.5">
+                              <div className="font-extrabold text-white flex items-center gap-1.5">
                                 <span>{sub.name}</span>
                                 {isOwner && (
-                                  <span className="bg-amber-100 text-amber-800 border border-amber-300 text-[10px] font-black px-1.5 py-0.5 rounded-md">
+                                  <span className="bg-amber-500/15 text-amber-300 border border-amber-500/30 text-[10px] font-black px-1.5 py-0.5 rounded-md">
                                     Owner
                                   </span>
                                 )}
@@ -1793,7 +1793,7 @@ export default function AdminDashboard({ currentAccount, onOpenLoginModal }: Adm
                             <td className="py-3 px-4">
                               <a
                                 href={`mailto:${sub.contactEmail}?subject=GigLizard Inquiry`}
-                                className="font-mono text-indigo-600 hover:underline flex items-center gap-1"
+                                className="font-mono text-[#4ADE80] hover:underline flex items-center gap-1"
                               >
                                 <Mail className="w-3 h-3 text-indigo-500 shrink-0" />
                                 <span>{sub.contactEmail}</span>
@@ -1801,20 +1801,20 @@ export default function AdminDashboard({ currentAccount, onOpenLoginModal }: Adm
                             </td>
                             <td className="py-3 px-4">{sub.type}</td>
                             <td className="py-3 px-4">{sub.city}</td>
-                            <td className="py-3 px-4 font-mono text-[11px] text-slate-500">{sub.signupDate}</td>
+                            <td className="py-3 px-4 font-mono text-[11px] text-slate-400">{sub.signupDate}</td>
                             <td className="py-3 px-4">
                               {isOwner ? (
-                                <span className="inline-flex items-center gap-1 bg-amber-50 text-amber-800 border border-amber-200 px-2 py-0.5 rounded-full text-[11px] font-black">
+                                <span className="inline-flex items-center gap-1 bg-amber-500/10 text-amber-300 border border-amber-500/30 px-2 py-0.5 rounded-full text-[11px] font-black">
                                   <Sparkles className="w-3 h-3" />
                                   Owner All-Access
                                 </span>
                               ) : sub.isPaid ? (
-                                <span className="inline-flex items-center gap-1 bg-emerald-50 text-emerald-700 border border-emerald-200 px-2 py-0.5 rounded-full text-[11px] font-black">
+                                <span className="inline-flex items-center gap-1 bg-[#4ADE80]/10 text-[#4ADE80] border border-[#4ADE80]/30 px-2 py-0.5 rounded-full text-[11px] font-black">
                                   <CheckCircle2 className="w-3 h-3" />
-                                  Paid 30-Day Pass
+                                  Paid ($9.99/mo)
                                 </span>
                               ) : (
-                                <span className="inline-flex items-center gap-1 bg-slate-100 text-slate-600 border border-slate-200 px-2 py-0.5 rounded-full text-[11px] font-semibold">
+                                <span className="inline-flex items-center gap-1 bg-white/[0.06] text-slate-300 border border-white/10 px-2 py-0.5 rounded-full text-[11px] font-semibold">
                                   Free • {sub.freeUnlocks ?? 2} unlocks left ({sub.unlockedBandsCount ?? 0} used)
                                 </span>
                               )}
@@ -1828,14 +1828,14 @@ export default function AdminDashboard({ currentAccount, onOpenLoginModal }: Adm
                                     setCopiedSingleEmail(sub.contactEmail);
                                     window.setTimeout(() => setCopiedSingleEmail(null), 2000);
                                   }}
-                                  className="p-1.5 hover:bg-slate-100 rounded-lg text-slate-500 hover:text-slate-800 cursor-pointer"
+                                  className="p-1.5 hover:bg-white/[0.06] rounded-lg text-slate-400 hover:text-slate-100 cursor-pointer"
                                   title="Copy email"
                                 >
-                                  {isCopied ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
+                                  {isCopied ? <Check className="w-3.5 h-3.5 text-[#4ADE80]" /> : <Copy className="w-3.5 h-3.5" />}
                                 </button>
                                 <a
                                   href={`mailto:${sub.contactEmail}?subject=Direct Message from GigLizard`}
-                                  className="p-1.5 hover:bg-indigo-50 text-indigo-600 rounded-lg"
+                                  className="p-1.5 hover:bg-[#4ADE80]/10 text-[#4ADE80] rounded-lg"
                                   title="Send email"
                                 >
                                   <ExternalLink className="w-3.5 h-3.5" />
@@ -1869,7 +1869,7 @@ export default function AdminDashboard({ currentAccount, onOpenLoginModal }: Adm
                   type="button"
                   onClick={handleSyncToSupabase}
                   disabled={isSyncingSupabase}
-                  className="px-4 py-2.5 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs rounded-xl flex items-center gap-2 cursor-pointer disabled:opacity-60"
+                  className="px-4 py-2.5 bg-emerald-500 hover:bg-emerald-400 text-[#0B0E11] font-black text-xs rounded-xl flex items-center gap-2 cursor-pointer disabled:opacity-60"
                 >
                   <RefreshCw className={`w-3.5 h-3.5 ${isSyncingSupabase ? "animate-spin" : ""}`} />
                   <span>{isSyncingSupabase ? "Syncing..." : "Sync Directory to Supabase"}</span>
@@ -1885,7 +1885,7 @@ export default function AdminDashboard({ currentAccount, onOpenLoginModal }: Adm
                 <button
                   type="button"
                   onClick={handleExportMasterContacts}
-                  className="px-4 py-2.5 bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs rounded-xl flex items-center gap-2 cursor-pointer"
+                  className="px-4 py-2.5 bg-[#4ADE80] hover:bg-[#5CE68F] text-[#0B0E11] font-bold text-xs rounded-xl flex items-center gap-2 cursor-pointer"
                 >
                   <Download className="w-3.5 h-3.5" />
                   <span>Master Contacts CSV</span>
@@ -1897,7 +1897,7 @@ export default function AdminDashboard({ currentAccount, onOpenLoginModal }: Adm
               <div className="space-y-1">
                 <div className="flex items-center gap-2">
                   <span className="text-[11px] font-black uppercase tracking-wider text-amber-300">
-                    30-Day Club Calendar Crawler
+                    Monthly Stage Calendar Crawler
                   </span>
                   <span className="text-[10px] font-mono text-slate-400">
                     Last run: {calendarSyncStatus.lastSyncDateText}
@@ -1905,7 +1905,7 @@ export default function AdminDashboard({ currentAccount, onOpenLoginModal }: Adm
                 </div>
                 <h3 className="text-lg font-black">Live Venue Lineup Ingestion</h3>
                 <p className="text-xs text-slate-300 leading-relaxed">
-                  Scan verified regional music club calendars to ingest newly touring acts into the directory.
+                  Scan verified regional music stage calendars to ingest newly touring acts into the directory.
                 </p>
               </div>
               <div className="flex flex-wrap items-center gap-2.5">
@@ -1913,10 +1913,10 @@ export default function AdminDashboard({ currentAccount, onOpenLoginModal }: Adm
                   type="button"
                   onClick={handleRunCalendarIngest}
                   disabled={isIngestingCalendar}
-                  className="px-4 py-2.5 bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs rounded-xl flex items-center gap-2 cursor-pointer disabled:opacity-60"
+                  className="px-4 py-2.5 bg-amber-500 hover:bg-amber-400 text-[#0B0E11] font-black text-xs rounded-xl flex items-center gap-2 cursor-pointer disabled:opacity-60"
                 >
                   <Zap className={`w-3.5 h-3.5 ${isIngestingCalendar ? "animate-spin" : ""}`} />
-                  <span>{isIngestingCalendar ? "Crawling Calendars..." : "Run 30-Day Calendar Ingest"}</span>
+                  <span>{isIngestingCalendar ? "Crawling Calendars..." : "Run Calendar Ingest"}</span>
                 </button>
                 {calendarSummary && (
                   <button

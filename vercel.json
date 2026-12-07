@@ -84,8 +84,38 @@
       "permanent": true
     },
     {
-      "source": "/vs/:slug*",
+      "source": "/vs",
       "destination": "/compare",
+      "permanent": true
+    },
+    {
+      "source": "/vs/sonicbids",
+      "destination": "/vs/giglizard-vs-sonicbids",
+      "permanent": true
+    },
+    {
+      "source": "/vs/gigwell",
+      "destination": "/vs/giglizard-vs-gigwell",
+      "permanent": true
+    },
+    {
+      "source": "/vs/prism-fm",
+      "destination": "/vs/giglizard-vs-prism-fm",
+      "permanent": true
+    },
+    {
+      "source": "/vs/prism",
+      "destination": "/vs/giglizard-vs-prism-fm",
+      "permanent": true
+    },
+    {
+      "source": "/vs/mrc-gig-map",
+      "destination": "/vs/giglizard-vs-mrc-gig-map",
+      "permanent": true
+    },
+    {
+      "source": "/vs/mrc",
+      "destination": "/vs/giglizard-vs-mrc-gig-map",
       "permanent": true
     },
     {

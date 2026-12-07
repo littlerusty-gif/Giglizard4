@@ -220,7 +220,7 @@ export default function BandDirectory({
       if ((e.ctrlKey || e.metaKey) && (e.key === "c" || e.key === "C")) {
         if (!activeAccess) {
           e.preventDefault();
-          setDrmWarning("🔒 Content Protected: Copying is restricted. Direct online view is enabled with an active 30-day subscription.");
+          setDrmWarning("Content Protected: Copying is restricted. Direct online view is enabled with an active $9.99/mo subscription.");
           setTimeout(() => setDrmWarning(""), 4000);
         }
       }
@@ -857,203 +857,44 @@ export default function BandDirectory({
   const otherCount = Math.max(0, bands.length - (orCount + waCount + coCount + azCount + caCount));
 
   return (
-    <div className="space-y-6 select-none" id="bands-directory-viewport">
-      
+    <div className="space-y-8 select-none" id="bands-directory-viewport">
       {/* Anti-Scraping / DRM Security Notification */}
       {drmWarning && (
-        <div 
-          className="fixed bottom-6 right-6 z-50 bg-slate-950 text-amber-300 border-2 border-amber-500/80 px-4 py-3 rounded-2xl shadow-2xl flex items-center gap-3 animate-fade-in text-xs font-semibold max-w-md"
+        <div
+          className="fixed bottom-6 right-6 z-50 bg-[#11161C] text-slate-100 border border-[#4ADE80]/60 px-4 py-3 rounded-xl shadow-2xl flex items-center gap-3 animate-fade-in text-xs font-semibold max-w-md"
           id="drm-protection-alert"
         >
-          <Shield className="w-5 h-5 text-amber-400 flex-shrink-0 animate-pulse" />
+          <Shield className="w-5 h-5 text-[#4ADE80] flex-shrink-0" />
           <span>{drmWarning}</span>
         </div>
       )}
 
-              {/* Access Gating Top Banner */}
-      {!isLoggedIn ? (
-        <div 
-          className="bg-slate-900 border-2 border-indigo-500/60 text-white rounded-2xl p-4 md:p-5 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-lg animate-fade-in"
-          id="login-required-top-banner"
-        >
-          <div className="flex items-center gap-3.5">
-            <div className="w-10 h-10 rounded-xl bg-indigo-500 text-white flex items-center justify-center flex-shrink-0 shadow-sm">
-              <Lock className="w-5 h-5 text-white" />
-            </div>
-            <div>
-              <div className="flex items-center gap-2">
-                <span className="inline-block w-2.5 h-2.5 rounded-full bg-indigo-400 animate-pulse"></span>
-                <h3 className="text-sm font-black text-indigo-300 tracking-tight">
-                  🔒 Sign Up Free to Get 2 Free Band Unlocks — Contacts & Listen Links
-                </h3>
-              </div>
-              <p className="text-xs text-slate-350 font-medium mt-0.5">
-                Band booking emails and listen / EPK links stay masked together until unlocked. Sign up free to get 2 Free Unlocks for any band (which stay unmasked on your account even without a $9.99 pass), or get unlimited access across all {bands.length} bands with the 30-Day Pass ($9.99).
-              </p>
-            </div>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto flex-shrink-0">
-            <button
-              type="button"
-              onClick={() => {
-                setLoginModalMode("signup");
-                setShowLoginModal(true);
-              }}
-              className="flex-1 sm:flex-initial bg-emerald-500 hover:bg-emerald-400 active:scale-95 text-slate-950 text-xs font-black py-2.5 px-4 rounded-xl cursor-pointer transition-all shadow-md flex items-center justify-center gap-1.5"
-              id="btn-banner-signup-free"
-            >
-              <Sparkles className="w-3.5 h-3.5" />
-              <span>Sign Up (2 Free Unlocks)</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                setLoginModalMode("login");
-                setShowLoginModal(true);
-              }}
-              className="flex-1 sm:flex-initial bg-indigo-600 hover:bg-indigo-500 active:scale-95 text-white text-xs font-black py-2.5 px-4 rounded-xl cursor-pointer transition-all shadow-md flex items-center justify-center gap-1.5"
-              id="btn-banner-login"
-            >
-              <LogIn className="w-3.5 h-3.5" />
-              <span>Sign In</span>
-            </button>
-            <button
-              type="button"
-              onClick={handleOpenPayment}
-              className="flex-1 sm:flex-initial bg-amber-400 hover:bg-amber-300 active:scale-95 text-slate-950 text-xs font-black py-2.5 px-4 rounded-xl cursor-pointer transition-all shadow-md flex items-center justify-center gap-1.5"
-              id="btn-banner-get-pass"
-            >
-              <Lock className="w-3.5 h-3.5" />
-              <span>Get 30-Day Pass ($9.99)</span>
-            </button>
-          </div>
-        </div>
-      ) : activeAccess ? (
-        <div 
-          className="bg-emerald-50 border-2 border-emerald-500/40 text-emerald-950 rounded-2xl p-4 md:p-5 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-sm animate-fade-in"
-          id="active-pass-top-banner"
-        >
-          <div className="flex items-center gap-3.5">
-            <div className="w-10 h-10 rounded-xl bg-emerald-500 text-white flex items-center justify-center flex-shrink-0 shadow-sm">
-              <CheckCircle2 className="w-6 h-6" />
-            </div>
-            <div>
-              <div className="flex items-center gap-2">
-                <span className="inline-block w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
-                <h3 className="text-sm font-black text-emerald-900 tracking-tight">
-                  {accessDetails.isPerpetual 
-                    ? "🟢 Lifetime VIP Owner Pass Active (Full Unmasked Access for Life • Never Expires)" 
-                    : `🟢 30-Day Pass Active (${currentAccount?.autoRenew ? "Renews" : "Expires"} in ${accessDetails.remainingDays} ${accessDetails.remainingDays === 1 ? "day" : "days"})`}
-                </h3>
-              </div>
-              <p className="text-xs text-emerald-800 font-medium mt-0.5">
-                Logged in as <span className="font-mono font-bold text-emerald-900">{currentAccount?.contactEmail}</span>. Full unmasked booking emails, EPKs, and streaming Listen links are unlocked across all {bands.length} authentic live bands.
-                {currentAccount?.autoRenew && " Automatic 30-day renewal is enabled."}
-              </p>
-            </div>
-          </div>
-
-          <div className="flex items-center gap-2 flex-shrink-0">
-            {onTriggerEditAccount && (
-              <button
-                type="button"
-                onClick={onTriggerEditAccount}
-                className="bg-white hover:bg-emerald-100 text-emerald-900 border border-emerald-300 text-xs font-black py-2.5 px-3.5 rounded-xl cursor-pointer transition-all shadow-2xs flex items-center gap-1.5"
-                id="btn-banner-edit-account"
-              >
-                <span>Edit Account</span>
-              </button>
-            )}
-          </div>
-        </div>
-      ) : (
-        <div 
-          className="bg-slate-900 border-2 border-amber-500/60 text-white rounded-2xl p-4 md:p-5 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-lg animate-fade-in"
-          id="expired-pass-top-banner"
-        >
-          <div className="flex items-center gap-3.5">
-            <div className="w-10 h-10 rounded-xl bg-amber-400 text-slate-950 flex items-center justify-center flex-shrink-0 shadow-sm">
-              {freeUnlocks > 0 ? (
-                <Sparkles className="w-5 h-5 text-slate-950" />
-              ) : (
-                <Lock className="w-5 h-5 text-slate-950" />
-              )}
-            </div>
-            <div>
-              <div className="flex flex-wrap items-center gap-2">
-                <span className={`inline-block w-2.5 h-2.5 rounded-full ${freeUnlocks > 0 ? "bg-emerald-400 animate-pulse" : "bg-amber-400"}`}></span>
-                <h3 className="text-sm font-black text-amber-300 tracking-tight">
-                  {freeUnlocks > 0
-                    ? `🔓 ${freeUnlocks} of 2 Free Unlocks Remaining — Click Any Band Card to Unmask Email & Listen Link`
-                    : accessDetails.isExpired
-                    ? "🔒 30-Day Access Expired & 0 Free Unlocks Left — Upgrade for Unlimited Contacts & Links"
-                    : "🔒 0 Free Unlocks Remaining — Unlock All Access ($9.99 / 30-Day Pass)"}
-                </h3>
-                <span className="bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 px-2 py-0.5 rounded-full text-[10px] font-black">
-                  {freeUnlocks} Free Left • {unlockedBandIds.length} Unlocked
-                </span>
-              </div>
-              <p className="text-xs text-slate-350 font-medium mt-0.5">
-                Logged in as <span className="font-mono text-amber-200">{effectiveAccount?.contactEmail}</span>.{" "}
-                {unlockedBandIds.length > 0
-                  ? `${unlockedBandIds.length} unlocked ${unlockedBandIds.length === 1 ? "band has" : "bands have"} unmasked Booking Email & Listen / EPK Links saved to your account even without a $9.99 pass.`
-                  : "Use your 2 Free Unlocks to immediately unmask both Booking Email and Listen / EPK Link on any 2 bands — unlocked bands stay visible even without a $9.99 pass."}
-              </p>
-            </div>
-          </div>
-
-          <div className="flex items-center gap-2 flex-shrink-0">
-            {onTriggerEditAccount && (
-              <button
-                type="button"
-                onClick={onTriggerEditAccount}
-                className="bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-bold py-2.5 px-3.5 rounded-xl cursor-pointer transition-all flex items-center gap-1.5"
-                id="btn-banner-edit-account-expired"
-              >
-                <span>Edit Account</span>
-              </button>
-            )}
-            <button
-              type="button"
-              onClick={handleOpenPayment}
-              className="bg-amber-400 hover:bg-amber-300 active:scale-95 text-slate-950 text-xs font-black py-2.5 px-5 rounded-xl cursor-pointer transition-all shadow-md flex items-center gap-1.5"
-              id="btn-renew-30-day-pass"
-            >
-              <Lock className="w-4 h-4" />
-              <span>🔒 Unlock All Access ($9.99 / 30-Day Pass)</span>
-            </button>
-          </div>
-        </div>
-      )}
-
-      {/* Visual Welcome Banner */}
-      <div className="bg-slate-900 text-white rounded-2xl p-6 md:p-8 flex flex-col md:flex-row items-center gap-6 justify-between border border-slate-950 shadow-md animate-fade-in" id="bands-welcome-card">
-        <div className="space-y-2 text-center md:text-left">
-          <div className="inline-flex items-center gap-1 bg-amber-500/30 text-amber-200 text-xs font-bold py-1 px-3 rounded-full">
+      {/* Hero Welcome Banner */}
+      <div className="bg-[#11161C] border border-white/10 border-t-2 border-t-[#4ADE80] text-white rounded-2xl p-6 sm:p-8 md:p-10 flex flex-col lg:flex-row items-start lg:items-center gap-6 justify-between animate-fade-in" id="bands-welcome-card">
+        <div className="space-y-3">
+          <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#4ADE80]">
             <PlusCircle className="w-3.5 h-3.5" />
-            Live Artist Exchange
+            <span>Live Artist Co-Bill Exchange · Lower 48</span>
           </div>
-          <h1 className="text-xl md:text-3xl font-black text-white tracking-tight">
-            4,800+ Active Touring Bands Co-Bill Directory (Lower 48)
+          <h1 className="font-display uppercase text-3xl sm:text-4xl md:text-5xl font-bold text-white tracking-tight leading-[1.05]">
+            4,800+ Active Touring Bands
           </h1>
-          <p className="text-xs sm:text-sm text-slate-350 max-w-2xl leading-relaxed">
-            GigLizard's Band Directory is a nationwide co-billing and tour exchange platform connecting 4,800+ verified touring acts across the Lower 48 to swap dates, share backline gear, and split venue guarantees.
+          <p className="text-base text-slate-300 max-w-[650px] leading-[1.6]">
+            Connect directly with verified touring acts across the Lower 48 to build co-bills, fill middle dates, share backline gear, and split guarantees.
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-3">
-          {/* Hide the 'All Access Contacts ($9.99 / 30 Days)' button whenever the user has an active pass or isLifetimeOwner / lifetime pass active */}
+        <div className="flex flex-wrap items-center gap-3 shrink-0">
           {!hasActivePass && (
             <button
               type="button"
               onClick={handleOpenPayment}
-              className="flex-shrink-0 bg-amber-400 hover:bg-amber-300 active:scale-95 text-slate-950 font-black text-xs py-3 px-4 rounded-xl transition-all cursor-pointer flex items-center gap-1.5 shadow-md"
+              className="bg-[#4ADE80] hover:bg-[#5CE68F] text-[#0B0E11] font-bold text-sm py-3 px-6 rounded-full transition-colors cursor-pointer flex items-center gap-2"
               id="btn-all-access-contacts"
-              title="Unlock full unmasked booking emails, press kits, and music links for 30 days ($9.99)"
+              title="Unlock full unmasked booking emails, press kits, and music links ($9.99/mo)"
             >
-              <Lock className="w-3.5 h-3.5" />
-              <span>All Access Contacts ($9.99 / 30 Days)</span>
+              <Lock className="w-4 h-4" />
+              <span>Unlock Contacts ($9.99/mo)</span>
             </button>
           )}
 
@@ -1067,7 +908,7 @@ export default function BandDirectory({
                   window.dispatchEvent(new CustomEvent("giglizard_open_edit_account"));
                 }
               }}
-              className="flex-shrink-0 bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 font-bold text-xs py-3 px-4 rounded-xl transition-all cursor-pointer flex items-center gap-1.5 shadow-sm"
+              className="bg-white/[0.06] hover:bg-white/[0.12] border border-white/15 text-white font-semibold text-xs py-2.5 px-4 rounded-full transition-colors cursor-pointer"
               id="btn-trigger-edit-my-page"
             >
               <span>Edit My Account / Page</span>
@@ -1076,51 +917,175 @@ export default function BandDirectory({
             <button
               type="button"
               onClick={() => setShowAddForm(!showAddForm)}
-              className="flex-shrink-0 bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-xs py-3 px-5 rounded-xl transition-all cursor-pointer flex items-center gap-2 shadow-lg"
+              className="bg-white/[0.06] hover:bg-white/[0.12] border border-white/15 text-white font-semibold text-sm py-3 px-5 rounded-full transition-colors cursor-pointer flex items-center gap-2"
               id="btn-trigger-add-band"
             >
-              <PlusCircle className="w-4 h-4" />
-              {showAddForm ? "Cancel Registration" : "+ Join Available Bands"}
+              <PlusCircle className="w-4 h-4 text-[#4ADE80]" />
+              <span>{showAddForm ? "Cancel Registration" : "List Your Band Free"}</span>
             </button>
           )}
         </div>
       </div>
 
+      {/* Compact Access Status Strip */}
+      {!isLoggedIn ? (
+        <div
+          className="bg-[#11161C] border border-white/10 text-white rounded-2xl p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4"
+          id="login-required-top-banner"
+        >
+          <div className="space-y-1">
+            <h2 className="text-sm font-bold text-white">
+              Sign up free for 2 band unlocks — booking emails &amp; listen links
+            </h2>
+            <p className="text-xs text-slate-400 max-w-2xl leading-relaxed">
+              Booking emails and listen/EPK links stay masked until unlocked. Sign up free to unlock any 2 bands immediately, or unlock all {bands.length.toLocaleString()} bands for $9.99/mo.
+            </p>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2 shrink-0">
+            <button
+              type="button"
+              onClick={() => {
+                setLoginModalMode("signup");
+                setShowLoginModal(true);
+              }}
+              className="bg-[#4ADE80] hover:bg-[#5CE68F] text-[#0B0E11] text-xs font-bold py-2.5 px-4 rounded-full cursor-pointer transition-colors"
+              id="btn-banner-signup-free"
+            >
+              Sign Up (2 Free Unlocks)
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setLoginModalMode("login");
+                setShowLoginModal(true);
+              }}
+              className="bg-white/[0.06] hover:bg-white/[0.12] border border-white/15 text-white text-xs font-semibold py-2.5 px-4 rounded-full cursor-pointer transition-colors"
+              id="btn-banner-login"
+            >
+              Sign In
+            </button>
+            <button
+              type="button"
+              onClick={handleOpenPayment}
+              className="bg-white/[0.06] hover:bg-white/[0.12] border border-white/15 text-[#4ADE80] text-xs font-semibold py-2.5 px-4 rounded-full cursor-pointer transition-colors"
+              id="btn-banner-get-pass"
+            >
+              Get Pass ($9.99/mo)
+            </button>
+          </div>
+        </div>
+      ) : activeAccess ? (
+        <div
+          className="bg-[#11161C] border border-[#4ADE80]/40 text-white rounded-2xl p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4"
+          id="active-pass-top-banner"
+        >
+          <div className="flex items-start gap-3">
+            <CheckCircle2 className="w-5 h-5 text-[#4ADE80] shrink-0 mt-0.5" />
+            <div>
+              <h2 className="text-sm font-bold text-[#4ADE80]">
+                {accessDetails.isPerpetual
+                  ? "Lifetime VIP Owner Pass Active — Full Unmasked Access"
+                  : `Monthly Pass Active (${currentAccount?.autoRenew ? "Renews" : "Expires"} in ${accessDetails.remainingDays} ${accessDetails.remainingDays === 1 ? "day" : "days"})`}
+              </h2>
+              <p className="text-xs text-slate-300 mt-0.5">
+                Signed in as <span className="font-mono text-white">{currentAccount?.contactEmail}</span>. Full unmasked booking emails, EPKs, and listen links are unlocked across all {bands.length.toLocaleString()} acts.
+                {currentAccount?.autoRenew && " Automatic monthly renewal is enabled."}
+              </p>
+            </div>
+          </div>
+
+          {onTriggerEditAccount && (
+            <button
+              type="button"
+              onClick={onTriggerEditAccount}
+              className="bg-white/[0.06] hover:bg-white/[0.12] text-white border border-white/15 text-xs font-semibold py-2.5 px-4 rounded-full cursor-pointer transition-colors shrink-0"
+              id="btn-banner-edit-account"
+            >
+              Edit Account
+            </button>
+          )}
+        </div>
+      ) : (
+        <div
+          className="bg-[#11161C] border border-white/10 text-white rounded-2xl p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4"
+          id="expired-pass-top-banner"
+        >
+          <div className="space-y-1">
+            <h2 className="text-sm font-bold text-white">
+              {freeUnlocks > 0
+                ? `${freeUnlocks} of 2 Free Band Unlocks Remaining · ${unlockedBandIds.length} Unlocked`
+                : accessDetails.isExpired
+                ? "Monthly Pass Expired — Renew for $9.99/mo"
+                : "0 Free Unlocks Remaining — Unlock All Access ($9.99/mo)"}
+            </h2>
+            <p className="text-xs text-slate-400">
+              Signed in as <span className="font-mono text-slate-200">{effectiveAccount?.contactEmail}</span>.{" "}
+              {unlockedBandIds.length > 0
+                ? `${unlockedBandIds.length} unlocked ${unlockedBandIds.length === 1 ? "band stays" : "bands stay"} visible on your account even without a $9.99/mo pass.`
+                : "Use your 2 Free Unlocks to immediately unmask booking email and listen links on any 2 bands."}
+            </p>
+          </div>
+
+          <div className="flex items-center gap-2 shrink-0">
+            {onTriggerEditAccount && (
+              <button
+                type="button"
+                onClick={onTriggerEditAccount}
+                className="bg-white/[0.06] hover:bg-white/[0.12] text-slate-200 border border-white/15 text-xs font-semibold py-2.5 px-4 rounded-full cursor-pointer transition-colors"
+                id="btn-banner-edit-account-expired"
+              >
+                Edit Account
+              </button>
+            )}
+            <button
+              type="button"
+              onClick={handleOpenPayment}
+              className="bg-[#4ADE80] hover:bg-[#5CE68F] text-[#0B0E11] text-xs font-bold py-2.5 px-5 rounded-full cursor-pointer transition-colors inline-flex items-center gap-1.5"
+              id="btn-renew-30-day-pass"
+            >
+              <Lock className="w-3.5 h-3.5" />
+              <span>Unlock All ($9.99/mo)</span>
+            </button>
+          </div>
+        </div>
+      )}
+
       {successMsg && (
-        <div className="bg-emerald-50 border border-emerald-200 rounded-xl p-4 text-emerald-900 text-xs font-semibold flex items-center gap-2" id="success-banner-band">
-          <Check className="w-4 h-4 text-emerald-600 flex-shrink-0" />
+        <div className="bg-[#4ADE80]/10 border border-[#4ADE80]/40 rounded-xl p-4 text-[#4ADE80] text-xs font-semibold flex items-center gap-2" id="success-banner-band">
+          <Check className="w-4 h-4 flex-shrink-0" />
           <span>{successMsg}</span>
         </div>
       )}
 
       {/* Slide down form for registration */}
       {showAddForm && !hasRegisteredBandProfile && (
-        <div className="bg-white border border-gray-100 rounded-2xl p-6 shadow-md space-y-4 animate-slide-down" id="add-band-form-block">
-          <div className="border-b border-gray-100 pb-3">
-            <h4 className="text-sm font-black text-slate-900 uppercase tracking-wider">
+        <div className="bg-[#11161C] border border-white/15 rounded-2xl p-6 space-y-5 animate-slide-down" id="add-band-form-block">
+          <div className="border-b border-white/[0.08] pb-3">
+            <h2 className="font-display uppercase text-xl font-bold text-white tracking-tight">
               Register Your Band Profile
-            </h4>
-            <p className="text-[11px] text-gray-400">
-              Your details will be listed in the Live Bands exchange to let venues, booking coordinators, and other performers reach out.
+            </h2>
+            <p className="text-xs text-slate-400 mt-1">
+              List your band free so stages, promoters, and touring acts can reach out for co-bills.
             </p>
           </div>
 
           <form onSubmit={handleRegisterBandSubmit} className="space-y-4 text-xs">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
-                <label className="block text-gray-700 font-bold mb-1">Band Name <span className="text-rose-500">*</span></label>
+                <label className="block text-slate-300 font-semibold mb-1.5">Band Name <span className="text-[#4ADE80]">*</span></label>
                 <input
                   type="text"
                   required
                   placeholder="E.g., Lunar Reverberator"
                   value={formData.name}
                   onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                  className="w-full p-2.5 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                  className="w-full p-2.5 bg-[#0B0E11] border border-white/15 rounded-xl text-white placeholder:text-slate-500 focus:outline-hidden focus:border-[#4ADE80]"
                 />
               </div>
 
               <div>
-                <label className="block text-gray-700 font-bold mb-1">Hometown City & State <span className="text-rose-500">*</span></label>
+                <label className="block text-slate-300 font-semibold mb-1.5">Hometown City &amp; State <span className="text-[#4ADE80]">*</span></label>
                 <input
                   type="text"
                   required
@@ -1128,7 +1093,7 @@ export default function BandDirectory({
                   placeholder="E.g., Seattle, WA or Austin, TX"
                   value={formData.city}
                   onChange={(e) => setFormData({ ...formData, city: e.target.value })}
-                  className="w-full p-2.5 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                  className="w-full p-2.5 bg-[#0B0E11] border border-white/15 rounded-xl text-white placeholder:text-slate-500 focus:outline-hidden focus:border-[#4ADE80]"
                 />
                 <datalist id="band-hubs-list">
                   {POPULAR_NATIONWIDE_HUBS.map(h => (
@@ -1140,24 +1105,24 @@ export default function BandDirectory({
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
-                <label className="block text-gray-700 font-bold mb-1">Genres <span className="text-gray-400 font-normal">(Comma separated)</span></label>
+                <label className="block text-slate-300 font-semibold mb-1.5">Genres <span className="text-slate-500 font-normal">(Comma separated)</span></label>
                 <input
                   type="text"
                   placeholder="E.g., Grunge, Punk, Alternative Rock"
                   value={formData.genres}
                   onChange={(e) => setFormData({ ...formData, genres: e.target.value })}
-                  className="w-full p-2.5 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                  className="w-full p-2.5 bg-[#0B0E11] border border-white/15 rounded-xl text-white placeholder:text-slate-500 focus:outline-hidden focus:border-[#4ADE80]"
                 />
               </div>
 
               <div>
-                <label className="block text-gray-700 font-bold mb-1">Touring Status / Experience Level</label>
+                <label className="block text-slate-300 font-semibold mb-1.5">Touring Status / Experience Level</label>
                 <select
                   value={formData.experienceLevel}
                   onChange={(e) => setFormData({ ...formData, experienceLevel: e.target.value as any })}
-                  className="w-full p-2.5 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white"
+                  className="w-full p-2.5 bg-[#0B0E11] border border-white/15 rounded-xl text-white focus:outline-hidden focus:border-[#4ADE80]"
                 >
-                  <option value="Local">Local (Mainly home city clubs)</option>
+                  <option value="Local">Local (Mainly home city stages)</option>
                   <option value="Regional Tour">Regional Tour (Active regional tours / co-bills)</option>
                   <option value="National Act">National Act (Fully established national tour circuit)</option>
                 </select>
@@ -1165,62 +1130,62 @@ export default function BandDirectory({
             </div>
 
             <div>
-              <label className="block text-gray-700 font-bold mb-1">Band Bio / Stage Spells <span className="text-gray-400 font-normal">(Explain your vibe and draw)</span></label>
+              <label className="block text-slate-300 font-semibold mb-1.5">Band Bio <span className="text-slate-500 font-normal">(Vibe, instrumentation, and draw)</span></label>
               <textarea
                 placeholder="Describe your instrumentation, general crowd vibe, and performance specifications..."
                 value={formData.bio}
                 onChange={(e) => setFormData({ ...formData, bio: e.target.value })}
-                className="w-full p-2.5 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 min-h-[80px]"
+                className="w-full p-2.5 bg-[#0B0E11] border border-white/15 rounded-xl text-white placeholder:text-slate-500 focus:outline-hidden focus:border-[#4ADE80] min-h-[80px]"
               />
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               <div>
-                <label className="block text-gray-700 font-bold mb-1">Booking Email <span className="text-rose-500">*</span></label>
+                <label className="block text-slate-300 font-semibold mb-1.5">Booking Email <span className="text-[#4ADE80]">*</span></label>
                 <input
                   type="email"
                   required
                   placeholder="E.g., contact@lunarband.com"
                   value={formData.contactEmail}
                   onChange={(e) => setFormData({ ...formData, contactEmail: e.target.value })}
-                  className="w-full p-2.5 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                  className="w-full p-2.5 bg-[#0B0E11] border border-white/15 rounded-xl text-white placeholder:text-slate-500 focus:outline-hidden focus:border-[#4ADE80]"
                 />
               </div>
 
               <div>
-                <label className="block text-gray-700 font-bold mb-1">Official Website</label>
+                <label className="block text-slate-300 font-semibold mb-1.5">Official Website</label>
                 <input
                   type="text"
                   placeholder="E.g., www.lunarband.com"
                   value={formData.website}
                   onChange={(e) => setFormData({ ...formData, website: e.target.value })}
-                  className="w-full p-2.5 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                  className="w-full p-2.5 bg-[#0B0E11] border border-white/15 rounded-xl text-white placeholder:text-slate-500 focus:outline-hidden focus:border-[#4ADE80]"
                 />
               </div>
 
               <div>
-                <label className="block text-gray-700 font-bold mb-1">EPK or Music Link</label>
+                <label className="block text-slate-300 font-semibold mb-1.5">EPK or Music Link</label>
                 <input
                   type="url"
                   placeholder="E.g., Bandcamp, Spotify, or EPK link"
                   value={formData.epkOrMusicUrl}
                   onChange={(e) => setFormData({ ...formData, epkOrMusicUrl: e.target.value })}
-                  className="w-full p-2.5 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                  className="w-full p-2.5 bg-[#0B0E11] border border-white/15 rounded-xl text-white placeholder:text-slate-500 focus:outline-hidden focus:border-[#4ADE80]"
                 />
               </div>
             </div>
 
-            <div className="flex justify-end gap-2 pt-2 border-t border-gray-100">
+            <div className="flex justify-end gap-2 pt-3 border-t border-white/[0.08]">
               <button
                 type="button"
                 onClick={() => setShowAddForm(false)}
-                className="py-2 px-4 rounded-lg bg-slate-100 hover:bg-slate-200 font-bold cursor-pointer"
+                className="py-2.5 px-4 rounded-full bg-white/[0.06] hover:bg-white/[0.12] border border-white/15 text-slate-200 font-semibold cursor-pointer"
               >
                 Close Form
               </button>
               <button
                 type="submit"
-                className="py-2 px-5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold cursor-pointer"
+                className="py-2.5 px-6 rounded-full bg-[#4ADE80] hover:bg-[#5CE68F] text-[#0B0E11] font-bold cursor-pointer"
               >
                 Register My Band
               </button>
@@ -1229,44 +1194,39 @@ export default function BandDirectory({
         </div>
       )}
 
-      {/* Directory Searching and Filters Heading Bar */}
-      <div className="bg-white rounded-xl border border-gray-100 shadow-xs p-5 space-y-4" id="bands-filter-box">
+      {/* Directory Searching and Filters Bar */}
+      <div className="bg-[#11161C] rounded-2xl border border-white/10 p-5 space-y-4" id="bands-filter-box">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-2.5">
-            <h3 className="text-sm font-extrabold text-slate-900 tracking-tight">Filter Available Bands</h3>
-            <span 
-              className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-indigo-50 text-indigo-700 border border-indigo-200"
-              id="total-bands-dynamic-counter"
-            >
+          <div className="flex items-center gap-3 flex-wrap">
+            <h2 className="font-display uppercase text-lg font-bold text-white tracking-tight">Filter Available Bands</h2>
+            <span className="text-xs font-mono text-[#4ADE80] font-semibold" id="total-bands-dynamic-counter">
               4,800+ Verified Touring Bands
             </span>
           </div>
-          <span className="text-xs text-slate-500 font-medium">
-            Showing <strong className="text-slate-900 font-black">{filteredBands.length.toLocaleString()}</strong> of <strong className="text-slate-900 font-black">{bands.length.toLocaleString()}</strong> authentic bands (4,800+ verified)
+          <span className="text-xs text-slate-400">
+            Showing <strong className="text-white">{filteredBands.length.toLocaleString()}</strong> of <strong className="text-white">{bands.length.toLocaleString()}</strong> acts
           </span>
         </div>
-        
+
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
-          {/* Keyword Search */}
           <div className="relative">
-            <Search className="w-4 h-4 text-gray-400 absolute left-3 top-3" />
+            <Search className="w-4 h-4 text-slate-400 absolute left-3 top-3" />
             <input
               type="text"
               placeholder="Search band name, genre, bio..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full text-xs pl-9 pr-3 py-2.5 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-slate-50/50"
+              className="w-full text-sm pl-9 pr-3 py-2.5 bg-[#0B0E11] border border-white/15 rounded-xl text-white placeholder:text-slate-500 focus:outline-hidden focus:border-[#4ADE80]"
             />
           </div>
 
-          {/* State / Region filter */}
           <div>
             <select
               value={selectedState}
               onChange={(e) => setSelectedState(e.target.value)}
-              className="w-full text-xs p-2.5 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white font-medium text-slate-800"
+              className="w-full text-sm p-2.5 bg-[#0B0E11] border border-white/15 rounded-xl text-white focus:outline-hidden focus:border-[#4ADE80]"
             >
-              <option value="All">All 48 States (+ DC) - {bands.length} Total</option>
+              <option value="All">All 48 States (+ DC) - {bands.length}</option>
               {CONTINENTAL_US_STATES.map((st) => (
                 <option key={st.code} value={st.code}>
                   {st.code} - {st.name}
@@ -1275,15 +1235,14 @@ export default function BandDirectory({
             </select>
           </div>
 
-          {/* Genre drop down */}
           <div>
             <select
               id="genre-filter-select"
               value={selectedGenre}
               onChange={(e) => setSelectedGenre(e.target.value)}
-              className="w-full text-xs p-2.5 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white"
+              className="w-full text-sm p-2.5 bg-[#0B0E11] border border-white/15 rounded-xl text-white focus:outline-hidden focus:border-[#4ADE80]"
             >
-              <option value="All">All Genre Directives</option>
+              <option value="All">All Genres</option>
               {genreOptions.map((g) => (
                 <option key={g.value} value={g.value}>
                   {g.text}
@@ -1292,45 +1251,43 @@ export default function BandDirectory({
             </select>
           </div>
 
-          {/* Experience level filter */}
           <div>
             <select
               value={selectedLevel}
               onChange={(e) => setSelectedLevel(e.target.value)}
-              className="w-full text-xs p-2.5 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white"
+              className="w-full text-sm p-2.5 bg-[#0B0E11] border border-white/15 rounded-xl text-white focus:outline-hidden focus:border-[#4ADE80]"
             >
-              <option value="All">All Experience Ranges</option>
-              <option value="Local">Local Acts (Neighborhood)</option>
+              <option value="All">All Experience Levels</option>
+              <option value="Local">Local Acts</option>
               <option value="Regional Tour">Regional Touring</option>
               <option value="National Act">National Touring Acts</option>
             </select>
           </div>
 
-          {/* 5-Star Rating Filter */}
           <div>
             <select
               value={selectedRatingFilter}
               onChange={(e) => setSelectedRatingFilter(e.target.value)}
-              className="w-full text-xs p-2.5 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500 bg-white font-medium text-slate-700"
+              className="w-full text-sm p-2.5 bg-[#0B0E11] border border-white/15 rounded-xl text-white focus:outline-hidden focus:border-[#4ADE80]"
             >
-              <option value="All">★ All Star Ratings</option>
-              <option value="4.8">★ 4.8+ Stars</option>
-              <option value="4.5">★ 4.5+ Stars</option>
-              <option value="4.0">★ 4.0+ Stars</option>
+              <option value="All">All Ratings</option>
+              <option value="4.8">4.8+ Stars</option>
+              <option value="4.5">4.5+ Stars</option>
+              <option value="4.0">4.0+ Stars</option>
             </select>
           </div>
         </div>
 
-        {/* Quick Filter: Booking Representation (Agency Managed vs DIY) */}
-        <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-slate-100">
-          <span className="text-[11px] font-black uppercase text-slate-500 tracking-wider">Representation:</span>
+        {/* Quick Filter: Booking Representation */}
+        <div className="flex flex-wrap items-center gap-2 pt-3 border-t border-white/[0.08]">
+          <span className="text-[11px] font-semibold uppercase text-slate-400 tracking-wider">Representation:</span>
           <button
             type="button"
             onClick={() => setSelectedAgencyFilter("All")}
-            className={`px-3 py-1 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+            className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-colors cursor-pointer ${
               selectedAgencyFilter === "All"
-                ? "bg-slate-900 text-white shadow-2xs"
-                : "bg-slate-100 text-slate-600 hover:bg-slate-200"
+                ? "bg-[#4ADE80] text-[#0B0E11] font-bold"
+                : "bg-[#0B0E11] text-slate-300 border border-white/15 hover:text-white"
             }`}
           >
             All Acts ({bands.length})
@@ -1338,22 +1295,22 @@ export default function BandDirectory({
           <button
             type="button"
             onClick={() => setSelectedAgencyFilter("Agency")}
-            className={`px-3 py-1 rounded-lg text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 ${
+            className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-colors cursor-pointer flex items-center gap-1.5 ${
               selectedAgencyFilter === "Agency"
-                ? "bg-amber-400 text-slate-950 font-black shadow-2xs ring-2 ring-amber-300"
-                : "bg-amber-50 text-amber-900 hover:bg-amber-100 border border-amber-200"
+                ? "bg-[#4ADE80] text-[#0B0E11] font-bold"
+                : "bg-[#0B0E11] text-slate-300 border border-white/15 hover:text-white"
             }`}
           >
-            <Building className="w-3.5 h-3.5 text-amber-700" />
-            <span>Booking Agency Managed (Intrepid, etc.)</span>
+            <Building className="w-3.5 h-3.5" />
+            <span>Agency Managed</span>
           </button>
           <button
             type="button"
             onClick={() => setSelectedAgencyFilter("Direct")}
-            className={`px-3 py-1 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+            className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-colors cursor-pointer ${
               selectedAgencyFilter === "Direct"
-                ? "bg-indigo-600 text-white shadow-2xs"
-                : "bg-indigo-50 text-indigo-900 hover:bg-indigo-100 border border-indigo-200"
+                ? "bg-[#4ADE80] text-[#0B0E11] font-bold"
+                : "bg-[#0B0E11] text-slate-300 border border-white/15 hover:text-white"
             }`}
           >
             Direct DIY / Self-Represented
@@ -1362,7 +1319,7 @@ export default function BandDirectory({
       </div>
 
       {/* Core Band grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6" id="bands-listing-grid">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-5" id="bands-listing-grid">
         {paginatedBands.map((band) => {
           const stats = getRatingStats(band.id, band.name, "band");
           const agencyInfo = resolveBandAgency(band);
@@ -1373,224 +1330,163 @@ export default function BandDirectory({
           <div
             key={band.id}
             id={`band-card-${band.id}`}
-            className="bg-white rounded-xl border border-gray-100 hover:border-gray-200 p-5 flex flex-col justify-between shadow-xs transition-all hover:shadow-sm"
+            className="bg-[#11161C] rounded-2xl border border-white/10 hover:border-white/20 p-5 sm:p-6 flex flex-col justify-between transition-all"
           >
-            <div className="space-y-3">
-              <div className="flex justify-between items-start">
-                <div className="flex items-start gap-3">
+            <div className="space-y-4">
+              <div className="flex justify-between items-start gap-3">
+                <div className="flex items-start gap-3 min-w-0">
                   {band.imageUrl && (
-                    <img 
-                      src={band.imageUrl} 
+                    <img
+                      src={band.imageUrl}
                       alt={band.name}
                       width={48}
                       height={48}
-                      className="w-12 h-12 rounded-xl object-cover border border-gray-200 shadow-2xs shrink-0"
+                      className="w-12 h-12 rounded-xl object-cover border border-white/10 shrink-0"
                       loading="lazy"
                     />
                   )}
-                  <div>
-                    <h4 className="text-base font-black text-gray-900 tracking-tight flex items-center gap-1.5">
-                      {band.name}
+                  <div className="min-w-0">
+                    <h4 className="font-display text-lg font-bold uppercase tracking-tight text-white flex items-center gap-1.5">
+                      <span className="truncate">{band.name}</span>
                       {band.experienceLevel === "National Act" && (
-                        <span className="text-amber-500" title="National Act">
-                          <Star className="w-4 h-4 fill-amber-400" />
+                        <span className="text-[#4ADE80] shrink-0" title="National Act">
+                          <Star className="w-3.5 h-3.5 fill-[#4ADE80]" />
                         </span>
                       )}
                     </h4>
-                    <p className="text-xs text-gray-400 font-medium flex items-center gap-1 mt-0.5">
-                      <MapPin className="w-3.5 h-3.5 text-rose-500" />
-                      Hometown: {band.city}
+                    <p className="text-xs text-slate-400 font-medium flex items-center gap-1.5 mt-0.5">
+                      <MapPin className="w-3.5 h-3.5 text-[#4ADE80] shrink-0" />
+                      <span className="truncate">{band.city}</span>
+                      <span className="text-slate-600">·</span>
+                      <span className="text-slate-300 font-semibold">{band.experienceLevel}</span>
                     </p>
                   </div>
                 </div>
-
-                <div className="flex flex-col items-end gap-1">
-                  <span className={`text-[9px] font-black uppercase px-2 py-1 rounded border ${
-                    band.experienceLevel === "National Act"
-                      ? "bg-amber-50 text-amber-800 border-amber-200"
-                      : band.experienceLevel === "Regional Tour"
-                      ? "bg-indigo-50 text-indigo-800 border-indigo-200"
-                      : "bg-slate-50 text-slate-800 border-slate-200"
-                  }`}>
-                    {band.experienceLevel}
-                  </span>
-                </div>
               </div>
 
-              {/* Agency Representation Badge if managed through a booking agency (e.g. Intrepid Artists) */}
+              {/* Agency Representation Banner */}
               {agencyInfo && (
-                <div className="flex items-center justify-between p-2 rounded-lg bg-gradient-to-r from-amber-50 to-orange-50/60 border border-amber-200 text-amber-950 text-xs font-bold shadow-2xs">
-                  <div className="flex items-center gap-2">
-                    <Building className="w-4 h-4 text-amber-600 shrink-0" />
-                    <span className="font-black text-[11px] tracking-tight">Agency Representation:</span>
-                    <span className="font-extrabold text-[11.5px] text-amber-900">{agencyInfo.agencyName}</span>
+                <div className="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-amber-500/10 border border-amber-400/25 text-amber-200 text-xs">
+                  <div className="flex items-center gap-2 min-w-0">
+                    <Building className="w-3.5 h-3.5 text-amber-400 shrink-0" />
+                    <span className="text-amber-300/80 font-semibold shrink-0">Agency:</span>
+                    <span className="font-bold text-white truncate">{agencyInfo.agencyName}</span>
                   </div>
-                  <span className="text-[9.5px] uppercase font-mono font-black text-amber-700 bg-amber-200/60 px-2 py-0.5 rounded">
-                    Agency Managed Act
+                  <span className="text-[10px] uppercase font-mono font-bold text-amber-300 shrink-0">
+                    Agency Routed
                   </span>
                 </div>
               )}
 
-              {/* 5-Star Rating Badge & Review Launcher */}
-              <div className="flex items-center justify-between bg-amber-50/60 border border-amber-200/60 px-3 py-1.5 rounded-lg">
-                <RatingStars
-                  rating={stats.average}
-                  size="sm"
-                  showNumber={true}
-                  reviewCount={stats.count}
-                  onClickReviewBadge={() => setReviewModalBand(band)}
-                />
-                <button
-                  type="button"
-                  onClick={() => setReviewModalBand(band)}
-                  className="text-[11px] font-black text-amber-900 hover:text-amber-700 bg-amber-200/70 hover:bg-amber-200 px-2.5 py-0.5 rounded transition-all flex items-center gap-1 cursor-pointer"
-                >
-                  <MessageSquare className="w-3 h-3" />
-                  <span>Reviews ({stats.count})</span>
-                </button>
-              </div>
-
-              {/* Genres list */}
-              <div className="flex flex-wrap gap-1">
-                {band.genres.map((g) => (
-                  <span
-                    key={g}
-                    className="bg-slate-100 text-slate-700 text-[10px] font-bold px-2 py-0.5 rounded cursor-default"
+              {/* Genres & Rating Row */}
+              <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-white/[0.07]">
+                <p className="text-xs text-slate-400 font-medium">
+                  {band.genres.join(" · ")}
+                </p>
+                <div className="flex items-center gap-2">
+                  <RatingStars
+                    rating={stats.average}
+                    size="sm"
+                    showNumber={true}
+                    reviewCount={stats.count}
+                    onClickReviewBadge={() => setReviewModalBand(band)}
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setReviewModalBand(band)}
+                    className="text-xs font-semibold text-slate-400 hover:text-[#4ADE80] transition-colors flex items-center gap-1 cursor-pointer"
                   >
-                    {g}
-                  </span>
-                ))}
+                    <MessageSquare className="w-3 h-3" />
+                    <span>({stats.count})</span>
+                  </button>
+                </div>
               </div>
 
               {/* Bio/description */}
-              <p className="text-xs text-gray-600 leading-relaxed italic border-l-2 border-slate-200 pl-3.5">
+              <p className="text-sm text-slate-300 leading-relaxed border-l-2 border-white/15 pl-3.5">
                 "{band.bio}"
               </p>
 
               {/* Band Contact, Listen Links & Booking Agency Paywall Gating */}
               {isBandUnlocked ? (
                 /* Active Access or Free-Unlocked State: Clear unmasked listen links & contact details */
-                <div 
+                <div
                   className="space-y-3 pt-1 select-none"
                   onCopy={(e) => {
                     e.preventDefault();
-                    setDrmWarning("🔒 Content Protected: Copying is restricted. Direct online view is enabled with your account.");
+                    setDrmWarning("Content Protected: Copying is restricted. Direct online view is enabled with your account.");
                     setTimeout(() => setDrmWarning(""), 4000);
                   }}
                   onContextMenu={(e) => e.preventDefault()}
                 >
                   {!hasActivePass && isBandFreeUnlocked && (
                     <div
-                      className="flex items-center justify-between px-3 py-1.5 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-900 text-[11px] font-black"
+                      className="flex items-center justify-between px-3 py-2 rounded-xl bg-[#4ADE80]/10 border border-[#4ADE80]/25 text-[#4ADE80] text-xs font-semibold"
                       id={`badge-free-unlocked-${band.id}`}
                     >
                       <span className="flex items-center gap-1.5">
-                        <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
-                        <span>Unlocked with Free Unlock — Email & Listen Link Visible</span>
+                        <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
+                        <span>Unlocked with Free Credit</span>
                       </span>
-                      <span className="text-[10px] font-mono bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded">
-                        Unlocked
-                      </span>
+                      <span className="text-[10px] font-mono uppercase">Active</span>
                     </div>
                   )}
+
                   {/* Unlocked Primary Band Listen / EPK / Website Link */}
                   {(() => {
                     const primaryLink = resolveMostRelevantBandLink(band, { isUnlocked: true });
                     return (
-                      <div className="p-2.5 bg-gradient-to-r from-slate-50 to-indigo-50/40 rounded-xl border border-slate-200/80">
+                      <div className="p-3 bg-[#0B0E11] rounded-xl border border-white/10">
                         {agencyInfo ? (
-                          <div className="space-y-2">
-                            <div className="flex items-center justify-between text-[11px] bg-amber-100/70 border border-amber-300/80 px-2.5 py-1.5 rounded-lg text-amber-950">
-                              <span className="font-extrabold flex items-center gap-1.5 truncate">
-                                <Building className="w-3.5 h-3.5 text-amber-700 shrink-0" />
-                                <span className="truncate">Booking Managed by {agencyInfo.agencyName}</span>
-                              </span>
-                              <span className="text-[9.5px] font-mono font-black text-amber-900 bg-amber-200/90 px-1.5 py-0.5 rounded shrink-0">
-                                Agency Routed
-                              </span>
-                            </div>
-                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                              <a
-                                href={agencyInfo.website || "https://intrepidartists.com"}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="inline-flex items-center justify-between gap-2 px-3 py-2 rounded-lg text-xs font-black bg-amber-600 hover:bg-amber-500 text-white shadow-2xs transition-all cursor-pointer"
-                                title={`Visit official agency booking desk at ${agencyInfo.agencyName}`}
-                              >
-                                <div className="flex items-center gap-1.5 truncate">
-                                  <Building className="w-3.5 h-3.5 shrink-0" />
-                                  <span className="truncate">Agency Booking Desk</span>
-                                </div>
-                                <ExternalLink className="w-3.5 h-3.5 shrink-0 opacity-80" />
-                              </a>
-                              <a
-                                href={primaryLink.url}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="inline-flex items-center justify-between gap-2 px-3 py-2 rounded-lg text-xs font-bold bg-white hover:bg-slate-50 text-slate-800 border border-slate-200 shadow-2xs transition-all cursor-pointer"
-                                title={`Listen to ${band.name} on ${primaryLink.badge} (Note: Direct bookings must go through ${agencyInfo.agencyName})`}
-                              >
-                                <div className="flex items-center gap-1.5 truncate">
-                                  <Headphones className="w-3.5 h-3.5 text-slate-600 shrink-0" />
-                                  <span className="truncate">{primaryLink.actionText}</span>
-                                </div>
-                                <span className="text-[9px] font-mono font-bold text-slate-500 bg-slate-100 px-1.5 py-0.5 rounded shrink-0">
-                                  Music Only
-                                </span>
-                              </a>
-                            </div>
+                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                            <a
+                              href={agencyInfo.website || "https://intrepidartists.com"}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center justify-between gap-2 px-3 py-2 rounded-lg text-xs font-bold bg-[#4ADE80] hover:bg-[#5CE68F] text-[#0B0E11] transition-colors cursor-pointer"
+                              title={`Visit official agency booking desk at ${agencyInfo.agencyName}`}
+                            >
+                              <div className="flex items-center gap-1.5 truncate">
+                                <Building className="w-3.5 h-3.5 shrink-0" />
+                                <span className="truncate">Agency Booking Desk</span>
+                              </div>
+                              <ExternalLink className="w-3.5 h-3.5 shrink-0" />
+                            </a>
+                            <a
+                              href={primaryLink.url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center justify-between gap-2 px-3 py-2 rounded-lg text-xs font-semibold bg-white/[0.06] hover:bg-white/[0.12] text-white border border-white/15 transition-colors cursor-pointer"
+                              title={`Listen to ${band.name} on ${primaryLink.badge}`}
+                            >
+                              <div className="flex items-center gap-1.5 truncate">
+                                <Headphones className="w-3.5 h-3.5 text-[#4ADE80] shrink-0" />
+                                <span className="truncate">{primaryLink.actionText}</span>
+                              </div>
+                              <ExternalLink className="w-3.5 h-3.5 shrink-0 text-slate-400" />
+                            </a>
                           </div>
                         ) : (
                           <a
                             href={primaryLink.url}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className={`w-full inline-flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-lg text-xs font-black shadow-2xs hover:shadow-xs transition-all cursor-pointer ${
-                              primaryLink.type === "epk"
-                                ? "text-indigo-950 bg-white hover:bg-indigo-50/90 border border-indigo-200"
-                                : primaryLink.type === "website"
-                                ? "text-blue-950 bg-white hover:bg-blue-50/90 border border-blue-200"
-                                : primaryLink.type === "bandcamp"
-                                ? "text-cyan-950 bg-cyan-50/90 hover:bg-cyan-100/80 border border-cyan-300"
-                                : primaryLink.type === "youtube"
-                                ? "text-rose-950 bg-rose-50/90 hover:bg-rose-100/80 border border-rose-300"
-                                : primaryLink.type === "spotify"
-                                ? "text-emerald-950 bg-emerald-50/90 hover:bg-emerald-100/80 border border-emerald-300"
-                                : primaryLink.type === "facebook"
-                                ? "text-sky-950 bg-sky-50/90 hover:bg-sky-100/80 border border-sky-300"
-                                : "text-slate-900 bg-white hover:bg-slate-50 border border-slate-200"
-                            }`}
+                            className="w-full inline-flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-lg text-xs font-semibold text-white bg-white/[0.05] hover:bg-white/[0.1] border border-white/10 transition-colors cursor-pointer"
                             title={`Open ${band.name}'s verified ${primaryLink.badge}`}
                           >
                             <div className="flex items-center gap-2 min-w-0">
-                              {primaryLink.type === "epk" && <FileText className="w-4 h-4 text-indigo-600 shrink-0" />}
-                              {primaryLink.type === "website" && <Globe className="w-4 h-4 text-blue-600 shrink-0" />}
-                              {primaryLink.type === "bandcamp" && <Headphones className="w-4 h-4 text-cyan-700 shrink-0" />}
-                              {primaryLink.type === "youtube" && <Video className="w-4 h-4 text-rose-600 shrink-0" />}
-                              {primaryLink.type === "spotify" && <Music className="w-4 h-4 text-emerald-600 shrink-0" />}
-                              {primaryLink.type === "facebook" && <Users className="w-4 h-4 text-sky-600 shrink-0" />}
-                              {primaryLink.type === "other" && <ExternalLink className="w-4 h-4 text-slate-600 shrink-0" />}
+                              {primaryLink.type === "epk" && <FileText className="w-4 h-4 text-[#4ADE80] shrink-0" />}
+                              {primaryLink.type === "website" && <Globe className="w-4 h-4 text-[#4ADE80] shrink-0" />}
+                              {primaryLink.type === "bandcamp" && <Headphones className="w-4 h-4 text-[#4ADE80] shrink-0" />}
+                              {primaryLink.type === "youtube" && <Video className="w-4 h-4 text-[#4ADE80] shrink-0" />}
+                              {primaryLink.type === "spotify" && <Music className="w-4 h-4 text-[#4ADE80] shrink-0" />}
+                              {primaryLink.type === "facebook" && <Users className="w-4 h-4 text-[#4ADE80] shrink-0" />}
+                              {primaryLink.type === "other" && <ExternalLink className="w-4 h-4 text-[#4ADE80] shrink-0" />}
                               <span className="truncate">{primaryLink.actionText}</span>
                             </div>
-                            <div className="flex items-center gap-1.5 shrink-0">
-                              <span className={`text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full border ${
-                                primaryLink.type === "epk"
-                                  ? "bg-indigo-100 text-indigo-800 border-indigo-200"
-                                  : primaryLink.type === "website"
-                                  ? "bg-blue-100 text-blue-800 border-blue-200"
-                                  : primaryLink.type === "bandcamp"
-                                  ? "bg-cyan-200/70 text-cyan-900 border-cyan-300"
-                                  : primaryLink.type === "youtube"
-                                  ? "bg-rose-200/70 text-rose-900 border-rose-300"
-                                  : primaryLink.type === "spotify"
-                                  ? "bg-emerald-200/70 text-emerald-900 border-emerald-300"
-                                  : primaryLink.type === "facebook"
-                                  ? "bg-sky-200/70 text-sky-900 border-sky-300"
-                                  : "bg-slate-100 text-slate-700 border-slate-200"
-                              }`}>
-                                {primaryLink.badge} ✓
-                              </span>
-                              <ExternalLink className="w-3.5 h-3.5 opacity-60" />
+                            <div className="flex items-center gap-1.5 shrink-0 text-[#4ADE80]">
+                              <span className="text-[11px] font-semibold">{primaryLink.badge}</span>
+                              <ExternalLink className="w-3.5 h-3.5" />
                             </div>
                           </a>
                         )}
@@ -1599,37 +1495,34 @@ export default function BandDirectory({
                   })()}
 
                   {agencyInfo ? (
-                    /* CASE A: Band is represented by a Booking Agency like Intrepid Artists */
-                    <div className="bg-amber-50/90 p-3.5 rounded-xl text-xs space-y-3 border border-amber-300/80 shadow-2xs">
-                      <div className="flex items-center justify-between pb-1.5 border-b border-amber-200 text-[10.5px] uppercase font-black text-amber-900">
+                    /* CASE A: Band is represented by a Booking Agency */
+                    <div className="bg-[#0B0E11] p-4 rounded-xl text-xs space-y-3 border border-amber-400/25">
+                      <div className="flex items-center justify-between pb-2 border-b border-white/[0.08] text-[11px] uppercase tracking-wider font-semibold text-amber-300">
                         <span className="flex items-center gap-1.5">
-                          <Building className="w-4 h-4 text-amber-600" />
-                          Official Booking Agency Contact (Unmasked)
-                        </span>
-                        <span className="bg-amber-200 text-amber-950 px-2 py-0.5 rounded font-mono text-[9px] font-black">
-                          Agency Routed
+                          <Building className="w-3.5 h-3.5 text-amber-400" />
+                          Official Booking Agency Contact
                         </span>
                       </div>
 
-                      <div className="p-2 bg-amber-100/70 rounded-lg border border-amber-300/70 text-[11px] text-amber-950 leading-relaxed font-medium">
-                        📌 <strong>Booking Representative Notice:</strong> {band.name} is managed exclusively through <strong>{agencyInfo.agencyName}</strong>. All live dates, co-bills, festival offers, and contract inquiries must go to their agency agent below, not directly to the artist.
-                      </div>
+                      <p className="text-xs text-slate-300 leading-relaxed">
+                        <strong className="text-white">{band.name}</strong> is managed exclusively through <strong className="text-white">{agencyInfo.agencyName}</strong>. Direct all live offers and co-bill inquiries to the agent below.
+                      </p>
 
-                      <div className="space-y-1.5 pt-0.5">
-                        <div className="flex items-center justify-between text-[11px]">
-                          <span className="text-slate-600 font-bold">Booking Agency:</span>
-                          <span className="font-black text-slate-900">{agencyInfo.agencyName}</span>
+                      <div className="space-y-1.5">
+                        <div className="flex items-center justify-between text-xs">
+                          <span className="text-slate-400">Booking Agency</span>
+                          <span className="font-semibold text-white">{agencyInfo.agencyName}</span>
                         </div>
 
                         {agencyInfo.agentName && (
-                          <div className="flex items-center justify-between text-[11px]">
-                            <span className="text-slate-600 font-bold">Assigned Agent:</span>
-                            <span className="font-bold text-slate-800">{agencyInfo.agentName}</span>
+                          <div className="flex items-center justify-between text-xs">
+                            <span className="text-slate-400">Assigned Agent</span>
+                            <span className="font-semibold text-white">{agencyInfo.agentName}</span>
                           </div>
                         )}
 
                         <div className="flex flex-col gap-1 pt-1">
-                          <span className="text-[10px] uppercase font-bold text-slate-500">Agency Booking Email (Unmasked):</span>
+                          <span className="text-[10px] uppercase tracking-wider font-semibold text-slate-400">Agency Booking Email</span>
                           <ProtectedContact
                             type="email"
                             value={agencyInfo.email}
@@ -1638,19 +1531,19 @@ export default function BandDirectory({
                         </div>
 
                         {agencyInfo.phone && (
-                          <div className="flex items-center justify-between text-[11px] pt-1">
-                            <span className="text-slate-600 font-bold">Agency Phone:</span>
-                            <a href={`tel:${agencyInfo.phone.replace(/[^0-9]/g, "")}`} className="font-mono text-indigo-700 hover:underline font-extrabold flex items-center gap-1">
-                              <Phone className="w-3 h-3 text-indigo-500" />
+                          <div className="flex items-center justify-between text-xs pt-1">
+                            <span className="text-slate-400">Agency Phone</span>
+                            <a href={`tel:${agencyInfo.phone.replace(/[^0-9]/g, "")}`} className="font-mono text-[#4ADE80] hover:underline font-semibold flex items-center gap-1">
+                              <Phone className="w-3 h-3" />
                               {agencyInfo.phone}
                             </a>
                           </div>
                         )}
 
                         {agencyInfo.website && (
-                          <div className="flex items-center justify-between text-[11px] pt-1">
-                            <span className="text-slate-600 font-bold">Agency Web:</span>
-                            <a href={agencyInfo.website} target="_blank" rel="noopener noreferrer" className="text-indigo-700 hover:underline flex items-center gap-1 font-bold">
+                          <div className="flex items-center justify-between text-xs pt-1">
+                            <span className="text-slate-400">Agency Web</span>
+                            <a href={agencyInfo.website} target="_blank" rel="noopener noreferrer" className="text-[#4ADE80] hover:underline flex items-center gap-1 font-semibold">
                               <span>{agencyInfo.website.replace(/^https?:\/\/(www\.)?/, "")}</span>
                               <ExternalLink className="w-3 h-3" />
                             </a>
@@ -1658,10 +1551,10 @@ export default function BandDirectory({
                         )}
                       </div>
 
-                      <div className="pt-2 border-t border-amber-200">
+                      <div className="pt-2 border-t border-white/[0.08]">
                         <a
                           href={`mailto:${agencyInfo.email}?subject=${encodeURIComponent(`[GigLizard Booking Inquiry] - ${band.name}`)}&body=${encodeURIComponent(`Hello ${agencyInfo.agentName || agencyInfo.agencyName},\n\nWe are submitting a show booking inquiry for ${band.name}.\n\nDate Requested:\nVenue / Event:\nCity, State:\nVenue Capacity:\nProposed Deal / Budget:\n\nContact Name:\nPhone / Email:\n\nSent via GigLizard Touring Directory`)}`}
-                          className="w-full py-2.5 px-3 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white font-black text-xs flex items-center justify-center gap-2 shadow-xs transition-all cursor-pointer"
+                          className="w-full py-2.5 px-4 rounded-full bg-[#4ADE80] hover:bg-[#5CE68F] text-[#0B0E11] font-bold text-xs flex items-center justify-center gap-2 transition-colors cursor-pointer"
                         >
                           <Mail className="w-3.5 h-3.5" />
                           <span>Email {agencyInfo.agencyName} to Book {band.name}</span>
@@ -1670,70 +1563,56 @@ export default function BandDirectory({
                     </div>
                   ) : (
                     /* CASE B: Self-Represented / DIY Artist */
-                    <div className="bg-slate-50/95 p-3.5 rounded-xl text-xs space-y-2 border border-slate-200">
-                      <div className="flex flex-col gap-1">
-                        <span className="text-[10px] uppercase font-bold text-slate-400">Direct Artist Booking Email (Unmasked):</span>
-                        <ProtectedContact
-                          type="email"
-                          value={band.contactEmail}
-                          isUnlocked={true}
-                        />
-                      </div>
+                    <div className="bg-[#0B0E11] p-3.5 rounded-xl text-xs space-y-1.5 border border-white/10">
+                      <span className="text-[10px] uppercase tracking-wider font-semibold text-slate-400 block">Direct Artist Booking Email</span>
+                      <ProtectedContact
+                        type="email"
+                        value={band.contactEmail}
+                        isUnlocked={true}
+                      />
                     </div>
                   )}
 
-                  <div className="pt-2 border-t border-gray-100 flex flex-col gap-2">
+                  <div className="pt-2 border-t border-white/[0.07]">
                     <button
                       type="button"
                       onClick={() => setReviewModalBand(band)}
-                      className="w-full py-2 px-3 text-xs font-black rounded-lg transition-all bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 flex items-center justify-center gap-1.5 cursor-pointer"
+                      className="text-xs font-semibold text-slate-400 hover:text-[#4ADE80] transition-colors inline-flex items-center gap-1.5 cursor-pointer"
                     >
-                      <Star className="w-3.5 h-3.5 text-amber-500 fill-amber-400" />
-                      Rate & View Reviews ({stats.count})
+                      <Star className="w-3.5 h-3.5 text-[#4ADE80]" />
+                      Rate &amp; View Reviews ({stats.count})
                     </button>
                   </div>
                 </div>
               ) : (
-                /* Locked/Masked Contact & Listen Link State: Treated identically behind the paywall for non-logged-in or non-subscribers */
+                /* Locked/Masked Contact & Listen Link State */
                 <div
-                  className="space-y-3 pt-2 select-none"
+                  className="space-y-3 pt-1 select-none"
                   onCopy={(e) => {
                     e.preventDefault();
-                    setDrmWarning("🔒 Content Protected: Contact info and listen links are masked until an active 30-day subscription.");
+                    setDrmWarning("Content Protected: Contact info and listen links are masked until an active $9.99/mo subscription.");
                     setTimeout(() => setDrmWarning(""), 4000);
                   }}
                   onContextMenu={(e) => e.preventDefault()}
                 >
-                  <div className="bg-slate-900/95 p-3.5 rounded-xl text-xs space-y-2.5 border border-slate-800">
-                    <div className="flex items-center justify-between pb-1.5 border-b border-slate-800 text-[10px] uppercase font-bold text-amber-400">
-                      <span className="flex items-center gap-1">
-                        <Lock className="w-3 h-3 text-amber-400" />
-                        {agencyInfo 
-                          ? `Agency: ${agencyInfo.agencyName}` 
-                          : (!isLoggedIn ? "Account Sign In Required" : "Paid Subscribers Only")}
+                  <div className="bg-[#0B0E11] p-4 rounded-xl text-xs space-y-3 border border-white/10">
+                    <div className="flex items-center justify-between pb-2 border-b border-white/[0.08] text-[11px] uppercase tracking-wider font-semibold text-[#4ADE80]">
+                      <span className="flex items-center gap-1.5">
+                        <Lock className="w-3 h-3" />
+                        {agencyInfo
+                          ? `Agency: ${agencyInfo.agencyName}`
+                          : (!isLoggedIn ? "Sign In or Subscribe to Unlock" : "Active $9.99/mo Membership Required")}
                       </span>
-                      <span className="text-slate-400 font-mono">
-                        {!isLoggedIn ? "Not Logged In" : (accessDetails.isExpired ? "Expired" : "Free Tier")}
+                      <span className="text-slate-400 font-mono text-[10px]">
+                        {!isLoggedIn ? "Locked" : (accessDetails.isExpired ? "Expired" : "Free Tier")}
                       </span>
                     </div>
 
-                    <p className="text-[11px] text-slate-300 leading-normal">
-                      {agencyInfo ? (
-                        <>
-                          <strong>{band.name}</strong> is managed by <strong>{agencyInfo.agencyName}</strong>. Official agency booking emails, EPKs, and listen links are protected because external artist pages include booking contacts. Active 30-day pass required to unmask.
-                        </>
-                      ) : !isLoggedIn ? (
-                        "Band contact info and listen links are hidden for users who are not logged in, as most music links include booking contacts. Log into an account with an active paid subscription to view." 
-                      ) : (
-                        "Band booking emails and listen links are hidden because most streaming/EPK pages expose booking contacts. Active paid subscription required to unmask."
-                      )}
-                    </p>
-
-                    <div className="space-y-1.5 pt-0.5">
+                    <div className="space-y-2">
                       <div className="flex items-center justify-between gap-2">
-                        <span className="text-[11px] font-medium text-slate-400 flex items-center gap-1.5">
-                          <Mail className="w-3 h-3 text-amber-400/80" />
-                          {agencyInfo ? "Agency Booking Email:" : "Booking Email:"}
+                        <span className="text-xs text-slate-400 flex items-center gap-1.5">
+                          <Mail className="w-3.5 h-3.5 text-slate-500" />
+                          {agencyInfo ? "Agency Email" : "Booking Email"}
                         </span>
                         <button
                           type="button"
@@ -1745,29 +1624,29 @@ export default function BandDirectory({
                               handleUnlockBandWithFreeCredit(band);
                             } else {
                               setDrmWarning(
-                                "🔒 0 Free Unlocks Remaining: Unlock all 4,800+ band emails & listen links with the 30-Day Pass ($9.99)."
+                                "0 Free Unlocks Remaining: Unlock all 4,800+ band emails & listen links for $9.99/mo."
                               );
                               handleOpenPayment();
                             }
                           }}
-                          className="font-mono text-slate-300 font-bold bg-slate-950 hover:border-amber-400/60 px-2 py-0.5 rounded border border-slate-800 text-[11px] inline-flex items-center gap-1 cursor-pointer transition-colors"
+                          className="font-mono text-slate-300 font-semibold bg-[#11161C] hover:border-[#4ADE80]/60 px-2.5 py-1 rounded-lg border border-white/10 text-[11px] inline-flex items-center gap-1.5 cursor-pointer transition-colors"
                           title={
                             !isLoggedIn
-                              ? "Sign up free to get 2 Free Unlocks for Booking Email & Listen / EPK Link"
+                              ? "Sign up free to get 2 Free Unlocks"
                               : freeUnlocks > 0
-                              ? `Use 1 Free Unlock (${freeUnlocks} left) to unmask Booking Email & Listen / EPK Link`
-                              : "Unlock all access ($9.99 / 30-Day Pass)"
+                              ? `Use 1 Free Unlock (${freeUnlocks} left)`
+                              : "Unlock all access ($9.99/mo)"
                           }
                         >
-                          <Lock className="w-2.5 h-2.5 text-amber-400" />
+                          <Lock className="w-2.5 h-2.5 text-[#4ADE80]" />
                           <span>{maskContactEmail()}</span>
                         </button>
                       </div>
 
                       <div className="flex items-center justify-between gap-2">
-                        <span className="text-[11px] font-medium text-slate-400 flex items-center gap-1.5">
-                          <Headphones className="w-3 h-3 text-amber-400/80" />
-                          Listen / EPK Link:
+                        <span className="text-xs text-slate-400 flex items-center gap-1.5">
+                          <Headphones className="w-3.5 h-3.5 text-slate-500" />
+                          Listen / EPK
                         </span>
                         <button
                           type="button"
@@ -1779,38 +1658,29 @@ export default function BandDirectory({
                               handleUnlockBandWithFreeCredit(band);
                             } else {
                               setDrmWarning(
-                                "🔒 0 Free Unlocks Remaining: Unlock all 4,800+ band listen links & EPKs with the 30-Day Pass ($9.99)."
+                                "0 Free Unlocks Remaining: Unlock all 4,800+ band listen links & EPKs for $9.99/mo."
                               );
                               handleOpenPayment();
                             }
                           }}
-                          className="font-mono text-slate-300 font-bold bg-slate-950 hover:border-amber-400/60 px-2 py-0.5 rounded border border-slate-800 text-[11px] inline-flex items-center gap-1 cursor-pointer transition-colors"
+                          className="font-mono text-slate-300 font-semibold bg-[#11161C] hover:border-[#4ADE80]/60 px-2.5 py-1 rounded-lg border border-white/10 text-[11px] inline-flex items-center gap-1.5 cursor-pointer transition-colors"
                           title={
                             !isLoggedIn
-                              ? "Sign up free to get 2 Free Unlocks for Booking Email & Listen / EPK Link"
+                              ? "Sign up free to get 2 Free Unlocks"
                               : freeUnlocks > 0
-                              ? `Use 1 Free Unlock (${freeUnlocks} left) to unmask Booking Email & Listen / EPK Link`
-                              : "Unlock all access ($9.99 / 30-Day Pass)"
+                              ? `Use 1 Free Unlock (${freeUnlocks} left)`
+                              : "Unlock all access ($9.99/mo)"
                           }
                         >
-                          <Lock className="w-2.5 h-2.5 text-amber-400" />
+                          <Lock className="w-2.5 h-2.5 text-[#4ADE80]" />
                           <span>{maskListenLink()}</span>
                         </button>
                       </div>
                     </div>
                   </div>
 
-                  {/* Actions row: Rate Band + 2 Free Unlocks / Pass CTA */}
-                  <div className="flex flex-col gap-2">
-                    <button
-                      type="button"
-                      onClick={() => setReviewModalBand(band)}
-                      className="w-full py-2 px-3 text-xs font-black rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-200 transition-all cursor-pointer flex items-center justify-center gap-1.5"
-                    >
-                      <Star className="w-3.5 h-3.5 text-amber-500 fill-amber-400" />
-                      <span>Rate & Review This Band</span>
-                    </button>
-
+                  {/* Single dominant CTA + quiet review link */}
+                  <div className="flex flex-col gap-2.5">
                     {!isLoggedIn ? (
                       <button
                         type="button"
@@ -1818,35 +1688,47 @@ export default function BandDirectory({
                           setLoginModalMode("signup");
                           setShowLoginModal(true);
                         }}
-                        className="w-full py-2.5 px-3 text-xs font-black rounded-xl bg-indigo-600 hover:bg-indigo-500 active:scale-98 text-white transition-all cursor-pointer flex items-center justify-center gap-1.5 shadow-sm"
+                        className="w-full py-2.5 px-4 text-xs font-bold rounded-full bg-[#4ADE80] hover:bg-[#5CE68F] text-[#0B0E11] transition-colors cursor-pointer flex items-center justify-center gap-1.5"
                         id={`btn-unlock-band-${band.id}`}
                       >
-                        <span>🔒 Unlock Contacts & Links (2 Free on Signup)</span>
+                        <Lock className="w-3.5 h-3.5" />
+                        <span>Unlock Contacts &amp; Links (2 Free on Signup)</span>
                       </button>
                     ) : freeUnlocks > 0 ? (
                       <button
                         type="button"
                         disabled={unlockingBandId === band.id}
                         onClick={() => handleUnlockBandWithFreeCredit(band)}
-                        className="w-full py-2.5 px-3 text-xs font-black rounded-xl bg-emerald-500 hover:bg-emerald-400 active:scale-98 disabled:opacity-60 text-slate-950 transition-all cursor-pointer flex items-center justify-center gap-1.5 shadow-sm"
+                        className="w-full py-2.5 px-4 text-xs font-bold rounded-full bg-[#4ADE80] hover:bg-[#5CE68F] disabled:opacity-60 text-[#0B0E11] transition-colors cursor-pointer flex items-center justify-center gap-1.5"
                         id={`btn-unlock-band-${band.id}`}
                       >
+                        <Lock className="w-3.5 h-3.5" />
                         <span>
                           {unlockingBandId === band.id
                             ? "Unlocking..."
-                            : `🔒 Unlock Contacts & Links (${freeUnlocks} Free Left)`}
+                            : `Unlock Contacts & Links (${freeUnlocks} Free Left)`}
                         </span>
                       </button>
                     ) : (
                       <button
                         type="button"
                         onClick={handleOpenPayment}
-                        className="w-full py-2.5 px-3 text-xs font-black rounded-xl bg-amber-400 hover:bg-amber-300 active:scale-98 text-slate-950 transition-all cursor-pointer flex items-center justify-center gap-1.5 shadow-sm"
+                        className="w-full py-2.5 px-4 text-xs font-bold rounded-full bg-[#4ADE80] hover:bg-[#5CE68F] text-[#0B0E11] transition-colors cursor-pointer flex items-center justify-center gap-1.5"
                         id={`btn-unlock-band-${band.id}`}
                       >
-                        <span>🔒 Unlock All Access ($9.99 / 30-Day Pass)</span>
+                        <Lock className="w-3.5 h-3.5" />
+                        <span>Unlock All Access ($9.99/mo)</span>
                       </button>
                     )}
+
+                    <button
+                      type="button"
+                      onClick={() => setReviewModalBand(band)}
+                      className="text-xs font-semibold text-slate-400 hover:text-white transition-colors inline-flex items-center justify-center gap-1.5 cursor-pointer py-1"
+                    >
+                      <Star className="w-3.5 h-3.5 text-[#4ADE80]" />
+                      <span>Rate &amp; Review This Band</span>
+                    </button>
                   </div>
                 </div>
               )}
@@ -1855,24 +1737,23 @@ export default function BandDirectory({
         );
         })}
 
-
         {filteredBands.length === 0 && (
-          <div className="col-span-full bg-white border border-gray-100 rounded-xl p-8 text-center text-gray-400 text-xs font-semibold">
-            No authentic live bands match your current search and filters. (Showing 0 of {bands.length} total authentic bands)
+          <div className="col-span-full bg-[#11161C] border border-white/10 rounded-2xl p-10 text-center text-slate-400 text-sm">
+            No live bands match your current search and filters. (Showing 0 of {bands.length} total bands)
           </div>
         )}
       </div>
 
-      {/* Modern Pagination Controls */}
+      {/* Pagination Controls */}
       {totalPages > 1 && (
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-4 border-t border-slate-100" id="directory-pagination">
-          <p className="text-xs text-slate-500 font-medium">
-            Showing <span className="font-extrabold text-slate-900">{(currentPage - 1) * itemsPerPage + 1}</span> to{" "}
-            <span className="font-extrabold text-slate-900">
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-6 border-t border-white/[0.08]" id="directory-pagination">
+          <p className="text-xs text-slate-400">
+            Showing <span className="font-bold text-white">{(currentPage - 1) * itemsPerPage + 1}</span> to{" "}
+            <span className="font-bold text-white">
               {Math.min(currentPage * itemsPerPage, filteredBands.length)}
             </span>{" "}
-            of <span className="font-extrabold text-slate-900">{filteredBands.length}</span> authentic bands{" "}
-            <span className="text-slate-400 font-normal">({bands.length} total authentic & registered bands)</span>
+            of <span className="font-bold text-white">{filteredBands.length}</span> bands{" "}
+            <span className="text-slate-500">({bands.length} total registered)</span>
           </p>
 
           <div className="flex items-center gap-1.5" id="pagination-buttons">
@@ -1884,7 +1765,7 @@ export default function BandDirectory({
                 const gridEl = document.getElementById("bands-listing-grid");
                 if (gridEl) gridEl.scrollIntoView({ behavior: "smooth", block: "start" });
               }}
-              className="p-2 border border-slate-200 rounded-lg hover:bg-slate-50 transition-all text-slate-700 disabled:opacity-40 disabled:hover:bg-transparent cursor-pointer disabled:cursor-not-allowed"
+              className="p-2 border border-white/15 rounded-lg hover:bg-white/[0.06] transition-colors text-slate-300 disabled:opacity-40 disabled:hover:bg-transparent cursor-pointer disabled:cursor-not-allowed"
               title="Previous Page"
             >
               <ChevronLeft className="w-4 h-4" />
@@ -1910,10 +1791,10 @@ export default function BandDirectory({
                     const gridEl = document.getElementById("bands-listing-grid");
                     if (gridEl) gridEl.scrollIntoView({ behavior: "smooth", block: "start" });
                   }}
-                  className={`w-8 h-8 rounded-lg text-xs font-black transition-all cursor-pointer ${
+                  className={`w-8 h-8 rounded-lg text-xs font-bold transition-colors cursor-pointer ${
                     currentPage === pageNum
-                      ? "bg-indigo-600 text-white shadow-sm"
-                      : "border border-slate-200 hover:bg-slate-50 text-slate-700"
+                      ? "bg-[#4ADE80] text-[#0B0E11]"
+                      : "border border-white/15 hover:bg-white/[0.06] text-slate-300"
                   }`}
                 >
                   {pageNum}
@@ -1929,7 +1810,7 @@ export default function BandDirectory({
                 const gridEl = document.getElementById("bands-listing-grid");
                 if (gridEl) gridEl.scrollIntoView({ behavior: "smooth", block: "start" });
               }}
-              className="p-2 border border-slate-200 rounded-lg hover:bg-slate-50 transition-all text-slate-700 disabled:opacity-40 disabled:hover:bg-transparent cursor-pointer disabled:cursor-not-allowed"
+              className="p-2 border border-white/15 rounded-lg hover:bg-white/[0.06] transition-colors text-slate-300 disabled:opacity-40 disabled:hover:bg-transparent cursor-pointer disabled:cursor-not-allowed"
               title="Next Page"
             >
               <ChevronRight className="w-4 h-4" />
@@ -1948,7 +1829,7 @@ export default function BandDirectory({
           if (onUpdateAccount) {
             onUpdateAccount(normalizedAccount);
           }
-          setSuccessMsg(`✅ Welcome back, ${normalizedAccount.name}! Account connected.`);
+          setSuccessMsg(`Welcome back, ${normalizedAccount.name}! Account connected.`);
           setTimeout(() => setSuccessMsg(""), 4000);
         }}
         onOpenCheckout={handleOpenPayment}
@@ -1964,7 +1845,7 @@ export default function BandDirectory({
             onUpdateAccount(updatedAccount);
           }
           setShowPayPalModal(false);
-          setSuccessMsg("✅ Payment Successful! Full contact information is unlocked for 30 days.");
+          setSuccessMsg("Payment Successful! Your $9.99/mo membership is now active.");
           setTimeout(() => setSuccessMsg(""), 5000);
         }}
       />

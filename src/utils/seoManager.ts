@@ -48,8 +48,8 @@ export const SEO_CONFIG: Record<string, SeoMetadata> = {
     canonicalUrl: "https://www.giglizard.us/bands"
   },
   "college-radio": {
-    title: "522+ US College Radio Contacts & Music Director Directory ($9.99 Pass) | GigLizard",
-    description: "Pitch your new release directly to 522+ verified US college radio stations across all 50 states. Direct music director emails, submission portals, websites, and studio phone lines for $9.99/30 days.",
+    title: "522+ US College Radio Contacts & Music Director Directory ($9.99/mo) | GigLizard",
+    description: "Pitch your new release directly to 522+ verified US college radio stations across all 50 states. Direct music director emails, submission portals, websites, and studio phone lines for $9.99/mo.",
     keywords: "college radio contacts, college radio directory, music director emails, submit music to college radio, indie radio promotion, non-commercial radio stations usa",
     canonicalUrl: "https://www.giglizard.us/college-radio"
   },
@@ -66,14 +66,14 @@ export const SEO_CONFIG: Record<string, SeoMetadata> = {
     canonicalUrl: "https://www.giglizard.us/tools/poster-designer"
   },
   pricing: {
-    title: "GigLizard Pricing - Free Venue Discovery & $9.99 30-Day Band Pass",
-    description: "Venues free forever. $9.99 flat 30-day pass unlocks verified band booking contacts - no auto-renewal.",
+    title: "GigLizard Pricing - Free for Bands & $9.99/mo Band & Radio Contacts",
+    description: "Free for bands to browse 650+ stages & tour tools. $9.99/mo unlocks verified band & college radio contacts - cancel anytime.",
     keywords: "giglizard pricing, free stage plot maker, band booking database cost, affordable touring software for musicians",
     canonicalUrl: "https://www.giglizard.us/pricing"
   },
   compare: {
     title: "GigLizard vs Sonicbids, Prism.fm & Gigwell | Platform Comparison",
-    description: "Compare GigLizard against expensive agency software. Zero monthly subscriptions, 100% free venue directory, free stage plot maker, and fair $9.99 30-day passes.",
+    description: "Compare GigLizard against expensive agency software. 100% free stage directory, free stage plot maker, and fair $9.99/mo band & radio contacts.",
     keywords: "sonicbids alternative, prism fm alternative, gigwell alternative, best free stage plot maker, affordable booking tools",
     canonicalUrl: "https://www.giglizard.us/compare"
   },
@@ -117,7 +117,7 @@ export const SEO_CONFIG: Record<string, SeoMetadata> = {
   },
   advisor: {
     title: "Tour Booking & Directory FAQ | GigLizard",
-    description: "Frequently asked questions about venue booking inboxes, $9.99 flat band passes, 7-day money-back refunds, and DIY touring tools.",
+    description: "Frequently asked questions about stage booking inboxes, $9.99/mo band & radio contacts, 7-day money-back refunds, and DIY touring tools.",
     keywords: "touring faq, band booking questions, stage plot faq, tech rider questions",
     canonicalUrl: "https://www.giglizard.us/faq"
   },

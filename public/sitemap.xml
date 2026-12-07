@@ -229,6 +229,30 @@
     <priority>0.85</priority>
   </url>
   <url>
+    <loc>https://www.giglizard.us/vs/giglizard-vs-sonicbids</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.giglizard.us/vs/giglizard-vs-gigwell</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.giglizard.us/vs/giglizard-vs-prism-fm</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.giglizard.us/vs/giglizard-vs-mrc-gig-map</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
     <loc>https://www.giglizard.us/privacy</loc>
     <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>

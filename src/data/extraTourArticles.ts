@@ -297,7 +297,7 @@ export const EXTRA_TOUR_ARTICLES: TourArticle[] = [
         heading: "2. How do you forecast merchandise inventory for a multi-city tour run?",
         content: [
           "To determine how many total shirts to manufacture, calculate your projected aggregate audience across all tour stops. Average the room capacity and your historical ticket sales.",
-          "Across 250-cap clubs, average touring bands achieve a 12% to 18% merch conversion rate per head. If your 12-date tour is expected to put 1,800 total bodies in the room, multiply 1,800 by 0.15 to forecast approximately 270 shirt sales.",
+          "Across 250-cap stages, average touring bands achieve a 12% to 18% merch conversion rate per head. If your 12-date tour is expected to put 1,800 total bodies in the room, multiply 1,800 by 0.15 to forecast approximately 270 shirt sales.",
           "Split this forecast across two distinct designs: 180 units of your main tour-date design (the breadwinner) and 90 units of a classic timeless logo or album art design that can be sold on future dates if any stock remains."
         ]
       },
@@ -424,7 +424,7 @@ export const EXTRA_TOUR_ARTICLES: TourArticle[] = [
         heading: "4. Should bands choose discharge ink or plastisol ink for screen printing?",
         content: [
           "For 100% cotton garments like Comfort Colors 1717, water-based discharge ink is vastly superior because it bleaches and dyes the fabric yarn directly rather than laying down a thick rubberized plastic film.",
-          "Plastisol ink sits on top of the garment fibers, creating a stiff, sweaty chest shield that cracks after ten laundry cycles and feels uncomfortable under hot club stage lights.",
+          "Plastisol ink sits on top of the garment fibers, creating a stiff, sweaty chest shield that cracks after ten laundry cycles and feels uncomfortable under hot stage stage lights.",
           "Discharge printing produces a breathable, ultra-soft vintage hand feel where you cannot feel the ink with your fingertips. When combined with garment-dyed ring-spun cotton, discharge printing converts hesitant booth browsers into paying fans willing to drop $35 without batting an eye."
         ],
         proTip: "Discharge ink only works on 100% natural cotton garments. If you choose 50/50 poly-cotton or heather tri-blends, instruct your screen printer to use a soft-hand plastisol additive with a 230-mesh count screen."
@@ -529,7 +529,7 @@ export const EXTRA_TOUR_ARTICLES: TourArticle[] = [
         id: "offline-pos",
         heading: "2. How do you process credit card merch transactions in basement venues without cell service?",
         content: [
-          "More than 60% of historic indie rock clubs and punk basements are located in deep concrete cellars with zero LTE cellular reception and spotty guest Wi-Fi. If your card reader stops working right as 200 sweaty fans surge the merch table, you lose hundreds of dollars.",
+          "More than 60% of historic indie rock stages and punk basements are located in deep concrete cellars with zero LTE cellular reception and spotty guest Wi-Fi. If your card reader stops working right as 200 sweaty fans surge the merch table, you lose hundreds of dollars.",
           "Open your Square POS app settings on your mobile device or Square Terminal before tour begins and activate 'Offline Payments.' This allows the hardware to encrypt card swipes and tap-to-pay transactions locally, storing them securely until your phone connects to Wi-Fi at the hotel or diner the next morning.",
           "Always carry a battery-powered Square contactless card reader along with a standard USB-C backup battery bank. Keep $100 in clean cash ($20s, $10s, and $5s) in a zippered money belt to provide change for cash-paying fans."
         ]
@@ -565,7 +565,7 @@ export const EXTRA_TOUR_ARTICLES: TourArticle[] = [
           "Whenever a venue enforces a merch cut—especially if a house seller staffs the table—never rely on rough guesses or Square dashboard totals alone. Execute a formal two-signature Inventory Count Sheet before doors open and immediately after curfew.",
           "Before doors: lay out every SKU and size with the venue merch rep watching, write the exact opening count (e.g., Design A: 8 S, 20 M, 28 L, 16 XL, 8 2XL; Vinyl: 25), and have both parties initial the Opening column. If you give away 2 free comps to friends or band crew, mark them explicitly in a 'Comps/Shrink' column right away so you are not billed 20% on unpaid gifts.",
           "At settlement: recount every remaining garment together, subtract Closing + Comps from Opening to derive Units Sold, multiply by sticker price, and verify that Total Gross matches Cash-in-Box + Square Terminal batch total within $5. If the cash box is $60 short of the inventory count, you catch the discrepancy immediately while everyone is still in the building.",
-          "If you hire a local friend or road merch seller to work the booth so the band can greet fans and load out cleanly, standard indie club compensation is $50 to $75 flat guarantee (plus venue guest list and drink tickets) or 10% of gross sales—whichever is higher—giving your seller a strong financial incentive to upsell bundle deals."
+          "If you hire a local friend or road merch seller to work the booth so the band can greet fans and load out cleanly, standard indie stage compensation is $50 to $75 flat guarantee (plus venue guest list and drink tickets) or 10% of gross sales—whichever is higher—giving your seller a strong financial incentive to upsell bundle deals."
         ],
         proTip: "Put a tip jar next to the Square reader labeled 'Van Gas Fund' or 'Tip Your Merch Hero' seeded with two $1 bills and a $5 bill. A visible tip jar routinely pulls $30 to $60 extra per night to cover your merch seller's dinner."
       }
@@ -760,7 +760,7 @@ export const EXTRA_TOUR_ARTICLES: TourArticle[] = [
       },
       {
         id: "parking-logistics",
-        heading: "3. How do touring acts secure safe van and trailer parking at downtown music clubs?",
+        heading: "3. How do touring acts secure safe van and trailer parking at downtown music stages?",
         content: [
           "Downtown venues in cities like Chicago, New York, Philadelphia, or San Francisco have zero dedicated parking lots. If you arrive without a parking plan, you will face $150 municipal parking tickets or commercial towing impound lot nightmares.",
           "Explicitly ask in your advance: 'Does the venue provide street parking permits, or do you have a reserved loading zone behind the venue?'",
@@ -786,9 +786,9 @@ export const EXTRA_TOUR_ARTICLES: TourArticle[] = [
         id: "advancing-edge-cases",
         heading: "5. How do you handle tricky advance edge cases: radio silence, festivals, all-ages rooms, and border crossings?",
         content: [
-          "Not every show advances like a tidy 250-cap indie club. Veteran tour managers plan explicitly for four recurring edge cases that trip up first-time touring bands:",
+          "Not every show advances like a tidy 250-cap indie stage. Veteran tour managers plan explicitly for four recurring edge cases that trip up first-time touring bands:",
           "If a DIY or dive-bar venue ignores your 14-day advance email, send a 3-line bump at Day 7, then call the bar during setup hours (2:00 PM–4:30 PM local time) at Day 3. If the show is part of a 10-band festival with 15-minute changeovers, skip requesting a full 30-minute soundcheck—advance strictly your backline sharing plan, input count, and stage-wing pre-staging time so the festival A2 loves you.",
-          "Always confirm age restrictions (All Ages vs 18+ vs 21+) during the advance: if a band member or merch seller is under 21 at a 21+ club, the venue must pre-approve minor access with security so your drummer isn't refused entry at load-in. For US bands advancing Canadian dates (Toronto, Montreal, Vancouver), request an official signed Promoter Letter of Invitation on venue letterhead at least 30 days out, and prepare a serialized Gear Carnet / Manifest listing every instrument's brand, model, serial number, and replacement value for CBSA border officers."
+          "Always confirm age restrictions (All Ages vs 18+ vs 21+) during the advance: if a band member or merch seller is under 21 at a 21+ stage, the venue must pre-approve minor access with security so your drummer isn't refused entry at load-in. For US bands advancing Canadian dates (Toronto, Montreal, Vancouver), request an official signed Promoter Letter of Invitation on venue letterhead at least 30 days out, and prepare a serialized Gear Carnet / Manifest listing every instrument's brand, model, serial number, and replacement value for CBSA border officers."
         ],
         bulletList: [
           "48-Hour Confirmation Text Script: 'Hey [FOH Name], [Your Name] w/ [Band Name] playing [Venue] this [Day]. Confirming we're still good for 4:30 PM load-in at the rear alley and attached 12-ch input list. Let us know if anything shifted—see you Thursday!'",
@@ -856,7 +856,7 @@ export const EXTRA_TOUR_ARTICLES: TourArticle[] = [
         id: "golden-rule-clear-first",
         heading: "1. What is the fastest way to strike band gear during a 15-minute changeover?",
         content: [
-          "The most common amateur mistake seen in clubs across America is a band finishing their final chord, stepping off the drum riser, and immediately popping open their hard flight cases on the center of the stage to meticulously wrap cables and polish guitars.",
+          "The most common amateur mistake seen in stages across America is a band finishing their final chord, stepping off the drum riser, and immediately popping open their hard flight cases on the center of the stage to meticulously wrap cables and polish guitars.",
           "Every second you spend packing gear on the stage eats into the next band's set time and pushes the venue closer to city curfew. Professional touring bands execute the 'Scoop and Run':",
           "1. Immediately unplug your instrument cables and coil them loosely around your arm.\n2. Carry guitar amplifiers, pedalboards, and snare drums completely off the stage to the loading wing or green room.\n3. Once the stage is 100% clear for the next act, pack your cables, pedals, and stands into flight cases at your own leisure."
         ],
@@ -866,7 +866,7 @@ export const EXTRA_TOUR_ARTICLES: TourArticle[] = [
         id: "drum-breakables",
         heading: "2. What drum parts are shared versus brought by traveling drummers during co-bills?",
         content: [
-          "On multi-band club bills, having three separate drummers tear down and set up three full drum kits takes over an hour of dead time, driving patrons out to the street. Standard club etiquette relies on a shared backline kit.",
+          "On multi-band stage bills, having three separate drummers tear down and set up three full drum kits takes over an hour of dead time, driving patrons out to the street. Standard stage etiquette relies on a shared backline kit.",
           "The host or headlining band provides the 'Shells' (kick drum, rack toms, floor tom, and heavy tripod cymbal stands).",
           "Every visiting drummer brings their own 'Breakables': snare drum, cymbals (ride, crashes, hi-hats), bass drum kick pedal, drum throne, and hi-hat clutch. Never adjust memory locks or strip wing nuts on another drummer's hardware stands without asking permission."
         ]
@@ -892,7 +892,7 @@ export const EXTRA_TOUR_ARTICLES: TourArticle[] = [
       },
       {
         id: "ten-minute-choreography",
-        heading: "5. What does a minute-by-minute 10-minute changeover look like on a tight club bill?",
+        heading: "5. What does a minute-by-minute 10-minute changeover look like on a tight stage bill?",
         content: [
           "Fast changeovers are won in the backstage wings 15 minutes BEFORE the previous band finishes—never on the stage itself. Before the preceding act starts their final song, your guitars should already be out of hard cases, tuned, strapped, and sitting on a multi-guitar rack; your pedalboards should be uncased with power supplies coiled neatly; and your drummer's cymbals should already be screwed onto sleeves with felts pre-stacked.",
           "The second the outgoing band rings their final chord, execute this exact 10-minute choreography:"
@@ -998,7 +998,7 @@ export const EXTRA_TOUR_ARTICLES: TourArticle[] = [
         id: "monitor-wedge-wars",
         heading: "3. How do touring vocalists hear themselves without blowing out their voices over stage monitors?",
         content: [
-          "The #1 cause of blown vocal cords in independent clubs is stage monitor volume warfare. When guitar amps and cymbals are deafeningly loud, singers yell into the mic just to hear their own pitch.",
+          "The #1 cause of blown vocal cords in independent stages is stage monitor volume warfare. When guitar amps and cymbals are deafeningly loud, singers yell into the mic just to hear their own pitch.",
           "When asking the sound engineer for monitor adjustments, never just say: 'Turn my vocals up.' Increasing raw gain invites feedback squeals.",
           "Instead, ask the engineer: 'Could you high-pass my vocal wedge at 120 Hz and give me a slight 2.5 kHz presence boost?' Removing low-end mud (bass guitar and kick drum bleed) and boosting intelligibility allows your vocal to cut through without requiring ear-shattering decibels."
         ]
@@ -1144,11 +1144,11 @@ export const EXTRA_TOUR_ARTICLES: TourArticle[] = [
         id: "five-epk-mistakes",
         heading: "5. What 5 common EPK mistakes kill booking callbacks even for great bands?",
         content: [
-          "Even bands with killer records lose club dates because their EPK introduces friction or outdated information during a buyer's 30-second mobile review. Audit your EPK page against these five conversion killers before launching a booking campaign:"
+          "Even bands with killer records lose stage dates because their EPK introduces friction or outdated information during a buyer's 30-second mobile review. Audit your EPK page against these five conversion killers before launching a booking campaign:"
         ],
         bulletList: [
           "1. Broken or Private Streaming Links: Linking to an expired SoundCloud private link, an unplayable Dropbox audio file, or a YouTube video set to 'Private' instead of 'Unlisted' guarantees an instant delete.",
-          "2. 800-Word Origin Stories: Nobody booking a Wednesday night club bill cares that your drummer and bassist met in 9th-grade marching band. Cap your short bio at 60–80 words and move the full 250-word press bio to a collapsible section or downloadable doc.",
+          "2. 800-Word Origin Stories: Nobody booking a Wednesday night stage bill cares that your drummer and bassist met in 9th-grade marching band. Cap your short bio at 60–80 words and move the full 250-word press bio to a collapsible section or downloadable doc.",
           "3. Stale Past-Member Photos & 2-Year-Old Releases: If your EPK hero photo shows a 5-piece lineup with a keyboardist who quit in 2024—or lists an upcoming tour from last spring—buyers assume the band is inactive.",
           "4. Auto-Playing Audio & Heavy Pop-Ups: Never embed auto-playing tracks or newsletter signup modals on your `/epk` route. Buyers frequently scan EPKs in loud venue offices or during phone calls; surprise audio makes them close your tab in two seconds.",
           "5. Missing Contact Info Above the Fold: Put your booking email, cell phone, hometown city, and direct GigLizard stage plot PDF link visibly in the top header—forcing a promoter to hunt for an email address in a footer costs you gigs."

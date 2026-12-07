@@ -51,15 +51,15 @@ export default function ExportDirectoryModal({
         id="unauthorized-export-modal"
       >
         <div 
-          className="bg-white rounded-3xl max-w-md w-full p-7 text-center shadow-2xl border border-red-200"
+          className="bg-[#11161C] rounded-3xl max-w-md w-full p-7 text-center shadow-2xl border border-rose-500/30"
           onClick={(e) => e.stopPropagation()}
         >
-          <div className="w-14 h-14 rounded-2xl bg-red-50 text-red-600 border border-red-200 flex items-center justify-center mx-auto mb-4">
+          <div className="w-14 h-14 rounded-2xl bg-rose-500/10 text-red-600 border border-rose-500/30 flex items-center justify-center mx-auto mb-4">
             <Lock className="w-7 h-7" />
           </div>
-          <h3 className="text-xl font-black text-slate-900 mb-2">Owner-Restricted Files</h3>
-          <p className="text-xs text-slate-600 leading-relaxed mb-6">
-            These files and contact spreadsheets are strictly confidential and only available to <strong className="text-slate-900">{AUTHORIZED_OWNER_EMAIL}</strong> in the Owner Dashboard. Other users are not permitted to view or download these records.
+          <h3 className="text-xl font-black text-white mb-2">Owner-Restricted Files</h3>
+          <p className="text-xs text-slate-300 leading-relaxed mb-6">
+            These files and contact spreadsheets are strictly confidential and only available to <strong className="text-white">{AUTHORIZED_OWNER_EMAIL}</strong> in the Owner Dashboard. Other users are not permitted to view or download these records.
           </p>
           <button
             type="button"
@@ -145,7 +145,7 @@ export default function ExportDirectoryModal({
       id="export-modal-backdrop"
     >
       <div 
-        className="bg-white rounded-3xl max-w-2xl w-full shadow-2xl border border-slate-200 overflow-hidden my-8 transform transition-all"
+        className="bg-[#11161C] rounded-3xl max-w-2xl w-full shadow-2xl border border-white/10 overflow-hidden my-8 transform transition-all"
         onClick={(e) => e.stopPropagation()}
         id="export-modal-content"
       >
@@ -178,53 +178,53 @@ export default function ExportDirectoryModal({
         <div className="p-6 sm:p-7 space-y-6">
           {/* Summary Cards */}
           <div className="grid grid-cols-2 gap-3">
-            <div className="p-3.5 bg-emerald-50/70 border border-emerald-200/80 rounded-2xl flex items-center gap-3">
-              <div className="p-2 bg-emerald-100 text-emerald-700 rounded-xl">
+            <div className="p-3.5 bg-[#4ADE80]/10 border border-[#4ADE80]/30/80 rounded-2xl flex items-center gap-3">
+              <div className="p-2 bg-[#4ADE80]/15 text-[#4ADE80] rounded-xl">
                 <Users className="w-5 h-5" />
               </div>
               <div>
                 <div className="text-xl font-black text-emerald-950">{bands.length.toLocaleString()}</div>
-                <div className="text-xs font-semibold text-emerald-700">Bands & Artists</div>
+                <div className="text-xs font-semibold text-[#4ADE80]">Bands & Artists</div>
               </div>
             </div>
 
-            <div className="p-3.5 bg-indigo-50/70 border border-indigo-200/80 rounded-2xl flex items-center gap-3">
-              <div className="p-2 bg-indigo-100 text-indigo-700 rounded-xl">
+            <div className="p-3.5 bg-[#4ADE80]/10 border border-[#4ADE80]/30/80 rounded-2xl flex items-center gap-3">
+              <div className="p-2 bg-[#4ADE80]/15 text-[#4ADE80] rounded-xl">
                 <Building2 className="w-5 h-5" />
               </div>
               <div>
                 <div className="text-xl font-black text-indigo-950">{venues.length.toLocaleString()}</div>
-                <div className="text-xs font-semibold text-indigo-700">Live Music Venues</div>
+                <div className="text-xs font-semibold text-[#4ADE80]">Live Music Venues</div>
               </div>
             </div>
           </div>
 
           {/* Success Banner */}
           {downloadSuccess && (
-            <div className="p-3.5 bg-emerald-50 border border-emerald-300 rounded-xl flex items-center gap-2.5 text-emerald-800 text-xs font-semibold animate-fadeIn">
-              <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+            <div className="p-3.5 bg-[#4ADE80]/10 border border-[#4ADE80]/30 rounded-xl flex items-center gap-2.5 text-[#4ADE80] text-xs font-semibold animate-fadeIn">
+              <CheckCircle2 className="w-4 h-4 text-[#4ADE80] shrink-0" />
               <span>{downloadSuccess}</span>
             </div>
           )}
 
           {/* Option 1: Multi-Tab Excel Spreadsheet (Primary requested format) */}
-          <div className="border-2 border-emerald-500/40 bg-gradient-to-br from-emerald-50/40 via-white to-slate-50 p-5 rounded-2xl relative overflow-hidden shadow-xs hover:border-emerald-500 transition-all">
+          <div className="border-2 border-emerald-500/40 bg-gradient-to-br from-[#11161C]/40 via-white to-[#11161C] p-5 rounded-2xl relative overflow-hidden shadow-xs hover:border-emerald-500 transition-all">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div className="space-y-1.5">
-                <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-black uppercase tracking-wider bg-emerald-100 text-emerald-800 border border-emerald-200">
-                  <Sparkles className="w-3 h-3 text-emerald-600" />
+                <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-black uppercase tracking-wider bg-[#4ADE80]/15 text-[#4ADE80] border border-[#4ADE80]/30">
+                  <Sparkles className="w-3 h-3 text-[#4ADE80]" />
                   <span>Recommended & Official</span>
                 </div>
-                <h3 className="text-lg font-black text-slate-900 flex items-center gap-2">
-                  <FileSpreadsheet className="w-5 h-5 text-emerald-600" />
+                <h3 className="text-lg font-black text-white flex items-center gap-2">
+                  <FileSpreadsheet className="w-5 h-5 text-[#4ADE80]" />
                   <span>Master Excel Spreadsheet (.xlsx)</span>
                 </h3>
-                <p className="text-xs text-slate-600 max-w-md">
+                <p className="text-xs text-slate-300 max-w-md">
                   Single workbook with <strong>Tab 1: Bands</strong> (with contact emails & genres) and <strong>Tab 2: Venues</strong> (with contact emails & capacity specs).
                 </p>
-                <div className="flex items-center gap-3 text-[11px] text-slate-500 pt-1">
+                <div className="flex items-center gap-3 text-[11px] text-slate-400 pt-1">
                   <span className="flex items-center gap-1 font-medium">
-                    <Layers className="w-3 h-3 text-emerald-600" />
+                    <Layers className="w-3 h-3 text-[#4ADE80]" />
                     <span>2 Organized Tabs</span>
                   </span>
                   <span>•</span>
@@ -254,23 +254,23 @@ export default function ExportDirectoryModal({
           </div>
 
           {/* Option: Master Contacts CSV (All 2,557 Bands & Venues) */}
-          <div className="border-2 border-indigo-500/40 bg-gradient-to-br from-indigo-50/40 via-white to-slate-50 p-5 rounded-2xl relative overflow-hidden shadow-xs hover:border-indigo-500 transition-all">
+          <div className="border-2 border-indigo-500/40 bg-gradient-to-br from-[#11161C]/40 via-white to-[#11161C] p-5 rounded-2xl relative overflow-hidden shadow-xs hover:border-indigo-500 transition-all">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div className="space-y-1.5">
-                <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-black uppercase tracking-wider bg-indigo-100 text-indigo-800 border border-indigo-200">
-                  <Sparkles className="w-3 h-3 text-indigo-600" />
+                <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-black uppercase tracking-wider bg-[#4ADE80]/15 text-[#4ADE80] border border-[#4ADE80]/30">
+                  <Sparkles className="w-3 h-3 text-[#4ADE80]" />
                   <span>Master Contacts Roster</span>
                 </div>
-                <h3 className="text-lg font-black text-slate-900 flex items-center gap-2">
-                  <FileText className="w-5 h-5 text-indigo-600" />
+                <h3 className="text-lg font-black text-white flex items-center gap-2">
+                  <FileText className="w-5 h-5 text-[#4ADE80]" />
                   <span>Export All 2,557 Master Contacts (CSV)</span>
                 </h3>
-                <p className="text-xs text-slate-600 max-w-md">
+                <p className="text-xs text-slate-300 max-w-md">
                   Clean CSV file containing verified contact emails for all bands and venues, formatted with Name, Category, Email, Location (City, State), and Primary Link.
                 </p>
-                <div className="flex items-center gap-3 text-[11px] text-slate-500 pt-1">
+                <div className="flex items-center gap-3 text-[11px] text-slate-400 pt-1">
                   <span className="flex items-center gap-1 font-medium">
-                    <Download className="w-3 h-3 text-indigo-600" />
+                    <Download className="w-3 h-3 text-[#4ADE80]" />
                     <span>giglizard_all_bands_and_venues_contacts.csv</span>
                   </span>
                 </div>
@@ -299,23 +299,23 @@ export default function ExportDirectoryModal({
 
           {/* Option 2: PDF Downloads (Secondary request if user prefers separate files) */}
           <div className="space-y-3">
-            <h4 className="text-xs font-bold uppercase tracking-wider text-slate-500 flex items-center gap-1.5">
+            <h4 className="text-xs font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
               <FileText className="w-3.5 h-3.5" />
               <span>Separate PDF Files (Ready to Print & View)</span>
             </h4>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               {/* PDF 1: Venues */}
-              <div className="p-4 rounded-xl border border-slate-200 bg-white hover:bg-slate-50/80 transition-all flex flex-col justify-between gap-3 shadow-2xs">
+              <div className="p-4 rounded-xl border border-white/10 bg-[#11161C] hover:bg-[#0B0E11] transition-all flex flex-col justify-between gap-3 shadow-2xs">
                 <div>
                   <div className="flex items-center justify-between mb-1">
-                    <span className="text-xs font-bold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded border border-indigo-100">
+                    <span className="text-xs font-bold text-[#4ADE80] bg-[#4ADE80]/10 px-2 py-0.5 rounded border border-[#4ADE80]/30">
                       Venues Only
                     </span>
                     <span className="text-[11px] text-slate-400 font-medium">{venues.length} records</span>
                   </div>
-                  <h5 className="font-bold text-slate-900 text-sm">Venues Directory (PDF)</h5>
-                  <p className="text-[11px] text-slate-500 mt-1">
+                  <h5 className="font-bold text-white text-sm">Venues Directory (PDF)</h5>
+                  <p className="text-[11px] text-slate-400 mt-1">
                     Lists all Pacific Northwest & national venues with contact email, address, capacity, and house PA specs.
                   </p>
                 </div>
@@ -323,7 +323,7 @@ export default function ExportDirectoryModal({
                 <button
                   onClick={handleDownloadVenuesPDF}
                   disabled={downloading === "venues-pdf"}
-                  className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg text-xs font-bold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 transition-all cursor-pointer disabled:opacity-50"
+                  className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg text-xs font-bold text-[#4ADE80] bg-[#4ADE80]/10 hover:bg-[#4ADE80]/15 border border-[#4ADE80]/30 transition-all cursor-pointer disabled:opacity-50"
                   id="download-venues-pdf-btn"
                 >
                   <Download className="w-3.5 h-3.5" />
@@ -332,16 +332,16 @@ export default function ExportDirectoryModal({
               </div>
 
               {/* PDF 2: Bands */}
-              <div className="p-4 rounded-xl border border-slate-200 bg-white hover:bg-slate-50/80 transition-all flex flex-col justify-between gap-3 shadow-2xs">
+              <div className="p-4 rounded-xl border border-white/10 bg-[#11161C] hover:bg-[#0B0E11] transition-all flex flex-col justify-between gap-3 shadow-2xs">
                 <div>
                   <div className="flex items-center justify-between mb-1">
-                    <span className="text-xs font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-100">
+                    <span className="text-xs font-bold text-[#4ADE80] bg-[#4ADE80]/10 px-2 py-0.5 rounded border border-[#4ADE80]/30">
                       Bands Only
                     </span>
                     <span className="text-[11px] text-slate-400 font-medium">{bands.length} records</span>
                   </div>
-                  <h5 className="font-bold text-slate-900 text-sm">Bands Directory (PDF)</h5>
-                  <p className="text-[11px] text-slate-500 mt-1">
+                  <h5 className="font-bold text-white text-sm">Bands Directory (PDF)</h5>
+                  <p className="text-[11px] text-slate-400 mt-1">
                     Complete artist contact roster with emails, genres, touring levels, and hometowns.
                   </p>
                 </div>
@@ -349,7 +349,7 @@ export default function ExportDirectoryModal({
                 <button
                   onClick={handleDownloadBandsPDF}
                   disabled={downloading === "bands-pdf"}
-                  className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg text-xs font-bold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 transition-all cursor-pointer disabled:opacity-50"
+                  className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg text-xs font-bold text-[#4ADE80] bg-[#4ADE80]/10 hover:bg-[#4ADE80]/15 border border-[#4ADE80]/30 transition-all cursor-pointer disabled:opacity-50"
                   id="download-bands-pdf-btn"
                 >
                   <Download className="w-3.5 h-3.5" />
@@ -360,12 +360,12 @@ export default function ExportDirectoryModal({
           </div>
 
           {/* Quick Direct Link fallback */}
-          <div className="pt-2 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+          <div className="pt-2 border-t border-white/10 flex items-center justify-between text-xs text-slate-400">
             <span>Direct Server Download:</span>
             <a 
               href={`/api/export/directory.xlsx?email=${encodeURIComponent(userEmail || "")}`} 
               download="GigLizard_Directory_Bands_and_Venues.xlsx"
-              className="inline-flex items-center gap-1 font-bold text-indigo-600 hover:text-indigo-800 hover:underline"
+              className="inline-flex items-center gap-1 font-bold text-[#4ADE80] hover:text-[#4ADE80] hover:underline"
               id="direct-server-excel-link"
             >
               <span>/api/export/directory.xlsx</span>

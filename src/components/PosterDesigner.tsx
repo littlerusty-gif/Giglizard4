@@ -1382,17 +1382,20 @@ export default function PosterDesigner({
       id="poster-designer-panel"
     >
       {/* TOP WORKSPACE HEADER & POSTER TYPE SELECTOR */}
-      <div className="bg-white rounded-xl border border-slate-200 p-4 sm:p-5 space-y-4">
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-slate-100 pb-3.5">
-          <div>
+      <div className="bg-[#11161C] rounded-3xl border border-white/10 border-t-2 border-t-[#4ADE80] p-5 sm:p-6 space-y-4">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-white/10 pb-4">
+          <div className="space-y-1 max-w-[650px]">
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#4ADE80]">
+              Free Tour Toolkit · 300 DPI Print &amp; Social
+            </p>
             <h1
-              className="text-lg sm:text-xl font-bold text-slate-900 tracking-tight flex items-center gap-2"
+              className="font-display text-2xl sm:text-4xl font-bold uppercase text-white tracking-tight flex items-center gap-2.5"
               id="controls-title"
             >
-              <Layers className="w-5 h-5 text-indigo-600 shrink-0" />
+              <Layers className="w-6 h-6 text-[#4ADE80] shrink-0" />
               <span>Poster &amp; Concert Flyer Studio</span>
             </h1>
-            <p className="text-xs text-slate-500 mt-0.5">
+            <p className="text-sm text-slate-300 leading-[1.6]">
               Choose your poster type, customize typography and artwork side-by-side, and export print-ready 300 DPI files.
             </p>
           </div>
@@ -1401,7 +1404,7 @@ export default function PosterDesigner({
             {saveToast && (
               <span
                 className={`text-xs font-semibold flex items-center gap-1 mr-1 ${
-                  saveToast.isError ? "text-rose-600" : "text-emerald-600"
+                  saveToast.isError ? "text-rose-600" : "text-[#4ADE80]"
                 }`}
               >
                 {saveToast.isError ? (
@@ -1415,16 +1418,16 @@ export default function PosterDesigner({
             <button
               type="button"
               onClick={handleRandomizeDesign}
-              className="px-3 py-2 text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-lg transition-colors flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
+              className="px-3 py-2 text-xs font-semibold text-slate-200 bg-white/[0.06] hover:bg-white/[0.08] rounded-lg transition-colors flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
               title="Generate a fresh visual style combination"
             >
-              <Shuffle className="w-3.5 h-3.5 text-indigo-600" />
+              <Shuffle className="w-3.5 h-3.5 text-[#4ADE80]" />
               <span>Randomize Look</span>
             </button>
             <button
               type="button"
               onClick={handleResetDesign}
-              className="px-3 py-2 text-xs font-semibold text-slate-600 hover:text-slate-900 bg-white border border-slate-200 hover:border-slate-300 rounded-lg transition-colors flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
+              className="px-3 py-2 text-xs font-semibold text-slate-300 hover:text-white bg-[#11161C] border border-white/10 hover:border-white/10 rounded-lg transition-colors flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
             >
               <RotateCcw className="w-3.5 h-3.5" />
               <span>Reset</span>
@@ -1444,10 +1447,10 @@ export default function PosterDesigner({
         {/* POSTER TYPE SELECTOR ROW */}
         <div className="space-y-2" id="poster-type-selector-bar">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold text-slate-700">
+            <span className="text-xs font-semibold text-slate-200">
               Poster Type
             </span>
-            <span className="text-xs text-slate-500">
+            <span className="text-xs text-slate-400">
               {
                 POSTER_TYPE_PRESETS.find((p) => p.id === posterType)?.shortDesc
               }
@@ -1465,7 +1468,7 @@ export default function PosterDesigner({
                   className={`px-3 py-2.5 rounded-lg border text-left transition-colors cursor-pointer ${
                     active
                       ? "bg-slate-900 text-white border-slate-900"
-                      : "bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100"
+                      : "bg-[#0B0E11] text-slate-200 border-white/10 hover:bg-white/[0.06]"
                   }`}
                 >
                   <div className="text-xs font-bold truncate">
@@ -1473,7 +1476,7 @@ export default function PosterDesigner({
                   </div>
                   <div
                     className={`text-[10px] mt-0.5 font-mono tabular-nums ${
-                      active ? "text-slate-300" : "text-slate-500"
+                      active ? "text-slate-300" : "text-slate-400"
                     }`}
                   >
                     {preset.recommendedAspect} ·{" "}
@@ -1494,7 +1497,7 @@ export default function PosterDesigner({
             onClick={() => setMobileShowPreview(true)}
             className={`px-3 py-1.5 text-xs font-semibold rounded-md transition-colors cursor-pointer ${
               mobileShowPreview
-                ? "bg-white text-slate-900"
+                ? "bg-[#11161C] text-white"
                 : "text-slate-300 hover:text-white"
             }`}
           >
@@ -1505,7 +1508,7 @@ export default function PosterDesigner({
             onClick={() => setMobileShowPreview(false)}
             className={`px-3 py-1.5 text-xs font-semibold rounded-md transition-colors cursor-pointer ${
               !mobileShowPreview
-                ? "bg-white text-slate-900"
+                ? "bg-[#11161C] text-white"
                 : "text-slate-300 hover:text-white"
             }`}
           >
@@ -1517,7 +1520,7 @@ export default function PosterDesigner({
           type="button"
           onClick={handleDownloadPosterOrFlyer}
           disabled={isExporting}
-          className="px-3.5 py-1.5 text-xs font-bold bg-emerald-500 hover:bg-emerald-400 text-slate-950 rounded-lg transition-colors flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
+          className="px-3.5 py-1.5 text-xs font-bold bg-emerald-500 hover:bg-emerald-400 text-[#0B0E11] rounded-lg transition-colors flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
         >
           <Download className="w-3.5 h-3.5" />
           <span>{isExporting ? "Exporting..." : "Download"}</span>
@@ -1528,18 +1531,18 @@ export default function PosterDesigner({
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         {/* LEFT COLUMN: TABBED DESIGN WORKBENCH (lg:col-span-6) */}
         <div
-          className="lg:col-span-6 order-2 lg:order-1 bg-white rounded-xl border border-slate-200 overflow-hidden"
+          className="lg:col-span-6 order-2 lg:order-1 bg-[#11161C] rounded-xl border border-white/10 overflow-hidden"
           id="designer-controls"
         >
           {/* Workbench Navigation Tabs */}
-          <div className="grid grid-cols-4 border-b border-slate-200 bg-slate-50 p-1.5 gap-1">
+          <div className="grid grid-cols-4 border-b border-white/10 bg-[#0B0E11] p-1.5 gap-1">
             <button
               type="button"
               onClick={() => setActiveTab("style")}
               className={`py-2 px-2 rounded-lg text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap ${
                 activeTab === "style"
-                  ? "bg-white text-slate-900 shadow-xs border border-slate-200"
-                  : "text-slate-600 hover:text-slate-900"
+                  ? "bg-[#11161C] text-white shadow-xs border border-white/10"
+                  : "text-slate-300 hover:text-white"
               }`}
             >
               <Palette className="w-3.5 h-3.5 shrink-0" />
@@ -1550,8 +1553,8 @@ export default function PosterDesigner({
               onClick={() => setActiveTab("typography")}
               className={`py-2 px-2 rounded-lg text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap ${
                 activeTab === "typography"
-                  ? "bg-white text-slate-900 shadow-xs border border-slate-200"
-                  : "text-slate-600 hover:text-slate-900"
+                  ? "bg-[#11161C] text-white shadow-xs border border-white/10"
+                  : "text-slate-300 hover:text-white"
               }`}
             >
               <Type className="w-3.5 h-3.5 shrink-0" />
@@ -1562,8 +1565,8 @@ export default function PosterDesigner({
               onClick={() => setActiveTab("details")}
               className={`py-2 px-2 rounded-lg text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap ${
                 activeTab === "details"
-                  ? "bg-white text-slate-900 shadow-xs border border-slate-200"
-                  : "text-slate-600 hover:text-slate-900"
+                  ? "bg-[#11161C] text-white shadow-xs border border-white/10"
+                  : "text-slate-300 hover:text-white"
               }`}
             >
               <FileText className="w-3.5 h-3.5 shrink-0" />
@@ -1574,8 +1577,8 @@ export default function PosterDesigner({
               onClick={() => setActiveTab("export")}
               className={`py-2 px-2 rounded-lg text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap ${
                 activeTab === "export"
-                  ? "bg-white text-slate-900 shadow-xs border border-slate-200"
-                  : "text-slate-600 hover:text-slate-900"
+                  ? "bg-[#11161C] text-white shadow-xs border border-white/10"
+                  : "text-slate-300 hover:text-white"
               }`}
             >
               <Download className="w-3.5 h-3.5 shrink-0" />
@@ -1591,11 +1594,11 @@ export default function PosterDesigner({
                 {/* Layout Arrangement */}
                 <div className="space-y-2">
                   <div className="flex items-center justify-between">
-                    <span className="font-semibold text-slate-800 flex items-center gap-1.5">
-                      <LayoutTemplate className="w-3.5 h-3.5 text-slate-500" />
+                    <span className="font-semibold text-slate-100 flex items-center gap-1.5">
+                      <LayoutTemplate className="w-3.5 h-3.5 text-slate-400" />
                       Composition Layout
                     </span>
-                    <span className="text-[11px] text-slate-500">
+                    <span className="text-[11px] text-slate-400">
                       {LAYOUT_OPTIONS.find((l) => l.id === layoutId)?.desc}
                     </span>
                   </div>
@@ -1609,8 +1612,8 @@ export default function PosterDesigner({
                           onClick={() => handleFieldChange("layoutId", lay.id)}
                           className={`p-2 rounded-lg border text-left transition-colors cursor-pointer ${
                             active
-                              ? "border-indigo-600 bg-indigo-50 text-indigo-950 font-bold"
-                              : "border-slate-200 bg-white text-slate-700 hover:border-slate-300 font-medium"
+                              ? "border-indigo-600 bg-[#4ADE80]/10 text-indigo-950 font-bold"
+                              : "border-white/10 bg-[#11161C] text-slate-200 hover:border-white/10 font-medium"
                           }`}
                         >
                           <div className="text-[11px] truncate">{lay.label}</div>
@@ -1621,12 +1624,12 @@ export default function PosterDesigner({
                 </div>
 
                 {/* 14 Genre Visual Themes */}
-                <div className="space-y-2 border-t border-slate-100 pt-4">
+                <div className="space-y-2 border-t border-white/10 pt-4">
                   <div className="flex items-center justify-between">
-                    <span className="font-semibold text-slate-800">
+                    <span className="font-semibold text-slate-100">
                       Genre Theme Presets (14)
                     </span>
-                    <span className="text-[11px] text-indigo-600 font-semibold">
+                    <span className="text-[11px] text-[#4ADE80] font-semibold">
                       {POSTER_THEMES.find((t) => t.id === config.themeId)?.label}
                     </span>
                   </div>
@@ -1644,8 +1647,8 @@ export default function PosterDesigner({
                           onClick={() => handleFieldChange("themeId", th.id)}
                           className={`px-2.5 py-2 rounded-lg border text-left transition-colors cursor-pointer flex items-center gap-2 ${
                             active
-                              ? "border-indigo-600 bg-indigo-50 text-indigo-950 font-bold"
-                              : "border-slate-200 bg-white text-slate-700 hover:border-slate-300 font-medium"
+                              ? "border-indigo-600 bg-[#4ADE80]/10 text-indigo-950 font-bold"
+                              : "border-white/10 bg-[#11161C] text-slate-200 hover:border-white/10 font-medium"
                           }`}
                         >
                           <span
@@ -1662,16 +1665,16 @@ export default function PosterDesigner({
                 </div>
 
                 {/* Color Swatches + Custom Color Pickers */}
-                <div className="space-y-3 border-t border-slate-100 pt-4">
+                <div className="space-y-3 border-t border-white/10 pt-4">
                   <div className="flex items-center justify-between">
-                    <span className="font-semibold text-slate-800">
+                    <span className="font-semibold text-slate-100">
                       Color Palette &amp; Custom Overrides
                     </span>
                     {config.customColors && (
                       <button
                         type="button"
                         onClick={handleClearCustomColors}
-                        className="text-[11px] text-indigo-600 hover:underline cursor-pointer font-semibold"
+                        className="text-[11px] text-[#4ADE80] hover:underline cursor-pointer font-semibold"
                       >
                         Reset custom colors
                       </button>
@@ -1700,14 +1703,14 @@ export default function PosterDesigner({
                           className={`w-7 h-7 rounded-full border cursor-pointer transition-transform flex items-center justify-center hover:scale-110 ${
                             isSelected
                               ? "ring-2 ring-indigo-600 ring-offset-2 border-white scale-110"
-                              : "border-slate-300 opacity-90 hover:opacity-100"
+                              : "border-white/10 opacity-90 hover:opacity-100"
                           }`}
                           style={{ backgroundColor: sw.hex }}
                         >
                           {isSelected && (
                             <Check
                               className={`w-3.5 h-3.5 ${
-                                sw.id === "default" ? "text-slate-900" : "text-white"
+                                sw.id === "default" ? "text-white" : "text-white"
                               }`}
                             />
                           )}
@@ -1717,8 +1720,8 @@ export default function PosterDesigner({
                   </div>
 
                   <div className="grid grid-cols-3 gap-2 pt-1">
-                    <label className="flex items-center justify-between px-2.5 py-1.5 bg-slate-50 border border-slate-200 rounded-lg cursor-pointer">
-                      <span className="text-[11px] font-medium text-slate-700">
+                    <label className="flex items-center justify-between px-2.5 py-1.5 bg-[#0B0E11] border border-white/10 rounded-lg cursor-pointer">
+                      <span className="text-[11px] font-medium text-slate-200">
                         Background
                       </span>
                       <input
@@ -1730,8 +1733,8 @@ export default function PosterDesigner({
                         className="w-6 h-6 border-0 bg-transparent cursor-pointer p-0"
                       />
                     </label>
-                    <label className="flex items-center justify-between px-2.5 py-1.5 bg-slate-50 border border-slate-200 rounded-lg cursor-pointer">
-                      <span className="text-[11px] font-medium text-slate-700">
+                    <label className="flex items-center justify-between px-2.5 py-1.5 bg-[#0B0E11] border border-white/10 rounded-lg cursor-pointer">
+                      <span className="text-[11px] font-medium text-slate-200">
                         Accent
                       </span>
                       <input
@@ -1743,8 +1746,8 @@ export default function PosterDesigner({
                         className="w-6 h-6 border-0 bg-transparent cursor-pointer p-0"
                       />
                     </label>
-                    <label className="flex items-center justify-between px-2.5 py-1.5 bg-slate-50 border border-slate-200 rounded-lg cursor-pointer">
-                      <span className="text-[11px] font-medium text-slate-700">
+                    <label className="flex items-center justify-between px-2.5 py-1.5 bg-[#0B0E11] border border-white/10 rounded-lg cursor-pointer">
+                      <span className="text-[11px] font-medium text-slate-200">
                         Ink / Text
                       </span>
                       <input
@@ -1760,8 +1763,8 @@ export default function PosterDesigner({
                 </div>
 
                 {/* Border & Frame Style */}
-                <div className="space-y-2 border-t border-slate-100 pt-4">
-                  <span className="font-semibold text-slate-800 block">
+                <div className="space-y-2 border-t border-white/10 pt-4">
+                  <span className="font-semibold text-slate-100 block">
                     Border &amp; Frame Style
                   </span>
                   <div className="grid grid-cols-3 gap-1.5">
@@ -1774,8 +1777,8 @@ export default function PosterDesigner({
                           onClick={() => handleFieldChange("frameStyle", fr.id)}
                           className={`px-2.5 py-2 rounded-lg border text-[11px] transition-colors cursor-pointer ${
                             active
-                              ? "border-indigo-600 bg-indigo-50 text-indigo-950 font-bold"
-                              : "border-slate-200 bg-white text-slate-700 hover:border-slate-300 font-medium"
+                              ? "border-indigo-600 bg-[#4ADE80]/10 text-indigo-950 font-bold"
+                              : "border-white/10 bg-[#11161C] text-slate-200 hover:border-white/10 font-medium"
                           }`}
                         >
                           {fr.label}
@@ -1792,7 +1795,7 @@ export default function PosterDesigner({
               <div className="space-y-5" id="tab-panel-typography">
                 {/* Font Pairing Picker */}
                 <div className="space-y-2" id="typography-font-picker">
-                  <span className="font-semibold text-slate-800 block">
+                  <span className="font-semibold text-slate-100 block">
                     Headline Display Typography (8)
                   </span>
                   <div className="grid grid-cols-2 gap-2">
@@ -1805,11 +1808,11 @@ export default function PosterDesigner({
                           onClick={() => handleFieldChange("fontStyle", f.id)}
                           className={`p-2.5 rounded-lg border text-left transition-colors cursor-pointer ${
                             active
-                              ? "border-indigo-600 bg-indigo-50 text-indigo-950"
-                              : "border-slate-200 bg-white text-slate-700 hover:border-slate-300"
+                              ? "border-indigo-600 bg-[#4ADE80]/10 text-indigo-950"
+                              : "border-white/10 bg-[#11161C] text-slate-200 hover:border-white/10"
                           }`}
                         >
-                          <div className="text-[10px] font-semibold text-slate-500">
+                          <div className="text-[10px] font-semibold text-slate-400">
                             {f.label}
                           </div>
                           <div className={`text-sm truncate mt-0.5 ${f.fontClass}`}>
@@ -1822,13 +1825,13 @@ export default function PosterDesigner({
                 </div>
 
                 {/* Headline Scale & Letter Spacing */}
-                <div className="space-y-3 border-t border-slate-100 pt-4">
+                <div className="space-y-3 border-t border-white/10 pt-4">
                   <div className="flex items-center justify-between">
-                    <span className="font-semibold text-slate-800 flex items-center gap-1.5">
-                      <SlidersHorizontal className="w-3.5 h-3.5 text-slate-500" />
+                    <span className="font-semibold text-slate-100 flex items-center gap-1.5">
+                      <SlidersHorizontal className="w-3.5 h-3.5 text-slate-400" />
                       Headline Size &amp; Spacing
                     </span>
-                    <span className="font-mono text-[11px] text-slate-600 tabular-nums">
+                    <span className="font-mono text-[11px] text-slate-300 tabular-nums">
                       {Math.round(headlineScale * 100)}%
                     </span>
                   </div>
@@ -1854,8 +1857,8 @@ export default function PosterDesigner({
                         onClick={() => handleFieldChange("letterSpacing", sp)}
                         className={`py-1.5 px-2 rounded-lg border text-[11px] capitalize cursor-pointer ${
                           letterSpacing === sp
-                            ? "border-indigo-600 bg-indigo-50 text-indigo-950 font-bold"
-                            : "border-slate-200 bg-white text-slate-600 font-medium"
+                            ? "border-indigo-600 bg-[#4ADE80]/10 text-indigo-950 font-bold"
+                            : "border-white/10 bg-[#11161C] text-slate-300 font-medium"
                         }`}
                       >
                         Tracking: {sp}
@@ -1865,8 +1868,8 @@ export default function PosterDesigner({
                 </div>
 
                 {/* Print Textures */}
-                <div className="space-y-2 border-t border-slate-100 pt-4">
-                  <span className="font-semibold text-slate-800 block">
+                <div className="space-y-2 border-t border-white/10 pt-4">
+                  <span className="font-semibold text-slate-100 block">
                     Surface Texture Overlay
                   </span>
                   <div className="grid grid-cols-3 sm:grid-cols-4 gap-1.5">
@@ -1879,8 +1882,8 @@ export default function PosterDesigner({
                           onClick={() => handleFieldChange("textureId", tx.id)}
                           className={`px-2 py-2 rounded-lg border text-[11px] transition-colors cursor-pointer ${
                             active
-                              ? "border-indigo-600 bg-indigo-50 text-indigo-950 font-bold"
-                              : "border-slate-200 bg-white text-slate-700 hover:border-slate-300 font-medium"
+                              ? "border-indigo-600 bg-[#4ADE80]/10 text-indigo-950 font-bold"
+                              : "border-white/10 bg-[#11161C] text-slate-200 hover:border-white/10 font-medium"
                           }`}
                         >
                           {tx.label}
@@ -1891,8 +1894,8 @@ export default function PosterDesigner({
                 </div>
 
                 {/* Centerpiece Vector Emblem */}
-                <div className="space-y-2 border-t border-slate-100 pt-4">
-                  <span className="font-semibold text-slate-800 block">
+                <div className="space-y-2 border-t border-white/10 pt-4">
+                  <span className="font-semibold text-slate-100 block">
                     Centerpiece Vector Graphic
                   </span>
                   <div className="grid grid-cols-5 gap-1.5">
@@ -1905,8 +1908,8 @@ export default function PosterDesigner({
                           onClick={() => handleFieldChange("emblemId", em.id)}
                           className={`py-2 px-1.5 rounded-lg border text-[11px] transition-colors cursor-pointer truncate ${
                             active
-                              ? "border-indigo-600 bg-indigo-50 text-indigo-950 font-bold"
-                              : "border-slate-200 bg-white text-slate-700 hover:border-slate-300 font-medium"
+                              ? "border-indigo-600 bg-[#4ADE80]/10 text-indigo-950 font-bold"
+                              : "border-white/10 bg-[#11161C] text-slate-200 hover:border-white/10 font-medium"
                           }`}
                         >
                           {em.label}
@@ -1917,9 +1920,9 @@ export default function PosterDesigner({
                 </div>
 
                 {/* Custom Background Artwork Upload */}
-                <div className="space-y-2.5 border-t border-slate-100 pt-4">
+                <div className="space-y-2.5 border-t border-white/10 pt-4">
                   <div className="flex items-center justify-between">
-                    <span className="font-semibold text-slate-800">
+                    <span className="font-semibold text-slate-100">
                       Background Photo / Album Art
                     </span>
                     {config.customImageUrl && (
@@ -1949,9 +1952,9 @@ export default function PosterDesigner({
                   <button
                     type="button"
                     onClick={() => fileInputRef.current?.click()}
-                    className="w-full py-2.5 px-3 border border-dashed border-slate-300 hover:border-indigo-500 rounded-lg bg-slate-50 hover:bg-indigo-50/40 text-slate-700 font-semibold flex items-center justify-center gap-2 transition-colors cursor-pointer"
+                    className="w-full py-2.5 px-3 border border-dashed border-white/10 hover:border-indigo-500 rounded-lg bg-[#0B0E11] hover:bg-[#4ADE80]/10 text-slate-200 font-semibold flex items-center justify-center gap-2 transition-colors cursor-pointer"
                   >
-                    <Upload className="w-4 h-4 text-indigo-600" />
+                    <Upload className="w-4 h-4 text-[#4ADE80]" />
                     <span>
                       {config.customImageUrl
                         ? "Replace Background Artwork"
@@ -1961,7 +1964,7 @@ export default function PosterDesigner({
 
                   {config.customImageUrl && (
                     <div className="space-y-1">
-                      <div className="flex justify-between text-[11px] text-slate-600">
+                      <div className="flex justify-between text-[11px] text-slate-300">
                         <span>Photo Opacity</span>
                         <span className="font-mono tabular-nums">
                           {Math.round(imageOpacity * 100)}%
@@ -1992,7 +1995,7 @@ export default function PosterDesigner({
               <div className="space-y-4" id="tab-panel-details">
                 {/* Headline Band Name */}
                 <div id="field-wrap-band">
-                  <label className="block text-[11px] font-semibold text-slate-700 mb-1">
+                  <label className="block text-[11px] font-semibold text-slate-200 mb-1">
                     Headline Artist / Band Name
                   </label>
                   <input
@@ -2003,14 +2006,14 @@ export default function PosterDesigner({
                       handleFieldChange("bandName", e.target.value)
                     }
                     placeholder="e.g., The Midnight Echoes"
-                    className="w-full text-xs p-2.5 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:ring-1 focus:ring-indigo-500 font-bold text-slate-900"
+                    className="w-full text-xs p-2.5 bg-[#0B0E11] border border-white/10 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#4ADE80] font-bold text-white"
                   />
                 </div>
 
                 {/* Contextual Fields by Poster Type */}
                 {posterType === "festival-bill" && (
                   <div>
-                    <label className="block text-[11px] font-semibold text-slate-700 mb-1">
+                    <label className="block text-[11px] font-semibold text-slate-200 mb-1">
                       Festival / Showcase Event Name
                     </label>
                     <input
@@ -2020,14 +2023,14 @@ export default function PosterDesigner({
                         handleFieldChange("festivalName", e.target.value)
                       }
                       placeholder="e.g., CASCADE SOUND FEST"
-                      className="w-full text-xs p-2.5 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:ring-1 focus:ring-indigo-500 font-semibold text-slate-900"
+                      className="w-full text-xs p-2.5 bg-[#0B0E11] border border-white/10 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#4ADE80] font-semibold text-white"
                     />
                   </div>
                 )}
 
                 {posterType === "album-release" && (
                   <div>
-                    <label className="block text-[11px] font-semibold text-slate-700 mb-1">
+                    <label className="block text-[11px] font-semibold text-slate-200 mb-1">
                       Album / Single Title Callout
                     </label>
                     <input
@@ -2037,14 +2040,14 @@ export default function PosterDesigner({
                         handleFieldChange("albumTitle", e.target.value)
                       }
                       placeholder="e.g., NEON HORIZON LP — OUT EVERYWHERE"
-                      className="w-full text-xs p-2.5 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:ring-1 focus:ring-indigo-500 font-semibold text-slate-900"
+                      className="w-full text-xs p-2.5 bg-[#0B0E11] border border-white/10 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#4ADE80] font-semibold text-white"
                     />
                   </div>
                 )}
 
                 {/* Tour Subtitle / Header Slogan with Gemini AI */}
                 <div id="field-wrap-tagline">
-                  <label className="block text-[11px] font-semibold text-slate-700 mb-1">
+                  <label className="block text-[11px] font-semibold text-slate-200 mb-1">
                     Top Tagline / Tour Kicker
                   </label>
                   <div className="flex gap-2" id="tagline-with-ai-btn">
@@ -2056,14 +2059,14 @@ export default function PosterDesigner({
                         handleFieldChange("secondaryText", e.target.value)
                       }
                       placeholder="e.g., LIVE ON STAGE · ONE NIGHT ONLY"
-                      className="flex-grow text-xs p-2.5 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:ring-1 focus:ring-indigo-500 text-slate-900"
+                      className="flex-grow text-xs p-2.5 bg-[#0B0E11] border border-white/10 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#4ADE80] text-white"
                     />
                     <button
                       type="button"
                       id="btn-trigger-ai-slogans"
                       onClick={handleGenerateSlogans}
                       disabled={isGeneratingSlogans || !config.bandName}
-                      className="bg-indigo-600 hover:bg-indigo-500 text-white px-3 py-2 rounded-lg font-semibold transition-colors shrink-0 cursor-pointer disabled:bg-slate-200 disabled:text-slate-400 flex items-center gap-1.5"
+                      className="bg-[#4ADE80] hover:bg-[#5CE68F] text-[#0B0E11] px-3 py-2 rounded-lg font-semibold transition-colors shrink-0 cursor-pointer disabled:bg-white/[0.08] disabled:text-slate-400 flex items-center gap-1.5"
                     >
                       {isGeneratingSlogans ? (
                         <RefreshCw className="w-3.5 h-3.5 animate-spin" />
@@ -2077,10 +2080,10 @@ export default function PosterDesigner({
 
                 {slogans.length > 0 && (
                   <div
-                    className="bg-slate-50 rounded-lg p-3 space-y-1.5 border border-slate-200"
+                    className="bg-[#0B0E11] rounded-lg p-3 space-y-1.5 border border-white/10"
                     id="ai-slogans-results"
                   >
-                    <div className="text-[11px] font-semibold text-indigo-700 flex items-center gap-1">
+                    <div className="text-[11px] font-semibold text-[#4ADE80] flex items-center gap-1">
                       <Sparkles className="w-3.5 h-3.5" />
                       <span>Tap a tagline to apply:</span>
                     </div>
@@ -2090,12 +2093,12 @@ export default function PosterDesigner({
                           key={i}
                           type="button"
                           onClick={() => handleApplySlogan(s.slogan, i)}
-                          className="w-full text-left bg-white border border-slate-200 hover:border-indigo-400 rounded-md px-2.5 py-1.5 text-[11px] flex justify-between items-center cursor-pointer"
+                          className="w-full text-left bg-[#11161C] border border-white/10 hover:border-indigo-400 rounded-md px-2.5 py-1.5 text-[11px] flex justify-between items-center cursor-pointer"
                         >
-                          <span className="font-semibold text-slate-900">
+                          <span className="font-semibold text-white">
                             {s.slogan}
                           </span>
-                          <span className="text-[10px] text-slate-500">
+                          <span className="text-[10px] text-slate-400">
                             {appliedSloganIdx === i ? "Applied" : s.context}
                           </span>
                         </button>
@@ -2106,16 +2109,16 @@ export default function PosterDesigner({
 
                 {/* Tour Dates Table Editor OR Venue + Supporting Acts */}
                 {posterType === "tour-dates" ? (
-                  <div className="space-y-2 border-t border-slate-100 pt-3">
+                  <div className="space-y-2 border-t border-white/10 pt-3">
                     <div className="flex items-center justify-between">
-                      <span className="text-[11px] font-semibold text-slate-800 flex items-center gap-1.5">
-                        <Calendar className="w-3.5 h-3.5 text-indigo-600" />
+                      <span className="text-[11px] font-semibold text-slate-100 flex items-center gap-1.5">
+                        <Calendar className="w-3.5 h-3.5 text-[#4ADE80]" />
                         Tour Stops ({tourDates.length})
                       </span>
                       <button
                         type="button"
                         onClick={handleAddTourDate}
-                        className="text-[11px] font-semibold text-indigo-600 hover:text-indigo-800 flex items-center gap-1 cursor-pointer"
+                        className="text-[11px] font-semibold text-[#4ADE80] hover:text-[#4ADE80] flex items-center gap-1 cursor-pointer"
                       >
                         <Plus className="w-3.5 h-3.5" />
                         <span>Add Stop</span>
@@ -2131,7 +2134,7 @@ export default function PosterDesigner({
                               handleTourDateChange(idx, "date", e.target.value)
                             }
                             placeholder="NOV 14"
-                            className="w-20 text-[11px] font-mono p-1.5 bg-slate-50 border border-slate-200 rounded"
+                            className="w-20 text-[11px] font-mono p-1.5 bg-[#0B0E11] border border-white/10 rounded"
                           />
                           <input
                             type="text"
@@ -2140,7 +2143,7 @@ export default function PosterDesigner({
                               handleTourDateChange(idx, "city", e.target.value)
                             }
                             placeholder="City, ST"
-                            className="flex-1 text-[11px] p-1.5 bg-slate-50 border border-slate-200 rounded"
+                            className="flex-1 text-[11px] p-1.5 bg-[#0B0E11] border border-white/10 rounded"
                           />
                           <input
                             type="text"
@@ -2149,7 +2152,7 @@ export default function PosterDesigner({
                               handleTourDateChange(idx, "venue", e.target.value)
                             }
                             placeholder="Venue"
-                            className="flex-1 text-[11px] p-1.5 bg-slate-50 border border-slate-200 rounded"
+                            className="flex-1 text-[11px] p-1.5 bg-[#0B0E11] border border-white/10 rounded"
                           />
                           <button
                             type="button"
@@ -2167,8 +2170,8 @@ export default function PosterDesigner({
                   <>
                     {/* Supporting Acts */}
                     <div id="field-wrap-supporting-acts">
-                      <label className="text-[11px] font-semibold text-slate-700 flex items-center gap-1 mb-1">
-                        <Users className="w-3.5 h-3.5 text-slate-500" />
+                      <label className="text-[11px] font-semibold text-slate-200 flex items-center gap-1 mb-1">
+                        <Users className="w-3.5 h-3.5 text-slate-400" />
                         <span>
                           {posterType === "festival-bill"
                             ? "Festival Lineup"
@@ -2183,15 +2186,15 @@ export default function PosterDesigner({
                           handleFieldChange("supportingActs", e.target.value)
                         }
                         placeholder="e.g., Special Guests: Velvet Rust, The Drifters"
-                        className="w-full text-xs p-2.5 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:ring-1 focus:ring-indigo-500 text-slate-900"
+                        className="w-full text-xs p-2.5 bg-[#0B0E11] border border-white/10 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#4ADE80] text-white"
                       />
                     </div>
 
                     {/* Venue & Address */}
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                       <div id="field-wrap-venue">
-                        <label className="text-[11px] font-semibold text-slate-700 flex items-center gap-1 mb-1">
-                          <MapPin className="w-3.5 h-3.5 text-slate-500" />
+                        <label className="text-[11px] font-semibold text-slate-200 flex items-center gap-1 mb-1">
+                          <MapPin className="w-3.5 h-3.5 text-slate-400" />
                           <span>Venue &amp; City</span>
                         </label>
                         <input
@@ -2202,11 +2205,11 @@ export default function PosterDesigner({
                             handleFieldChange("venueName", e.target.value)
                           }
                           placeholder="e.g., The Crystal Ballroom · Portland, OR"
-                          className="w-full text-xs p-2.5 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:ring-1 focus:ring-indigo-500 font-semibold text-slate-900"
+                          className="w-full text-xs p-2.5 bg-[#0B0E11] border border-white/10 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#4ADE80] font-semibold text-white"
                         />
                       </div>
                       <div>
-                        <label className="block text-[11px] font-semibold text-slate-700 mb-1">
+                        <label className="block text-[11px] font-semibold text-slate-200 mb-1">
                           Street Address (Optional)
                         </label>
                         <input
@@ -2216,7 +2219,7 @@ export default function PosterDesigner({
                             handleFieldChange("venueAddress", e.target.value)
                           }
                           placeholder="e.g., 1332 W Burnside St"
-                          className="w-full text-xs p-2.5 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:ring-1 focus:ring-indigo-500 text-slate-900"
+                          className="w-full text-xs p-2.5 bg-[#0B0E11] border border-white/10 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#4ADE80] text-white"
                         />
                       </div>
                     </div>
@@ -2224,7 +2227,7 @@ export default function PosterDesigner({
                     {/* Date & Doors/Show Time */}
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                       <div id="field-wrap-datetime">
-                        <label className="block text-[11px] font-semibold text-slate-700 mb-1">
+                        <label className="block text-[11px] font-semibold text-slate-200 mb-1">
                           Date &amp; Time
                         </label>
                         <input
@@ -2235,11 +2238,11 @@ export default function PosterDesigner({
                             handleFieldChange("dateStr", e.target.value)
                           }
                           placeholder="e.g., Fri Nov 14 · Doors 7PM"
-                          className="w-full text-xs p-2.5 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:ring-1 focus:ring-indigo-500 text-slate-900"
+                          className="w-full text-xs p-2.5 bg-[#0B0E11] border border-white/10 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#4ADE80] text-white"
                         />
                       </div>
                       <div>
-                        <label className="block text-[11px] font-semibold text-slate-700 mb-1">
+                        <label className="block text-[11px] font-semibold text-slate-200 mb-1">
                           Secondary Time Badge
                         </label>
                         <input
@@ -2249,7 +2252,7 @@ export default function PosterDesigner({
                             handleFieldChange("timeStr", e.target.value)
                           }
                           placeholder="e.g., Show Starts 8:30 PM Sharp"
-                          className="w-full text-xs p-2.5 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:ring-1 focus:ring-indigo-500 text-slate-900"
+                          className="w-full text-xs p-2.5 bg-[#0B0E11] border border-white/10 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#4ADE80] text-white"
                         />
                       </div>
                     </div>
@@ -2259,7 +2262,7 @@ export default function PosterDesigner({
                 {/* Ticket Price, Age Policy & QR Link */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                   <div id="field-wrap-price">
-                    <label className="block text-[11px] font-semibold text-slate-700 mb-1">
+                    <label className="block text-[11px] font-semibold text-slate-200 mb-1">
                       Admission / Ticket Price
                     </label>
                     <input
@@ -2270,11 +2273,11 @@ export default function PosterDesigner({
                         handleFieldChange("priceStr", e.target.value)
                       }
                       placeholder="e.g., $15 Adv / $20 Door"
-                      className="w-full text-xs p-2.5 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:ring-1 focus:ring-indigo-500 text-slate-900"
+                      className="w-full text-xs p-2.5 bg-[#0B0E11] border border-white/10 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#4ADE80] text-white"
                     />
                   </div>
                   <div>
-                    <label className="block text-[11px] font-semibold text-slate-700 mb-1">
+                    <label className="block text-[11px] font-semibold text-slate-200 mb-1">
                       Age Restriction
                     </label>
                     <select
@@ -2283,7 +2286,7 @@ export default function PosterDesigner({
                       onChange={(e) =>
                         handleFieldChange("allAges", e.target.value)
                       }
-                      className="w-full p-2.5 text-xs border border-slate-200 bg-slate-50 rounded-lg focus:outline-none focus:ring-1 focus:ring-indigo-500 text-slate-900"
+                      className="w-full p-2.5 text-xs border border-white/10 bg-[#0B0E11] rounded-lg focus:outline-none focus:ring-1 focus:ring-[#4ADE80] text-white"
                     >
                       <option value="All Ages">All Ages</option>
                       <option value="18+ w/ ID">18+ w/ ID</option>
@@ -2295,8 +2298,8 @@ export default function PosterDesigner({
                 {/* Ticket QR Stamp & Extra Notes */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                   <div>
-                    <label className="text-[11px] font-semibold text-slate-700 flex items-center gap-1 mb-1">
-                      <QrCode className="w-3.5 h-3.5 text-slate-500" />
+                    <label className="text-[11px] font-semibold text-slate-200 flex items-center gap-1 mb-1">
+                      <QrCode className="w-3.5 h-3.5 text-slate-400" />
                       <span>Ticket URL (Adds QR Stamp)</span>
                     </label>
                     <input
@@ -2306,11 +2309,11 @@ export default function PosterDesigner({
                         handleFieldChange("ticketUrl", e.target.value)
                       }
                       placeholder="e.g., giglizard.us/shows/pdx"
-                      className="w-full text-xs p-2.5 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:ring-1 focus:ring-indigo-500 text-slate-900"
+                      className="w-full text-xs p-2.5 bg-[#0B0E11] border border-white/10 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#4ADE80] text-white"
                     />
                   </div>
                   <div>
-                    <label className="block text-[11px] font-semibold text-slate-700 mb-1">
+                    <label className="block text-[11px] font-semibold text-slate-200 mb-1">
                       Footer Credits / Sponsors
                     </label>
                     <input
@@ -2321,22 +2324,22 @@ export default function PosterDesigner({
                         handleFieldChange("extraDetails", e.target.value)
                       }
                       placeholder="e.g., Presented by Monolith Audio"
-                      className="w-full text-xs p-2.5 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:ring-1 focus:ring-indigo-500 text-slate-900"
+                      className="w-full text-xs p-2.5 bg-[#0B0E11] border border-white/10 rounded-lg focus:outline-none focus:ring-1 focus:ring-[#4ADE80] text-white"
                     />
                   </div>
                 </div>
 
                 {/* Amenities Switches */}
-                <div className="flex flex-wrap gap-4 pt-1 text-xs text-slate-700">
+                <div className="flex flex-wrap gap-4 pt-1 text-xs text-slate-200">
                   <label className="flex items-center gap-1.5 cursor-pointer">
                     <input
                       type="checkbox"
                       id="check-poster-servesFood"
                       checked={config.amenities.servesFood}
                       onChange={() => handleAmenityChange("servesFood")}
-                      className="rounded text-indigo-600"
+                      className="rounded text-[#4ADE80]"
                     />
-                    <UtensilsCrossed className="w-3.5 h-3.5 text-slate-500" />
+                    <UtensilsCrossed className="w-3.5 h-3.5 text-slate-400" />
                     <span>Food Available</span>
                   </label>
                   <label className="flex items-center gap-1.5 cursor-pointer">
@@ -2345,9 +2348,9 @@ export default function PosterDesigner({
                       id="check-poster-servesAlcohol"
                       checked={config.amenities.servesAlcohol}
                       onChange={() => handleAmenityChange("servesAlcohol")}
-                      className="rounded text-indigo-600"
+                      className="rounded text-[#4ADE80]"
                     />
-                    <Wine className="w-3.5 h-3.5 text-slate-500" />
+                    <Wine className="w-3.5 h-3.5 text-slate-400" />
                     <span>Bar / Drinks</span>
                   </label>
                   <label className="flex items-center gap-1.5 cursor-pointer">
@@ -2356,7 +2359,7 @@ export default function PosterDesigner({
                       id="check-poster-merchArea"
                       checked={config.amenities.merchArea}
                       onChange={() => handleAmenityChange("merchArea")}
-                      className="rounded text-indigo-600"
+                      className="rounded text-[#4ADE80]"
                     />
                     <span>Merch Booth</span>
                   </label>
@@ -2369,7 +2372,7 @@ export default function PosterDesigner({
               <div className="space-y-5" id="tab-panel-export">
                 {/* Format Selector */}
                 <div className="space-y-2">
-                  <span className="font-semibold text-slate-800 block">
+                  <span className="font-semibold text-slate-100 block">
                     Export File Format
                   </span>
                   <div className="grid grid-cols-2 gap-2">
@@ -2379,12 +2382,12 @@ export default function PosterDesigner({
                       onClick={() => setSelectedFormat("11x17")}
                       className={`p-3 rounded-lg border text-left transition-colors cursor-pointer ${
                         selectedFormat === "11x17"
-                          ? "border-emerald-600 bg-emerald-50 text-emerald-950 font-bold"
-                          : "border-slate-200 bg-white text-slate-700 hover:border-slate-300"
+                          ? "border-emerald-600 bg-[#4ADE80]/10 text-emerald-950 font-bold"
+                          : "border-white/10 bg-[#11161C] text-slate-200 hover:border-white/10"
                       }`}
                     >
                       <div className="text-xs font-bold">11×17 Tabloid PDF</div>
-                      <div className="text-[11px] text-slate-500 font-mono tabular-nums mt-0.5">
+                      <div className="text-[11px] text-slate-400 font-mono tabular-nums mt-0.5">
                         3300×5100 px equivalent
                       </div>
                     </button>
@@ -2395,12 +2398,12 @@ export default function PosterDesigner({
                       onClick={() => setSelectedFormat("12x18")}
                       className={`p-3 rounded-lg border text-left transition-colors cursor-pointer ${
                         selectedFormat === "12x18"
-                          ? "border-emerald-600 bg-emerald-50 text-emerald-950 font-bold"
-                          : "border-slate-200 bg-white text-slate-700 hover:border-slate-300"
+                          ? "border-emerald-600 bg-[#4ADE80]/10 text-emerald-950 font-bold"
+                          : "border-white/10 bg-[#11161C] text-slate-200 hover:border-white/10"
                       }`}
                     >
                       <div className="text-xs font-bold">12×18 Full Bleed PDF</div>
-                      <div className="text-[11px] text-slate-500 font-mono tabular-nums mt-0.5">
+                      <div className="text-[11px] text-slate-400 font-mono tabular-nums mt-0.5">
                         Venue wall / commercial print
                       </div>
                     </button>
@@ -2411,14 +2414,14 @@ export default function PosterDesigner({
                       onClick={() => setSelectedFormat("4.25x5.5")}
                       className={`p-3 rounded-lg border text-left transition-colors cursor-pointer ${
                         selectedFormat === "4.25x5.5"
-                          ? "border-emerald-600 bg-emerald-50 text-emerald-950 font-bold"
-                          : "border-slate-200 bg-white text-slate-700 hover:border-slate-300"
+                          ? "border-emerald-600 bg-[#4ADE80]/10 text-emerald-950 font-bold"
+                          : "border-white/10 bg-[#11161C] text-slate-200 hover:border-white/10"
                       }`}
                     >
                       <div className="text-xs font-bold">
                         4.25×5.5 Handbill PDF
                       </div>
-                      <div className="text-[11px] text-slate-500 font-mono tabular-nums mt-0.5">
+                      <div className="text-[11px] text-slate-400 font-mono tabular-nums mt-0.5">
                         Quarter-sheet street flyer
                       </div>
                     </button>
@@ -2429,12 +2432,12 @@ export default function PosterDesigner({
                       onClick={() => setSelectedFormat("png")}
                       className={`p-3 rounded-lg border text-left transition-colors cursor-pointer ${
                         selectedFormat === "png"
-                          ? "border-indigo-600 bg-indigo-50 text-indigo-950 font-bold"
-                          : "border-slate-200 bg-white text-slate-700 hover:border-slate-300"
+                          ? "border-indigo-600 bg-[#4ADE80]/10 text-indigo-950 font-bold"
+                          : "border-white/10 bg-[#11161C] text-slate-200 hover:border-white/10"
                       }`}
                     >
                       <div className="text-xs font-bold">Web &amp; Social PNG</div>
-                      <div className="text-[11px] text-slate-500 font-mono tabular-nums mt-0.5">
+                      <div className="text-[11px] text-slate-400 font-mono tabular-nums mt-0.5">
                         High-DPI social image
                       </div>
                     </button>
@@ -2442,14 +2445,14 @@ export default function PosterDesigner({
                 </div>
 
                 {/* Print Bleed Overlay Toggle */}
-                <div className="flex items-center justify-between p-3 rounded-lg border border-slate-200 bg-slate-50">
+                <div className="flex items-center justify-between p-3 rounded-lg border border-white/10 bg-[#0B0E11]">
                   <div className="flex items-center gap-2.5">
-                    <Scissors className="w-4 h-4 text-slate-600" />
+                    <Scissors className="w-4 h-4 text-slate-300" />
                     <div>
-                      <div className="font-semibold text-slate-800">
+                      <div className="font-semibold text-slate-100">
                         Show 0.125&quot; Print Safety Guides
                       </div>
-                      <div className="text-[11px] text-slate-500">
+                      <div className="text-[11px] text-slate-400">
                         Visualizes trim bounds in preview only (excluded from exports)
                       </div>
                     </div>
@@ -2465,7 +2468,7 @@ export default function PosterDesigner({
                     className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
                       config.showBleedGuides
                         ? "bg-slate-900 text-white"
-                        : "bg-white border border-slate-300 text-slate-700"
+                        : "bg-[#11161C] border border-white/10 text-slate-200"
                     }`}
                   >
                     {config.showBleedGuides ? "On" : "Off"}
@@ -2479,7 +2482,7 @@ export default function PosterDesigner({
                     id="btn-download-poster-primary"
                     onClick={handleDownloadPosterOrFlyer}
                     disabled={isExporting}
-                    className="flex-1 bg-emerald-600 hover:bg-emerald-500 disabled:opacity-50 text-white font-bold text-xs py-3 px-5 rounded-lg transition-colors flex items-center justify-center gap-2 cursor-pointer"
+                    className="flex-1 bg-emerald-600 hover:bg-emerald-500 disabled:opacity-50 text-[#0B0E11] font-bold text-xs py-3 px-5 rounded-lg transition-colors flex items-center justify-center gap-2 cursor-pointer"
                   >
                     {isExporting ? (
                       <>
@@ -2502,7 +2505,7 @@ export default function PosterDesigner({
                   <button
                     type="button"
                     onClick={() => window.print()}
-                    className="px-4 py-3 bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold text-xs rounded-lg flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
+                    className="px-4 py-3 bg-white/[0.06] hover:bg-white/[0.08] text-slate-100 font-semibold text-xs rounded-lg flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
                   >
                     <Printer className="w-4 h-4" />
                     <span>Print Dialog</span>
@@ -2533,7 +2536,7 @@ export default function PosterDesigner({
                     onClick={() => handleFieldChange("aspectRatio", ar.id)}
                     className={`px-2.5 py-1 rounded-md text-[11px] font-semibold transition-colors cursor-pointer whitespace-nowrap ${
                       aspectRatio === ar.id
-                        ? "bg-white text-slate-900"
+                        ? "bg-[#11161C] text-white"
                         : "text-slate-400 hover:text-white"
                     }`}
                   >
@@ -2552,7 +2555,7 @@ export default function PosterDesigner({
                   type="button"
                   onClick={handleDownloadPosterOrFlyer}
                   disabled={isExporting}
-                  className="px-3.5 py-1.5 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs rounded-lg transition-colors flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
+                  className="px-3.5 py-1.5 bg-emerald-500 hover:bg-emerald-400 text-[#0B0E11] font-bold text-xs rounded-lg transition-colors flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
                 >
                   {isExporting ? (
                     <RefreshCw className="w-3.5 h-3.5 animate-spin" />

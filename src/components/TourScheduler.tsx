@@ -578,7 +578,7 @@ export const TourScheduler: React.FC<TourSchedulerProps> = ({
   const handleStartNewTour = () => {
     const defaultName = bandProfile?.name 
       ? `${bandProfile.name} Regional Tour` 
-      : "West Coast Club Tour";
+      : "West Coast Stage Tour";
     setTourId(`tour-${Date.now()}`);
     setTourTitle(defaultName);
     setOriginCity("Seattle, WA");
@@ -1402,7 +1402,7 @@ export const TourScheduler: React.FC<TourSchedulerProps> = ({
       }
     } else {
       if (!inputs.name?.trim()) {
-        alert("Please provide a commercial venue or club name.");
+        alert("Please provide a commercial venue or stage name.");
         return;
       }
     }
@@ -2230,19 +2230,17 @@ export const TourScheduler: React.FC<TourSchedulerProps> = ({
         <div className="space-y-8 animate-in fade-in duration-300" id="tour-landing-view">
           
           {/* Hero Banner */}
-          <div className="bg-gradient-to-r from-slate-950 via-indigo-950 to-slate-900 rounded-3xl p-8 sm:p-10 text-white shadow-xl border border-indigo-900/30 relative overflow-hidden">
-            <div className="absolute top-0 right-0 w-96 h-96 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none -mr-20 -mt-20" />
-            
-            <div className="relative z-10 max-w-3xl space-y-4">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 text-xs font-black uppercase tracking-wider">
-                <Compass className="w-3.5 h-3.5 text-indigo-400" />
-                <span>Tour Planning &amp; Corridor Optimizer</span>
-              </div>
-              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-white leading-tight">
+          <div className="bg-[#11161C] rounded-3xl p-8 sm:p-10 text-white border border-white/10 border-t-2 border-t-[#4ADE80] relative overflow-hidden">
+            <div className="relative z-10 max-w-[650px] space-y-4">
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#4ADE80] flex items-center gap-2">
+                <Compass className="w-3.5 h-3.5" />
+                <span>Free Tour Toolkit · Corridor Optimizer</span>
+              </p>
+              <h1 className="font-display text-4xl sm:text-5xl font-bold uppercase tracking-tight text-white leading-[1.02]">
                 DIY Tour Route Planner &amp; Van Gas Calculator
               </h1>
-              <p className="text-slate-300 text-sm sm:text-base leading-relaxed">
-                The GigLizard Tour Planner is an interactive tour routing workspace that calculates driving legs, highway gas costs, and hotel lodging budgets between 650+ verified Lower 48 live music clubs.
+              <p className="text-slate-300 text-base leading-[1.6]">
+                The GigLizard Tour Planner is an interactive tour routing workspace that calculates driving legs, highway gas costs, and hotel lodging budgets between 650+ verified Lower 48 live music stages.
               </p>
             </div>
           </div>
@@ -2253,24 +2251,24 @@ export const TourScheduler: React.FC<TourSchedulerProps> = ({
             {/* Action 1: Start New Tour */}
             <div 
               onClick={handleStartNewTour}
-              className="bg-white rounded-3xl p-8 border-2 border-indigo-500/30 hover:border-indigo-600 hover:shadow-xl transition-all cursor-pointer group flex flex-col justify-between space-y-6 relative overflow-hidden"
+              className="bg-[#11161C] rounded-3xl p-8 border border-white/10 hover:border-[#4ADE80]/60 transition-all cursor-pointer group flex flex-col justify-between space-y-6 relative overflow-hidden"
               id="btn-start-new-tour-card"
             >
               <div className="space-y-4">
-                <div className="w-14 h-14 rounded-2xl bg-indigo-600 text-white flex items-center justify-center shadow-md group-hover:scale-105 transition-transform">
-                  <Plus className="w-8 h-8" />
+                <div className="w-12 h-12 rounded-2xl bg-[#4ADE80]/10 border border-[#4ADE80]/30 text-[#4ADE80] flex items-center justify-center group-hover:scale-105 transition-transform">
+                  <Plus className="w-6 h-6" />
                 </div>
                 <div className="space-y-1.5">
-                  <h3 className="text-2xl font-black text-slate-900 group-hover:text-indigo-600 transition-colors">
+                  <h3 className="font-display text-2xl font-bold uppercase text-white group-hover:text-[#4ADE80] transition-colors">
                     Start New Tour
                   </h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">
+                  <p className="text-sm text-slate-300 leading-relaxed">
                     Build a custom tour from scratch. Enter your origin and destination to calculate optimized driving legs, select stages in each city, and assemble your tour run-of-show.
                   </p>
                 </div>
               </div>
 
-              <div className="pt-2 flex items-center text-sm font-black text-indigo-600 group-hover:translate-x-1 transition-transform gap-2">
+              <div className="pt-2 flex items-center text-sm font-black text-[#4ADE80] group-hover:translate-x-1 transition-transform gap-2">
                 <span>Launch Guided Tour Wizard</span>
                 <ArrowRight className="w-4 h-4" />
               </div>
@@ -2282,7 +2280,7 @@ export const TourScheduler: React.FC<TourSchedulerProps> = ({
                 refreshTours();
                 setViewState("history");
               }}
-              className="bg-white rounded-3xl p-8 border border-slate-200 hover:border-slate-400 hover:shadow-xl transition-all cursor-pointer group flex flex-col justify-between space-y-6"
+              className="bg-[#11161C] rounded-3xl p-8 border border-white/10 hover:border-white/20 hover:shadow-xl transition-all cursor-pointer group flex flex-col justify-between space-y-6"
               id="btn-load-saved-tour-card"
             >
               <div className="space-y-4">
@@ -2291,20 +2289,20 @@ export const TourScheduler: React.FC<TourSchedulerProps> = ({
                 </div>
                 <div className="space-y-1.5">
                   <div className="flex items-center justify-between">
-                    <h3 className="text-2xl font-black text-slate-900 group-hover:text-slate-700 transition-colors">
+                    <h3 className="text-2xl font-black text-white group-hover:text-slate-200 transition-colors">
                       My Tours &amp; History
                     </h3>
-                    <span className="text-xs font-bold px-2.5 py-1 rounded-full bg-slate-100 text-slate-700">
+                    <span className="text-xs font-bold px-2.5 py-1 rounded-full bg-white/[0.06] text-slate-200">
                       {savedTours.length} Saved
                     </span>
                   </div>
-                  <p className="text-sm text-slate-600 leading-relaxed">
+                  <p className="text-sm text-slate-300 leading-relaxed">
                     Resume in-progress tour drafts right where you left off, review completed routes, export master print sheets, and manage your tour library.
                   </p>
                 </div>
               </div>
 
-              <div className="pt-2 flex items-center text-sm font-black text-slate-800 group-hover:translate-x-1 transition-transform gap-2">
+              <div className="pt-2 flex items-center text-sm font-black text-slate-100 group-hover:translate-x-1 transition-transform gap-2">
                 <span>View Saved Tours ({savedTours.length})</span>
                 <ArrowRight className="w-4 h-4" />
               </div>
@@ -2447,16 +2445,16 @@ export const TourScheduler: React.FC<TourSchedulerProps> = ({
 
           {/* Recent Saved Tours Preview (If any exist) */}
           {savedTours.length > 0 && (
-            <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-4">
-              <div className="flex items-center justify-between pb-3 border-b border-slate-100">
-                <h3 className="text-lg font-black text-slate-900 flex items-center gap-2">
-                  <Bookmark className="w-5 h-5 text-indigo-600" />
+            <div className="bg-[#11161C] rounded-3xl p-6 sm:p-8 border border-white/10 shadow-sm space-y-4">
+              <div className="flex items-center justify-between pb-3 border-b border-white/10">
+                <h3 className="text-lg font-black text-white flex items-center gap-2">
+                  <Bookmark className="w-5 h-5 text-[#4ADE80]" />
                   <span>Recent Saved Tours</span>
                 </h3>
                 <button
                   type="button"
                   onClick={() => setViewState("history")}
-                  className="text-xs font-black text-indigo-600 hover:text-indigo-800 cursor-pointer"
+                  className="text-xs font-black text-[#4ADE80] hover:text-[#4ADE80] cursor-pointer"
                 >
                   View All ({savedTours.length}) →
                 </button>
@@ -2467,35 +2465,35 @@ export const TourScheduler: React.FC<TourSchedulerProps> = ({
                   <div
                     key={tour.id}
                     onClick={() => handleResumeSavedTour(tour)}
-                    className="p-5 rounded-2xl border border-slate-200 hover:border-indigo-500 hover:shadow-md transition-all cursor-pointer bg-slate-50/50 hover:bg-white group space-y-3"
+                    className="p-5 rounded-2xl border border-white/10 hover:border-indigo-500 hover:shadow-md transition-all cursor-pointer bg-[#0B0E11] hover:bg-[#11161C] group space-y-3"
                   >
                     <div className="flex items-start justify-between gap-2">
-                      <h4 className="font-black text-slate-900 group-hover:text-indigo-600 transition-colors line-clamp-1">
+                      <h4 className="font-black text-white group-hover:text-[#4ADE80] transition-colors line-clamp-1">
                         {tour.name}
                       </h4>
                       <span className={`text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full shrink-0 ${
                         tour.status === "confirmed" 
-                          ? "bg-emerald-100 text-emerald-800" 
-                          : "bg-amber-100 text-amber-800"
+                          ? "bg-[#4ADE80]/15 text-[#4ADE80]" 
+                          : "bg-amber-500/15 text-amber-300"
                       }`}>
                         {tour.status === "confirmed" ? "Confirmed" : `Draft`}
                       </span>
                     </div>
 
-                    <div className="text-xs text-slate-600 space-y-1">
+                    <div className="text-xs text-slate-300 space-y-1">
                       <div className="flex items-center gap-1.5 font-bold">
                         <MapPin className="w-3.5 h-3.5 text-indigo-500 shrink-0" />
                         <span className="truncate">
                           {tour.route_data?.origin || "Start"} → {tour.route_data?.destination || "End"}
                         </span>
                       </div>
-                      <div className="flex items-center gap-1.5 text-slate-500">
+                      <div className="flex items-center gap-1.5 text-slate-400">
                         <Calendar className="w-3.5 h-3.5 shrink-0" />
                         <span>{tour.route_data?.startDate || "Dates"} • {tour.route_data?.stops?.length || 0} stops</span>
                       </div>
                     </div>
 
-                    <div className="pt-1 flex items-center justify-between text-xs font-bold text-indigo-600">
+                    <div className="pt-1 flex items-center justify-between text-xs font-bold text-[#4ADE80]">
                       <span>{tour.status === "confirmed" ? "View Itinerary" : "Resume Draft"}</span>
                       <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                     </div>
@@ -2515,21 +2513,21 @@ export const TourScheduler: React.FC<TourSchedulerProps> = ({
         <div className="space-y-6 animate-in fade-in duration-300" id="tour-history-view">
           
           {/* Header */}
-          <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div className="bg-[#11161C] rounded-3xl p-6 sm:p-8 border border-white/10 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div className="space-y-1">
               <button
                 type="button"
                 onClick={() => setViewState("landing")}
-                className="text-xs font-bold text-slate-500 hover:text-slate-800 flex items-center gap-1 mb-1 cursor-pointer"
+                className="text-xs font-bold text-slate-400 hover:text-slate-100 flex items-center gap-1 mb-1 cursor-pointer"
               >
                 <ChevronLeft className="w-4 h-4" />
                 <span>Back to Tour Home</span>
               </button>
-              <h2 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight flex items-center gap-2">
-                <FolderOpen className="w-7 h-7 text-indigo-600" />
+              <h2 className="text-2xl sm:text-3xl font-black text-white tracking-tight flex items-center gap-2">
+                <FolderOpen className="w-7 h-7 text-[#4ADE80]" />
                 <span>My Saved Tours</span>
               </h2>
-              <p className="text-xs sm:text-sm text-slate-600">
+              <p className="text-xs sm:text-sm text-slate-300">
                 All tour itineraries stored in your account database. Resume drafts or review confirmed routes.
               </p>
             </div>
@@ -2537,7 +2535,7 @@ export const TourScheduler: React.FC<TourSchedulerProps> = ({
             <button
               type="button"
               onClick={handleStartNewTour}
-              className="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-black shadow-md flex items-center gap-2 cursor-pointer transition-transform active:scale-98 shrink-0"
+              className="px-5 py-2.5 rounded-xl bg-[#4ADE80] hover:bg-[#5CE68F] text-[#0B0E11] text-xs font-black shadow-md flex items-center gap-2 cursor-pointer transition-transform active:scale-98 shrink-0"
             >
               <Plus className="w-4 h-4" />
               <span>Start New Tour</span>
@@ -2545,7 +2543,7 @@ export const TourScheduler: React.FC<TourSchedulerProps> = ({
           </div>
 
           {/* Filters and Search Bar */}
-          <div className="bg-white rounded-2xl p-4 border border-slate-200 shadow-xs flex flex-col sm:flex-row items-center justify-between gap-3">
+          <div className="bg-[#11161C] rounded-2xl p-4 border border-white/10 shadow-xs flex flex-col sm:flex-row items-center justify-between gap-3">
             <div className="relative w-full sm:w-80">
               <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
               <input
@@ -2553,7 +2551,7 @@ export const TourScheduler: React.FC<TourSchedulerProps> = ({
                 placeholder="Search by tour name or city..."
                 value={historySearchTerm}
                 onChange={(e) => setHistorySearchTerm(e.target.value)}
-                className="w-full pl-9 pr-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-800 placeholder-slate-400 focus:outline-none focus:border-indigo-500"
+                className="w-full pl-9 pr-3 py-2 bg-[#0B0E11] border border-white/10 rounded-xl text-xs text-slate-100 placeholder-slate-400 focus:outline-none focus:border-[#4ADE80]"
               />
             </div>
 
@@ -2562,7 +2560,7 @@ export const TourScheduler: React.FC<TourSchedulerProps> = ({
                 type="button"
                 onClick={() => setHistoryFilter("all")}
                 className={`px-3 py-1.5 rounded-lg text-xs font-black cursor-pointer transition-colors ${
-                  historyFilter === "all" ? "bg-indigo-600 text-white" : "bg-slate-100 text-slate-700 hover:bg-slate-200"
+                  historyFilter === "all" ? "bg-indigo-600 text-white" : "bg-white/[0.06] text-slate-200 hover:bg-white/[0.08]"
                 }`}
               >
                 All ({savedTours.length})
@@ -2571,7 +2569,7 @@ export const TourScheduler: React.FC<TourSchedulerProps> = ({
                 type="button"
                 onClick={() => setHistoryFilter("draft")}
                 className={`px-3 py-1.5 rounded-lg text-xs font-black cursor-pointer transition-colors ${
-                  historyFilter === "draft" ? "bg-amber-600 text-white" : "bg-slate-100 text-slate-700 hover:bg-slate-200"
+                  historyFilter === "draft" ? "bg-amber-600 text-white" : "bg-white/[0.06] text-slate-200 hover:bg-white/[0.08]"
                 }`}
               >
                 Drafts ({savedTours.filter(t => t.status === "draft").length})
@@ -2580,7 +2578,7 @@ export const TourScheduler: React.FC<TourSchedulerProps> = ({
                 type="button"
                 onClick={() => setHistoryFilter("confirmed")}
                 className={`px-3 py-1.5 rounded-lg text-xs font-black cursor-pointer transition-colors ${
-                  historyFilter === "confirmed" ? "bg-emerald-600 text-white" : "bg-slate-100 text-slate-700 hover:bg-slate-200"
+                  historyFilter === "confirmed" ? "bg-emerald-600 text-white" : "bg-white/[0.06] text-slate-200 hover:bg-white/[0.08]"
                 }`}
               >
                 Confirmed ({savedTours.filter(t => t.status === "confirmed").length})
@@ -2590,12 +2588,12 @@ export const TourScheduler: React.FC<TourSchedulerProps> = ({
 
           {/* Tours Grid */}
           {filteredTours.length === 0 ? (
-            <div className="bg-white rounded-3xl p-12 border border-slate-200 text-center space-y-4">
-              <div className="w-16 h-16 rounded-full bg-indigo-50 text-indigo-600 flex items-center justify-center mx-auto">
+            <div className="bg-[#11161C] rounded-3xl p-12 border border-white/10 text-center space-y-4">
+              <div className="w-16 h-16 rounded-full bg-[#4ADE80]/10 text-[#4ADE80] flex items-center justify-center mx-auto">
                 <Compass className="w-8 h-8" />
               </div>
-              <h3 className="text-lg font-black text-slate-900">No tours found</h3>
-              <p className="text-xs text-slate-500 max-w-sm mx-auto">
+              <h3 className="text-lg font-black text-white">No tours found</h3>
+              <p className="text-xs text-slate-400 max-w-sm mx-auto">
                 {historySearchTerm 
                   ? "No saved tours matched your search criteria." 
                   : "You haven't planned any tours yet. Click below to start your first run."}
@@ -2603,7 +2601,7 @@ export const TourScheduler: React.FC<TourSchedulerProps> = ({
               <button
                 type="button"
                 onClick={handleStartNewTour}
-                className="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-black cursor-pointer"
+                className="px-5 py-2 rounded-xl bg-[#4ADE80] hover:bg-[#5CE68F] text-[#0B0E11] text-xs font-black cursor-pointer"
               >
                 Create Tour Now
               </button>
@@ -2618,43 +2616,43 @@ export const TourScheduler: React.FC<TourSchedulerProps> = ({
                   <div
                     key={tour.id}
                     onClick={() => handleResumeSavedTour(tour)}
-                    className="bg-white rounded-2xl p-6 border border-slate-200 hover:border-indigo-500 hover:shadow-lg transition-all cursor-pointer group flex flex-col justify-between space-y-5"
+                    className="bg-[#11161C] rounded-2xl p-6 border border-white/10 hover:border-indigo-500 hover:shadow-lg transition-all cursor-pointer group flex flex-col justify-between space-y-5"
                   >
                     <div className="space-y-3">
                       <div className="flex items-start justify-between gap-2">
-                        <h3 className="font-black text-slate-900 text-base group-hover:text-indigo-600 transition-colors line-clamp-1">
+                        <h3 className="font-black text-white text-base group-hover:text-[#4ADE80] transition-colors line-clamp-1">
                           {tour.name}
                         </h3>
                         <span className={`text-[10px] font-black uppercase px-2.5 py-0.5 rounded-full shrink-0 ${
                           tour.status === "confirmed" 
-                            ? "bg-emerald-100 text-emerald-800" 
-                            : "bg-amber-100 text-amber-800"
+                            ? "bg-[#4ADE80]/15 text-[#4ADE80]" 
+                            : "bg-amber-500/15 text-amber-300"
                         }`}>
                           {tour.status === "confirmed" ? "Confirmed" : `Draft (Step ${tour.route_data?.currentStep || 2})`}
                         </span>
                       </div>
 
-                      <div className="space-y-1.5 text-xs text-slate-600">
+                      <div className="space-y-1.5 text-xs text-slate-300">
                         <div className="flex items-center gap-1.5 font-bold">
                           <MapPin className="w-3.5 h-3.5 text-indigo-500 shrink-0" />
                           <span className="truncate">
                             {tour.route_data?.origin || "Origin"} → {tour.route_data?.destination || "Destination"}
                           </span>
                         </div>
-                        <div className="flex items-center gap-1.5 text-slate-500">
+                        <div className="flex items-center gap-1.5 text-slate-400">
                           <Calendar className="w-3.5 h-3.5 shrink-0" />
                           <span>
                             {tour.route_data?.startDate || "TBD"} — {tour.route_data?.endDate || "TBD"}
                           </span>
                         </div>
-                        <div className="flex items-center gap-3 text-slate-500 pt-1">
+                        <div className="flex items-center gap-3 text-slate-400 pt-1">
                           <span>📍 {stopsCount} stops</span>
                           <span>🏢 {venuesCount} confirmed stages</span>
                         </div>
                       </div>
                     </div>
 
-                    <div className="pt-3 border-t border-slate-100 flex items-center justify-between">
+                    <div className="pt-3 border-t border-white/10 flex items-center justify-between">
                       <span className="text-[11px] text-slate-400">
                         Updated {new Date(tour.updated_at).toLocaleDateString()}
                       </span>
@@ -2664,7 +2662,7 @@ export const TourScheduler: React.FC<TourSchedulerProps> = ({
                           type="button"
                           onClick={(e) => handleDuplicateTour(tour, e)}
                           title="Duplicate tour"
-                          className="p-1.5 rounded-lg hover:bg-slate-100 text-slate-500 hover:text-slate-800 cursor-pointer transition-colors"
+                          className="p-1.5 rounded-lg hover:bg-white/[0.06] text-slate-400 hover:text-slate-100 cursor-pointer transition-colors"
                         >
                           <Copy className="w-3.5 h-3.5" />
                         </button>
@@ -2672,11 +2670,11 @@ export const TourScheduler: React.FC<TourSchedulerProps> = ({
                           type="button"
                           onClick={(e) => handleDeleteSavedTour(tour.id, e)}
                           title="Delete tour"
-                          className="p-1.5 rounded-lg hover:bg-rose-50 text-slate-400 hover:text-rose-600 cursor-pointer transition-colors"
+                          className="p-1.5 rounded-lg hover:bg-rose-500/10 text-slate-400 hover:text-rose-600 cursor-pointer transition-colors"
                         >
                           <Trash2 className="w-3.5 h-3.5" />
                         </button>
-                        <span className="text-xs font-black text-indigo-600 flex items-center gap-1 ml-2">
+                        <span className="text-xs font-black text-[#4ADE80] flex items-center gap-1 ml-2">
                           {tour.status === "confirmed" ? "Open" : "Resume"} →
                         </span>
                       </div>
@@ -2754,7 +2752,7 @@ export const TourScheduler: React.FC<TourSchedulerProps> = ({
                 <button
                   type="button"
                   onClick={() => handleSaveAndFinishLater(true)}
-                  className="w-full sm:w-auto justify-center px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-black shadow-lg shadow-emerald-600/30 flex items-center gap-1.5 cursor-pointer transition-all active:scale-98"
+                  className="w-full sm:w-auto justify-center px-4 py-2.5 rounded-xl bg-[#4ADE80] hover:bg-[#5CE68F] text-[#0B0E11] text-xs font-black shadow-lg shadow-emerald-600/30 flex items-center gap-1.5 cursor-pointer transition-all active:scale-98"
                   id="btn-confirm-tour-top"
                 >
                   <ShieldCheck className="w-3.5 h-3.5" />
@@ -2770,7 +2768,7 @@ export const TourScheduler: React.FC<TourSchedulerProps> = ({
               <button
                 type="button"
                 onClick={() => setShowEmailModal(true)}
-                className="w-full sm:w-auto justify-center px-3.5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-black shadow-md flex items-center gap-1.5 cursor-pointer transition-colors"
+                className="w-full sm:w-auto justify-center px-3.5 py-2.5 rounded-xl bg-[#4ADE80] hover:bg-[#5CE68F] text-[#0B0E11] text-xs font-black shadow-md flex items-center gap-1.5 cursor-pointer transition-colors"
                 id="btn-open-email-modal-top"
                 title="Email Master Itinerary to Band & Crew"
               >
@@ -2805,21 +2803,21 @@ export const TourScheduler: React.FC<TourSchedulerProps> = ({
 
           {/* Collapsible Route Settings Panel */}
           {showRouteSettings && (
-            <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-6 animate-in fade-in duration-200">
-              <div className="flex items-center justify-between pb-3 border-b border-slate-100">
+            <div className="bg-[#11161C] rounded-3xl p-6 sm:p-8 border border-white/10 shadow-sm space-y-6 animate-in fade-in duration-200">
+              <div className="flex items-center justify-between pb-3 border-b border-white/10">
                 <div className="space-y-1">
-                  <h3 className="text-base font-black text-slate-900 tracking-tight flex items-center gap-2">
-                    <Sliders className="w-4 h-4 text-indigo-600" />
+                  <h3 className="text-base font-black text-white tracking-tight flex items-center gap-2">
+                    <Sliders className="w-4 h-4 text-[#4ADE80]" />
                     <span>Corridor Framework &amp; Highway Waypoints</span>
                   </h3>
-                  <p className="text-xs text-slate-500">
+                  <p className="text-xs text-slate-400">
                     Adjust origin, destination, dates, and circular routing. Modifying endpoints will recalculate intermediate stops.
                   </p>
                 </div>
                 <button
                   type="button"
                   onClick={() => setShowRouteSettings(false)}
-                  className="text-xs font-bold text-slate-400 hover:text-slate-600 cursor-pointer"
+                  className="text-xs font-bold text-slate-400 hover:text-slate-300 cursor-pointer"
                 >
                   ✕ Close
                 </button>
@@ -2827,70 +2825,70 @@ export const TourScheduler: React.FC<TourSchedulerProps> = ({
 
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1">Starting / Home City</label>
+                  <label className="block text-xs font-bold text-slate-200 mb-1">Starting / Home City</label>
                   <input
                     type="text"
                     list="tour-nationwide-hubs-list"
                     value={originCity}
                     onChange={(e) => setOriginCity(e.target.value)}
                     placeholder="e.g. Seattle, WA or Austin, TX"
-                    className="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold text-slate-900 focus:ring-2 focus:ring-indigo-500"
+                    className="w-full px-3 py-2 rounded-xl border border-white/10 text-xs font-bold text-white focus:ring-2 focus:ring-[#4ADE80]"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1">Destination / Turnaround City</label>
+                  <label className="block text-xs font-bold text-slate-200 mb-1">Destination / Turnaround City</label>
                   <input
                     type="text"
                     list="tour-nationwide-hubs-list"
                     value={destinationCity}
                     onChange={(e) => setDestinationCity(e.target.value)}
                     placeholder="e.g. San Francisco, CA or Chicago, IL"
-                    className="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold text-slate-900 focus:ring-2 focus:ring-indigo-500"
+                    className="w-full px-3 py-2 rounded-xl border border-white/10 text-xs font-bold text-white focus:ring-2 focus:ring-[#4ADE80]"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1">Tour Start Date</label>
+                  <label className="block text-xs font-bold text-slate-200 mb-1">Tour Start Date</label>
                   <input
                     type="date"
                     value={startDate}
                     onChange={(e) => setStartDate(e.target.value)}
-                    className="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold text-slate-900 focus:ring-2 focus:ring-indigo-500"
+                    className="w-full px-3 py-2 rounded-xl border border-white/10 text-xs font-bold text-white focus:ring-2 focus:ring-[#4ADE80]"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1">Tour End Date</label>
+                  <label className="block text-xs font-bold text-slate-200 mb-1">Tour End Date</label>
                   <input
                     type="date"
                     value={endDate}
                     onChange={(e) => setEndDate(e.target.value)}
-                    className="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold text-slate-900 focus:ring-2 focus:ring-indigo-500"
+                    className="w-full px-3 py-2 rounded-xl border border-white/10 text-xs font-bold text-white focus:ring-2 focus:ring-[#4ADE80]"
                   />
                 </div>
               </div>
 
               {/* Loop & Add Waypoint Row */}
-              <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-3 border-t border-slate-100">
+              <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-3 border-t border-white/10">
                 <div className="flex items-center gap-4 flex-wrap">
-                  <label className="flex items-center gap-2 cursor-pointer text-xs font-bold text-slate-700">
+                  <label className="flex items-center gap-2 cursor-pointer text-xs font-bold text-slate-200">
                     <input
                       type="checkbox"
                       checked={isRoundTripLoop}
                       onChange={(e) => setIsRoundTripLoop(e.target.checked)}
-                      className="rounded text-indigo-600 focus:ring-indigo-500"
+                      className="rounded text-[#4ADE80] focus:ring-[#4ADE80]"
                     />
                     <span>Round-Trip Circular Loop (Returns to starting city)</span>
                   </label>
 
                   {isRoundTripLoop && (
-                    <label className="flex items-center gap-2 cursor-pointer text-xs font-bold text-emerald-700">
+                    <label className="flex items-center gap-2 cursor-pointer text-xs font-bold text-[#4ADE80]">
                       <input
                         type="checkbox"
                         checked={isReturnDiversified}
                         onChange={(e) => handleToggleReturnDiversification(e.target.checked)}
-                        className="rounded text-emerald-600 focus:ring-emerald-500"
+                        className="rounded text-[#4ADE80] focus:ring-emerald-500"
                       />
                       <span>Diversify return corridor with alternate towns</span>
                     </label>
@@ -2901,7 +2899,7 @@ export const TourScheduler: React.FC<TourSchedulerProps> = ({
                   <button
                     type="button"
                     onClick={handleProceedToOptimization}
-                    className="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-black shadow-md flex items-center justify-center gap-1.5 cursor-pointer transition-all active:scale-98"
+                    className="px-5 py-2.5 rounded-xl bg-[#4ADE80] hover:bg-[#5CE68F] text-[#0B0E11] text-xs font-black shadow-md flex items-center justify-center gap-1.5 cursor-pointer transition-all active:scale-98"
                   >
                     <RefreshCw className="w-3.5 h-3.5" />
                     <span>Recalculate Corridor &amp; Stops</span>
@@ -2916,59 +2914,59 @@ export const TourScheduler: React.FC<TourSchedulerProps> = ({
           {/* ===================================================================== */}
           {stops.length === 0 ? (
             /* Empty State: Initial Corridor Builder */
-            <div className="bg-white rounded-3xl p-8 sm:p-12 border border-slate-200 shadow-sm text-center max-w-xl mx-auto space-y-6">
-              <div className="w-16 h-16 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center mx-auto">
+            <div className="bg-[#11161C] rounded-3xl p-8 sm:p-12 border border-white/10 shadow-sm text-center max-w-xl mx-auto space-y-6">
+              <div className="w-16 h-16 rounded-2xl bg-[#4ADE80]/10 text-[#4ADE80] flex items-center justify-center mx-auto">
                 <Compass className="w-8 h-8" />
               </div>
               <div className="space-y-2">
-                <h3 className="text-xl font-black text-slate-900 tracking-tight">
+                <h3 className="text-xl font-black text-white tracking-tight">
                   Define Your Tour Corridor
                 </h3>
-                <p className="text-xs text-slate-600">
+                <p className="text-xs text-slate-300">
                   Select your tour starting city and final turnaround destination. The intelligent corridor engine will generate your master day-by-day run-of-show board.
                 </p>
               </div>
 
               <div className="space-y-4 text-left">
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1">Starting / Home City</label>
+                  <label className="block text-xs font-bold text-slate-200 mb-1">Starting / Home City</label>
                   <input
                     type="text"
                     list="tour-nationwide-hubs-list"
                     value={originCity}
                     onChange={(e) => setOriginCity(e.target.value)}
                     placeholder="e.g. Seattle, WA or Austin, TX"
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs font-bold text-slate-900"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-white/10 text-xs font-bold text-white"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1">Destination City</label>
+                  <label className="block text-xs font-bold text-slate-200 mb-1">Destination City</label>
                   <input
                     type="text"
                     list="tour-nationwide-hubs-list"
                     value={destinationCity}
                     onChange={(e) => setDestinationCity(e.target.value)}
                     placeholder="e.g. Chicago, IL or San Francisco, CA"
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs font-bold text-slate-900"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-white/10 text-xs font-bold text-white"
                   />
                 </div>
                 <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <label className="block text-xs font-bold text-slate-700 mb-1">Start Date</label>
+                    <label className="block text-xs font-bold text-slate-200 mb-1">Start Date</label>
                     <input
                       type="date"
                       value={startDate}
                       onChange={(e) => setStartDate(e.target.value)}
-                      className="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold text-slate-900"
+                      className="w-full px-3 py-2 rounded-xl border border-white/10 text-xs font-bold text-white"
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-bold text-slate-700 mb-1">End Date</label>
+                    <label className="block text-xs font-bold text-slate-200 mb-1">End Date</label>
                     <input
                       type="date"
                       value={endDate}
                       onChange={(e) => setEndDate(e.target.value)}
-                      className="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold text-slate-900"
+                      className="w-full px-3 py-2 rounded-xl border border-white/10 text-xs font-bold text-white"
                     />
                   </div>
                 </div>
@@ -2977,7 +2975,7 @@ export const TourScheduler: React.FC<TourSchedulerProps> = ({
               <button
                 type="button"
                 onClick={handleProceedToOptimization}
-                className="w-full py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-black shadow-lg shadow-indigo-600/30 flex items-center justify-center gap-2 cursor-pointer transition-all active:scale-98"
+                className="w-full py-3.5 rounded-xl bg-[#4ADE80] hover:bg-[#5CE68F] text-[#0B0E11] text-sm font-black shadow-lg shadow-indigo-600/30 flex items-center justify-center gap-2 cursor-pointer transition-all active:scale-98"
               >
                 <span>Optimize Corridor &amp; Open Master Board</span>
                 <ArrowRight className="w-4 h-4" />
@@ -2993,23 +2991,23 @@ export const TourScheduler: React.FC<TourSchedulerProps> = ({
               <div className="col-span-12 lg:col-span-4 xl:col-span-4 space-y-4 lg:sticky lg:top-4 self-start max-h-[calc(100vh-2rem)] overflow-y-auto pr-1">
                 
                 {/* Embedded Leaflet TourMap */}
-                <div className="bg-white rounded-3xl p-4 border border-slate-200 shadow-sm space-y-2">
+                <div className="bg-[#11161C] rounded-3xl p-4 border border-white/10 shadow-sm space-y-2">
                   <div className="flex items-center justify-between pb-1">
-                    <span className="text-xs font-black uppercase tracking-wider text-slate-800 flex items-center gap-1.5">
-                      <MapPin className="w-3.5 h-3.5 text-indigo-600" />
+                    <span className="text-xs font-black uppercase tracking-wider text-slate-100 flex items-center gap-1.5">
+                      <MapPin className="w-3.5 h-3.5 text-[#4ADE80]" />
                       <span>Tour Route Map</span>
                     </span>
                     <a
                       href={currentTourPlan.googleMapsDirectionsUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-[11px] font-bold text-indigo-600 hover:text-indigo-800 flex items-center gap-1"
+                      className="text-[11px] font-bold text-[#4ADE80] hover:text-[#4ADE80] flex items-center gap-1"
                     >
                       <span>Google Maps</span>
                       <ExternalLink className="w-3 h-3" />
                     </a>
                   </div>
-                  <div className="w-full max-w-full h-64 sm:h-80 md:h-96 rounded-2xl overflow-hidden border border-slate-200 relative shadow-inner" style={{ touchAction: "pan-x pan-y" }}>
+                  <div className="w-full max-w-full h-64 sm:h-80 md:h-96 rounded-2xl overflow-hidden border border-white/10 relative shadow-inner" style={{ touchAction: "pan-x pan-y" }}>
                     <TourMap
                       stops={stops}
                       tourTitle={tourTitle}
@@ -3021,43 +3019,43 @@ export const TourScheduler: React.FC<TourSchedulerProps> = ({
                 </div>
 
                 {/* Tour Vitals Card */}
-                <div className="bg-white rounded-3xl p-5 border border-slate-200 shadow-sm space-y-3">
-                  <div className="flex items-center gap-2 pb-2 border-b border-slate-100">
-                    <Compass className="w-4 h-4 text-indigo-600" />
-                    <h3 className="text-sm font-black text-slate-900 tracking-tight">
+                <div className="bg-[#11161C] rounded-3xl p-5 border border-white/10 shadow-sm space-y-3">
+                  <div className="flex items-center gap-2 pb-2 border-b border-white/10">
+                    <Compass className="w-4 h-4 text-[#4ADE80]" />
+                    <h3 className="text-sm font-black text-white tracking-tight">
                       Tour Vitals &amp; Logistics
                     </h3>
                   </div>
 
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
-                    <div className="p-3 bg-slate-50 rounded-2xl border border-slate-200/80 space-y-1">
+                    <div className="p-3 bg-[#0B0E11] rounded-2xl border border-white/10 space-y-1">
                       <span className="text-[10px] font-black uppercase text-slate-400 block">Total Miles</span>
-                      <div className="text-base font-black text-slate-900 flex items-center gap-1">
-                        <Navigation className="w-3.5 h-3.5 text-indigo-600" />
+                      <div className="text-base font-black text-white flex items-center gap-1">
+                        <Navigation className="w-3.5 h-3.5 text-[#4ADE80]" />
                         <span>{totalDistanceMiles} mi</span>
                       </div>
                     </div>
 
-                    <div className="p-3 bg-slate-50 rounded-2xl border border-slate-200/80 space-y-1">
+                    <div className="p-3 bg-[#0B0E11] rounded-2xl border border-white/10 space-y-1">
                       <span className="text-[10px] font-black uppercase text-slate-400 block">Drive Hours</span>
-                      <div className="text-base font-black text-slate-900 flex items-center gap-1">
-                        <Clock className="w-3.5 h-3.5 text-indigo-600" />
+                      <div className="text-base font-black text-white flex items-center gap-1">
+                        <Clock className="w-3.5 h-3.5 text-[#4ADE80]" />
                         <span>{totalDriveTime || "0 hrs"}</span>
                       </div>
                     </div>
 
-                    <div className="p-3 bg-emerald-50/60 rounded-2xl border border-emerald-200/80 space-y-1">
-                      <span className="text-[10px] font-black uppercase text-emerald-700 block">Est. Van Gas</span>
-                      <div className="text-base font-black text-emerald-800 flex items-center gap-1">
-                        <Fuel className="w-3.5 h-3.5 text-emerald-600" />
+                    <div className="p-3 bg-[#4ADE80]/10 rounded-2xl border border-[#4ADE80]/30/80 space-y-1">
+                      <span className="text-[10px] font-black uppercase text-[#4ADE80] block">Est. Van Gas</span>
+                      <div className="text-base font-black text-[#4ADE80] flex items-center gap-1">
+                        <Fuel className="w-3.5 h-3.5 text-[#4ADE80]" />
                         <span>${financials.totalGas}</span>
                       </div>
                     </div>
 
-                    <div className="p-3 bg-indigo-50/60 rounded-2xl border border-indigo-200/80 space-y-1">
-                      <span className="text-[10px] font-black uppercase text-indigo-700 block">Est. Budget</span>
-                      <div className="text-base font-black text-indigo-900 flex items-center gap-1">
-                        <DollarSign className="w-3.5 h-3.5 text-indigo-600" />
+                    <div className="p-3 bg-[#4ADE80]/10 rounded-2xl border border-[#4ADE80]/30/80 space-y-1">
+                      <span className="text-[10px] font-black uppercase text-[#4ADE80] block">Est. Budget</span>
+                      <div className="text-base font-black text-[#4ADE80] flex items-center gap-1">
+                        <DollarSign className="w-3.5 h-3.5 text-[#4ADE80]" />
                         <span>${financials.totalGas + financials.totalLodgingCost}</span>
                       </div>
                     </div>
@@ -3065,15 +3063,15 @@ export const TourScheduler: React.FC<TourSchedulerProps> = ({
                 </div>
 
                 {/* Booking Health Progress Bars Card */}
-                <div className="bg-white rounded-3xl p-5 border border-slate-200 shadow-sm space-y-4">
-                  <div className="flex items-center justify-between pb-2 border-b border-slate-100">
+                <div className="bg-[#11161C] rounded-3xl p-5 border border-white/10 shadow-sm space-y-4">
+                  <div className="flex items-center justify-between pb-2 border-b border-white/10">
                     <div className="flex items-center gap-2">
-                      <ShieldCheck className="w-4 h-4 text-emerald-600" />
-                      <h3 className="text-sm font-black text-slate-900 tracking-tight">
+                      <ShieldCheck className="w-4 h-4 text-[#4ADE80]" />
+                      <h3 className="text-sm font-black text-white tracking-tight">
                         Booking Health
                       </h3>
                     </div>
-                    <span className="text-[10px] font-black uppercase px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">
+                    <span className="text-[10px] font-black uppercase px-2 py-0.5 rounded-full bg-white/[0.06] text-slate-300">
                       {stops.length} Days Total
                     </span>
                   </div>
@@ -3081,16 +3079,16 @@ export const TourScheduler: React.FC<TourSchedulerProps> = ({
                   {/* Progress Bar 1: Stages Booked */}
                   <div className="space-y-1.5 text-xs">
                     <div className="flex items-center justify-between font-bold">
-                      <span className="text-slate-700 flex items-center gap-1">
-                        <Building className="w-3.5 h-3.5 text-indigo-600" />
+                      <span className="text-slate-200 flex items-center gap-1">
+                        <Building className="w-3.5 h-3.5 text-[#4ADE80]" />
                         <span>Stages Booked</span>
                       </span>
-                      <span className="font-mono text-xs font-black text-indigo-700">
+                      <span className="font-mono text-xs font-black text-[#4ADE80]">
                         {bookingHealth.stagesConfirmed} / {stops.length} ({bookingHealth.stagesConfirmedPercent}%)
                       </span>
                     </div>
 
-                    <div className="w-full h-3 bg-slate-100 rounded-full overflow-hidden flex border border-slate-200/60">
+                    <div className="w-full h-3 bg-white/[0.06] rounded-full overflow-hidden flex border border-white/10">
                       <div
                         className="bg-emerald-500 h-full transition-all duration-300"
                         style={{ width: `${(bookingHealth.stagesConfirmed / stops.length) * 100}%` }}
@@ -3108,7 +3106,7 @@ export const TourScheduler: React.FC<TourSchedulerProps> = ({
                       />
                     </div>
 
-                    <div className="flex flex-wrap items-center justify-between gap-1 text-[10px] text-slate-500 font-medium pt-0.5">
+                    <div className="flex flex-wrap items-center justify-between gap-1 text-[10px] text-slate-400 font-medium pt-0.5">
                       <span className="flex items-center gap-1">
                         <span className="w-2 h-2 rounded-full bg-emerald-500 inline-block" />
                         <span>{bookingHealth.stagesConfirmed} Confirmed</span>
@@ -3125,18 +3123,18 @@ export const TourScheduler: React.FC<TourSchedulerProps> = ({
                   </div>
 
                   {/* Progress Bar 2: Lodging Secured */}
-                  <div className="space-y-1.5 text-xs pt-2 border-t border-slate-100">
+                  <div className="space-y-1.5 text-xs pt-2 border-t border-white/10">
                     <div className="flex items-center justify-between font-bold">
-                      <span className="text-slate-700 flex items-center gap-1">
+                      <span className="text-slate-200 flex items-center gap-1">
                         <Hotel className="w-3.5 h-3.5 text-amber-600" />
                         <span>Lodging Secured</span>
                       </span>
-                      <span className="font-mono text-xs font-black text-emerald-700">
+                      <span className="font-mono text-xs font-black text-[#4ADE80]">
                         {bookingHealth.lodgingConfirmed} / {stops.length} ({bookingHealth.lodgingConfirmedPercent}%)
                       </span>
                     </div>
 
-                    <div className="w-full h-3 bg-slate-100 rounded-full overflow-hidden flex border border-slate-200/60">
+                    <div className="w-full h-3 bg-white/[0.06] rounded-full overflow-hidden flex border border-white/10">
                       <div
                         className="bg-emerald-500 h-full transition-all duration-300"
                         style={{ width: `${(bookingHealth.lodgingConfirmed / stops.length) * 100}%` }}
@@ -3154,7 +3152,7 @@ export const TourScheduler: React.FC<TourSchedulerProps> = ({
                       />
                     </div>
 
-                    <div className="flex flex-wrap items-center justify-between gap-1 text-[10px] text-slate-500 font-medium pt-0.5">
+                    <div className="flex flex-wrap items-center justify-between gap-1 text-[10px] text-slate-400 font-medium pt-0.5">
                       <span className="flex items-center gap-1">
                         <span className="w-2 h-2 rounded-full bg-emerald-500 inline-block" />
                         <span>{bookingHealth.lodgingConfirmed} Secured</span>
@@ -3172,8 +3170,8 @@ export const TourScheduler: React.FC<TourSchedulerProps> = ({
                 </div>
 
                 {/* Quick Add Waypoint Bar in Left Panel */}
-                <div className="bg-white rounded-3xl p-4 border border-slate-200 shadow-sm space-y-2.5">
-                  <span className="text-xs font-black uppercase tracking-wider text-slate-700 block">
+                <div className="bg-[#11161C] rounded-3xl p-4 border border-white/10 shadow-sm space-y-2.5">
+                  <span className="text-xs font-black uppercase tracking-wider text-slate-200 block">
                     + Add Tour Waypoint
                   </span>
                   <div className="flex items-center gap-2">
@@ -3183,7 +3181,7 @@ export const TourScheduler: React.FC<TourSchedulerProps> = ({
                       value={newWaypointInput}
                       onChange={(e) => setNewWaypointInput(e.target.value)}
                       placeholder="e.g. Olympia, WA"
-                      className="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:outline-hidden focus:ring-2 focus:ring-indigo-500"
+                      className="w-full px-3 py-2 text-xs rounded-xl border border-white/10 focus:outline-hidden focus:ring-2 focus:ring-[#4ADE80]"
                     />
                     <button
                       type="button"
@@ -3204,13 +3202,13 @@ export const TourScheduler: React.FC<TourSchedulerProps> = ({
               <div className="col-span-12 lg:col-span-8 xl:col-span-8 space-y-4">
                 
                 {/* Right Panel Header Bar */}
-                <div className="bg-white rounded-3xl p-5 sm:p-6 border border-slate-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div className="bg-[#11161C] rounded-3xl p-5 sm:p-6 border border-white/10 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <div className="space-y-0.5">
-                    <h3 className="text-lg font-black text-slate-900 tracking-tight flex items-center gap-2">
-                      <Calendar className="w-5 h-5 text-indigo-600" />
+                    <h3 className="text-lg font-black text-white tracking-tight flex items-center gap-2">
+                      <Calendar className="w-5 h-5 text-[#4ADE80]" />
                       <span>Chronological Day-by-Day Schedule</span>
                     </h3>
-                    <p className="text-xs text-slate-500">
+                    <p className="text-xs text-slate-400">
                       {stops.length} dates • Review transit legs, contracts, load-in times, and hotel holds.
                     </p>
                   </div>
@@ -3223,9 +3221,9 @@ export const TourScheduler: React.FC<TourSchedulerProps> = ({
                       setCopiedLink(true);
                       setTimeout(() => setCopiedLink(false), 3000);
                     }}
-                    className="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-black flex items-center gap-1.5 self-start sm:self-auto cursor-pointer transition-colors"
+                    className="px-3.5 py-2 rounded-xl bg-white/[0.06] hover:bg-white/[0.08] text-slate-200 text-xs font-black flex items-center gap-1.5 self-start sm:self-auto cursor-pointer transition-colors"
                   >
-                    {copiedLink ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
+                    {copiedLink ? <Check className="w-3.5 h-3.5 text-[#4ADE80]" /> : <Copy className="w-3.5 h-3.5" />}
                     <span>{copiedLink ? "Copied Itinerary!" : "Copy Itinerary Text"}</span>
                   </button>
                 </div>
@@ -3288,37 +3286,37 @@ export const TourScheduler: React.FC<TourSchedulerProps> = ({
                       <React.Fragment key={stop.id || idx}>
                         <div
                           id={`master-stop-card-${idx}`}
-                          className="bg-white rounded-3xl p-5 sm:p-6 border border-slate-200 shadow-sm space-y-4 hover:border-slate-300 transition-all"
+                          className="bg-[#11161C] rounded-3xl p-5 sm:p-6 border border-white/10 shadow-sm space-y-4 hover:border-white/10 transition-all"
                         >
                         {/* Stop Header Bar */}
-                        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-100">
+                        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-white/10">
                           <div className="flex items-center gap-2.5 flex-wrap">
                             <span className="w-8 h-8 rounded-xl bg-indigo-600 text-white font-black text-xs flex items-center justify-center shrink-0 shadow-xs">
                               {stop.dayNumber || idx + 1}
                             </span>
                             <div>
                               <div className="flex items-center gap-2 flex-wrap">
-                                <h4 className="text-base font-black text-slate-900 tracking-tight">
+                                <h4 className="text-base font-black text-white tracking-tight">
                                   {stop.city}, {stop.state}
                                 </h4>
                                 {isOrigin && (
-                                  <span className="text-[10px] font-black uppercase px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800 border border-indigo-200">
+                                  <span className="text-[10px] font-black uppercase px-2 py-0.5 rounded-full bg-[#4ADE80]/15 text-[#4ADE80] border border-[#4ADE80]/30">
                                     Tour Kickoff
                                   </span>
                                 )}
                                 {isDestination && !isOrigin && !stop.isReturnLeg && (
-                                  <span className="text-[10px] font-black uppercase px-2 py-0.5 rounded-full bg-purple-100 text-purple-800 border border-purple-200">
+                                  <span className="text-[10px] font-black uppercase px-2 py-0.5 rounded-full bg-[#4ADE80]/15 text-[#4ADE80] border border-[#4ADE80]/30">
                                     Tour Finale
                                   </span>
                                 )}
                                 {stop.isReturnLeg && (
-                                  <span className="text-[10px] font-black uppercase px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 border border-amber-300 font-bold flex items-center gap-1 shadow-2xs">
+                                  <span className="text-[10px] font-black uppercase px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30 font-bold flex items-center gap-1 shadow-2xs">
                                     <Compass className="w-3 h-3 text-amber-600" />
                                     <span>Return Leg</span>
                                   </span>
                                 )}
                               </div>
-                              <span className="text-xs text-slate-500 font-bold">
+                              <span className="text-xs text-slate-400 font-bold">
                                 {formatReadableDate(stop.date || "")}
                               </span>
                             </div>
@@ -3329,10 +3327,10 @@ export const TourScheduler: React.FC<TourSchedulerProps> = ({
                             <button
                               type="button"
                               onClick={() => setEditModalStopIndex(idx)}
-                              className="w-full sm:w-auto justify-center px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 text-xs font-black flex items-center gap-1.5 cursor-pointer transition-colors border border-slate-200"
+                              className="w-full sm:w-auto justify-center px-3 py-1.5 rounded-xl bg-white/[0.06] hover:bg-[#4ADE80]/10 text-slate-200 hover:text-[#4ADE80] text-xs font-black flex items-center gap-1.5 cursor-pointer transition-colors border border-white/10"
                               title="Edit Tour Stop (City, Date, Times)"
                             >
-                              <Pencil className="w-3.5 h-3.5 text-indigo-600" />
+                              <Pencil className="w-3.5 h-3.5 text-[#4ADE80]" />
                               <span>Edit Tour Stop</span>
                             </button>
 
@@ -3340,7 +3338,7 @@ export const TourScheduler: React.FC<TourSchedulerProps> = ({
                               type="button"
                               onClick={() => handleMoveStop(idx, "up")}
                               disabled={idx === 0}
-                              className="p-1.5 rounded-lg bg-slate-50 hover:bg-slate-100 disabled:opacity-30 text-slate-600 cursor-pointer border border-slate-200"
+                              className="p-1.5 rounded-lg bg-[#0B0E11] hover:bg-white/[0.06] disabled:opacity-30 text-slate-300 cursor-pointer border border-white/10"
                               title="Move Stop Earlier"
                             >
                               <ArrowUp className="w-3.5 h-3.5" />
@@ -3350,7 +3348,7 @@ export const TourScheduler: React.FC<TourSchedulerProps> = ({
                               type="button"
                               onClick={() => handleMoveStop(idx, "down")}
                               disabled={idx === stops.length - 1}
-                              className="p-1.5 rounded-lg bg-slate-50 hover:bg-slate-100 disabled:opacity-30 text-slate-600 cursor-pointer border border-slate-200"
+                              className="p-1.5 rounded-lg bg-[#0B0E11] hover:bg-white/[0.06] disabled:opacity-30 text-slate-300 cursor-pointer border border-white/10"
                               title="Move Stop Later"
                             >
                               <ArrowDown className="w-3.5 h-3.5" />
@@ -3360,7 +3358,7 @@ export const TourScheduler: React.FC<TourSchedulerProps> = ({
                               <button
                                 type="button"
                                 onClick={() => handleRemoveStop(idx)}
-                                className="p-1.5 rounded-lg bg-slate-50 hover:bg-rose-50 text-slate-400 hover:text-rose-600 cursor-pointer border border-slate-200 transition-colors"
+                                className="p-1.5 rounded-lg bg-[#0B0E11] hover:bg-rose-500/10 text-slate-400 hover:text-rose-600 cursor-pointer border border-white/10 transition-colors"
                                 title="Remove Tour Stop"
                               >
                                 <Trash2 className="w-3.5 h-3.5" />
@@ -3372,31 +3370,31 @@ export const TourScheduler: React.FC<TourSchedulerProps> = ({
                         {/* Transit Badge (Miles, Drive Time, Fatigue Warning) */}
                         <div className="flex items-center gap-2 flex-wrap">
                           {isOrigin ? (
-                            <div className="flex items-center gap-2 text-xs font-bold text-slate-600 bg-slate-100/80 px-3 py-1.5 rounded-xl border border-slate-200">
-                              <Navigation className="w-3.5 h-3.5 text-indigo-600" />
+                            <div className="flex items-center gap-2 text-xs font-bold text-slate-300 bg-white/[0.06] px-3 py-1.5 rounded-xl border border-white/10">
+                              <Navigation className="w-3.5 h-3.5 text-[#4ADE80]" />
                               <span>Kickoff Leg • 0 mi transit</span>
                             </div>
                           ) : (
-                            <div className="flex items-center gap-3 text-xs font-bold text-slate-700 bg-slate-100/90 px-3 py-1.5 rounded-xl border border-slate-200">
+                            <div className="flex items-center gap-3 text-xs font-bold text-slate-200 bg-white/[0.06] px-3 py-1.5 rounded-xl border border-white/10">
                               <span className="flex items-center gap-1.5">
-                                <Navigation className="w-3.5 h-3.5 text-indigo-600" />
+                                <Navigation className="w-3.5 h-3.5 text-[#4ADE80]" />
                                 <span>{stop.distanceMilesFromPrev || 0} mi</span>
                               </span>
                               <span className="text-slate-300">•</span>
                               <span className="flex items-center gap-1.5">
-                                <Clock className="w-3.5 h-3.5 text-indigo-600" />
+                                <Clock className="w-3.5 h-3.5 text-[#4ADE80]" />
                                 <span>{stop.driveTimeFromPrev || "0 hrs"}</span>
                               </span>
                               <span className="text-slate-300">•</span>
-                              <span className="flex items-center gap-1.5 text-emerald-700">
-                                <Fuel className="w-3.5 h-3.5 text-emerald-600" />
+                              <span className="flex items-center gap-1.5 text-[#4ADE80]">
+                                <Fuel className="w-3.5 h-3.5 text-[#4ADE80]" />
                                 <span>~${stop.estimatedGasCost || Math.round((stop.distanceMilesFromPrev || 0) * 0.28)} gas</span>
                               </span>
                             </div>
                           )}
 
                           {isFatigued && !isOrigin && (
-                            <span className="text-[10px] font-black uppercase px-2.5 py-1 rounded-xl bg-amber-100 text-amber-900 border border-amber-300 flex items-center gap-1 shadow-2xs">
+                            <span className="text-[10px] font-black uppercase px-2.5 py-1 rounded-xl bg-amber-500/15 text-amber-300 border border-amber-500/30 flex items-center gap-1 shadow-2xs">
                               <AlertTriangle className="w-3.5 h-3.5 text-amber-600 shrink-0" />
                               <span>Fatigue Warning (&gt;4 hrs drive)</span>
                             </span>
@@ -3405,16 +3403,16 @@ export const TourScheduler: React.FC<TourSchedulerProps> = ({
 
                         {/* Inline Stop Editor (if open) */}
                         {isInlineEditing && (
-                          <div className="p-4 bg-indigo-50/60 rounded-2xl border border-indigo-200 space-y-3 animate-in fade-in duration-150">
-                            <div className="flex items-center justify-between pb-2 border-b border-indigo-200/60">
-                              <span className="text-xs font-black text-indigo-900 flex items-center gap-1.5">
-                                <Pencil className="w-3.5 h-3.5 text-indigo-600" />
+                          <div className="p-4 bg-[#4ADE80]/10 rounded-2xl border border-[#4ADE80]/30 space-y-3 animate-in fade-in duration-150">
+                            <div className="flex items-center justify-between pb-2 border-b border-[#4ADE80]/30/60">
+                              <span className="text-xs font-black text-[#4ADE80] flex items-center gap-1.5">
+                                <Pencil className="w-3.5 h-3.5 text-[#4ADE80]" />
                                 <span>Quick Edit Stop #{idx + 1}</span>
                               </span>
                               <button
                                 type="button"
                                 onClick={handleCancelEditStop}
-                                className="text-xs font-bold text-slate-500 hover:text-slate-700"
+                                className="text-xs font-bold text-slate-400 hover:text-slate-200"
                               >
                                 Cancel
                               </button>
@@ -3422,7 +3420,7 @@ export const TourScheduler: React.FC<TourSchedulerProps> = ({
 
                             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                               <div className="sm:col-span-2">
-                                <label className="block text-[11px] font-bold text-slate-700 mb-1">
+                                <label className="block text-[11px] font-bold text-slate-200 mb-1">
                                   City &amp; State (Corridor Autocomplete)
                                 </label>
                                 <input
@@ -3436,29 +3434,29 @@ export const TourScheduler: React.FC<TourSchedulerProps> = ({
                                     if (parts[1]) setEditStopState(parts[1]);
                                   }}
                                   placeholder="e.g. Eugene, OR"
-                                  className="w-full px-3 py-1.5 text-xs rounded-xl border border-slate-300 font-bold bg-white"
+                                  className="w-full px-3 py-1.5 text-xs rounded-xl border border-white/10 font-bold bg-[#11161C]"
                                 />
                               </div>
 
                               <div>
-                                <label className="block text-[11px] font-bold text-slate-700 mb-1">Performance Date</label>
+                                <label className="block text-[11px] font-bold text-slate-200 mb-1">Performance Date</label>
                                 <input
                                   type="date"
                                   value={editStopDate}
                                   onChange={(e) => setEditStopDate(e.target.value)}
-                                  className="w-full px-3 py-1.5 text-xs rounded-xl border border-slate-300 font-bold bg-white"
+                                  className="w-full px-3 py-1.5 text-xs rounded-xl border border-white/10 font-bold bg-[#11161C]"
                                 />
                               </div>
                             </div>
 
                             <div>
-                              <label className="block text-[11px] font-bold text-slate-700 mb-1">Routing / Priority Notes</label>
+                              <label className="block text-[11px] font-bold text-slate-200 mb-1">Routing / Priority Notes</label>
                               <input
                                 type="text"
                                 value={editStopNotes}
                                 onChange={(e) => setEditStopNotes(e.target.value)}
                                 placeholder="e.g. Must soundcheck before 6:00 PM for festival slot"
-                                className="w-full px-3 py-1.5 text-xs rounded-xl border border-slate-300 bg-white"
+                                className="w-full px-3 py-1.5 text-xs rounded-xl border border-white/10 bg-[#11161C]"
                               />
                             </div>
 
@@ -3466,14 +3464,14 @@ export const TourScheduler: React.FC<TourSchedulerProps> = ({
                               <button
                                 type="button"
                                 onClick={handleCancelEditStop}
-                                className="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold"
+                                className="px-3 py-1.5 rounded-lg bg-white/[0.06] hover:bg-white/[0.08] text-slate-200 text-xs font-bold"
                               >
                                 Cancel
                               </button>
                               <button
                                 type="button"
                                 onClick={() => handleSaveEditStop(idx)}
-                                className="px-4 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-black shadow-xs flex items-center gap-1"
+                                className="px-4 py-1.5 rounded-lg bg-[#4ADE80] hover:bg-[#5CE68F] text-[#0B0E11] text-xs font-black shadow-xs flex items-center gap-1"
                               >
                                 <Check className="w-3.5 h-3.5" />
                                 <span>Save Changes</span>
@@ -3488,11 +3486,11 @@ export const TourScheduler: React.FC<TourSchedulerProps> = ({
                           {/* ======================================================= */}
                           {/* STAGE & VENUE CARD                                      */}
                           {/* ======================================================= */}
-                          <div className="bg-slate-50/70 p-4 rounded-2xl border border-slate-200 space-y-3 flex flex-col justify-between">
+                          <div className="bg-[#0B0E11] p-4 rounded-2xl border border-white/10 space-y-3 flex flex-col justify-between">
                             <div className="space-y-2">
                               {/* Header & Quick-Toggle Status */}
                               <div className="flex items-center justify-between gap-2">
-                                <span className="text-[10px] font-black uppercase text-indigo-700 flex items-center gap-1">
+                                <span className="text-[10px] font-black uppercase text-[#4ADE80] flex items-center gap-1">
                                   <Building className="w-3.5 h-3.5" />
                                   <span>Live Stage &amp; Booking</span>
                                 </span>
@@ -3503,10 +3501,10 @@ export const TourScheduler: React.FC<TourSchedulerProps> = ({
                                   onClick={() => handleCycleVenueStatus(idx)}
                                   className={`text-[10px] font-black uppercase px-2.5 py-1 rounded-full flex items-center gap-1 cursor-pointer transition-colors border shadow-2xs ${
                                     venueStatus === "confirmed"
-                                      ? "bg-emerald-100 text-emerald-800 hover:bg-emerald-200 border-emerald-300"
+                                      ? "bg-[#4ADE80]/15 text-[#4ADE80] hover:bg-emerald-200 border-[#4ADE80]/30"
                                       : venueStatus === "penciled"
-                                      ? "bg-amber-100 text-amber-800 hover:bg-amber-200 border-amber-300"
-                                      : "bg-blue-100 text-blue-800 hover:bg-blue-200 border-blue-300"
+                                      ? "bg-amber-500/15 text-amber-300 hover:bg-amber-200 border-amber-500/30"
+                                      : "bg-[#4ADE80]/15 text-[#4ADE80] hover:bg-blue-200 border-[#4ADE80]/30"
                                   }`}
                                   title={
                                     venueStatus === "penciled"
@@ -3518,7 +3516,7 @@ export const TourScheduler: React.FC<TourSchedulerProps> = ({
                                 >
                                   {venueStatus === "confirmed" ? (
                                     <>
-                                      <Check className="w-3 h-3 stroke-[3] text-emerald-600" />
+                                      <Check className="w-3 h-3 stroke-[3] text-[#4ADE80]" />
                                       <span>✓ Confirmed</span>
                                     </>
                                   ) : venueStatus === "penciled" ? (
@@ -3528,7 +3526,7 @@ export const TourScheduler: React.FC<TourSchedulerProps> = ({
                                     </>
                                   ) : (
                                     <>
-                                      <Clock className="w-3 h-3 text-blue-600" />
+                                      <Clock className="w-3 h-3 text-[#4ADE80]" />
                                       <span>On Hold</span>
                                     </>
                                   )}
@@ -3536,18 +3534,18 @@ export const TourScheduler: React.FC<TourSchedulerProps> = ({
                               </div>
 
                               {/* Venue Name */}
-                              <div className="font-black text-slate-900 text-sm">
+                              <div className="font-black text-white text-sm">
                                 {stop.selectedVenue?.name || "Pending Stage Selection"}
                               </div>
 
                               {/* Address */}
-                              <div className="text-slate-600 text-[11px] flex items-center gap-1">
+                              <div className="text-slate-300 text-[11px] flex items-center gap-1">
                                 <MapPin className="w-3 h-3 text-slate-400 shrink-0" />
                                 <span className="truncate">{stop.selectedVenue?.address || `${stop.city}, ${stop.state}`}</span>
                               </div>
 
                               {/* Schedule Times */}
-                              <div className="text-[11px] text-slate-600 pt-0.5 flex flex-wrap gap-x-3 gap-y-1">
+                              <div className="text-[11px] text-slate-300 pt-0.5 flex flex-wrap gap-x-3 gap-y-1">
                                 <span>Load-in: <strong>{stop.selectedVenue?.loadInTime || "5:00 PM"}</strong></span>
                                 <span>Soundcheck: <strong>{stop.selectedVenue?.soundcheckTime || "6:30 PM"}</strong></span>
                                 <span>Set: <strong>{stop.selectedVenue?.setTime || "9:00 PM"}</strong></span>
@@ -3555,14 +3553,14 @@ export const TourScheduler: React.FC<TourSchedulerProps> = ({
 
                               {/* Deal / Door / Capacity */}
                               {(stop.selectedVenue?.doorGuarantee || stop.selectedVenue?.ticketPrice || stop.selectedVenue?.capacity) && (
-                                <div className="text-[11px] text-emerald-800 font-bold bg-emerald-50 px-2 py-0.5 rounded w-fit border border-emerald-200">
+                                <div className="text-[11px] text-[#4ADE80] font-bold bg-[#4ADE80]/10 px-2 py-0.5 rounded w-fit border border-[#4ADE80]/30">
                                   🎟️ {stop.selectedVenue.ticketPrice || "$12-$15"} {stop.selectedVenue.doorGuarantee ? `• ${stop.selectedVenue.doorGuarantee}` : ""} {stop.selectedVenue.capacity ? `(${stop.selectedVenue.capacity} cap)` : ""}
                                 </div>
                               )}
 
                               {/* Contact */}
                               {(stop.selectedVenue?.contactPhone || stop.selectedVenue?.contactEmail) && (
-                                <div className="text-[11px] text-slate-500 pt-0.5">
+                                <div className="text-[11px] text-slate-400 pt-0.5">
                                   📞 Contact: {stop.selectedVenue.contactPhone || ""} {stop.selectedVenue.contactEmail ? `(${stop.selectedVenue.contactEmail})` : ""}
                                 </div>
                               )}
@@ -3570,11 +3568,11 @@ export const TourScheduler: React.FC<TourSchedulerProps> = ({
 
                             {/* Action to Design Poster */}
                             {stop.selectedVenue?.name && onSelectVenueForPoster && (
-                              <div className="pt-2 border-t border-slate-200/80">
+                              <div className="pt-2 border-t border-white/10">
                                 <button
                                   type="button"
                                   onClick={() => onSelectVenueForPoster(stop.selectedVenue!.name, stop.city)}
-                                  className="text-[11px] font-black text-indigo-600 hover:text-indigo-800 flex items-center gap-1 cursor-pointer transition-colors"
+                                  className="text-[11px] font-black text-[#4ADE80] hover:text-[#4ADE80] flex items-center gap-1 cursor-pointer transition-colors"
                                 >
                                   <Sparkles className="w-3.5 h-3.5 text-amber-500" />
                                   <span>Design Concert Poster for this Gig →</span>
@@ -3583,21 +3581,21 @@ export const TourScheduler: React.FC<TourSchedulerProps> = ({
                             )}
 
                             {/* Action to Find / Select Venue Options */}
-                            <div className="pt-2 border-t border-slate-200/80">
+                            <div className="pt-2 border-t border-white/10">
                               <button
                                 type="button"
                                 onClick={() => handleOpenVenueModalForStop(idx)}
                                 disabled={loadingVenueStopIdx === idx}
-                                className="w-full py-2 px-3 rounded-xl bg-indigo-50 hover:bg-indigo-100 disabled:opacity-60 text-indigo-950 text-xs font-black flex items-center justify-center gap-1.5 cursor-pointer transition-colors border border-indigo-200"
+                                className="w-full py-2 px-3 rounded-xl bg-[#4ADE80]/10 hover:bg-[#4ADE80]/15 disabled:opacity-60 text-indigo-950 text-xs font-black flex items-center justify-center gap-1.5 cursor-pointer transition-colors border border-[#4ADE80]/30"
                               >
                                 {loadingVenueStopIdx === idx ? (
                                   <>
-                                    <Loader2 className="w-3.5 h-3.5 text-indigo-700 animate-spin" />
+                                    <Loader2 className="w-3.5 h-3.5 text-[#4ADE80] animate-spin" />
                                     <span>Querying Stages...</span>
                                   </>
                                 ) : (
                                   <>
-                                    <Building className="w-3.5 h-3.5 text-indigo-700" />
+                                    <Building className="w-3.5 h-3.5 text-[#4ADE80]" />
                                     <span>{stop.selectedVenue?.name ? "Change / Find Venue Options →" : "Find Venue Options →"}</span>
                                   </>
                                 )}
@@ -3608,11 +3606,11 @@ export const TourScheduler: React.FC<TourSchedulerProps> = ({
                           {/* ======================================================= */}
                           {/* OVERNIGHT LODGING CARD                                  */}
                           {/* ======================================================= */}
-                          <div className="bg-slate-50/70 p-4 rounded-2xl border border-slate-200 space-y-3 flex flex-col justify-between">
+                          <div className="bg-[#0B0E11] p-4 rounded-2xl border border-white/10 space-y-3 flex flex-col justify-between">
                             <div className="space-y-2">
                               {/* Header & Quick-Toggle Status */}
                               <div className="flex items-center justify-between gap-2">
-                                <span className="text-[10px] font-black uppercase text-amber-800 flex items-center gap-1">
+                                <span className="text-[10px] font-black uppercase text-amber-300 flex items-center gap-1">
                                   <Hotel className="w-3.5 h-3.5 text-amber-600" />
                                   <span>Overnight Lodging</span>
                                 </span>
@@ -3623,21 +3621,21 @@ export const TourScheduler: React.FC<TourSchedulerProps> = ({
                                   onClick={() => handleCycleLodgingStatus(idx)}
                                   className={`text-[10px] font-black uppercase px-2.5 py-1 rounded-full flex items-center gap-1 cursor-pointer transition-colors border shadow-2xs ${
                                     lodgingStatus === "confirmed"
-                                      ? "bg-emerald-100 text-emerald-800 hover:bg-emerald-200 border-emerald-300"
+                                      ? "bg-[#4ADE80]/15 text-[#4ADE80] hover:bg-emerald-200 border-[#4ADE80]/30"
                                       : lodgingStatus === "hold"
-                                      ? "bg-blue-100 text-blue-800 hover:bg-blue-200 border-blue-300"
-                                      : "bg-amber-100 text-amber-800 hover:bg-amber-200 border-amber-300"
+                                      ? "bg-[#4ADE80]/15 text-[#4ADE80] hover:bg-blue-200 border-[#4ADE80]/30"
+                                      : "bg-amber-500/15 text-amber-300 hover:bg-amber-200 border-amber-500/30"
                                   }`}
                                   title="Click to cycle status: Penciled -> Hold -> Confirmed"
                                 >
                                   {lodgingStatus === "confirmed" ? (
                                     <>
-                                      <Check className="w-3 h-3 stroke-[3] text-emerald-600" />
+                                      <Check className="w-3 h-3 stroke-[3] text-[#4ADE80]" />
                                       <span>✓ Confirmed</span>
                                     </>
                                   ) : lodgingStatus === "hold" ? (
                                     <>
-                                      <Clock className="w-3 h-3 text-blue-600" />
+                                      <Clock className="w-3 h-3 text-[#4ADE80]" />
                                       <span>On Hold</span>
                                     </>
                                   ) : (
@@ -3650,12 +3648,12 @@ export const TourScheduler: React.FC<TourSchedulerProps> = ({
                               </div>
 
                               {/* Hotel / Property Name */}
-                              <div className="font-black text-slate-900 text-sm truncate">
+                              <div className="font-black text-white text-sm truncate">
                                 {stop.selectedLodging?.name || (stop.lodgingOptions && stop.lodgingOptions[0]?.name) || `Band Hotel in ${stop.city}`}
                               </div>
 
                               {/* Address */}
-                              <div className="text-slate-600 text-[11px] flex items-center gap-1">
+                              <div className="text-slate-300 text-[11px] flex items-center gap-1">
                                 <MapPin className="w-3 h-3 text-slate-400 shrink-0" />
                                 <span className="truncate">{stop.selectedLodging?.address || stop.lodgingOptions?.[0]?.address || `${stop.city}, ${stop.state}`}</span>
                               </div>
@@ -3663,18 +3661,18 @@ export const TourScheduler: React.FC<TourSchedulerProps> = ({
                               {/* Confirmation # or Est. Cost */}
                               <div className="flex items-center gap-2 flex-wrap text-[11px]">
                                 {stop.selectedLodging?.confirmationNumber && (
-                                  <span className="font-mono font-bold text-indigo-700 bg-indigo-50 border border-indigo-200 px-2 py-0.5 rounded">
+                                  <span className="font-mono font-bold text-[#4ADE80] bg-[#4ADE80]/10 border border-[#4ADE80]/30 px-2 py-0.5 rounded">
                                     Conf: {stop.selectedLodging.confirmationNumber}
                                   </span>
                                 )}
-                                <span className="text-slate-600">
+                                <span className="text-slate-300">
                                   Est. Rate: <strong>${parseNightlyRate(stop.selectedLodging?.cost || (stop.lodgingOptions && stop.lodgingOptions[0]?.estPricePerNight) || 85)}/night</strong>
                                 </span>
                               </div>
 
                               {/* Van & Gear Security Notes */}
                               {(stop.selectedLodging?.gearSecurityNote || stop.lodgingNotes || stop.lodgingOptions?.[0]?.gearSecurityNote) && (
-                                <div className="text-[11px] text-amber-950 bg-amber-50 p-2 rounded-xl border border-amber-200 flex items-start gap-1.5">
+                                <div className="text-[11px] text-amber-950 bg-amber-500/10 p-2 rounded-xl border border-amber-500/30 flex items-start gap-1.5">
                                   <Car className="w-3.5 h-3.5 text-amber-600 shrink-0 mt-0.5" />
                                   <span className="leading-tight">
                                     <strong>Van Security:</strong> {stop.selectedLodging?.gearSecurityNote || stop.lodgingNotes || stop.lodgingOptions?.[0]?.gearSecurityNote}
@@ -3684,13 +3682,13 @@ export const TourScheduler: React.FC<TourSchedulerProps> = ({
                             </div>
 
                             {/* Booking Action Button: Opens TourLodgingModal */}
-                            <div className="pt-2 border-t border-slate-200/80">
+                            <div className="pt-2 border-t border-white/10">
                               <button
                                 type="button"
                                 onClick={() => handleOpenBookingModal(idx)}
-                                className="w-full py-2 px-3 rounded-xl bg-amber-100/80 hover:bg-amber-200 text-amber-950 text-xs font-black flex items-center justify-center gap-1.5 cursor-pointer transition-colors border border-amber-300"
+                                className="w-full py-2 px-3 rounded-xl bg-amber-500/15 hover:bg-amber-200 text-amber-950 text-xs font-black flex items-center justify-center gap-1.5 cursor-pointer transition-colors border border-amber-500/30"
                               >
-                                <Hotel className="w-3.5 h-3.5 text-amber-700" />
+                                <Hotel className="w-3.5 h-3.5 text-amber-300" />
                                 <span>{stop.selectedLodging?.name ? "Update Lodging & Booking →" : "Find Lodging Options →"}</span>
                               </button>
                             </div>
@@ -3700,7 +3698,7 @@ export const TourScheduler: React.FC<TourSchedulerProps> = ({
 
                         {/* Stop Custom Notes (if any) */}
                         {stop.customNotes && (
-                          <div className="text-xs text-slate-600 bg-slate-50 p-2.5 rounded-xl border border-slate-200">
+                          <div className="text-xs text-slate-300 bg-[#0B0E11] p-2.5 rounded-xl border border-white/10">
                             📝 <strong>Stop Notes:</strong> {stop.customNotes}
                           </div>
                         )}
@@ -3708,19 +3706,19 @@ export const TourScheduler: React.FC<TourSchedulerProps> = ({
 
                       {/* Directly below Stop 6 (Medford, OR • Tour Finale): Book Gigs On The Way Home Banner Card */}
                       {isMedfordFinale && (
-                        <div className="bg-gradient-to-r from-amber-500/10 via-amber-400/5 to-indigo-500/10 p-5 rounded-3xl border-2 border-dashed border-amber-300 shadow-xs flex flex-col sm:flex-row items-center justify-between gap-4 mt-2 mb-2">
+                        <div className="bg-gradient-to-r from-amber-500/10 via-amber-400/5 to-indigo-500/10 p-5 rounded-3xl border-2 border-dashed border-amber-500/30 shadow-xs flex flex-col sm:flex-row items-center justify-between gap-4 mt-2 mb-2">
                           <div className="flex items-center gap-3.5">
-                            <div className="p-3 bg-amber-500 text-white rounded-2xl shadow-sm shrink-0">
+                            <div className="p-3 bg-amber-500 text-[#0B0E11] rounded-2xl shadow-sm shrink-0">
                               <Compass className="w-6 h-6 stroke-[2.5]" />
                             </div>
                             <div>
                               <div className="flex items-center gap-2 flex-wrap">
-                                <h4 className="text-base font-black text-slate-900">Book Gigs On The Way Home</h4>
-                                <span className="text-[10px] font-black uppercase px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-300">
+                                <h4 className="text-base font-black text-white">Book Gigs On The Way Home</h4>
+                                <span className="text-[10px] font-black uppercase px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30">
                                   Route Home
                                 </span>
                               </div>
-                              <p className="text-xs text-slate-600 mt-0.5 leading-relaxed">
+                              <p className="text-xs text-slate-300 mt-0.5 leading-relaxed">
                                 Don't drive 400+ deadhead miles back empty-handed! Add northbound tour stops through Roseburg, Eugene, or Portland back toward your home base.
                               </p>
                             </div>
@@ -3729,7 +3727,7 @@ export const TourScheduler: React.FC<TourSchedulerProps> = ({
                           <button
                             type="button"
                             onClick={handleAddReturnLegStop}
-                            className="shrink-0 px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-black text-xs flex items-center gap-2 cursor-pointer transition-all shadow-xs hover:shadow-md active:scale-95"
+                            className="shrink-0 px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-[#0B0E11] font-black text-xs flex items-center gap-2 cursor-pointer transition-all shadow-xs hover:shadow-md active:scale-95"
                           >
                             <Plus className="w-4 h-4 stroke-[3]" />
                             <span>+ Add Return Stop Toward Home Base</span>
@@ -3746,7 +3744,7 @@ export const TourScheduler: React.FC<TourSchedulerProps> = ({
                     <button
                       type="button"
                       onClick={handleAddReturnLegStop}
-                      className="px-4 py-2 rounded-xl bg-slate-100 hover:bg-amber-50 text-slate-700 hover:text-amber-900 border border-slate-200 hover:border-amber-300 text-xs font-black flex items-center gap-2 cursor-pointer transition-colors shadow-2xs"
+                      className="px-4 py-2 rounded-xl bg-white/[0.06] hover:bg-amber-500/10 text-slate-200 hover:text-amber-300 border border-white/10 hover:border-amber-500/30 text-xs font-black flex items-center gap-2 cursor-pointer transition-colors shadow-2xs"
                     >
                       <Plus className="w-3.5 h-3.5 stroke-[3] text-amber-600" />
                       <span>+ Add Another Return Stop Toward Home Base</span>
@@ -3761,10 +3759,10 @@ export const TourScheduler: React.FC<TourSchedulerProps> = ({
                   id="tour-execution-audit-bottom-card"
                   className={`mt-6 rounded-3xl p-6 sm:p-7 border shadow-md space-y-5 transition-all ${
                     tourAuditReport.criticalIssuesCount > 0
-                      ? "bg-gradient-to-br from-rose-50/90 via-white to-rose-50/40 border-rose-200 text-rose-950"
+                      ? "bg-gradient-to-br from-rose-50/90 via-white to-rose-50/40 border-rose-500/30 text-rose-950"
                       : tourAuditReport.warningIssuesCount > 0
-                      ? "bg-gradient-to-br from-amber-50/90 via-white to-amber-50/40 border-amber-200 text-amber-950"
-                      : "bg-gradient-to-br from-emerald-50/90 via-white to-emerald-50/40 border-emerald-200 text-emerald-950"
+                      ? "bg-gradient-to-br from-[#11161C]/90 via-white to-[#0B0E11]/40 border-amber-500/30 text-amber-950"
+                      : "bg-gradient-to-br from-[#11161C]/90 via-white to-[#0B0E11]/40 border-[#4ADE80]/30 text-emerald-950"
                   }`}
                 >
                   {/* Card Header & Score */}
@@ -3775,25 +3773,25 @@ export const TourScheduler: React.FC<TourSchedulerProps> = ({
                           tourAuditReport.criticalIssuesCount > 0
                             ? "bg-rose-500 text-white"
                             : tourAuditReport.warningIssuesCount > 0
-                            ? "bg-amber-500 text-white"
-                            : "bg-emerald-500 text-white"
+                            ? "bg-amber-500 text-[#0B0E11]"
+                            : "bg-emerald-500 text-[#0B0E11]"
                         }`}>
                           <ShieldAlert className="w-5 h-5 stroke-[2.5]" />
                         </span>
                         <div>
-                          <h4 className="text-lg font-black tracking-tight text-slate-900 flex items-center gap-2">
+                          <h4 className="text-lg font-black tracking-tight text-white flex items-center gap-2">
                             <span>Execution Audit</span>
                             <span className={`text-[10px] font-black uppercase px-2.5 py-0.5 rounded-full border ${
                               tourAuditReport.criticalIssuesCount > 0
-                                ? "bg-rose-100 text-rose-800 border-rose-300"
+                                ? "bg-rose-500/15 text-rose-300 border-rose-500/30"
                                 : tourAuditReport.warningIssuesCount > 0
-                                ? "bg-amber-100 text-amber-800 border-amber-300"
-                                : "bg-emerald-100 text-emerald-800 border-emerald-300"
+                                ? "bg-amber-500/15 text-amber-300 border-amber-500/30"
+                                : "bg-[#4ADE80]/15 text-[#4ADE80] border-[#4ADE80]/30"
                             }`}>
                               {tourAuditReport.rating}
                             </span>
                           </h4>
-                          <p className="text-xs text-slate-600 font-medium">
+                          <p className="text-xs text-slate-300 font-medium">
                             Comprehensive pre-flight departure audit across venues, driving fatigue, and lodging.
                           </p>
                         </div>
@@ -3803,13 +3801,13 @@ export const TourScheduler: React.FC<TourSchedulerProps> = ({
                     <div className="flex items-center gap-3 shrink-0">
                       <div className="text-right">
                         <div className="text-[10px] uppercase font-bold text-slate-400">Readiness Score</div>
-                        <div className="font-mono text-2xl font-black text-slate-900">
+                        <div className="font-mono text-2xl font-black text-white">
                           {tourAuditReport.score}%
                         </div>
                       </div>
-                      <div className="w-16 h-16 rounded-2xl bg-white border border-slate-200 flex items-center justify-center shadow-xs">
+                      <div className="w-16 h-16 rounded-2xl bg-[#11161C] border border-white/10 flex items-center justify-center shadow-xs">
                         <span className={`text-xl font-black font-mono ${
-                          tourAuditReport.score >= 80 ? "text-emerald-600" :
+                          tourAuditReport.score >= 80 ? "text-[#4ADE80]" :
                           tourAuditReport.score >= 50 ? "text-amber-600" : "text-rose-600"
                         }`}>
                           {tourAuditReport.score}%
@@ -3820,11 +3818,11 @@ export const TourScheduler: React.FC<TourSchedulerProps> = ({
 
                   {/* Summary Bar & Progress */}
                   <div className="space-y-2">
-                    <div className="flex items-center justify-between text-xs font-bold text-slate-700">
+                    <div className="flex items-center justify-between text-xs font-bold text-slate-200">
                       <span>{tourAuditReport.summaryText}</span>
-                      <span className="text-[11px] font-semibold text-slate-500">{tourAuditReport.totalStops} Total Stops</span>
+                      <span className="text-[11px] font-semibold text-slate-400">{tourAuditReport.totalStops} Total Stops</span>
                     </div>
-                    <div className="w-full bg-slate-200/80 rounded-full h-2.5 overflow-hidden">
+                    <div className="w-full bg-white/[0.08] rounded-full h-2.5 overflow-hidden">
                       <div 
                         className={`h-full transition-all duration-500 rounded-full ${
                           tourAuditReport.score >= 80 ? "bg-emerald-500" :
@@ -3838,29 +3836,29 @@ export const TourScheduler: React.FC<TourSchedulerProps> = ({
                   {/* Status Pills Breakdown */}
                   <div className="flex flex-wrap gap-1.5 text-xs pt-1">
                     {tourAuditReport.criticalIssuesCount > 0 && (
-                      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-rose-100 text-rose-800 border border-rose-300 font-black rounded-xl text-[11px]">
+                      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-rose-500/15 text-rose-300 border border-rose-500/30 font-black rounded-xl text-[11px]">
                         <AlertTriangle className="w-3.5 h-3.5 shrink-0" />
                         <span>{tourAuditReport.criticalIssuesCount} Critical Blocker{tourAuditReport.criticalIssuesCount > 1 ? "s" : ""}</span>
                       </span>
                     )}
                     {tourAuditReport.warningIssuesCount > 0 && (
-                      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-amber-100 text-amber-900 border border-amber-300 font-black rounded-xl text-[11px]">
+                      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-amber-500/15 text-amber-300 border border-amber-500/30 font-black rounded-xl text-[11px]">
                         <AlertCircle className="w-3.5 h-3.5 text-amber-600 shrink-0" />
                         <span>{tourAuditReport.warningIssuesCount} Advisory Warning{tourAuditReport.warningIssuesCount > 1 ? "s" : ""}</span>
                       </span>
                     )}
-                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-slate-100 text-slate-700 border border-slate-300 font-bold rounded-xl text-[11px]">
-                      <Building className="w-3.5 h-3.5 text-slate-500 shrink-0" />
+                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-white/[0.06] text-slate-200 border border-white/10 font-bold rounded-xl text-[11px]">
+                      <Building className="w-3.5 h-3.5 text-slate-400 shrink-0" />
                       <span>{tourAuditReport.confirmedVenuesCount} Confirmed • {tourAuditReport.penciledVenuesCount} Penciled</span>
                     </span>
                     {tourAuditReport.unconfirmedVenuesCount > 0 && (
-                      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-blue-50 text-blue-700 border border-blue-200 font-bold rounded-xl text-[11px]">
+                      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-[#4ADE80]/10 text-[#4ADE80] border border-[#4ADE80]/30 font-bold rounded-xl text-[11px]">
                         <Clock className="w-3.5 h-3.5 text-blue-500 shrink-0" />
                         <span>{tourAuditReport.unconfirmedVenuesCount} Unbooked Venues</span>
                       </span>
                     )}
-                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-slate-100 text-slate-700 border border-slate-300 font-bold rounded-xl text-[11px]">
-                      <Hotel className="w-3.5 h-3.5 text-slate-500 shrink-0" />
+                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-white/[0.06] text-slate-200 border border-white/10 font-bold rounded-xl text-[11px]">
+                      <Hotel className="w-3.5 h-3.5 text-slate-400 shrink-0" />
                       <span>{tourAuditReport.bookedLodgingCount} / {tourAuditReport.totalStops} Rooms Secured</span>
                     </span>
                   </div>
@@ -3868,7 +3866,7 @@ export const TourScheduler: React.FC<TourSchedulerProps> = ({
                   {/* Detailed Issues List */}
                   {tourAuditReport.issues.length > 0 && (
                     <div className="space-y-2.5 pt-2">
-                      <div className="text-[11px] font-black uppercase tracking-wider text-slate-500">
+                      <div className="text-[11px] font-black uppercase tracking-wider text-slate-400">
                         Operational Checklist & Action Items:
                       </div>
                       <div className="space-y-2 max-h-72 overflow-y-auto pr-1">
@@ -3877,10 +3875,10 @@ export const TourScheduler: React.FC<TourSchedulerProps> = ({
                             key={issue.id}
                             className={`p-3.5 rounded-2xl border flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs ${
                               issue.severity === "critical"
-                                ? "bg-rose-50/80 border-rose-200 text-rose-900"
+                                ? "bg-rose-500/10 border-rose-500/30 text-rose-300"
                                 : issue.severity === "warning"
-                                ? "bg-amber-50/80 border-amber-200 text-amber-900"
-                                : "bg-slate-50 border-slate-200 text-slate-800"
+                                ? "bg-amber-500/10 border-amber-500/30 text-amber-300"
+                                : "bg-[#0B0E11] border-white/10 text-slate-100"
                             }`}
                           >
                             <div className="space-y-1">
@@ -3889,12 +3887,12 @@ export const TourScheduler: React.FC<TourSchedulerProps> = ({
                                   issue.severity === "critical"
                                     ? "bg-rose-600 text-white"
                                     : issue.severity === "warning"
-                                    ? "bg-amber-500 text-slate-950"
+                                    ? "bg-amber-500 text-[#0B0E11]"
                                     : "bg-slate-600 text-white"
                                 }`}>
                                   {issue.severity === "critical" ? "Critical Blocker" : "Advisory"}
                                 </span>
-                                <span className="font-extrabold text-slate-900">
+                                <span className="font-extrabold text-white">
                                   {issue.title}
                                 </span>
                               </div>
@@ -3913,7 +3911,7 @@ export const TourScheduler: React.FC<TourSchedulerProps> = ({
                                   setTimeout(() => el.classList.remove("ring-2", "ring-indigo-500"), 2000);
                                 }
                               }}
-                              className="px-3.5 py-1.5 rounded-xl bg-white hover:bg-slate-100 text-slate-800 font-bold border border-slate-300 text-xs shrink-0 cursor-pointer transition-colors shadow-2xs text-center"
+                              className="px-3.5 py-1.5 rounded-xl bg-[#11161C] hover:bg-white/[0.06] text-slate-100 font-bold border border-white/10 text-xs shrink-0 cursor-pointer transition-colors shadow-2xs text-center"
                             >
                               Jump to Stop #{issue.stopIndex + 1} →
                             </button>
@@ -3944,18 +3942,18 @@ export const TourScheduler: React.FC<TourSchedulerProps> = ({
       {/* Email Master Itinerary to Band & Crew Modal */}
       {showEmailModal && (
         <div className="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-xs flex items-center justify-center p-4 animate-in fade-in duration-200">
-          <div className="bg-white rounded-3xl max-w-xl w-full p-6 sm:p-8 shadow-2xl border border-slate-200 space-y-6">
-            <div className="flex items-center justify-between pb-4 border-b border-slate-100">
+          <div className="bg-[#11161C] rounded-3xl max-w-xl w-full p-6 sm:p-8 shadow-2xl border border-white/10 space-y-6">
+            <div className="flex items-center justify-between pb-4 border-b border-white/10">
               <div className="space-y-0.5">
                 <div className="flex items-center gap-2">
-                  <div className="p-2 rounded-xl bg-indigo-50 text-indigo-600">
+                  <div className="p-2 rounded-xl bg-[#4ADE80]/10 text-[#4ADE80]">
                     <Mail className="w-5 h-5" />
                   </div>
-                  <h3 className="text-xl font-black text-slate-900 tracking-tight">
+                  <h3 className="text-xl font-black text-white tracking-tight">
                     Email Master Itinerary
                   </h3>
                 </div>
-                <p className="text-xs text-slate-500">
+                <p className="text-xs text-slate-400">
                   Dispatch mobile-responsive HTML tour sheet with venue contacts and lodging confirmations.
                 </p>
               </div>
@@ -3966,7 +3964,7 @@ export const TourScheduler: React.FC<TourSchedulerProps> = ({
                   setShowEmailModal(false);
                   setEmailDispatchResult(null);
                 }}
-                className="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 hover:text-slate-900 flex items-center justify-center text-xs font-bold cursor-pointer"
+                className="w-8 h-8 rounded-full bg-white/[0.06] hover:bg-white/[0.08] text-slate-400 hover:text-white flex items-center justify-center text-xs font-bold cursor-pointer"
               >
                 ✕
               </button>
@@ -3975,7 +3973,7 @@ export const TourScheduler: React.FC<TourSchedulerProps> = ({
             {/* Email Form */}
             <div className="space-y-4">
               <div>
-                <label className="block text-xs font-black uppercase tracking-wider text-slate-700 mb-1.5">
+                <label className="block text-xs font-black uppercase tracking-wider text-slate-200 mb-1.5">
                   Recipient Email Addresses *
                 </label>
                 <textarea
@@ -3983,7 +3981,7 @@ export const TourScheduler: React.FC<TourSchedulerProps> = ({
                   value={recipientEmailsInput}
                   onChange={(e) => setRecipientEmailsInput(e.target.value)}
                   placeholder="bandmate@gmail.com, tourmanager@gmail.com, soundtech@audio.com"
-                  className="w-full p-3 bg-slate-50 border border-slate-300 rounded-xl text-xs font-mono text-slate-900 focus:bg-white focus:outline-none focus:border-indigo-600"
+                  className="w-full p-3 bg-[#0B0E11] border border-white/10 rounded-xl text-xs font-mono text-white focus:bg-[#11161C] focus:outline-none focus:border-indigo-600"
                 />
                 <span className="text-[11px] text-slate-400 mt-1 block">
                   Separate multiple band and crew email addresses with commas or newlines.
@@ -3991,7 +3989,7 @@ export const TourScheduler: React.FC<TourSchedulerProps> = ({
               </div>
 
               <div>
-                <label className="block text-xs font-black uppercase tracking-wider text-slate-700 mb-1.5">
+                <label className="block text-xs font-black uppercase tracking-wider text-slate-200 mb-1.5">
                   Crew Notes / Call Time Announcements (Optional)
                 </label>
                 <textarea
@@ -3999,17 +3997,17 @@ export const TourScheduler: React.FC<TourSchedulerProps> = ({
                   value={emailNotesInput}
                   onChange={(e) => setEmailNotesInput(e.target.value)}
                   placeholder="e.g. Van leaves Seattle rehearsal space at 9:00 AM sharp on Day 1. Bring earplugs and merch bin."
-                  className="w-full p-3 bg-slate-50 border border-slate-300 rounded-xl text-xs text-slate-800 focus:bg-white focus:outline-none focus:border-indigo-600"
+                  className="w-full p-3 bg-[#0B0E11] border border-white/10 rounded-xl text-xs text-slate-100 focus:bg-[#11161C] focus:outline-none focus:border-indigo-600"
                 />
               </div>
 
               {/* Itinerary Contents Summary */}
-              <div className="p-3.5 bg-slate-50 rounded-2xl border border-slate-200 text-xs space-y-1.5 text-slate-600">
-                <span className="font-bold text-slate-900 block flex items-center gap-1.5">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+              <div className="p-3.5 bg-[#0B0E11] rounded-2xl border border-white/10 text-xs space-y-1.5 text-slate-300">
+                <span className="font-bold text-white block flex items-center gap-1.5">
+                  <CheckCircle2 className="w-4 h-4 text-[#4ADE80]" />
                   <span>Automated Itinerary Dossier Includes:</span>
                 </span>
-                <ul className="text-[11px] space-y-1 pl-4 list-disc text-slate-600">
+                <ul className="text-[11px] space-y-1 pl-4 list-disc text-slate-300">
                   <li>Complete day-by-day transit route ({totalDistanceMiles} miles, gas estimates)</li>
                   <li>Venue dossiers: direct contact phones, load-in, soundcheck &amp; set times</li>
                   <li>Overnight lodging status with 1-click Expedia / Booking reservation links</li>
@@ -4018,22 +4016,22 @@ export const TourScheduler: React.FC<TourSchedulerProps> = ({
               </div>
 
               {emailDispatchResult?.success && (
-                <div className="p-3 bg-emerald-100 text-emerald-900 rounded-xl text-xs font-bold flex items-center gap-2">
-                  <Check className="w-4 h-4 stroke-[3] text-emerald-700 shrink-0" />
+                <div className="p-3 bg-[#4ADE80]/15 text-[#4ADE80] rounded-xl text-xs font-bold flex items-center gap-2">
+                  <Check className="w-4 h-4 stroke-[3] text-[#4ADE80] shrink-0" />
                   <span>Successfully dispatched tour itinerary to {emailDispatchResult.count} recipient(s)!</span>
                 </div>
               )}
             </div>
 
             {/* Actions */}
-            <div className="pt-2 flex items-center justify-end gap-3 border-t border-slate-100">
+            <div className="pt-2 flex items-center justify-end gap-3 border-t border-white/10">
               <button
                 type="button"
                 onClick={() => {
                   setShowEmailModal(false);
                   setEmailDispatchResult(null);
                 }}
-                className="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold cursor-pointer"
+                className="px-4 py-2.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.08] text-slate-200 text-xs font-bold cursor-pointer"
               >
                 Cancel
               </button>

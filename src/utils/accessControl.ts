@@ -137,11 +137,11 @@ export function getAccessStatusDetails(venue?: Partial<UserAccount> | null) {
     bannerText = "🟢 Lifetime VIP Owner Pass Active (Full Unmasked Access for Life • Never Expires)";
   } else if (active) {
     const renewWord = autoRenew ? "Renews" : "Expires";
-    bannerText = `🟢 30-Day All Access Pass Active (${renewWord} in ${remainingDays} ${remainingDays === 1 ? "day" : "days"})`;
+    bannerText = `🟢 Monthly All Access Pass Active (${renewWord} in ${remainingDays} ${remainingDays === 1 ? "day" : "days"})`;
   } else if (isExpired) {
-    bannerText = "🔒 30-Day Access Expired — Renew for $9.99 to Unlock Contact Info";
+    bannerText = "🔒 Monthly Access Expired — Renew for $9.99/mo to Unlock Contact Info";
   } else {
-    bannerText = "🔒 Free Tier (Contacts Masked) — Get 30-Day All Access Pass ($9.99) to Unlock Contacts";
+    bannerText = "🔒 Free Tier (Contacts Masked) — Get All Access Pass ($9.99/mo) to Unlock Contacts";
   }
 
   return {

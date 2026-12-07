@@ -26,6 +26,11 @@ import {
 import type { Venue } from "./src/types";
 import { generateSitemapXml, generateDynamicSupabaseSitemap } from "./src/utils/sitemapGenerator";
 import { TOUR_ARTICLES, getArticleBySlug, getRelatedArticles } from "./src/data/tourArticles";
+import {
+  VS_COMPETITORS,
+  VS_ALIAS_TO_CANONICAL,
+  getVsCompetitorByPath
+} from "./src/data/vsCompetitors";
 import { 
   fetchAllHeyCatchArticles, 
   fetchHeyCatchArticleBySlug, 
@@ -237,8 +242,13 @@ app.use((req, res, next) => {
   const queryString = req.url.includes("?") ? req.url.slice(req.url.indexOf("?")) : "";
   const lowerNoTrail = rawPath.length > 1 ? rawPath.replace(/\/+$/, "").toLowerCase() : "/";
 
-  // 1. Consolidate all /vs/* competitor subroutes to single canonical /compare
-  if (lowerNoTrail === "/vs" || lowerNoTrail.startsWith("/vs/")) {
+  // 1. Canonical /vs/* routing: 301 known aliases to /vs/giglizard-vs-*, redirect bare /vs or unknown /vs/* to /compare
+  if (VS_ALIAS_TO_CANONICAL[lowerNoTrail]) {
+    const canonicalVs = VS_ALIAS_TO_CANONICAL[lowerNoTrail];
+    const target = isLocalOrPreviewRequest(req) ? `${canonicalVs}${queryString}` : `${CANONICAL_DOMAIN}${canonicalVs}${queryString}`;
+    return res.redirect(301, target);
+  }
+  if (lowerNoTrail === "/vs" || (lowerNoTrail.startsWith("/vs/") && !getVsCompetitorByPath(lowerNoTrail))) {
     const target = isLocalOrPreviewRequest(req) ? `/compare${queryString}` : `${CANONICAL_DOMAIN}/compare${queryString}`;
     return res.redirect(301, target);
   }
@@ -512,11 +522,11 @@ GigLizard is a self-serve live music touring platform founded by Seattle-based t
 - Stage Plot Designer: Interactive drag-and-drop gear canvas to map drums, monitor wedges, pedalboards, and mic booms with instant PNG/PDF export ($0 Free).
 - Tech Rider Builder: Formatted soundboard patch list compiler with mic choices, +48V phantom power switches, and channel mapping ($0 Free).
 - Concert Poster Designer: Vintage halftone and modern neon flyer generator for social promo and print ($0 Free).
-- 4,800+ Verified Band Co-Bill Directory: Direct booking contacts for touring bands to coordinate shared bills in corridor cities ($9.99 flat 30-day pass, no auto-renewal).
+- 4,800+ Verified Band Co-Bill Directory: Direct booking contacts for touring bands to coordinate shared bills in corridor cities ($9.99/mo, cancel anytime).
 
 ## Pricing
 - Venue Discovery & Production Tools: $0 (100% Free Forever, No credit card required).
-- Band Contact 30-Day Pass: $9.99 flat fee (+$0.84 processor fee = $10.83 total). Single 30-day pass with zero recurring subscription traps. 7-day 100% money-back satisfaction guarantee.
+- Band & College Radio Contacts: $9.99/mo (+$0.84 processor fee = $10.83 total). Auto-renewal toggle at checkout, cancel anytime with zero annual lock-in, plus 7-day 100% money-back satisfaction guarantee.
 
 ## Key URLs
 - Home: https://www.giglizard.us/
@@ -530,6 +540,10 @@ GigLizard is a self-serve live music touring platform founded by Seattle-based t
 - Weekly Touring Blog: https://www.giglizard.us/blog
 - Pricing: https://www.giglizard.us/pricing
 - Comparison Matrix: https://www.giglizard.us/compare
+- GigLizard vs Sonicbids: https://www.giglizard.us/vs/giglizard-vs-sonicbids
+- GigLizard vs Gigwell: https://www.giglizard.us/vs/giglizard-vs-gigwell
+- GigLizard vs Prism.fm: https://www.giglizard.us/vs/giglizard-vs-prism-fm
+- GigLizard vs MRC Gig Map: https://www.giglizard.us/vs/giglizard-vs-mrc-gig-map
 - DIY Touring Guide: https://www.giglizard.us/touring-guide
 - Features: https://www.giglizard.us/features
 - Case Studies: https://www.giglizard.us/customers
@@ -1427,7 +1441,7 @@ app.get("/api/admin/analytics", async (req, res) => {
           plan: isOwnerRow
             ? "Owner (Perpetual All-Access)"
             : hasValidPaidPass
-            ? "30-Day All-Access Pass ($9.99)"
+            ? "All-Access Contacts ($9.99/mo)"
             : "Free Community Member",
           signupDate: createdDate || "Unknown",
           renewalDate: isOwnerRow
@@ -1892,7 +1906,7 @@ app.post(["/api/user/unlock-band", "/api/bands/unlock"], async (req, res) => {
     if (!alreadyUnlocked) {
       if (state.free_unlocks <= 0) {
         res.status(402).json({
-          error: "No free unlocks remaining. Upgrade to the 30-Day All Access Pass ($9.99).",
+          error: "No free unlocks remaining. Upgrade to the All-Access Contacts ($9.99/mo).",
           free_unlocks: 0,
           unlocked_band_ids: state.unlocked_band_ids
         });
@@ -2105,7 +2119,7 @@ app.post("/api/user/unlock-college-radio", async (req, res) => {
     if (!alreadyUnlocked) {
       if (state.free_unlocks <= 0) {
         res.status(402).json({
-          error: "No free station unlocks remaining. Upgrade to the 30-Day College Radio Pass ($9.99 + $0.84 PayPal fee).",
+          error: "No free station unlocks remaining. Upgrade to the Band & College Radio Contacts ($9.99/mo + $0.84 PayPal fee).",
           free_unlocks: 0,
           unlocked_radio_ids: state.unlocked_radio_ids
         });
@@ -2187,8 +2201,8 @@ app.get("/api/college-radio", async (req, res) => {
     unlocked_radio_ids: unlockState.unlocked_radio_ids,
     totalCount: allStations.length,
     message: isUserLoggedIn
-      ? "College radio submission emails, portals, websites, and phones are masked unless unlocked with a free unlock or the 30-day pass ($9.99 + $0.84 PayPal fee)."
-      : "Sign up for 2 free station unlocks or get the 30-day College Radio Pass ($9.99 + $0.84 PayPal fee) to unmask all 522+ US college radio contacts.",
+      ? "College radio submission emails, portals, websites, and phones are masked unless unlocked with a free unlock or a $9.99/mo subscription (+ $0.84 PayPal fee)."
+      : "Sign up for 2 free station unlocks or get the Band & College Radio Contacts ($9.99/mo + $0.84 PayPal fee) to unmask all 522+ US college radio contacts.",
     stations: maskedOrUnmaskedStations
   });
 });
@@ -2253,8 +2267,8 @@ app.get("/api/bands", async (req, res) => {
       free_unlocks: unlockState.free_unlocks,
       unlocked_band_ids: unlockState.unlocked_band_ids,
       message: isUserLoggedIn 
-        ? "Contact information, EPK, and Listen links are masked unless unlocked with a free unlock or an active 30-day paid pass ($9.99/mo)."
-        : "Login required. Sign up for 2 free band unlocks or upgrade to the 30-day paid pass ($9.99/mo) to view band contact info, EPK, and Listen links.",
+        ? "Contact information, EPK, and Listen links are masked unless unlocked with a free unlock or an active $9.99/mo subscription."
+        : "Login required. Sign up for 2 free band unlocks or upgrade to $9.99/mo access to view band contact info, EPK, and Listen links.",
       bands: maskedOrUnmaskedBands
     });
   }
@@ -2324,8 +2338,8 @@ app.post("/api/bands", async (req, res) => {
       free_unlocks: unlockState.free_unlocks,
       unlocked_band_ids: unlockState.unlocked_band_ids,
       message: isUserLoggedIn 
-        ? "Contact information, EPK, and Listen links are masked unless unlocked with a free unlock or an active 30-day paid pass ($9.99/mo)."
-        : "Login required. Sign up for 2 free band unlocks or upgrade to the 30-day paid pass ($9.99/mo) to view band contact info, EPK, and Listen links.",
+        ? "Contact information, EPK, and Listen links are masked unless unlocked with a free unlock or an active $9.99/mo subscription."
+        : "Login required. Sign up for 2 free band unlocks or upgrade to $9.99/mo access to view band contact info, EPK, and Listen links.",
       bands: maskedOrUnmaskedBands
     });
   }
@@ -2554,7 +2568,7 @@ app.post("/api/venues/community-add", async (req, res) => {
       isPrivate: false,
       attachedToTour: true,
       venue: cleanPublicVenue,
-      message: "🌐 Public Directory: This verified commercial club/theater will be added to the global GigLizard venue directory for all touring bands."
+      message: "🌐 Public Directory: This verified commercial stage/theater will be added to the global GigLizard venue directory for all touring bands."
     });
   } catch (err: any) {
     console.error("Error in /api/venues/community-add:", err);
@@ -2706,7 +2720,7 @@ let serverReviews: any[] = [
     rating: 5,
     authorName: "Marcus Vance",
     authorRole: "Touring Musician",
-    comment: "Legendary room! The concrete stage and low ceiling make the drum sound punch right through the chest. Sound engineer Dennis was on point and had our monitor mix dialed in 5 minutes. Packed room, great drinks, and responsive staff.",
+    comment: "Legendary room! The concrete stage and low ceiling make the drum sound punch right through the chest. Promoter Dennis was on point and had our monitor mix dialed in 5 minutes. Packed room, great drinks, and responsive staff.",
     createdAt: "2026-08-14T20:15:00.000Z",
     tags: ["Great Sound Tech", "Easy Load-in", "Professional Staff", "Engaged Crowd"],
     recommended: true
@@ -2845,13 +2859,13 @@ Be concise, structured, and use bullet points or numbered lists. Use musical ter
     res.json({
       content: `Hey! Elvis here. Here is rock-solid advice for **${bandName}**:
 
-### 🎸 1. Landing Local Club Bookings
+### 🎸 1. Landing Local Stage Bookings
 - **The Short Pitch**: Keep your email to 3 short paragraphs: (1) Who you are & genre, (2) Similar acts you draw with, (3) Link to your single & stage plot.
 - **Subject Line Formula**: \`Booking Request: ${bandName} (Live Video + Draw) for [Month/Day Range]\`
 - **Follow-up Timing**: If you don't hear back within 7 business days, reply politely on the same email thread with a single-line check-in.
 
 ### 🎛️ 2. Tech Rider & Sound Check Etiquette
-- Hand your sound engineer a printed stage plot and input list as soon as you load in.
+- Hand your promoter a printed stage plot and input list as soon as you load in.
 - Label all your DI boxes and pedal power strips before setting foot on stage.
 - Keep line check under 10 minutes so everyone stays on schedule.
 
@@ -2944,7 +2958,7 @@ A touring band is planning a live music tour.
 ${intermediateList.length > 0 ? `- Required Intermediate Stop(s) along route in order: ${intermediateList.map((c: string) => `"${c}"`).join(", ")}` : ""}
 - Final Destination: "${destinationCity}"
 - Band Details: Name: "${bandProfile?.name || "Independent Tour Band"}", Genre: "${bandProfile?.genre || "Alternative Rock"}"
-- Tour Pace / Preference: "${tourPace || "Standard club route with sensible 2-5 hr drive legs"}"
+- Tour Pace / Preference: "${tourPace || "Standard stage route with sensible 2-5 hr drive legs"}"
 
 Available Directory Venues in the database for reference (prioritize matching these if they are on or near the driving route):
 ${JSON.stringify((existingVenues || []).slice(0, 40).map((v: any) => ({ name: v.name, city: v.city, capacity: v.capacity, genres: v.genres, email: v.contactEmail, address: v.address })))}
@@ -2956,7 +2970,7 @@ TASK:
    - Calculate the driving time from the previous stop (e.g., "2 hrs 15 mins", or "0 hrs (Kickoff)" for first stop).
    - Calculate driving distance from previous stop in miles (e.g. 110).
    - Provide the highway route description (e.g. "Follow I-5 South through Olympia and Centralia").
-   - List 1 to 3 suitable live music venues along that stop (match any from the provided database where appropriate, or supply well-known reputable indie/rock clubs in that city with realistic booking emails and street locations).
+   - List 1 to 3 suitable live music venues along that stop (match any from the provided database where appropriate, or supply well-known reputable indie/rock stages in that city with realistic booking emails and street locations).
    - Provide local scene notes / booking tips for that city.
    - Estimate gas expenditure for a standard touring van / SUV for that leg.
    - Include 2 to 3 band-friendly lodging recommendations for touring musicians looking for places to stay (e.g., indie band hotels with secure van parking, budget-friendly motels, van/camper overnight parking spots, or musician crash pads). Include estimated price/night, address or general area, amenities (e.g. secure van parking, ground floor rooms, 24/7 lobby), and specific gear security advice.
@@ -3277,17 +3291,17 @@ interface RouteMetadata {
 const ROUTE_METADATA_MAP: Record<string, RouteMetadata> = {
   "/": {
     title: "GigLizard — Nationwide Music Venue Directory & DIY Tour Booking Suite",
-    description: "Find 650+ music venues and 4,800+ touring bands for free, calculate AI tour routes with Google Maps, and create pro stage plots & riders with zero recurring subscription fees.",
+    description: "Find 650+ music venues and 4,800+ touring bands for free, calculate AI tour routes with Google Maps, and create pro stage plots & riders—free for bands, $9.99 for band & radio contacts.",
     canonical: "https://www.giglizard.us/",
     heading: "Independent Bands: Find Venues, Book Shows - 650+ Venues Across the Lower 48",
-    subhead: "Fill your open middle dates with verified venues and bookable bands — free venue discovery across 650+ Lower 48 clubs, 4,800+ active touring acts, AI tour routing, and pro stage plots with zero subscriptions."
+    subhead: "Fill your open middle dates with verified venues and bookable bands — free venue discovery across 650+ Lower 48 stages, 4,800+ active touring acts, AI tour routing, and pro stage plots."
   },
   "/pricing": {
-    title: "GigLizard Pricing - Free Venue Discovery & $9.99 30-Day Band Pass",
-    description: "Venues free forever. $9.99 flat 30-day pass unlocks verified band booking contacts - no auto-renewal.",
+    title: "GigLizard Pricing - Free for Bands, $9.99 Band & Radio Contacts",
+    description: "Free for bands to browse venues & stage tools. $9.99/mo unlocks verified band & radio contacts - cancel anytime.",
     canonical: "https://www.giglizard.us/pricing",
-    heading: "Access to Venues - FREE / Access to Band Contacts - $9.99",
-    subhead: "GigLizard Pricing is a transparent two-tier access model offering 100% free venue discovery forever and an optional $9.99 flat 30-day pass for unmasked touring band booking contacts."
+    heading: "Free for Bands, $9.99 Band & Radio Contacts",
+    subhead: "GigLizard Pricing is a transparent two-tier access model offering 100% free venue discovery forever and an optional $9.99/mo for unmasked touring band and college radio contacts."
   },
   "/about": {
     title: "About GigLizard - Built by DIY Musicians in Portland",
@@ -3304,40 +3318,24 @@ const ROUTE_METADATA_MAP: Record<string, RouteMetadata> = {
     subhead: "The complete production & booking workspace for independent and regional touring acts across the Lower 48."
   },
   "/compare": {
-    title: "GigLizard vs Rivals - Sonicbids, Prism & Spreadsheets",
-    description: "Compare GigLizard against Sonicbids, Prism.fm, and Gigwell. Free venue directory and $9.99 flat pass vs $30/mo recurring subscriptions.",
+    title: "GigLizard vs Rivals - Sonicbids, Gigwell, Prism.fm & MRC Gig Map",
+    description: "Compare GigLizard against Sonicbids, Gigwell, Prism.fm, and MRC Gig Map. Free 650+ venue directory and $9.99 flat pass vs $30/mo recurring subscriptions.",
     canonical: "https://www.giglizard.us/compare",
     heading: "How GigLizard Compares to Every Alternative",
-    subhead: "Prism leads enterprise venue management; Gigwell serves agencies from $33/mo; Sonicbids paywalls gig discovery. GigLizard undercuts all of them with $0 tools and a $9.99 pass."
+    subhead: "Prism leads enterprise venue management; Gigwell serves agencies from $33/mo; Sonicbids paywalls gig discovery; MRC Gig Map stops at map pins. GigLizard undercuts all of them with $0 tools and a $9.99 pass."
   },
-  "/vs/sonicbids": {
-    title: "GigLizard vs Sonicbids: Stop Paying to Apply for Gigs",
-    description: "Compare GigLizard and Sonicbids. Search 650+ venues and 4,800+ bands for free with no pay-to-apply submission fees and zero recurring subscriptions.",
-    canonical: "https://www.giglizard.us/vs/sonicbids",
-    heading: "GigLizard vs Sonicbids: Stop Paying to Apply for Gigs",
-    subhead: "Sonicbids forces artists to pay $20-$35/mo recurring just to submit to venues. GigLizard gives you 650+ verified venue inboxes and 4,800+ touring bands 100% free forever."
-  },
-  "/vs/giglizard-vs-sonicbids": {
-    title: "GigLizard vs Sonicbids: Stop Paying to Apply for Gigs",
-    description: "Compare GigLizard and Sonicbids. Search 650+ venues and 4,800+ bands for free with no pay-to-apply submission fees and zero recurring subscriptions.",
-    canonical: "https://www.giglizard.us/vs/sonicbids",
-    heading: "GigLizard vs Sonicbids: Stop Paying to Apply for Gigs",
-    subhead: "Sonicbids forces artists to pay $20-$35/mo recurring just to submit to venues. GigLizard gives you 650+ verified venue inboxes and 4,800+ touring bands 100% free forever."
-  },
-  "/vs/prism-fm": {
-    title: "GigLizard vs Prism.fm - Built for DIY Bands vs Arenas",
-    description: "Compare GigLizard and Prism.fm. Free self-serve touring tools for independent bands vs enterprise venue management software.",
-    canonical: "https://www.giglizard.us/vs/prism-fm",
-    heading: "GigLizard vs Prism.fm: Built for DIY Bands, Not Arenas",
-    subhead: "Prism is built for multi-seat venue operators and arena promoters with enterprise sales demos. GigLizard is built for working bands on the road with instant self-serve tools."
-  },
-  "/vs/gigwell": {
-    title: "GigLizard vs Gigwell - Free DIY Tools vs $33/mo Plan",
-    description: "Compare GigLizard vs Gigwell. Free venue directory (650+ clubs & 4,800+ bands) and $9.99 flat pass vs $33/mo annual-only contracts for agency rosters.",
-    canonical: "https://www.giglizard.us/vs/gigwell",
-    heading: "GigLizard vs Gigwell: Free DIY Tooling vs $33/mo Contracts",
-    subhead: "Gigwell targets talent agencies with $33/mo ($396/year upfront) lock-in contracts. GigLizard charges $9.99 for a single 30-day pass with zero recurring billing."
-  },
+  ...Object.fromEntries(
+    VS_COMPETITORS.map((c) => [
+      c.canonicalPath,
+      {
+        title: c.seoTitle,
+        description: c.metaDescription,
+        canonical: `https://www.giglizard.us${c.canonicalPath}`,
+        heading: c.h1,
+        subhead: c.heroSubhead
+      }
+    ])
+  ),
   "/changelog": {
     title: "GigLizard Changelog - Shipped Product Updates",
     description: "Dated changelog of shipped features, venue directory additions, and tool updates for GigLizard.",
@@ -3347,10 +3345,10 @@ const ROUTE_METADATA_MAP: Record<string, RouteMetadata> = {
   },
   "/customers": {
     title: "GigLizard Case Studies - How DIY Bands Book Tours",
-    description: "Case studies from real independent touring acts routing runs, booking club dates, and filling middle dates with GigLizard.",
+    description: "Case studies from real independent touring acts routing runs, booking stage dates, and filling middle dates with GigLizard.",
     canonical: "https://www.giglizard.us/customers",
     heading: "How DIY Bands & Venues Book Real Shows Across the Lower 48",
-    subhead: "Verified case studies from touring musicians booking clubs, routing tours, and filling middle dates without agency gatekeepers."
+    subhead: "Verified case studies from touring musicians booking stages, routing tours, and filling middle dates without agency gatekeepers."
   },
   "/touring-guide": {
     title: "DIY Tour Playbook - How to Book & Route Live Shows",
@@ -3382,42 +3380,42 @@ const ROUTE_METADATA_MAP: Record<string, RouteMetadata> = {
   },
   "/login": {
     title: "Sign In | GigLizard",
-    description: "Log in to your GigLizard band, venue, or sound engineer account.",
+    description: "Log in to your GigLizard band, venue, or promoter account.",
     canonical: "https://www.giglizard.us/",
     heading: "Sign In to GigLizard",
     subhead: "Access your saved stage plots, tour itineraries, and booking tools."
   },
   "/signup": {
     title: "Register Free Profile | GigLizard",
-    description: "Create a free GigLizard band, venue, or sound engineer account.",
+    description: "Create a free GigLizard band, venue, or promoter account.",
     canonical: "https://www.giglizard.us/",
     heading: "Create Your Free GigLizard Account",
-    subhead: "Register your band, club, or audio engineer profile for free."
+    subhead: "Register your band, stage, or promoter profile for free."
   },
   "/register": {
     title: "Register Free Profile | GigLizard",
-    description: "Create a free GigLizard band, venue, or sound engineer account.",
+    description: "Create a free GigLizard band, venue, or promoter account.",
     canonical: "https://www.giglizard.us/",
     heading: "Create Your Free GigLizard Account",
-    subhead: "Register your band, club, or audio engineer profile for free."
+    subhead: "Register your band, stage, or promoter profile for free."
   },
   "/venues": {
-    title: "650+ Live Music Clubs & Verified Venue Booking Inboxes | GigLizard",
-    description: "Search 650+ verified live music clubs across the Lower 48 with direct booking emails, stage specs, and house PA details.",
+    title: "650+ Live Music Stages & Verified Venue Booking Inboxes | GigLizard",
+    description: "Search 650+ verified live music stages across the Lower 48 with direct booking emails, stage specs, and house PA details.",
     canonical: "https://www.giglizard.us/venues",
     heading: "Find Venues & Bands, Book Shows - 650+ Venues & 4,800+ Bands Across the USA",
     subhead: "Browse live music venues by city, state, capacity, and genre. 100% free with verified booking emails and stage sound specs."
   },
   "/bands": {
     title: "Touring Bands & Co-Bills ($9.99 Pass) | GigLizard",
-    description: "Browse 4,800+ active touring bands across the Lower 48 seeking co-bills and shared dates. Flat 30-day pass for $9.99 with no auto-renewal.",
+    description: "Browse 4,800+ active touring bands across the Lower 48 seeking co-bills and shared dates. $9.99/mo, cancel anytime.",
     canonical: "https://www.giglizard.us/bands",
     heading: "4,800+ Active Touring Bands Across the Lower 48",
     subhead: "Find compatible touring acts to swap shows and fill rooms in every tour stop."
   },
   "/college-radio": {
     title: "522+ US College Radio Station Contacts & Music Directors | GigLizard",
-    description: "Pitch your band's new music directly to 522+ US college radio stations across all 50 states. Unmask submission emails, portals, and studio phones with a $9.99 30-day pass (+ $0.84 PayPal fee).",
+    description: "Pitch your band's new music directly to 522+ US college radio stations across all 50 states. Unmask submission emails, portals, and studio phones with a $9.99/mo (+ $0.84 PayPal fee).",
     canonical: "https://www.giglizard.us/college-radio",
     heading: "522+ US College Radio Stations & Music Director Directory",
     subhead: "Search campus radio stations across all 50 states and pitch your releases directly to music directors."
@@ -3537,8 +3535,8 @@ function getRouteNoscriptSnippet(cleanPath: string): string {
           <a href="/" style="color: #4f46e5; text-decoration: underline;">Home</a> &gt; 
           <span style="color: #1e293b; font-weight: 600;">Venues</span>
         </nav>
-        <h1 style="font-size: 30px; line-height: 1.25; color: #0f172a; margin-bottom: 12px;">650+ Live Music Clubs &amp; Verified Venue Booking Inboxes</h1>
-        <p style="font-size: 16px; color: #334155; line-height: 1.6; margin-bottom: 25px;">GigLizard's Venue Directory is a free nationwide independent music venue directory connecting touring bands and promoters with 650+ live music clubs, stages, and DIY spaces across the Lower 48 with direct booking emails, room capacities, and house audio specs.</p>
+        <h1 style="font-size: 30px; line-height: 1.25; color: #0f172a; margin-bottom: 12px;">650+ Live Music Stages &amp; Verified Venue Booking Inboxes</h1>
+        <p style="font-size: 16px; color: #334155; line-height: 1.6; margin-bottom: 25px;">GigLizard's Venue Directory is a free nationwide independent music venue directory connecting touring bands and promoters with 650+ live music stages, stages, and DIY spaces across the Lower 48 with direct booking emails, room capacities, and house audio specs.</p>
         
         <h2 style="font-size: 20px; color: #0f172a; border-bottom: 1px solid #e2e8f0; padding-bottom: 8px; margin-top: 30px; margin-bottom: 15px;">Browse Live Music Venues by State (${stateHubs.length} States)</h2>
         <ul style="padding-left: 20px; line-height: 1.8; columns: 3; column-gap: 24px;">
@@ -3547,16 +3545,16 @@ function getRouteNoscriptSnippet(cleanPath: string): string {
 
         <h2 style="font-size: 20px; color: #0f172a; border-bottom: 1px solid #e2e8f0; padding-bottom: 8px; margin-top: 30px; margin-bottom: 15px;">Browse Key Regional Touring Corridors</h2>
         <ul style="padding-left: 20px; line-height: 1.8;">
-          <li><a href="/venues/seattle-wa" style="color: #4f46e5; text-decoration: underline; font-weight: 600;">Seattle &amp; Pacific Northwest Venues</a> — Seattle, Tacoma, Spokane live music clubs.</li>
+          <li><a href="/venues/seattle-wa" style="color: #4f46e5; text-decoration: underline; font-weight: 600;">Seattle &amp; Pacific Northwest Venues</a> — Seattle, Tacoma, Spokane live music stages.</li>
           <li><a href="/venues/portland-or" style="color: #4f46e5; text-decoration: underline; font-weight: 600;">Portland &amp; Oregon Live Music Venues</a> — Portland, Eugene, Bend independent stages.</li>
-          <li><a href="/venues/los-angeles-ca" style="color: #4f46e5; text-decoration: underline; font-weight: 600;">Los Angeles &amp; California Venues</a> — San Francisco, Los Angeles, San Diego clubs.</li>
-          <li><a href="/venues/austin-tx" style="color: #4f46e5; text-decoration: underline; font-weight: 600;">Austin &amp; Texas Triangle Venues</a> — Austin, Dallas, Houston, San Antonio club stages.</li>
+          <li><a href="/venues/los-angeles-ca" style="color: #4f46e5; text-decoration: underline; font-weight: 600;">Los Angeles &amp; California Venues</a> — San Francisco, Los Angeles, San Diego stages.</li>
+          <li><a href="/venues/austin-tx" style="color: #4f46e5; text-decoration: underline; font-weight: 600;">Austin &amp; Texas Triangle Venues</a> — Austin, Dallas, Houston, San Antonio stage stages.</li>
           <li><a href="/venues/chicago-il" style="color: #4f46e5; text-decoration: underline; font-weight: 600;">Chicago &amp; Midwest Corridor Venues</a> — Chicago, Minneapolis, Detroit live rooms.</li>
           <li><a href="/venues/new-york-ny" style="color: #4f46e5; text-decoration: underline; font-weight: 600;">New York &amp; Tri-State Venues</a> — Manhattan, Brooklyn, Philadelphia, Boston stages.</li>
           <li><a href="/venues/nashville-tn" style="color: #4f46e5; text-decoration: underline; font-weight: 600;">Nashville &amp; Southeast Venues</a> — Nashville, Memphis, Atlanta live stages.</li>
         </ul>
 
-        <h2 style="font-size: 20px; color: #0f172a; border-bottom: 1px solid #e2e8f0; padding-bottom: 8px; margin-top: 30px; margin-bottom: 15px;">Verified Club Inboxes &amp; Capacity Specs (650+ Stages)</h2>
+        <h2 style="font-size: 20px; color: #0f172a; border-bottom: 1px solid #e2e8f0; padding-bottom: 8px; margin-top: 30px; margin-bottom: 15px;">Verified Stage Inboxes &amp; Capacity Specs (650+ Stages)</h2>
         <p style="font-size: 15px; color: #475569; margin-bottom: 15px;">Every venue listing includes verified booking talent buyer contact info, room capacity, and house sound specs with zero paywall.</p>
         <ul style="padding-left: 20px; line-height: 1.6;">
           ${MUSIC_VENUES.slice(0, 20).map(v => `<li><strong><a href="${buildCanonicalVenuePath(v)}" style="color: #4f46e5; text-decoration: underline;">${v.name}</a></strong> (Capacity: ${v.capacity}) — ${v.address} | Genres: ${v.genres.join(", ")} | Booking Email: ${v.contactEmail}</li>`).join("\n          ")}
@@ -3591,29 +3589,97 @@ function getRouteNoscriptSnippet(cleanPath: string): string {
           <a href="/" style="color: #4f46e5; text-decoration: underline;">Home</a> &gt; 
           <span style="color: #1e293b; font-weight: 600;">Pricing</span>
         </nav>
-        <h1 style="font-size: 30px; line-height: 1.25; color: #0f172a; margin-bottom: 12px;">GigLizard Pricing — Free Venue Discovery &amp; $9.99 Band Pass</h1>
-        <p style="font-size: 16px; color: #334155; line-height: 1.6; margin-bottom: 25px;">GigLizard Pricing is a transparent two-tier access model offering 100% free venue discovery forever and an optional $9.99 flat 30-day pass for touring band booking contacts with zero recurring billing.</p>
+        <h1 style="font-size: 30px; line-height: 1.25; color: #0f172a; margin-bottom: 12px;">GigLizard Pricing — Free for Bands, $9.99 Band &amp; Radio Contacts</h1>
+        <p style="font-size: 16px; color: #334155; line-height: 1.6; margin-bottom: 25px;">GigLizard Pricing is a transparent two-tier access model offering 100% free venue discovery forever and an optional $9.99/mo for touring band and college radio contacts—cancel anytime.</p>
         <div style="margin-bottom: 15px; padding: 20px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px;">
           <h2 style="font-size: 18px; color: #0f172a; margin-top: 0;">Free Forever Tier ($0)</h2>
           <p>Unlimited access to our 650+ nationwide music venue directory with verified booking emails, AI tour routing with gas estimation, drag-and-drop stage plot designer, soundboard tech rider builder, and concert poster maker. No credit card required.</p>
         </div>
-        <div style="padding: 20px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px;">
-          <h2 style="font-size: 18px; color: #0f172a; margin-top: 0;">30-Day Band Directory Contacts Pass ($9.99 flat)</h2>
-          <p>Full access to 4,800+ active touring band contacts, co-bill matching, and show-swap messaging across all 48 continental states. Single payment, zero recurring billing or auto-renewals, protected by a 7-day 100% money-back satisfaction guarantee.</p>
+        <div style="padding: 20px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; margin-bottom: 20px;">
+          <h2 style="font-size: 18px; color: #0f172a; margin-top: 0;">Band &amp; College Radio Contacts ($9.99/mo)</h2>
+          <p>Full access to 4,800+ active touring band contacts, co-bill matching, and 522+ US college radio music directors. Toggle auto-renewal right at checkout or cancel anytime, protected by a 7-day 100% money-back satisfaction guarantee.</p>
+        </div>
+        <div style="padding: 20px; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px;">
+          <h2 style="font-size: 18px; color: #0f172a; margin-top: 0;">How GigLizard Compares on Price</h2>
+          <ul style="padding-left: 20px; line-height: 1.8;">
+            ${VS_COMPETITORS.map((c) => `<li><a href="${c.canonicalPath}" style="color: #4f46e5; text-decoration: underline; font-weight: 600;">GigLizard vs ${c.rivalName}</a> — ${c.rivalPriceHeadline} (${c.rivalPriceSubtext}) vs $0 venues &amp; $9.99 flat pass.</li>`).join("\n            ")}
+          </ul>
+          <p style="margin-top: 10px;"><a href="/compare" style="color: #4f46e5; text-decoration: underline; font-weight: 600;">View Full 5-Platform Comparison Hub →</a></p>
         </div>`;
   }
-  if (cleanPath === "/compare" || cleanPath.startsWith("/vs/")) {
+  if (cleanPath.startsWith("/vs/")) {
+    const rival = getVsCompetitorByPath(cleanPath);
+    if (rival) {
+      const escHtml = (s: string) =>
+        s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+      const others = VS_COMPETITORS.filter((c) => c.slug !== rival.slug);
+      return `
+        <nav aria-label="Breadcrumb" style="font-size: 13px; color: #64748b; margin-bottom: 20px;">
+          <a href="/" style="color: #4f46e5; text-decoration: underline;">Home</a> &gt; 
+          <a href="/compare" style="color: #4f46e5; text-decoration: underline;">Compare Alternatives</a> &gt; 
+          <span style="color: #1e293b; font-weight: 600;">GigLizard vs ${escHtml(rival.rivalName)}</span>
+        </nav>
+        <h1 style="font-size: 30px; line-height: 1.25; color: #0f172a; margin-bottom: 12px;">${escHtml(rival.h1)}</h1>
+        <p style="font-size: 16px; color: #334155; line-height: 1.6; margin-bottom: 20px;">${escHtml(rival.heroSubhead)}</p>
+        <div style="background: #0f172a; color: #f8fafc; padding: 18px 20px; border-radius: 8px; margin-bottom: 25px;">
+          <strong style="color: #fcd34d;">Bottom-Line Verdict:</strong> ${escHtml(rival.verdictSummary)}
+        </div>
+        <h2 style="font-size: 22px; color: #0f172a; margin-top: 25px; margin-bottom: 12px;">Published Benchmark Comparison: GigLizard vs ${escHtml(rival.rivalName)}</h2>
+        <table style="width: 100%; border-collapse: collapse; margin-bottom: 25px; font-size: 14px;">
+          <thead>
+            <tr style="background: #f1f5f9; text-align: left;">
+              <th style="padding: 10px; border: 1px solid #cbd5e1;">Dimension</th>
+              <th style="padding: 10px; border: 1px solid #cbd5e1;">GigLizard ($0 Core / $9.99 Pass)</th>
+              <th style="padding: 10px; border: 1px solid #cbd5e1;">${escHtml(rival.rivalName)} (${escHtml(rival.rivalPriceHeadline)})</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${rival.benchmarkRows.map((row) => `
+            <tr>
+              <td style="padding: 10px; border: 1px solid #e2e8f0; font-weight: 600;">${escHtml(row.dimension)}</td>
+              <td style="padding: 10px; border: 1px solid #e2e8f0;">${escHtml(row.giglizard)}</td>
+              <td style="padding: 10px; border: 1px solid #e2e8f0;">${escHtml(row.rival)}</td>
+            </tr>`).join("")}
+          </tbody>
+        </table>
+        <h2 style="font-size: 20px; color: #065f46; margin-top: 25px;">Why Touring Bands Choose GigLizard</h2>
+        <ul style="padding-left: 20px; line-height: 1.7;">
+          ${rival.giglizardAdvantages.map((adv) => `<li style="margin-bottom: 8px;"><strong>${escHtml(adv.title)}:</strong> ${escHtml(adv.detail)}</li>`).join("\n          ")}
+        </ul>
+        <h2 style="font-size: 20px; color: #9f1239; margin-top: 25px;">Where ${escHtml(rival.rivalName)} Falls Short for DIY Acts</h2>
+        <ul style="padding-left: 20px; line-height: 1.7;">
+          ${rival.rivalDrawbacks.map((d) => `<li style="margin-bottom: 8px;"><strong>${escHtml(d.title)}:</strong> ${escHtml(d.detail)}</li>`).join("\n          ")}
+        </ul>
+        <h2 style="font-size: 20px; color: #0f172a; margin-top: 25px;">Free Stage Plots, Tech Riders &amp; Tour Tools No Rival Ships</h2>
+        <p style="line-height: 1.7; color: #334155;">Every band on GigLizard gets $0 access to our <a href="/tools/stage-plot" style="color: #4f46e5; text-decoration: underline; font-weight: 600;">Stage Plot Designer</a>, <a href="/rider" style="color: #4f46e5; text-decoration: underline; font-weight: 600;">24-Channel Tech Rider Builder</a>, <a href="/tour" style="color: #4f46e5; text-decoration: underline; font-weight: 600;">Google Maps Tour Router &amp; Van Gas Calculator</a>, and <a href="/tools/poster-designer" style="color: #4f46e5; text-decoration: underline; font-weight: 600;">Gig Poster Studio</a>.</p>
+        <h2 style="font-size: 20px; color: #0f172a; margin-top: 25px;">Frequently Asked Questions: GigLizard vs ${escHtml(rival.rivalName)}</h2>
+        <dl>
+          ${rival.faqs.map((faq) => `<dt style="font-weight: bold; margin-top: 14px; color: #0f172a;">${escHtml(faq.q)}</dt><dd style="margin-left: 0; margin-top: 4px; color: #475569; line-height: 1.6;">${escHtml(faq.a)}</dd>`).join("\n          ")}
+        </dl>
+        <div style="margin-top: 30px; padding: 20px; background: #eef2ff; border: 1px solid #c7d2fe; border-radius: 8px;">
+          <h2 style="font-size: 18px; color: #1e1b4b; margin-top: 0;">7-Day 100% Money-Back Artist Satisfaction Guarantee</h2>
+          <p style="color: #312e81; line-height: 1.6;">Browse <a href="/venues" style="color: #4f46e5; text-decoration: underline; font-weight: 700;">650+ verified Lower 48 venues for free</a> forever, or unlock 4,800+ touring band contacts on our <a href="/pricing" style="color: #4f46e5; text-decoration: underline; font-weight: 700;">$9.99/mo</a>—cancel anytime and backed by a 7-day 100% money-back guarantee.</p>
+        </div>
+        <aside aria-label="Other Competitor Comparisons" style="margin-top: 25px; padding: 18px 20px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px;">
+          <h3 style="font-size: 16px; color: #0f172a; margin-top: 0;">Compare Other Platforms</h3>
+          <ul style="padding-left: 20px; line-height: 1.8;">
+            ${others.map((o) => `<li><a href="${o.canonicalPath}" style="color: #4f46e5; text-decoration: underline; font-weight: 600;">GigLizard vs ${escHtml(o.rivalName)}</a> (${escHtml(o.rivalPriceHeadline)} vs $0 core &amp; $9.99 flat pass)</li>`).join("\n            ")}
+            <li><a href="/compare" style="color: #4f46e5; text-decoration: underline; font-weight: 600;">All Alternatives &amp; 5-Platform Comparison Matrix</a></li>
+          </ul>
+        </aside>`;
+    }
+  }
+  if (cleanPath === "/compare") {
     return `
         <nav aria-label="Breadcrumb" style="font-size: 13px; color: #64748b; margin-bottom: 20px;">
           <a href="/" style="color: #4f46e5; text-decoration: underline;">Home</a> &gt; 
           <span style="color: #1e293b; font-weight: 600;">Comparison</span>
         </nav>
         <h1 style="font-size: 30px; line-height: 1.25; color: #0f172a; margin-bottom: 12px;">Why Independent Bands Switch to GigLizard</h1>
-        <p style="font-size: 16px; color: #334155; line-height: 1.6; margin-bottom: 25px;">GigLizard is an independent DIY alternative to expensive corporate booking platforms like Sonicbids, Prism.fm, and Gigwell, built specifically for working touring musicians.</p>
+        <p style="font-size: 16px; color: #334155; line-height: 1.6; margin-bottom: 25px;">GigLizard is an independent DIY alternative to expensive corporate booking platforms like Sonicbids, Gigwell, Prism.fm, and MRC Gig Map, built specifically for working touring musicians.</p>
+        <h2 style="font-size: 20px; color: #0f172a; margin-top: 20px;">Dedicated Head-to-Head Rival Comparisons</h2>
         <ul style="padding-left: 20px; line-height: 1.8;">
-          <li><strong>vs Sonicbids:</strong> Sonicbids charges $240/yr with recurring billing traps. GigLizard provides 650+ free verified venues and an optional $9.99 30-day band pass with no renewals.</li>
-          <li><strong>vs Prism.fm:</strong> Prism.fm is designed for large venues at $300-$500/month. GigLizard gives DIY artists lightweight routing and soundboard rider tools for $0.</li>
-          <li><strong>vs Gigwell:</strong> Gigwell charges $1,200+/yr for booking agency workflows. GigLizard gives independent bands instant direct access to booking emails with zero commission fees.</li>
+          ${VS_COMPETITORS.map((c) => `<li><strong><a href="${c.canonicalPath}" style="color: #4f46e5; text-decoration: underline;">GigLizard vs ${c.rivalName}</a>:</strong> ${c.rivalPriceHeadline} (${c.rivalPriceSubtext}) vs 650+ free stages, $0 stage plots &amp; riders, and $9.99/mo band &amp; radio contacts.</li>`).join("\n          ")}
         </ul>`;
   }
   if (cleanPath === "/faq") {
@@ -3623,12 +3689,12 @@ function getRouteNoscriptSnippet(cleanPath: string): string {
           <span style="color: #1e293b; font-weight: 600;">FAQ</span>
         </nav>
         <h1 style="font-size: 30px; line-height: 1.25; color: #0f172a; margin-bottom: 12px;">Frequently Asked Questions</h1>
-        <p style="font-size: 16px; color: #334155; line-height: 1.6; margin-bottom: 25px;">GigLizard FAQ covers all essential questions regarding venue listings, pricing, 30-day passes, 7-day money-back refunds, and tour production tools.</p>
+        <p style="font-size: 16px; color: #334155; line-height: 1.6; margin-bottom: 25px;">GigLizard FAQ covers all essential questions regarding stage listings, pricing, $9.99/mo band &amp; radio contacts, 7-day money-back refunds, and tour production tools.</p>
         <dl>
           <dt style="font-weight: bold; margin-top: 15px;">Is the 650+ venue directory really 100% free?</dt>
           <dd style="margin-left: 0; margin-top: 5px; color: #475569;">Yes. Every single venue listing, capacity, soundboard spec, and booking email is completely free to view and search across all 48 continental states. No paywall, no credit card required.</dd>
-          <dt style="font-weight: bold; margin-top: 15px;">How does the $9.99 30-Day Band Pass work?</dt>
-          <dd style="margin-left: 0; margin-top: 5px; color: #475569;">It is a one-time charge of $9.99 (+$0.84 card fee = $10.83). It does NOT auto-renew. It unlocks direct booking contacts and social handles for 4,800+ active touring bands for a full 30 days.</dd>
+          <dt style="font-weight: bold; margin-top: 15px;">How does the $9.99/mo Band & Radio Contacts work?</dt>
+          <dd style="margin-left: 0; margin-top: 5px; color: #475569;">It is $9.99/mo (+$0.84 card fee = $10.83), unlocking direct booking contacts and social handles for 4,800+ active touring bands. Auto-renewal is checked by default at checkout and you can toggle it off or cancel anytime in Account Settings.</dd>
           <dt style="font-weight: bold; margin-top: 15px;">What is your refund policy?</dt>
           <dd style="margin-left: 0; margin-top: 5px; color: #475569;">We provide a 7-day 100% money-back guarantee. If you are unsatisfied for any reason, request a refund and we process it immediately.</dd>
           <dt style="font-weight: bold; margin-top: 15px;">How often is directory contact information audited?</dt>
@@ -3643,7 +3709,7 @@ function getRouteNoscriptSnippet(cleanPath: string): string {
         </nav>
         <h1 style="font-size: 30px; line-height: 1.25; color: #0f172a; margin-bottom: 12px;">Directory Freshness &amp; Verification Standards</h1>
         <p style="font-size: 16px; color: #334155; line-height: 1.6; margin-bottom: 25px;">GigLizard Verification is our human moderation and verification system ensuring every venue and band listing is active, accurate, and scraper-free across all 48 continental states.</p>
-        <p style="line-height: 1.7; color: #475569;">GigLizard rejects automated web scraper spam. Every venue and touring band record in our 650+ club and 4,800+ band directory is subjected to rolling 30-day freshness checks and rapid 24-hour community bounce ticket triage.</p>
+        <p style="line-height: 1.7; color: #475569;">GigLizard rejects automated web scraper spam. Every venue and touring band record in our 650+ stage and 4,800+ band directory is subjected to rolling 30-day freshness checks and rapid 24-hour community bounce ticket triage.</p>
         <p style="line-height: 1.7; color: #475569;">Bands can report changed contacts directly from any listing, triggering instant verification by our moderation team.</p>`;
   }
   if (cleanPath === "/touring-guide") {
@@ -3699,7 +3765,7 @@ function getRouteNoscriptSnippet(cleanPath: string): string {
         </nav>
         <h1 style="font-size: 30px; line-height: 1.25; color: #0f172a; margin-bottom: 12px;">4,800+ Active Touring Bands Co-Bill Directory (Lower 48)</h1>
         <p style="font-size: 16px; color: #334155; line-height: 1.6; margin-bottom: 25px;">GigLizard Band Directory is a nationwide database of 4,800+ active independent touring acts seeking co-bills, show swaps, and regional support across the Lower 48.</p>
-        <p style="line-height: 1.7; color: #475569;">Connect with active independent touring acts looking for regional support, co-bills, and show swaps. Includes direct booking contacts, active tour dates, and genres with an affordable $9.99 30-day pass with zero recurring billing.</p>`;
+        <p style="line-height: 1.7; color: #475569;">Connect with active independent touring acts looking for regional support, co-bills, and show swaps. Includes direct booking contacts, active tour dates, and genres with an affordable $9.99/mo you can cancel anytime.</p>`;
   }
   if (cleanPath === "/college-radio") {
     return `
@@ -3749,7 +3815,7 @@ function getRouteNoscriptSnippet(cleanPath: string): string {
           <dd style="margin-left: 0; margin-top: 5px; color: #475569; line-height: 1.6;">A stage plot is a visual top-down graphic diagram illustrating where each band member stands on stage, where drum kits, guitar amplifiers, bass rigs, and keyboards are located, and where vocal microphones and monitor wedges need to be positioned. Sending a clear stage plot 2 to 4 weeks prior to a show allows the venue's front-of-house (FOH) and monitor sound technicians to patch lines, set mic stands, and route monitors before your band arrives, drastically shortening line check times and preventing audio feedback during your set.</dd>
           <dt style="font-weight: bold; margin-top: 15px;">What should be included on a band input list?</dt>
           <dd style="margin-left: 0; margin-top: 5px; color: #475569; line-height: 1.6;">A professional band input list (or patch list) should include the channel number, instrument name, microphone or DI preference (e.g. Shure Beta 52 for kick, SM57 for guitar amp, active DI box for bass), microphone stand type (tall boom, short boom, straight stand), +48V phantom power requirement, and monitor mix notes. Following standard channel order—drums first, followed by bass, guitars, keyboards, acoustic instruments, and lead/backing vocals—ensures any venue sound engineer can patch your band quickly without confusion.</dd>
-          <dt style="font-weight: bold; margin-top: 15px;">How do I export and send my stage plot to a sound engineer?</dt>
+          <dt style="font-weight: bold; margin-top: 15px;">How do I export and send my stage plot to a promoter?</dt>
           <dd style="margin-left: 0; margin-top: 5px; color: #475569; line-height: 1.6;">With GigLizard, you can export your completed stage plot and input list as a high-resolution, print-ready PDF or high-DPI PNG directly from your browser with a single click. You can also generate a shareable web link to include in your booking email or electronic press kit (EPK) when confirming advance show details with talent buyers and production managers.</dd>
         </dl>`;
   }
@@ -3790,7 +3856,7 @@ function getRouteNoscriptSnippet(cleanPath: string): string {
         <h2 style="font-size: 20px; color: #0f172a; margin-top: 25px;">Frequently Asked Questions</h2>
         <dl>
           <dt style="font-weight: bold; margin-top: 15px;">What information must be included on a concert gig poster?</dt>
-          <dd style="margin-left: 0; margin-top: 5px; color: #475569; line-height: 1.6;">An effective gig poster must clearly feature the headlining band name, direct supporting acts, day of the week, full date, venue name and city, door and show times, ticket price (or advance ticket QR code), age policy (21+, 18+, or All Ages), and presenting promoter or sponsor logo. Keeping this information legible from 5 feet away ensures club patrons and passersby instantly grasp show details.</dd>
+          <dd style="margin-left: 0; margin-top: 5px; color: #475569; line-height: 1.6;">An effective gig poster must clearly feature the headlining band name, direct supporting acts, day of the week, full date, venue name and city, door and show times, ticket price (or advance ticket QR code), age policy (21+, 18+, or All Ages), and presenting promoter or sponsor logo. Keeping this information legible from 5 feet away ensures stage patrons and passersby instantly grasp show details.</dd>
           <dt style="font-weight: bold; margin-top: 15px;">What are the standard dimensions for band flyers and gig posters?</dt>
           <dd style="margin-left: 0; margin-top: 5px; color: #475569; line-height: 1.6;">The most common print format for music venues, telephone poles, and record store windows is 11x17 inches (Tabloid) printed at 300 DPI. For social media marketing, 9:16 vertical (1080x1920 px) is standard for Instagram Stories and TikTok, while 4:5 vertical (1080x1350 px) and 1:1 square (1080x1080 px) are ideal for Instagram and Facebook feed posts.</dd>
           <dt style="font-weight: bold; margin-top: 15px;">Can I export my flyer in both print (11x17) and social (9:16) aspect ratios?</dt>
@@ -3908,8 +3974,17 @@ async function renderHtmlForRoute(rawTemplate: string, reqPath: string, reqQuery
 
   const blogSlug = cleanPath.startsWith("/blog/") ? cleanPath.replace(/^\/blog\//, "") : null;
   const blogArticle = blogSlug ? await fetchHeyCatchArticleBySlug(blogSlug) : null;
+  const vsCompetitor = cleanPath.startsWith("/vs/") ? getVsCompetitorByPath(cleanPath) : null;
   
-  const meta: RouteMetadata = blogArticle
+  const meta: RouteMetadata = vsCompetitor
+    ? {
+        title: vsCompetitor.seoTitle,
+        description: vsCompetitor.metaDescription,
+        canonical: `https://www.giglizard.us${vsCompetitor.canonicalPath}`,
+        heading: vsCompetitor.h1,
+        subhead: vsCompetitor.heroSubhead
+      }
+    : blogArticle
     ? {
         title: `${blogArticle.title} | GigLizard`,
         description: blogArticle.meta_description || "Actionable DIY touring guides, venue booking strategies, stage sound tips, and road wisdom from GigLizard.",
@@ -4273,8 +4348,38 @@ async function renderHtmlForRoute(rawTemplate: string, reqPath: string, reqQuery
       html = html.replace(/<main style="padding: 30px.*?<\/main>/s, progMain);
     }
   } else {
-    // Inject custom Schema.org structured data for articles, stage plot & poster tools
-    if (article) {
+    // Inject custom Schema.org structured data for /vs/* comparisons, articles, stage plot & poster tools
+    if (vsCompetitor) {
+      const vsSchema = {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.giglizard.us/" },
+              { "@type": "ListItem", "position": 2, "name": "Compare Alternatives", "item": "https://www.giglizard.us/compare" },
+              { "@type": "ListItem", "position": 3, "name": `GigLizard vs ${vsCompetitor.rivalName}`, "item": `https://www.giglizard.us${vsCompetitor.canonicalPath}` }
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "@id": `https://www.giglizard.us${vsCompetitor.canonicalPath}#faq`,
+            "mainEntity": vsCompetitor.faqs.map((item) => ({
+              "@type": "Question",
+              "name": item.q,
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": item.a
+              }
+            }))
+          }
+        ]
+      };
+      html = html.replace(
+        "</head>",
+        `    <script type="application/ld+json">\n    ${JSON.stringify(vsSchema, null, 2)}\n    </script>\n  </head>`
+      );
+    } else if (article) {
       const articleSchema = {
         "@context": "https://schema.org",
         "@graph": [
@@ -4373,7 +4478,7 @@ async function renderHtmlForRoute(rawTemplate: string, reqPath: string, reqQuery
               },
               {
                 "@type": "Question",
-                "name": "How do I export and send my stage plot to a sound engineer?",
+                "name": "How do I export and send my stage plot to a promoter?",
                 "acceptedAnswer": {
                   "@type": "Answer",
                   "text": "With GigLizard, you can export your completed stage plot and input list as a high-resolution, print-ready PDF or high-DPI PNG directly from your browser with a single click. You can also generate a shareable web link to include in your booking email or electronic press kit (EPK) when confirming advance show details with talent buyers and production managers."
@@ -4411,7 +4516,7 @@ async function renderHtmlForRoute(rawTemplate: string, reqPath: string, reqQuery
                 "name": "What information must be included on a concert gig poster?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "An effective gig poster must clearly feature the headlining band name, direct supporting acts, day of the week, full date, venue name and city, door and show times, ticket price (or advance ticket QR code), age policy (21+, 18+, or All Ages), and presenting promoter or sponsor logo. Keeping this information legible from 5 feet away ensures club patrons and passersby instantly grasp show details."
+                  "text": "An effective gig poster must clearly feature the headlining band name, direct supporting acts, day of the week, full date, venue name and city, door and show times, ticket price (or advance ticket QR code), age policy (21+, 18+, or All Ages), and presenting promoter or sponsor logo. Keeping this information legible from 5 feet away ensures stage patrons and passersby instantly grasp show details."
                 }
               },
               {
@@ -4491,21 +4596,21 @@ async function renderHtmlForRoute(rawTemplate: string, reqPath: string, reqQuery
                 },
                 {
                   "@type": "Offer",
-                  "name": "30-Day Band Directory Contacts Pass",
+                  "name": "Band Directory Contacts ($9.99/mo)",
                   "price": "9.99",
                   "priceCurrency": "USD",
                   "availability": "https://schema.org/InStock",
                   "url": "https://www.giglizard.us/bands",
-                  "description": "One-time $9.99 flat 30-day pass (+ $0.84 PayPal fee) unlocking direct booking contacts for touring bands with zero auto-renewal."
+                  "description": "$9.99/mo (+ $0.84 PayPal fee) unlocking direct booking contacts for touring bands—toggle auto-renewal at checkout or cancel anytime."
                 },
                 {
                   "@type": "Offer",
-                  "name": "30-Day College Radio Contacts Pass",
+                  "name": "College Radio Contacts ($9.99/mo)",
                   "price": "9.99",
                   "priceCurrency": "USD",
                   "availability": "https://schema.org/InStock",
                   "url": "https://www.giglizard.us/college-radio",
-                  "description": "One-time $9.99 flat 30-day pass (+ $0.84 PayPal fee) unlocking 522+ US college radio music director emails and submission portals."
+                  "description": "$9.99/mo (+ $0.84 PayPal fee) unlocking 522+ US college radio music director emails and submission portals."
                 }
               ]
             }
@@ -4533,10 +4638,10 @@ async function renderHtmlForRoute(rawTemplate: string, reqPath: string, reqQuery
               },
               {
                 "@type": "Question",
-                "name": "How does the $9.99 30-Day Band Pass work?",
+                "name": "How does the $9.99/mo Band & Radio Contacts work?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "It is a one-time flat charge of $9.99 (+ $0.84 PayPal fee = $10.83 total) with zero recurring billing or auto-renewals, unlocking direct booking contacts for 30 days."
+                  "text": "It is $9.99/mo (+ $0.84 PayPal fee = $10.83 total), unlocking direct booking contacts with an auto-renewal toggle at checkout and 1-click cancel anytime in Account Settings."
                 }
               },
               {
@@ -4573,7 +4678,7 @@ async function renderHtmlForRoute(rawTemplate: string, reqPath: string, reqQuery
               "founder": {
                 "@type": "Person",
                 "name": "Little Rusty",
-                "jobTitle": "Touring Musician & Live Sound Engineer",
+                "jobTitle": "Touring Musician & Live Promoter",
                 "address": {
                   "@type": "PostalAddress",
                   "addressLocality": "Portland",

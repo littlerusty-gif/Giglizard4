@@ -1,14 +1,14 @@
 import React, { useState, useEffect } from "react";
-import { 
-  HeyCatchArticleDetail, 
+import {
+  HeyCatchArticleDetail,
   HeyCatchArticleListItem,
   fetchAllHeyCatchArticles,
-  fetchHeyCatchArticleBySlug, 
+  fetchHeyCatchArticleBySlug,
   getRelatedBlogArticles,
-  sanitizeArticleHtml, 
-  extractTocFromHtml, 
+  sanitizeArticleHtml,
+  extractTocFromHtml,
   injectTocIntoArticle,
-  HEYCATCH_API_KEY 
+  HEYCATCH_API_KEY
 } from "../utils/heycatchBlog";
 import { Calendar, Clock, ArrowLeft, RefreshCw, List, ChevronRight } from "lucide-react";
 
@@ -49,14 +49,10 @@ export default function BlogPost({ slug, onNavigateBlogIndex, onNavigateHome, on
           const articleTitle = art.title ? `${art.title} | GigLizard` : "GigLizard Blog";
           const articleDesc = art.meta_description || "Actionable DIY touring guides, venue booking strategies, and road wisdom from GigLizard.";
 
-          // Dynamically update document title and meta description
           document.title = articleTitle;
           const metaDesc = document.querySelector('meta[name="description"]');
-          if (metaDesc) {
-            metaDesc.setAttribute("content", articleDesc);
-          }
+          if (metaDesc) metaDesc.setAttribute("content", articleDesc);
 
-          // Set canonical
           let canonical = document.querySelector('link[rel="canonical"]');
           if (!canonical) {
             canonical = document.createElement("link");
@@ -65,7 +61,6 @@ export default function BlogPost({ slug, onNavigateBlogIndex, onNavigateHome, on
           }
           canonical.setAttribute("href", articleUrl);
 
-          // Update OpenGraph tags
           const ogTitle = document.querySelector('meta[property="og:title"]');
           if (ogTitle) ogTitle.setAttribute("content", articleTitle);
           const ogDesc = document.querySelector('meta[property="og:description"]');
@@ -75,13 +70,11 @@ export default function BlogPost({ slug, onNavigateBlogIndex, onNavigateHome, on
           const ogType = document.querySelector('meta[property="og:type"]');
           if (ogType) ogType.setAttribute("content", "article");
 
-          // Update Twitter tags
           const twTitle = document.querySelector('meta[name="twitter:title"]');
           if (twTitle) twTitle.setAttribute("content", articleTitle);
           const twDesc = document.querySelector('meta[name="twitter:description"]');
           if (twDesc) twDesc.setAttribute("content", articleDesc);
 
-          // Set JSON-LD if provided
           if (art.jsonLd && Object.keys(art.jsonLd).length > 0) {
             const scriptId = "heycatch-article-jsonld";
             let scriptTag = document.getElementById(scriptId) as HTMLScriptElement | null;
@@ -119,27 +112,27 @@ export default function BlogPost({ slug, onNavigateBlogIndex, onNavigateHome, on
   if (isLoading) {
     return (
       <div className="max-w-3xl mx-auto py-24 text-center space-y-3 animate-fade-in">
-        <RefreshCw className="w-8 h-8 animate-spin text-indigo-600 mx-auto" />
-        <p className="text-sm text-slate-500 font-medium">Loading article...</p>
+        <RefreshCw className="w-8 h-8 animate-spin text-[#4ADE80] mx-auto" />
+        <p className="text-sm text-slate-400 font-medium">Loading article...</p>
       </div>
     );
   }
 
   if (isNotFound || !article) {
     return (
-      <div className="max-w-md mx-auto py-20 text-center space-y-4 animate-fade-in">
-        <div className="w-16 h-16 rounded-full bg-slate-100 flex items-center justify-center mx-auto text-slate-400">
-          <span className="text-2xl font-black">404</span>
+      <div className="max-w-md mx-auto py-24 px-4 text-center space-y-4 animate-fade-in">
+        <div className="w-16 h-16 rounded-full bg-[#11161C] border border-white/10 flex items-center justify-center mx-auto text-[#4ADE80]">
+          <span className="font-display text-2xl font-bold">404</span>
         </div>
-        <h1 className="text-2xl font-black text-slate-900 tracking-tight">Article Not Found</h1>
-        <p className="text-sm text-slate-600">
+        <h1 className="font-display text-3xl font-bold uppercase text-white tracking-tight">Article Not Found</h1>
+        <p className="text-sm text-slate-400">
           The touring guide or dispatch you're looking for doesn't exist or may have been updated.
         </p>
         <div className="pt-2">
           <button
             type="button"
             onClick={onNavigateBlogIndex}
-            className="px-4 py-2 rounded-xl bg-indigo-600 text-white font-bold text-xs hover:bg-indigo-500 transition-colors inline-flex items-center gap-1.5 cursor-pointer"
+            className="px-5 py-2.5 rounded-full bg-[#4ADE80] hover:bg-[#5CE68F] text-[#0B0E11] font-bold text-xs transition-colors inline-flex items-center gap-1.5 cursor-pointer"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             <span>Return to Blog</span>
@@ -157,61 +150,61 @@ export default function BlogPost({ slug, onNavigateBlogIndex, onNavigateHome, on
   const isRtl = ["ar", "he", "fa", "ur"].includes(article.language || "");
 
   return (
-    <article 
-      className="max-w-3xl mx-auto py-6 space-y-8 animate-fade-in text-left" 
+    <article
+      className="max-w-3xl mx-auto px-4 sm:px-6 py-12 md:py-16 space-y-8 animate-fade-in text-left"
       id="blog-post-view"
       lang={article.language || "en"}
       dir={isRtl ? "rtl" : undefined}
     >
       {/* Breadcrumb Navigation */}
-      <nav aria-label="Breadcrumb" className="text-xs text-slate-500 flex items-center gap-1.5 font-medium">
-        <a 
-          href="/" 
+      <nav aria-label="Breadcrumb" className="text-xs text-slate-400 flex items-center gap-2 font-medium">
+        <a
+          href="/"
           onClick={(e) => { e.preventDefault(); onNavigateHome(); }}
-          className="hover:text-slate-900 transition-colors"
+          className="hover:text-[#4ADE80] transition-colors"
         >
           Home
         </a>
-        <span aria-hidden="true">/</span>
-        <a 
-          href="/blog" 
+        <span aria-hidden="true" className="text-slate-600">/</span>
+        <a
+          href="/blog"
           onClick={(e) => { e.preventDefault(); onNavigateBlogIndex(); }}
-          className="hover:text-slate-900 transition-colors"
+          className="hover:text-[#4ADE80] transition-colors"
         >
           Blog
         </a>
-        <span aria-hidden="true">/</span>
-        <span className="text-slate-900 font-bold truncate max-w-xs">{article.title}</span>
+        <span aria-hidden="true" className="text-slate-600">/</span>
+        <span className="text-slate-200 font-semibold truncate max-w-xs">{article.title}</span>
       </nav>
 
-      {/* Article Title & Metadata (Guide Rule: The title as the page's only <h1>, with the published date and read time near it. Nothing else under the title - no subtitle.) */}
-      <header className="space-y-3 border-b border-slate-200/80 pb-6">
-        <h1 className="text-3xl sm:text-4xl lg:text-4xl font-black text-slate-900 tracking-tight leading-[1.2] [text-wrap:balance]">
+      {/* Article Title & Metadata */}
+      <header className="space-y-4 border-b border-white/[0.08] pb-6">
+        <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold uppercase text-white tracking-tight leading-[1.1] [text-wrap:balance]">
           {article.title}
         </h1>
 
-        <div className="flex items-center gap-2 text-xs text-slate-500 font-medium pt-1">
+        <div className="flex items-center gap-2 text-xs text-slate-400 font-medium pt-1">
           {dateStr && (
             <span className="flex items-center gap-1">
-              <Calendar className="w-3.5 h-3.5 text-slate-400" />
+              <Calendar className="w-3.5 h-3.5 text-[#4ADE80]" />
               <time dateTime={dateStr}>{dateStr}</time>
             </span>
           )}
-          {dateStr && article.read_time > 0 && <span aria-hidden="true">·</span>}
+          {dateStr && article.read_time > 0 && <span aria-hidden="true" className="text-slate-600">·</span>}
           {article.read_time > 0 && (
             <span className="flex items-center gap-1">
-              <Clock className="w-3.5 h-3.5 text-slate-400" />
+              <Clock className="w-3.5 h-3.5 text-[#4ADE80]" />
               <span>{article.read_time} min read</span>
             </span>
           )}
         </div>
       </header>
 
-      {/* Render optional hero image if non-empty URL provided (Guide: "If either is ever a non-empty URL, you may show it.") */}
+      {/* Optional Hero Image */}
       {(article.hero_image_url || article.featured_image) && (
-        <div className="rounded-2xl overflow-hidden border border-slate-200 shadow-sm max-h-[400px]">
-          <img 
-            src={article.hero_image_url || article.featured_image} 
+        <div className="rounded-2xl overflow-hidden border border-white/10 max-h-[400px]">
+          <img
+            src={article.hero_image_url || article.featured_image}
             alt={article.title}
             className="w-full h-full object-cover"
             loading="lazy"
@@ -221,32 +214,31 @@ export default function BlogPost({ slug, onNavigateBlogIndex, onNavigateHome, on
       )}
 
       {/* Article Content Container */}
-      <div className="blog-prose space-y-6 text-slate-800 leading-relaxed font-normal text-base">
-        {/* Render content preceding Table of Contents (e.g. Key Takeaways) */}
+      <div className="blog-prose space-y-6 text-slate-300 leading-[1.7] text-[16px] [&_h2]:font-display [&_h2]:uppercase [&_h2]:text-2xl [&_h2]:font-bold [&_h2]:text-white [&_h2]:pt-4 [&_h3]:text-lg [&_h3]:font-bold [&_h3]:text-white [&_strong]:text-white [&_a]:text-[#4ADE80] [&_a]:underline [&_ul]:list-disc [&_ul]:pl-6 [&_ol]:list-decimal [&_ol]:pl-6 [&_blockquote]:border-l-2 [&_blockquote]:border-[#4ADE80] [&_blockquote]:pl-4 [&_blockquote]:text-slate-200 [&_table]:w-full [&_th]:bg-[#11161C] [&_th]:text-white [&_th]:p-3 [&_td]:border-t [&_td]:border-white/10 [&_td]:p-3">
         {beforeTocHtml && (
-          <div 
+          <div
             className="prose-takeaways"
-            dangerouslySetInnerHTML={{ __html: beforeTocHtml }} 
+            dangerouslySetInnerHTML={{ __html: beforeTocHtml }}
           />
         )}
 
-        {/* Table of Contents (Guide Rule: Put it under a "Table of contents" heading, right after the Key takeaways list and before the rest of content_html; with no takeaways, above content_html. One link per <h2> that has an id, except id="faq", in order.) */}
+        {/* Table of Contents */}
         {toc.length > 0 && (
-          <nav 
-            aria-label="Table of contents" 
-            className="my-6 p-5 sm:p-6 bg-slate-50 border border-slate-200 rounded-2xl space-y-3"
+          <nav
+            aria-label="Table of contents"
+            className="my-6 p-5 sm:p-6 bg-[#11161C] border border-white/10 rounded-2xl space-y-3"
             id="table-of-contents"
           >
-            <h2 className="text-sm font-bold uppercase tracking-wider text-slate-900 flex items-center gap-2 m-0 border-none p-0">
-              <List className="w-4 h-4 text-indigo-600" />
+            <h2 className="text-xs font-semibold uppercase tracking-[0.16em] text-[#4ADE80] flex items-center gap-2 m-0 border-none p-0">
+              <List className="w-4 h-4" />
               <span>Table of contents</span>
             </h2>
-            <ol className="space-y-1.5 list-decimal list-inside text-sm text-slate-700 m-0 p-0">
-              {toc.map(item => (
+            <ol className="space-y-2 list-decimal list-inside text-sm text-slate-300 m-0 p-0">
+              {toc.map((item) => (
                 <li key={item.id} className="leading-snug">
-                  <a 
-                    href={`#${item.id}`} 
-                    className="text-indigo-600 hover:text-indigo-800 hover:underline font-medium transition-colors"
+                  <a
+                    href={`#${item.id}`}
+                    className="text-slate-200 hover:text-[#4ADE80] hover:underline font-medium transition-colors no-underline"
                   >
                     {item.text}
                   </a>
@@ -256,20 +248,20 @@ export default function BlogPost({ slug, onNavigateBlogIndex, onNavigateHome, on
           </nav>
         )}
 
-        {/* Render rest of sanitized article content (Headings, Body paragraphs, Lists, Tables, Blockquotes, FAQ) */}
-        <div 
+        <div
           className="prose-body space-y-6"
-          dangerouslySetInnerHTML={{ __html: afterTocHtml }} 
+          dangerouslySetInnerHTML={{ __html: afterTocHtml }}
         />
       </div>
 
-      {/* Related Blog Articles (4 cluster-matched internal links) */}
+      {/* Related Blog Articles */}
       {relatedArticles.length > 0 && (
         <aside
           aria-label="Related articles"
-          className="mt-10 p-6 bg-slate-50 border border-slate-200 rounded-2xl space-y-4"
+          className="mt-10 p-6 bg-[#11161C] border border-white/10 rounded-2xl space-y-4"
         >
-          <h2 className="text-base font-black text-slate-900 tracking-tight">
+          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#4ADE80]">Keep Reading</p>
+          <h2 className="font-display text-xl font-bold uppercase text-white tracking-tight">
             Related Touring &amp; Booking Articles
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -284,14 +276,14 @@ export default function BlogPost({ slug, onNavigateBlogIndex, onNavigateHome, on
                     window.scrollTo({ top: 0, behavior: "instant" });
                   }
                 }}
-                className="group p-4 bg-white hover:bg-indigo-50/40 rounded-xl border border-slate-200 hover:border-indigo-300 transition-all flex flex-col justify-between gap-2"
+                className="group p-4 bg-[#0B0E11] hover:border-[#4ADE80]/40 rounded-xl border border-white/10 transition-colors flex flex-col justify-between gap-2"
               >
-                <span className="text-sm font-bold text-slate-900 group-hover:text-indigo-700 leading-snug">
+                <span className="text-sm font-semibold text-white group-hover:text-[#4ADE80] leading-snug">
                   {rel.title}
                 </span>
-                <span className="text-[11px] text-slate-500 flex items-center justify-between">
+                <span className="text-xs text-slate-400 flex items-center justify-between">
                   <span>{rel.read_time || 3} min read</span>
-                  <ChevronRight className="w-3.5 h-3.5 text-indigo-500 group-hover:translate-x-0.5 transition-transform" />
+                  <ChevronRight className="w-3.5 h-3.5 text-[#4ADE80] group-hover:translate-x-0.5 transition-transform" />
                 </span>
               </a>
             ))}
@@ -300,20 +292,20 @@ export default function BlogPost({ slug, onNavigateBlogIndex, onNavigateHome, on
       )}
 
       {/* Back to Blog Action */}
-      <footer className="pt-8 border-t border-slate-200 flex items-center justify-between">
+      <footer className="pt-8 border-t border-white/[0.08] flex items-center justify-between">
         <button
           type="button"
           onClick={onNavigateBlogIndex}
-          className="inline-flex items-center gap-1.5 text-xs font-bold text-indigo-600 hover:text-indigo-800 transition-colors cursor-pointer"
+          className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#4ADE80] hover:underline transition-colors cursor-pointer"
         >
           <ArrowLeft className="w-3.5 h-3.5" />
-          <span>← Back to all articles</span>
+          <span>Back to all articles</span>
         </button>
 
-        <a 
-          href="/venues" 
+        <a
+          href="/venues"
           onClick={(e) => { e.preventDefault(); onNavigateHome(); }}
-          className="text-xs text-slate-500 hover:text-slate-800"
+          className="text-xs text-slate-400 hover:text-white transition-colors"
         >
           GigLizard Home
         </a>

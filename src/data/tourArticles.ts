@@ -76,11 +76,11 @@ const BASE_TOUR_ARTICLES: TourArticle[] = [
         id: "anchor-dates",
         heading: "1. How do you plan a DIY tour route around high-paying anchor dates?",
         content: [
-          "Most first-time touring bands make the fatal mistake of emailing 50 random clubs across eight states simultaneously. When three clubs in opposite corners reply with dates, the band attempts to bridge the gap with 600-mile overnight hauls.",
-          "Professional tour booking works backward from 'Anchor Dates.' An anchor date is a high-confidence show with a guaranteed payout or a verified crowd draw—often a weekend festival slot, a hometown co-bill, or a high-paying Saturday night club in a regional center like Seattle, Chicago, or Austin.",
+          "Most first-time touring bands make the fatal mistake of emailing 50 random stages across eight states simultaneously. When three stages in opposite corners reply with dates, the band attempts to bridge the gap with 600-mile overnight hauls.",
+          "Professional tour booking works backward from 'Anchor Dates.' An anchor date is a high-confidence show with a guaranteed payout or a verified crowd draw—often a weekend festival slot, a hometown co-bill, or a high-paying Saturday night stage in a regional center like Seattle, Chicago, or Austin.",
           "Once your Friday and Saturday anchors are locked down, your sole mission is stringing together Monday through Thursday corridor dates that fall directly on the highway line connecting them. Even if a Tuesday date pays a modest $150 door guarantee, taking it along your direct drive path beats driving empty miles for zero revenue."
         ],
-        proTip: "If you cannot secure a Tuesday club date between two anchors, book a house show, a college radio in-studio performance, or a record store acoustic set rather than burning hotel money on a dark night."
+        proTip: "If you cannot secure a Tuesday stage date between two anchors, book a house show, a college radio in-studio performance, or a record store acoustic set rather than burning hotel money on a dark night."
       },
       {
         id: "four-hour-rule",
@@ -97,7 +97,7 @@ const BASE_TOUR_ARTICLES: TourArticle[] = [
         content: [
           "Window stickers on cargo vans claim 14–16 MPG. That estimate is completely detached from the reality of a musical tour. Once you add four adults, two 4x12 guitar cabinets, an 8x10 bass rig, drum hardware bags, and a merch bin, your vehicle weight approaches 8,500 lbs.",
           "Calculate your fuel consumption based on 10.5 MPG for standard passenger vans and 9.0 MPG if towing an enclosed trailer. At $3.80 per gallon, a 2,500-mile two-week run consumes roughly 240 gallons of gas—or $912 in fuel expenses alone.",
-          "Always add a mandatory 20% fuel contingency buffer to your route spreadsheet. Mountain passes (like Snoqualmie, the Rockies, or the Grapevine), stop-and-go metro gridlock, and running the vehicle heater or AC while waiting for club doors eat extra fuel."
+          "Always add a mandatory 20% fuel contingency buffer to your route spreadsheet. Mountain passes (like Snoqualmie, the Rockies, or the Grapevine), stop-and-go metro gridlock, and running the vehicle heater or AC while waiting for stage doors eat extra fuel."
         ],
         bulletList: [
           "Base Calculation: Total Route Miles ÷ 10.5 MPG = Base Gallons Required",
@@ -126,7 +126,7 @@ const BASE_TOUR_ARTICLES: TourArticle[] = [
         ],
         bulletList: [
           "Hard Mileage Cap: Keep 80% of legs under 240 miles; allow at most one 300-mile bridge drive per 10-day run.",
-          "Off-Day Rule: Never schedule two unpaid off-days back to back—hotel and food burn ($180–$260/day for a 4-piece) drains cash faster than a low-paying Tuesday club.",
+          "Off-Day Rule: Never schedule two unpaid off-days back to back—hotel and food burn ($180–$260/day for a 4-piece) drains cash faster than a low-paying Tuesday stage.",
           "Time-Zone Trap: Crossing eastward from Pacific to Mountain or Central loses one hour of load-in time; leave 90 minutes earlier on time-zone transition days."
         ]
       },
@@ -164,7 +164,7 @@ const BASE_TOUR_ARTICLES: TourArticle[] = [
     slug: "how-to-cold-email-venue-talent-buyers",
     title: "Cold-Emailing Venue Talent Buyers: The 3-Sentence Pitch That Actually Lands Gigs",
     seoTitle: "How to Pitch Venue Talent Buyers & Book Live Gigs | GigLizard",
-    metaDescription: "Stop sending 6-paragraph bios that bookers delete. Learn the exact 3-sentence email pitch, high-converting subject line formula, and follow-up rhythm that lands club dates.",
+    metaDescription: "Stop sending 6-paragraph bios that bookers delete. Learn the exact 3-sentence email pitch, high-converting subject line formula, and follow-up rhythm that lands stage dates.",
     keywords: ["how to email talent buyers", "band booking email template", "pitching music venues", "cold email venue bookers", "indie band gig booking"],
     category: "Venue Booking",
     author: {
@@ -193,7 +193,7 @@ const BASE_TOUR_ARTICLES: TourArticle[] = [
         id: "booker-mindset",
         heading: "1. How do venue talent buyers triage cold booking emails?",
         content: [
-          "Talent buyers at 150-to-500-capacity clubs do not sit around searching the internet for new undiscovered artists. They spend their mornings fielding artist cancellations, arguing with distributors over sound tech invoices, and skimming a wall of unread emails.",
+          "Talent buyers at 150-to-500-capacity stages do not sit around searching the internet for new undiscovered artists. They spend their mornings fielding artist cancellations, arguing with distributors over sound tech invoices, and skimming a wall of unread emails.",
           "A booker has three questions when scanning a cold pitch: (1) Does this act sound professional? (2) Will they bring people or fit an existing bill? (3) Will they be easy to work with on show night?",
           "If your email opens with: 'We are a four-piece formed in a garage in the summer of 2021 when our guitarist met our bassist at a coffee shop,' the booker has already hit archive. Professional bookers respect brevity and clarity above all else."
         ]
@@ -236,8 +236,8 @@ const BASE_TOUR_ARTICLES: TourArticle[] = [
         id: "booking-windows-by-capacity",
         heading: "5. Booking Lead-Time Windows by Venue Capacity & Hold Mechanics",
         content: [
-          "Sending the perfect pitch at the wrong point in a club's booking cycle guarantees a rejection even if the buyer loves your music. Venue booking calendars open on predictable timelines tied directly to room capacity:",
-          "• 60 to 150-Cap DIY Rooms & Bar Stages: Book 6 to 12 weeks out. Buyers in smaller rooms rarely commit 6 months early because local schedules shift rapidly.\n• 150 to 350-Cap Independent Clubs: Book 3 to 5 months out. Weekend dates (Friday/Saturday) fill first, often 4+ months ahead, while Tuesday–Thursday corridor holds remain open closer to 10 weeks out.\n• 400 to 800-Cap Historic Theaters & Ballrooms: Book 5 to 9 months out, typically through agency routing or established regional support packages.",
+          "Sending the perfect pitch at the wrong point in a stage's booking cycle guarantees a rejection even if the buyer loves your music. Venue booking calendars open on predictable timelines tied directly to room capacity:",
+          "• 60 to 150-Cap DIY Rooms & Bar Stages: Book 6 to 12 weeks out. Buyers in smaller rooms rarely commit 6 months early because local schedules shift rapidly.\n• 150 to 350-Cap Independent Stages: Book 3 to 5 months out. Weekend dates (Friday/Saturday) fill first, often 4+ months ahead, while Tuesday–Thursday corridor holds remain open closer to 10 weeks out.\n• 400 to 800-Cap Historic Theaters & Ballrooms: Book 5 to 9 months out, typically through agency routing or established regional support packages.",
           "When a buyer replies offering a 'Second Hold' (2H) on October 15, understand what that means: another act has First Hold (1H) on that date. Do not announce the show or buy plane tickets on a hold. Once your surrounding tour dates are firm, politely ask the buyer to 'challenge the First Hold.' The buyer gives the 1H artist 24 to 48 hours to either confirm with a signed deal memo or release the date to you."
         ],
         bulletList: [
@@ -257,20 +257,20 @@ const BASE_TOUR_ARTICLES: TourArticle[] = [
     ],
     faq: [
       {
-        q: "How far in advance should independent bands book club tours?",
-        a: "For 100-to-300-capacity venues, 3 to 5 months in advance is the sweet spot. Less than 8 weeks out and calendars are usually full; more than 6 months out and indie club buyers often haven't opened their calendars for support acts."
+        q: "How far in advance should independent bands book stage tours?",
+        a: "For 100-to-300-capacity venues, 3 to 5 months in advance is the sweet spot. Less than 8 weeks out and calendars are usually full; more than 6 months out and indie stage buyers often haven't opened their calendars for support acts."
       },
       {
         q: "Should I attach our MP3s and high-res press photos to the email?",
-        a: "Never attach raw audio files, ZIP folders, or 20MB image files. Many club servers automatically route large attachments to the spam folder. Use clean streaming hyperlinks (YouTube, Spotify, Bandcamp, Dropbox)."
+        a: "Never attach raw audio files, ZIP folders, or 20MB image files. Many stage servers automatically route large attachments to the spam folder. Use clean streaming hyperlinks (YouTube, Spotify, Bandcamp, Dropbox)."
       },
       {
         q: "What if we have zero previous draw in a city we are pitching?",
-        a: "Be completely transparent—never lie about ticket draw because buyers compare notes with other clubs. Instead, lead with confirmed local co-bill partners who already draw 40 to 80 heads in that city, and offer a modest weeknight door-split slot to prove your live show."
+        a: "Be completely transparent—never lie about ticket draw because buyers compare notes with other stages. Instead, lead with confirmed local co-bill partners who already draw 40 to 80 heads in that city, and offer a modest weeknight door-split slot to prove your live show."
       },
       {
         q: "Should we pitch multiple venues in the same city at the same time?",
-        a: "Pitch your top-choice venue first and wait 7 business days before contacting your second-choice room. Double-booking or canceling a confirmed hold at Club A because Club B replied later will quickly damage your reputation with local promoters."
+        a: "Pitch your top-choice venue first and wait 7 business days before contacting your second-choice room. Double-booking or canceling a confirmed hold at Stage A because Stage B replied later will quickly damage your reputation with local promoters."
       }
     ]
   },
@@ -360,7 +360,7 @@ const BASE_TOUR_ARTICLES: TourArticle[] = [
           "• Stereo Amp Modelers (Line 6 Helix, Neural DSP Quad Cortex, Kemper): Do not list 'Guitar Amp' if you bring no speaker cabinet. Explicitly write 'Guitar L (XLR Direct Out, Mic Level, NO +48V)' and 'Guitar R (XLR Direct Out, Mic Level, NO +48V)'—and state whether you need guitar fed heavily back into your stage wedge because there is zero stage amp bleed.\n• Backing Tracks & Click Playback: Never hand an engineer a single consumer 1/8-inch headphone dongle. Route stereo tracks (L/R) through a transformer-isolated stereo DI box (such as a Radial JDI Duplex or ProD2) on dedicated channels (e.g., Ch 13 Track L, Ch 14 Track R), while keeping the drummer's click isolated strictly to their personal monitor send so the click never accidentally leaks into the house PA.\n• Dual-Kick Metal Kits & Electronic Triggers: Specify 'Kick L (Beta 52A)', 'Kick R (Beta 52A)', and 'Kick Trigger (Mono DI, No +48V)' separately so the sound tech patches two separate mic lines plus a DI before you arrive."
         ],
         bulletList: [
-          "Small Club Footprint Limit: Many 100-to-200-cap club stages measure just 16 ft wide by 12 ft deep—note an 'Alternate Compact Layout' if your band normally spreads across 24 feet.",
+          "Small Stage Footprint Limit: Many 100-to-200-cap stage stages measure just 16 ft wide by 12 ft deep—note an 'Alternate Compact Layout' if your band normally spreads across 24 feet.",
           "Sub-Snake Grouping: Group downstage vocals, stage-left bass/keys, and upstage drums logically so the A2 technician can run tidy 8-channel stage boxes without spaghetti cable runs.",
           "Phantom Power Protection: Mark 'NO +48V' in bold next to ribbon mics, passive dynamic wireless outputs, and direct XLR outputs from non-isolated modelers."
         ]
@@ -384,7 +384,7 @@ const BASE_TOUR_ARTICLES: TourArticle[] = [
         a: "Yes. Always flag channels requiring +48V phantom power (such as condenser overheads, active acoustic DI boxes, or wireless microphone receivers). This allows the sound engineer to engage phantom power before unmuting channels."
       },
       {
-        q: "How many channels do most independent club consoles support?",
+        q: "How many channels do most independent stage consoles support?",
         a: "Most 100-to-350-cap rooms run 16-to-32-channel digital boards (Behringer X32, Midas M32, Allen & Heath SQ-5/QU-24). Keeping an indie band's input list at 12 to 16 channels guarantees effortless patching even on tight multi-band bills."
       },
       {
@@ -428,7 +428,7 @@ const BASE_TOUR_ARTICLES: TourArticle[] = [
         heading: "1. How do you avoid playing empty rooms in new touring markets?",
         content: [
           "Every touring musician knows the soul-crushing experience of playing an out-of-town gig to a room consisting solely of the sound engineer, the door person, and two friends from college who left after three songs.",
-          "Instagram ads and organic Spotify algorithmic plays do not convert into bodies through a club door in a city 600 miles away. Live music attendance in sub-300-capacity venues is inherently tribal and community-driven.",
+          "Instagram ads and organic Spotify algorithmic plays do not convert into bodies through a stage door in a city 600 miles away. Live music attendance in sub-300-capacity venues is inherently tribal and community-driven.",
           "Partnering with an active local band instantly bridges the trust gap. Their loyal local followers show up for their set, witness your electrifying performance, and buy your t-shirts at the merch booth."
         ]
       },
@@ -437,7 +437,7 @@ const BASE_TOUR_ARTICLES: TourArticle[] = [
         heading: "2. How do you pitch a reciprocal show swap to an out-of-town band?",
         content: [
           "Do not cold-message bands asking: 'Hey, can you put us on your show?' That sounds like a request for a free handout.",
-          "Instead, offer value first: 'Hey [Band Name], we love your new EP. We have a confirmed Saturday night slot at [Respected Club] in Seattle on [Date] where we draw 120+ heads. We want to offer you direct support with a guaranteed payout and hospitality. In exchange, we'd love to swap dates and support you at your favorite room in Portland later this fall.'",
+          "Instead, offer value first: 'Hey [Band Name], we love your new EP. We have a confirmed Saturday night slot at [Respected Stage] in Seattle on [Date] where we draw 120+ heads. We want to offer you direct support with a guaranteed payout and hospitality. In exchange, we'd love to swap dates and support you at your favorite room in Portland later this fall.'",
           "Offering confirmed value up front makes the proposition irresistible. Bands understand reciprocal equity and will work aggressively to ensure your reciprocal date is equally successful."
         ],
         proTip: "Search our 4,800+ Band Directory filtered by genre and city. Look for acts marked 'Regional Touring' or 'National Act' that tour the same geographic corridor as your band."
@@ -463,7 +463,7 @@ const BASE_TOUR_ARTICLES: TourArticle[] = [
         id: "vetting-local-partners",
         heading: "5. How to Vet Local Co-Bill Bands (Real Draw vs Vanity Followers)",
         content: [
-          "An Instagram account with 12,000 followers and 14 likes per post will put exactly zero people through a club door. Before locking a local co-bill partner, run a five-minute real-world vetting check:",
+          "An Instagram account with 12,000 followers and 14 likes per post will put exactly zero people through a stage door. Before locking a local co-bill partner, run a five-minute real-world vetting check:",
           "• Check Recent Show Flyers & Frequency: Has the band played your target city four times in the last six weeks? Over-playing a market kills local draw. Ideal partners play their hometown once every 45 to 60 days so each show feels like an event.\n• Inspect Tagged Live Audience Videos: Look at fan-tagged reels and venue recaps from the last 6 months. Do you see 50+ attentive bodies facing the stage, or an empty dance floor?\n• Verify Active Local Promotion Habits: Do they post show announcements 3 weeks out, share ticket links in their bio, and hang physical posters in local record stores?\n• Confirm Genre & Tempo Fit: A slow acoustic folk duo opening for a 105 dB fuzz-punk headliner alienates both crowds. Pair acts with complementary energy so fans stay from doors until the final encore."
         ],
         bulletList: [
@@ -476,7 +476,7 @@ const BASE_TOUR_ARTICLES: TourArticle[] = [
         id: "worked-swap-settlement-and-edge-cases",
         heading: "6. Worked 3-Band Co-Bill Payout Math & Emergency Edge Cases",
         content: [
-          "Consider a Thursday night 3-band co-bill at a 180-capacity club with $12 advance / $15 door tickets and a capped $200 house sound fee. Suppose 95 paid tickets sell (60 advance = $720, 35 door = $525) for $1,245 gross box office. Subtract the $200 house fee to leave $1,045 net, with an 80/20 artist-venue split yielding $836 for the bands.",
+          "Consider a Thursday night 3-band co-bill at a 180-capacity stage with $12 advance / $15 door tickets and a capped $200 house sound fee. Suppose 95 paid tickets sell (60 advance = $720, 35 door = $525) for $1,245 gross box office. Subtract the $200 house fee to leave $1,045 net, with an 80/20 artist-venue split yielding $836 for the bands.",
           "Under a smart touring-friendly split, the touring act receives $336 (40% to offset gas and lodging), the main local host receives $300 (36%), and the local opener receives $200 (24%). Every band leaves paid, gas is covered, and the touring act walks away with another $280 from the merch table.",
           "What if a local opener drops out 48 hours before doors due to illness or a van breakdown? Never panic or run a silent 45-minute gap. Keep a shortlist of two backup local acts from the GigLizard Band Directory in every tour stop spreadsheet. If no replacement can make soundcheck, extend the remaining two bands' sets from 40 minutes to 50 minutes and shift doors-to-first-band by 15 minutes with the venue manager's approval."
         ]
@@ -488,7 +488,7 @@ const BASE_TOUR_ARTICLES: TourArticle[] = [
         a: "Set a clear 6-to-9 month window for the reciprocal show. If an act flakes or breaks up before fulfilling the swap, document it and move on. Over a 10-tour career, the 85% of acts who fulfill swaps will form the backbone of your touring network."
       },
       {
-        q: "How many bands should be on a club co-bill?",
+        q: "How many bands should be on a stage co-bill?",
         a: "Three bands is the golden standard. Two bands can struggle to generate early room energy; four bands leads to 25-minute truncated sets and frantic 10-minute changeovers. Three bands playing 40-to-45-minute sets creates a relaxed, professional evening."
       },
       {
@@ -667,25 +667,25 @@ const BASE_TOUR_ARTICLES: TourArticle[] = [
         id: "soundcheck-protocol",
         heading: "3. The 15-Minute Professional Line Check Protocol",
         content: [
-          "At club shows with three or four bands, full 45-minute soundchecks are rare. You will almost certainly be conducting a 15-minute 'line check' right before your set.",
+          "At stage shows with three or four bands, full 45-minute soundchecks are rare. You will almost certainly be conducting a 15-minute 'line check' right before your set.",
           "Line Check Discipline: (1) Do not noodle on your guitar while the engineer is checking drum mics. (2) When the engineer calls for 'Kick Drum,' hit the kick drum with consistent show volume until they say stop. (3) When asked for vocals, sing at full performance intensity—do not mumble into the microphone.",
           "Communicate monitor mix adjustments with clear hand signals and specific terminology: 'Can I get more Lead Vocal in Wedge 1?' is actionable. 'Everything sounds muddy' is useless to an engineer working under a 10-minute clock."
         ]
       },
       {
         id: "hospitality-riders",
-        heading: "4. Practical Hospitality Riders for Independent Clubs",
+        heading: "4. Practical Hospitality Riders for Independent Stages",
         content: [
-          "Unless your band sells out 1,000-seat theaters, keep your hospitality rider grounded in reality. Requesting vintage champagne or specific color-coded M&Ms will get your tech rider laughed at by club owners.",
+          "Unless your band sells out 1,000-seat theaters, keep your hospitality rider grounded in reality. Requesting vintage champagne or specific color-coded M&Ms will get your tech rider laughed at by stage owners.",
           "Professional indie hospitality requests: (1) Clean drinking water or refillable gallon jugs backstage. (2) Hot meal buyout ($15 to $20 per band member) or hot meals from the venue kitchen. (3) 12 to 24 cold craft beers or sparkling waters. (4) Clean backstage restroom access.",
           "Keep it respectful, polite, and reasonable. Venues remember considerate acts and welcome them back with open arms."
         ]
       },
       {
         id: "foh-pa-and-stage-volume-limits",
-        heading: "5. Exact PA Performance Specs & Stage Volume Limits for Clean Club Mixes",
+        heading: "5. Exact PA Performance Specs & Stage Volume Limits for Clean Stage Mixes",
         content: [
-          "A vague tech rider line like 'Good PA required' gives you zero recourse if a club tries to run a rock band through two blown 12-inch powered speakers on sticks. Specify realistic, measurable minimums tailored to 150-to-400-capacity rooms:",
+          "A vague tech rider line like 'Good PA required' gives you zero recourse if a stage tries to run a rock band through two blown 12-inch powered speakers on sticks. Specify realistic, measurable minimums tailored to 150-to-400-capacity rooms:",
           "• Front-of-House PA: Full-range stereo main system plus dual 18-inch subwoofers capable of delivering 98 to 102 dB SPL (C-weighted, slow) cleanly at the FOH mix position without system limiters clamping.\n• Console & Processing: Minimum 16-to-24 input channels with sweepable high-pass filters, 4-band parametric EQ, gates/compressors on drums and vocals, and tap-tempo delay/reverb.\n• Monitor System: Minimum 4 discrete pre-fader auxiliary mixes feeding matching 12-inch or 15-inch floor wedges, each with dedicated 31-band graphic or parametric EQ to notch feedback frequencies.",
           "Just as importantly, control your own stage volume. Pointing a cranked 100-watt Marshall half-stack straight at the front row creates 108 dB of unmixed guitar beam that drowns out vocals in the PA. Elevate combo amps on tilt-back stands aimed toward your own ears—not your ankles—and cap guitar stage volume so the FOH engineer can actually blend your band into the room."
         ],
@@ -742,9 +742,9 @@ const BASE_TOUR_ARTICLES: TourArticle[] = [
     readTimeMinutes: 8,
     excerpt: "On independent tours, your merchandise table frequently out-earns your stage guarantees. Discover how strategic pricing, lighting display psychology, and seamless digital payments double your per-head merch revenue.",
     keyTakeaways: [
-      "Per-Head Average (Total Merch Gross ÷ Total Show Attendance) is your true touring metric. Target $4.00 to $8.00 per head in independent clubs.",
+      "Per-Head Average (Total Merch Gross ÷ Total Show Attendance) is your true touring metric. Target $4.00 to $8.00 per head in independent stages.",
       "The Golden Size Breakdown for 100 t-shirts: Small: 10, Medium: 25, Large: 35, XL: 20, 2XL: 10.",
-      "Light your merchandise display with portable battery-operated LED clip lights. Dark merch tables in dingy club corners lose 40% of impulse sales.",
+      "Light your merchandise display with portable battery-operated LED clip lights. Dark merch tables in dingy stage corners lose 40% of impulse sales.",
       "Accept every payment method: Cash, Venmo QR code, Cash App, Apple Pay, and Square credit card swipe with offline payment processing enabled."
     ],
     relatedTool: {
@@ -781,16 +781,16 @@ const BASE_TOUR_ARTICLES: TourArticle[] = [
         id: "table-lighting-display",
         heading: "3. Merch Table Lighting & Spatial Positioning",
         content: [
-          "Clubs often tuck the merchandise area into the darkest corner of the venue by the exit doors or coat check. If patrons cannot see your shirt graphics clearly from 15 feet away, they will walk past your table without stopping.",
+          "Stages often tuck the merchandise area into the darkest corner of the venue by the exit doors or coat check. If patrons cannot see your shirt graphics clearly from 15 feet away, they will walk past your table without stopping.",
           "Always travel with two portable, rechargeable warm-white LED clip lights and an adjustable rear banner grid. Illuminate your hanging t-shirts and vinyl records so the artwork pops in the dim room.",
           "Display shirts at eye level using velvet wooden hangers or a folding grid wall. Keep sample sizes laid out neatly on the front edge so customers can touch the fabric and gauge real sizing."
         ]
       },
       {
         id: "payment-technology",
-        heading: "4. Conquering Basement Club Payment Dead-Zones",
+        heading: "4. Conquering Basement Stage Payment Dead-Zones",
         content: [
-          "A shocking number of independent rock clubs are located in subterranean basements or concrete bunkers where cellular data drops to zero. If your card reader cannot connect, you lose sales immediately.",
+          "A shocking number of independent rock stages are located in subterranean basements or concrete bunkers where cellular data drops to zero. If your card reader cannot connect, you lose sales immediately.",
           "Configure your Square or Stripe terminal to enable 'Offline Mode' before leaving for tour. Offline processing stores encrypted card swipes locally on your device and submits transactions automatically the moment you reconnect to hotel Wi-Fi.",
           "Display a laminated card featuring high-contrast QR codes for Venmo, Cash App, and PayPal. Include your explicit handle in bold text below the QR code for patrons whose phone cameras struggle in low-light conditions."
         ]
@@ -799,14 +799,14 @@ const BASE_TOUR_ARTICLES: TourArticle[] = [
         id: "worked-tour-merch-pnl",
         heading: "5. Worked Example: 10-Show Tour Merch P&L & Margin Breakdown",
         content: [
-          "To see how merch economics fund an entire DIY tour, run the actual numbers on a 10-date regional club run averaging 85 attendees per night (850 total attendees) at a realistic $5.20 per-head average ($4,420 gross merch sales):",
+          "To see how merch economics fund an entire DIY tour, run the actual numbers on a 10-date regional stage run averaging 85 attendees per night (850 total attendees) at a realistic $5.20 per-head average ($4,420 gross merch sales):",
           "• 90 Ringspun T-Shirts @ $30 retail ($2,700 gross) — Cost $8.20/unit ($738 COGS) = $1,962 gross profit (72.7% margin).\n• 22 Pullover Hoodies @ $50 retail ($1,100 gross) — Cost $21.00/unit ($462 COGS) = $638 gross profit (58.0% margin).\n• 16 Vinyl LPs @ $25 retail ($400 gross) — Cost $10.50/unit ($168 COGS) = $232 gross profit (58.0% margin).\n• 22 Tote Bags / Patches / Enamel Pins @ $10 retail ($220 gross) — Cost $2.25/unit ($50 COGS) = $170 gross profit (77.3% margin).",
-          "Subtract 2.6% + $0.10 Square card-processing fees across ~75% card volume (~$102) and $0 venue merch cut on self-vended indie clubs, and your band clears **$2,900 in pure net merch profit**—more than enough to pay for gas, motels, and a van oil change across all 10 nights."
+          "Subtract 2.6% + $0.10 Square card-processing fees across ~75% card volume (~$102) and $0 venue merch cut on self-vended indie stages, and your band clears **$2,900 in pure net merch profit**—more than enough to pay for gas, motels, and a van oil change across all 10 nights."
         ],
         bulletList: [
           "SKU Discipline Limit: Stick to 4 to 6 strong items on the table. Stocking 15 cluttered designs triggers choice paralysis and traps $2,000+ of cash in slow-moving dead stock.",
           "The $10 Impulse Anchor: Always stock one high-margin $10 item (canvas tote, woven patch, koozie, or CD) so fans with a single $10 bill in their pocket never walk away empty-handed.",
-          "Card vs Cash Mix: Expect 70% to 80% of club merch sales to be contactless tap/card or Venmo—never assume fans carry $30 cash."
+          "Card vs Cash Mix: Expect 70% to 80% of stage merch sales to be contactless tap/card or Venmo—never assume fans carry $30 cash."
         ]
       },
       {
@@ -821,8 +821,8 @@ const BASE_TOUR_ARTICLES: TourArticle[] = [
     ],
     faq: [
       {
-        q: "What is a 'Merch Cut' and do independent clubs take one?",
-        a: "A merch cut is a percentage (typically 15% to 25% of soft goods) that some venues deduct from artist merch sales. In sub-300-capacity DIY clubs, merch cuts are rare and should be aggressively resisted during initial contract negotiation. If a venue insists on a merch cut, request that they provide a dedicated, paid seller."
+        q: "What is a 'Merch Cut' and do independent stages take one?",
+        a: "A merch cut is a percentage (typically 15% to 25% of soft goods) that some venues deduct from artist merch sales. In sub-300-capacity DIY stages, merch cuts are rare and should be aggressively resisted during initial contract negotiation. If a venue insists on a merch cut, request that they provide a dedicated, paid seller."
       },
       {
         q: "Who should staff the merchandise table during the show?",
@@ -843,7 +843,7 @@ const BASE_TOUR_ARTICLES: TourArticle[] = [
     slug: "negotiating-guarantees-door-splits-and-versus-deals",
     title: "How to Negotiate Guarantees, Door Splits, and Versus Deals Without Getting Burned",
     seoTitle: "Band Deal Structures: Guarantees vs Door Splits vs Versus | GigLizard",
-    metaDescription: "Master live music deal structures: straight guarantees, door splits after production expense nuts, and versus deals. Learn how to settle cash with club promoters.",
+    metaDescription: "Master live music deal structures: straight guarantees, door splits after production expense nuts, and versus deals. Learn how to settle cash with stage promoters.",
     keywords: ["band guarantee vs door split", "versus deal concert booking", "how to negotiate live gig pay", "promoter expense nut", "live music settlement etiquette"],
     category: "Tour Finances",
     author: {
@@ -924,7 +924,7 @@ const BASE_TOUR_ARTICLES: TourArticle[] = [
         id: "radius-clauses-and-cancellation-edge-cases",
         heading: "6. Edge Cases: Radius Clauses, Deposits & Weather Cancellations",
         content: [
-          "Even independent club contracts sometimes include a 'Radius Clause' prohibiting your band from playing another show within 60 to 100 miles for 30 to 60 days before and after the concert date. Always check radius clauses before confirming nearby college towns (for example, playing Eugene and Portland or Providence and Boston in the same week) and request written carve-outs for announced tour dates.",
+          "Even independent stage contracts sometimes include a 'Radius Clause' prohibiting your band from playing another show within 60 to 100 miles for 30 to 60 days before and after the concert date. Always check radius clauses before confirming nearby college towns (for example, playing Eugene and Portland or Providence and Boston in the same week) and request written carve-outs for announced tour dates.",
           "For guarantees of $1,000 or more—especially private events, breweries, and regional festivals—request a 50% non-refundable deposit 30 days prior to the date, with the remaining 50% paid in cash or cleared ACH before you take the stage.",
           "Finally, include a clear Force Majeure / severe weather clause: if a blizzard, highway closure, or venue power outage cancels the show after your band has already arrived in town, agree in advance whether the promoter covers a 50% kill fee or reschedules within 90 days."
         ]
@@ -945,7 +945,7 @@ const BASE_TOUR_ARTICLES: TourArticle[] = [
       },
       {
         q: "Should support bands be paid out of the headliner's guarantee or the venue's nut?",
-        a: "Clarify this before confirming the bill! In a 'package deal,' the headliner receives one lump sum and pays support bands out of it; in a standard club split, the venue pays support acts directly out of the house nut or splits the net door according to agreed percentages."
+        a: "Clarify this before confirming the bill! In a 'package deal,' the headliner receives one lump sum and pays support bands out of it; in a standard stage split, the venue pays support acts directly out of the house nut or splits the net door according to agreed percentages."
       }
     ]
   },
@@ -1084,7 +1084,7 @@ const BASE_TOUR_ARTICLES: TourArticle[] = [
     keyTakeaways: [
       "Arrive at the venue 15 minutes before your scheduled load-in time. Being 30 minutes late disrupts the entire 4-band soundcheck schedule.",
       "Clear your gear off the stage immediately following your set before speaking to fans or packing your personal guitar cases.",
-      "Stage changeovers are capped at 15 minutes in club environments. Practice quick-strike setup and teardown at band rehearsal.",
+      "Stage changeovers are capped at 15 minutes in stage environments. Practice quick-strike setup and teardown at band rehearsal.",
       "Respect curfew times strictly. A band that plays through a hard 11:00 PM or midnight curfew costs the venue thousands in municipal noise fines."
     ],
     relatedTool: {
@@ -1096,7 +1096,7 @@ const BASE_TOUR_ARTICLES: TourArticle[] = [
     sections: [
       {
         id: "the-master-timeline",
-        heading: "1. The Standard 9-Hour Club Show Timeline",
+        heading: "1. The Standard 9-Hour Stage Show Timeline",
         content: [
           "While every venue has quirks, 90% of independent music venues operate on this exact day-of-show production schedule:",
           "• 3:30 PM: Van arrival & stage door check-in with the house sound engineer.",
@@ -1145,11 +1145,11 @@ const BASE_TOUR_ARTICLES: TourArticle[] = [
         id: "show-day-crisis-edge-cases",
         heading: "5. Day-of-Show Edge Cases: Late Vans, Throw-and-Go Line Checks & Guest List Caps",
         content: [
-          "The textbook 9-hour schedule holds on roughly 70% of club nights; the other 30% test your composure. Know exactly how to handle the three most common day-of-show disruptions:",
+          "The textbook 9-hour schedule holds on roughly 70% of stage nights; the other 30% test your composure. Know exactly how to handle the three most common day-of-show disruptions:",
           "• Traffic Delay / Late Arrival: The instant GPS predicts arriving more than 15 minutes past load-in, text the production manager with your exact ETA. Never go silent and roll in 45 minutes late expecting your full soundcheck slot—be ready to forfeit soundcheck and run a clean 10-minute line check before your set.\n• Throw-and-Go Line Check Protocol: When doors open before you can soundcheck, tune silently backstage, pre-plug pedalboard power supplies, and roll onto stage cleanly. Check kick, snare, bass, guitar, and lead vocal in 60 seconds each, then launch straight into song one so the engineer dials in the full blend during the opening verse.\n• Guest List Discipline: Most independent venues cap touring band guest lists at 4 to 8 names (plus 1 photographer) and cut off guest list additions 2 hours before doors. Email your final alphabetical 'First + Last Name' list by 3:00 PM—never text the door person 12 names at 8:15 PM while a ticket line stretches down the block."
         ],
         bulletList: [
-          "Dinner Buyout Timing: Collect meal buyouts ($15–$20/head) during load-in or confirm kitchen order cutoff times before 6:30 PM—many club kitchens close at 9:00 PM.",
+          "Dinner Buyout Timing: Collect meal buyouts ($15–$20/head) during load-in or confirm kitchen order cutoff times before 6:30 PM—many stage kitchens close at 9:00 PM.",
           "Soundcheck Volume Rule: Never test distortion pedals or crash cymbals while the engineer is crouched downstage adjusting a microphone inches from your speaker cone.",
           "Setlist Clock Anchor: Tape a 1-inch high clock target next to your second-to-last song (e.g., 'MUST START BY 10:48 PM') so you never accidentally miss curfew."
         ]
@@ -1174,7 +1174,7 @@ const BASE_TOUR_ARTICLES: TourArticle[] = [
       },
       {
         q: "Should touring bands tip the house sound engineer at the end of the night?",
-        a: "Tipping is not mandatory at salaried venues, but handing a hardworking club sound engineer $20 to $40 cash (or buying them a post-show drink/shirt) after a great night builds lifelong goodwill and guarantees VIP treatment every time you return to that city."
+        a: "Tipping is not mandatory at salaried venues, but handing a hardworking stage sound engineer $20 to $40 cash (or buying them a post-show drink/shirt) after a great night builds lifelong goodwill and guarantees VIP treatment every time you return to that city."
       },
       {
         q: "How early should our merch table be set up before doors open?",

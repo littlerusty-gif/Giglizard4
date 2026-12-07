@@ -96,18 +96,18 @@ export const TourPrintModal: React.FC<TourPrintModalProps> = ({ tourPlan, bandNa
       id="tour-print-modal-overlay"
     >
       <div 
-        className="bg-white rounded-3xl shadow-2xl max-w-5xl w-full max-h-[94vh] flex flex-col overflow-hidden border border-slate-200"
+        className="bg-[#11161C] rounded-3xl shadow-2xl max-w-5xl w-full max-h-[94vh] flex flex-col overflow-hidden border border-white/10"
         id="tour-print-modal-container"
       >
         {/* Action Header - Hidden during print */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between p-4 sm:px-6 bg-slate-900 text-white gap-3 print:hidden">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between p-4 sm:px-6 bg-[#0B0E11] border-b border-white/10 text-white gap-3 print:hidden">
           <div className="flex items-center gap-2.5">
-            <div className="bg-indigo-600 p-2 rounded-xl text-white">
+            <div className="bg-[#4ADE80]/10 border border-[#4ADE80]/30 p-2 rounded-xl text-[#4ADE80]">
               <Printer className="w-5 h-5" />
             </div>
             <div>
-              <h2 className="text-base sm:text-lg font-black tracking-tight">Print &amp; Export Tour Itinerary</h2>
-              <p className="text-xs text-slate-300">Clean run-of-show for clipboard, van crew, venues, and crew riders</p>
+              <h2 className="font-display text-lg font-bold uppercase tracking-tight">Print &amp; Export Tour Itinerary</h2>
+              <p className="text-xs text-slate-400">Clean run-of-show for clipboard, van crew, venues, and crew riders</p>
             </div>
           </div>
 
@@ -115,7 +115,7 @@ export const TourPrintModal: React.FC<TourPrintModalProps> = ({ tourPlan, bandNa
             <button
               onClick={handlePrint}
               type="button"
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold rounded-xl shadow-xs transition-all cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-4 py-2 bg-[#4ADE80] hover:bg-[#5CE68F] text-[#0B0E11] text-xs font-bold rounded-full transition-all cursor-pointer"
               id="print-action-btn"
             >
               <Printer className="w-4 h-4" />
@@ -125,7 +125,7 @@ export const TourPrintModal: React.FC<TourPrintModalProps> = ({ tourPlan, bandNa
             <button
               onClick={handleDownloadTxt}
               type="button"
-              className="inline-flex items-center gap-1.5 px-3 py-2 bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold rounded-xl transition-all cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3 py-2 bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-white text-xs font-semibold rounded-full transition-all cursor-pointer"
               title="Download clean plain text sheet"
             >
               <FileText className="w-4 h-4" />
@@ -135,7 +135,7 @@ export const TourPrintModal: React.FC<TourPrintModalProps> = ({ tourPlan, bandNa
             <button
               onClick={handleDownloadJson}
               type="button"
-              className="inline-flex items-center gap-1.5 px-3 py-2 bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold rounded-xl transition-all cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3 py-2 bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-white text-xs font-semibold rounded-full transition-all cursor-pointer"
               title="Download structured JSON file"
             >
               <Download className="w-4 h-4" />
@@ -145,8 +145,8 @@ export const TourPrintModal: React.FC<TourPrintModalProps> = ({ tourPlan, bandNa
             <button
               onClick={handleCopyText}
               type="button"
-              className={`inline-flex items-center gap-1.5 px-3 py-2 text-xs font-bold rounded-xl transition-all cursor-pointer ${
-                copied ? "bg-emerald-600 text-white" : "bg-slate-800 hover:bg-slate-700 text-white"
+              className={`inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-full transition-all cursor-pointer ${
+                copied ? "bg-[#4ADE80] text-[#0B0E11]" : "bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-white"
               }`}
             >
               {copied ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
@@ -156,7 +156,7 @@ export const TourPrintModal: React.FC<TourPrintModalProps> = ({ tourPlan, bandNa
             <button
               onClick={onClose}
               type="button"
-              className="p-2 text-slate-400 hover:text-white rounded-lg hover:bg-slate-800 transition-colors cursor-pointer"
+              className="p-2 text-slate-400 hover:text-white rounded-full hover:bg-white/[0.08] transition-colors cursor-pointer"
               aria-label="Close print preview"
             >
               <X className="w-5 h-5" />
@@ -164,8 +164,8 @@ export const TourPrintModal: React.FC<TourPrintModalProps> = ({ tourPlan, bandNa
           </div>
         </div>
 
-        {/* Printable Document Body */}
-        <div className="flex-1 overflow-y-auto p-6 sm:p-8 text-slate-800 font-sans print:p-0 print:m-0" id="printable-tour-document">
+        {/* Printable Document Body (explicit white paper for clean print & preview contrast) */}
+        <div className="flex-1 overflow-y-auto p-6 sm:p-8 bg-white text-slate-800 font-sans print:p-0 print:m-0" id="printable-tour-document">
           
           {/* Prominent Required Disclaimer Box (Both Screen & Print) */}
           <div className="bg-amber-50 border-2 border-amber-300 rounded-2xl p-4 mb-6 text-amber-950 text-xs sm:text-sm">

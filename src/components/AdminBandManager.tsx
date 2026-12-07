@@ -299,13 +299,13 @@ export default function AdminBandManager({ userEmail }: AdminBandManagerProps) {
 
   if (!isOwner) {
     return (
-      <div className="max-w-xl mx-auto my-12 p-8 bg-white border border-rose-200 rounded-3xl shadow-xl text-center space-y-4">
-        <div className="w-16 h-16 bg-rose-100 text-rose-600 rounded-2xl flex items-center justify-center mx-auto shadow-inner">
+      <div className="max-w-xl mx-auto my-12 p-8 bg-[#11161C] border border-rose-500/30 rounded-3xl shadow-xl text-center space-y-4">
+        <div className="w-16 h-16 bg-rose-500/15 text-rose-600 rounded-2xl flex items-center justify-center mx-auto shadow-inner">
           <Lock className="w-8 h-8" />
         </div>
-        <h2 className="text-2xl font-black text-slate-900 tracking-tight">Access Denied</h2>
-        <p className="text-sm text-slate-600 leading-relaxed">
-          The Band Directory Editor is strictly restricted to <strong className="text-slate-900 font-mono bg-slate-100 px-2 py-0.5 rounded">{AUTHORIZED_OWNER_EMAIL}</strong> only. No other users are permitted.
+        <h2 className="text-2xl font-black text-white tracking-tight">Access Denied</h2>
+        <p className="text-sm text-slate-300 leading-relaxed">
+          The Band Directory Editor is strictly restricted to <strong className="text-white font-mono bg-white/[0.06] px-2 py-0.5 rounded">{AUTHORIZED_OWNER_EMAIL}</strong> only. No other users are permitted.
         </p>
       </div>
     );
@@ -339,7 +339,7 @@ export default function AdminBandManager({ userEmail }: AdminBandManagerProps) {
               type="button"
               onClick={() => setShowExportModal(true)}
               id="owner-export-directory-btn"
-              className="px-4 py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl text-xs font-black transition-all shadow-md flex items-center gap-2 cursor-pointer"
+              className="px-4 py-2.5 bg-[#4ADE80] hover:bg-[#5CE68F] text-[#0B0E11] rounded-xl text-xs font-black transition-all shadow-md flex items-center gap-2 cursor-pointer"
               title="Download complete directory spreadsheet (.xlsx with Bands & Venues tabs, or PDF)"
             >
               <FileSpreadsheet className="w-4 h-4 text-white" />
@@ -360,9 +360,9 @@ export default function AdminBandManager({ userEmail }: AdminBandManagerProps) {
             type="button"
             onClick={handleOpenCreate}
             id="owner-add-band-btn"
-            className="px-4 py-2.5 bg-amber-400 hover:bg-amber-300 text-slate-950 rounded-xl text-xs font-black transition-all shadow-md flex items-center gap-2 cursor-pointer"
+            className="px-4 py-2.5 bg-amber-400 hover:bg-amber-300 text-[#0B0E11] rounded-xl text-xs font-black transition-all shadow-md flex items-center gap-2 cursor-pointer"
           >
-            <Plus className="w-4 h-4 text-slate-950" />
+            <Plus className="w-4 h-4 text-white" />
             <span>Add New Band</span>
           </button>
         </div>
@@ -372,11 +372,11 @@ export default function AdminBandManager({ userEmail }: AdminBandManagerProps) {
       {statusMessage && (
         <div className={`p-4 rounded-2xl border text-xs font-bold flex items-center gap-2.5 ${
           statusMessage.type === "success" 
-            ? "bg-emerald-50 text-emerald-900 border-emerald-200" 
-            : "bg-rose-50 text-rose-900 border-rose-200"
+            ? "bg-[#4ADE80]/10 text-[#4ADE80] border-[#4ADE80]/30" 
+            : "bg-rose-500/10 text-rose-300 border-rose-500/30"
         }`}>
           {statusMessage.type === "success" ? (
-            <Check className="w-4 h-4 text-emerald-600 shrink-0" />
+            <Check className="w-4 h-4 text-[#4ADE80] shrink-0" />
           ) : (
             <AlertCircle className="w-4 h-4 text-rose-600 shrink-0" />
           )}
@@ -385,7 +385,7 @@ export default function AdminBandManager({ userEmail }: AdminBandManagerProps) {
       )}
 
       {/* Search & Filter Strip */}
-      <div className="bg-white border border-slate-200 rounded-2xl p-4 shadow-xs space-y-3">
+      <div className="bg-[#11161C] border border-white/10 rounded-2xl p-4 shadow-xs space-y-3">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
           {/* Search Box */}
           <div className="relative">
@@ -398,20 +398,20 @@ export default function AdminBandManager({ userEmail }: AdminBandManagerProps) {
                 setCurrentPage(1);
               }}
               placeholder="Search band name, email, city..."
-              className="w-full pl-9 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-amber-500 font-medium"
+              className="w-full pl-9 pr-4 py-2.5 bg-[#0B0E11] border border-white/10 rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-amber-500 font-medium"
             />
           </div>
 
           {/* State Filter */}
           <div className="flex items-center gap-2">
-            <label className="text-[11px] font-bold text-slate-500 uppercase tracking-wider shrink-0">State:</label>
+            <label className="text-[11px] font-bold text-slate-400 uppercase tracking-wider shrink-0">State:</label>
             <select
               value={selectedState}
               onChange={(e) => {
                 setSelectedState(e.target.value);
                 setCurrentPage(1);
               }}
-              className="w-full py-2.5 px-3 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-amber-500"
+              className="w-full py-2.5 px-3 bg-[#0B0E11] border border-white/10 rounded-xl text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-amber-500"
             >
               {availableStates.map(st => (
                 <option key={st} value={st}>{st === "All" ? "All States & Regions" : st}</option>
@@ -421,14 +421,14 @@ export default function AdminBandManager({ userEmail }: AdminBandManagerProps) {
 
           {/* Genre Filter */}
           <div className="flex items-center gap-2">
-            <label className="text-[11px] font-bold text-slate-500 uppercase tracking-wider shrink-0">Genre:</label>
+            <label className="text-[11px] font-bold text-slate-400 uppercase tracking-wider shrink-0">Genre:</label>
             <select
               value={selectedGenre}
               onChange={(e) => {
                 setSelectedGenre(e.target.value);
                 setCurrentPage(1);
               }}
-              className="w-full py-2.5 px-3 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-amber-500"
+              className="w-full py-2.5 px-3 bg-[#0B0E11] border border-white/10 rounded-xl text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-amber-500"
             >
               {availableGenres.map(g => (
                 <option key={g} value={g}>{g === "All" ? "All Genres" : g}</option>
@@ -438,14 +438,14 @@ export default function AdminBandManager({ userEmail }: AdminBandManagerProps) {
 
           {/* Level Filter */}
           <div className="flex items-center gap-2">
-            <label className="text-[11px] font-bold text-slate-500 uppercase tracking-wider shrink-0">Tour Level:</label>
+            <label className="text-[11px] font-bold text-slate-400 uppercase tracking-wider shrink-0">Tour Level:</label>
             <select
               value={selectedLevel}
               onChange={(e) => {
                 setSelectedLevel(e.target.value);
                 setCurrentPage(1);
               }}
-              className="w-full py-2.5 px-3 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-amber-500"
+              className="w-full py-2.5 px-3 bg-[#0B0E11] border border-white/10 rounded-xl text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-amber-500"
             >
               <option value="All">All Experience Levels</option>
               <option value="Local">Local</option>
@@ -455,18 +455,18 @@ export default function AdminBandManager({ userEmail }: AdminBandManagerProps) {
           </div>
         </div>
 
-        <div className="flex items-center justify-between text-xs text-slate-500 pt-1 border-t border-slate-100">
-          <span>Showing <strong className="text-slate-900 font-bold">{filteredBands.length}</strong> matching artists</span>
+        <div className="flex items-center justify-between text-xs text-slate-400 pt-1 border-t border-white/10">
+          <span>Showing <strong className="text-white font-bold">{filteredBands.length}</strong> matching artists</span>
           <span>Page {currentPage} of {totalPages}</span>
         </div>
       </div>
 
       {/* Bands Table */}
-      <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-xs">
+      <div className="bg-[#11161C] border border-white/10 rounded-2xl overflow-hidden shadow-xs">
         <div className="overflow-x-auto max-h-[580px]">
           <table className="w-full text-left text-xs border-collapse">
-            <thead className="bg-slate-50 border-b border-slate-200 sticky top-0 z-10">
-              <tr className="text-[11px] font-black uppercase tracking-wider text-slate-600">
+            <thead className="bg-[#0B0E11] border-b border-white/10 sticky top-0 z-10">
+              <tr className="text-[11px] font-black uppercase tracking-wider text-slate-300">
                 <th className="py-3 px-4">Band Name & Status</th>
                 <th className="py-3 px-4">Genres</th>
                 <th className="py-3 px-4">Location</th>
@@ -475,24 +475,24 @@ export default function AdminBandManager({ userEmail }: AdminBandManagerProps) {
                 <th className="py-3 px-4 text-right">Owner Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100 font-medium text-slate-700">
+            <tbody className="divide-y divide-white/[0.08] font-medium text-slate-200">
               {paginatedBands.map((band) => {
                 const isModified = Boolean(ownerEditsMap[band.id] || ownerEditsMap[band.name.toLowerCase()]);
 
                 return (
-                  <tr key={band.id || band.name} className="hover:bg-slate-50/80 transition-colors">
+                  <tr key={band.id || band.name} className="hover:bg-[#0B0E11] transition-colors">
                     <td className="py-3.5 px-4">
-                      <div className="font-extrabold text-slate-900 flex items-center gap-2">
-                        <Music className="w-3.5 h-3.5 text-indigo-600 shrink-0" />
+                      <div className="font-extrabold text-white flex items-center gap-2">
+                        <Music className="w-3.5 h-3.5 text-[#4ADE80] shrink-0" />
                         <span>{band.name}</span>
                         {isModified && (
-                          <span className="bg-amber-100 text-amber-900 border border-amber-300 text-[10px] font-black px-1.5 py-0.2 rounded-md">
+                          <span className="bg-amber-500/15 text-amber-300 border border-amber-500/30 text-[10px] font-black px-1.5 py-0.2 rounded-md">
                             Edited by Owner
                           </span>
                         )}
                       </div>
                       {band.bio && (
-                        <p className="text-[11px] text-slate-500 truncate max-w-[240px] mt-0.5" title={band.bio}>
+                        <p className="text-[11px] text-slate-400 truncate max-w-[240px] mt-0.5" title={band.bio}>
                           {band.bio}
                         </p>
                       )}
@@ -506,18 +506,18 @@ export default function AdminBandManager({ userEmail }: AdminBandManagerProps) {
                               rel="noopener noreferrer"
                               className={`inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded transition-colors cursor-pointer border ${
                                 primaryLink.type === "epk"
-                                  ? "text-indigo-700 bg-indigo-50 hover:bg-indigo-100 border-indigo-200"
+                                  ? "text-[#4ADE80] bg-[#4ADE80]/10 hover:bg-[#4ADE80]/15 border-[#4ADE80]/30"
                                   : primaryLink.type === "website"
-                                  ? "text-blue-700 bg-blue-50 hover:bg-blue-100 border-blue-200"
+                                  ? "text-[#4ADE80] bg-[#4ADE80]/10 hover:bg-[#4ADE80]/15 border-[#4ADE80]/30"
                                   : primaryLink.type === "bandcamp"
                                   ? "text-cyan-800 bg-cyan-50 hover:bg-cyan-100 border-cyan-200"
                                   : primaryLink.type === "youtube"
-                                  ? "text-rose-700 bg-rose-50 hover:bg-rose-100 border-rose-200"
+                                  ? "text-rose-300 bg-rose-500/10 hover:bg-rose-500/15 border-rose-500/30"
                                   : primaryLink.type === "spotify"
-                                  ? "text-emerald-700 bg-emerald-50 hover:bg-emerald-100 border-emerald-200"
+                                  ? "text-[#4ADE80] bg-[#4ADE80]/10 hover:bg-[#4ADE80]/15 border-[#4ADE80]/30"
                                   : primaryLink.type === "facebook"
                                   ? "text-sky-700 bg-sky-50 hover:bg-sky-100 border-sky-200"
-                                  : "text-slate-700 bg-slate-50 hover:bg-slate-100 border-slate-200"
+                                  : "text-slate-200 bg-[#0B0E11] hover:bg-white/[0.06] border-white/10"
                               }`}
                               title={`Open ${band.name}'s ${primaryLink.badge} link`}
                             >
@@ -539,7 +539,7 @@ export default function AdminBandManager({ userEmail }: AdminBandManagerProps) {
                     <td className="py-3.5 px-4">
                       <div className="flex flex-wrap gap-1 max-w-[200px]">
                         {Array.isArray(band.genres) && band.genres.slice(0, 3).map((g, idx) => (
-                          <span key={idx} className="bg-slate-100 text-slate-700 text-[10px] font-semibold px-2 py-0.5 rounded-md">
+                          <span key={idx} className="bg-white/[0.06] text-slate-200 text-[10px] font-semibold px-2 py-0.5 rounded-md">
                             {g}
                           </span>
                         ))}
@@ -547,7 +547,7 @@ export default function AdminBandManager({ userEmail }: AdminBandManagerProps) {
                     </td>
 
                     <td className="py-3.5 px-4">
-                      <div className="flex items-center gap-1.5 text-slate-700">
+                      <div className="flex items-center gap-1.5 text-slate-200">
                         <MapPin className="w-3.5 h-3.5 text-slate-400 shrink-0" />
                         <span>{band.city || "Seattle, WA"}</span>
                       </div>
@@ -556,10 +556,10 @@ export default function AdminBandManager({ userEmail }: AdminBandManagerProps) {
                     <td className="py-3.5 px-4">
                       <span className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-extrabold ${
                         band.experienceLevel === "National Act"
-                          ? "bg-purple-100 text-purple-800 border border-purple-300"
+                          ? "bg-[#4ADE80]/15 text-[#4ADE80] border border-[#4ADE80]/30"
                           : band.experienceLevel === "Regional Tour"
-                          ? "bg-indigo-100 text-indigo-800 border border-indigo-300"
-                          : "bg-slate-100 text-slate-700 border border-slate-200"
+                          ? "bg-[#4ADE80]/15 text-[#4ADE80] border border-[#4ADE80]/30"
+                          : "bg-white/[0.06] text-slate-200 border border-white/10"
                       }`}>
                         <Award className="w-3 h-3" />
                         {band.experienceLevel || "Local"}
@@ -573,14 +573,14 @@ export default function AdminBandManager({ userEmail }: AdminBandManagerProps) {
                         return (
                           <div className="space-y-1">
                             {agency && (
-                              <div className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-amber-100 text-amber-900 border border-amber-300 text-[9.5px] font-black">
-                                <Building className="w-3 h-3 text-amber-700 shrink-0" />
+                              <div className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-300 border border-amber-500/30 text-[9.5px] font-black">
+                                <Building className="w-3 h-3 text-amber-300 shrink-0" />
                                 <span>{agency.agencyName}</span>
                               </div>
                             )}
                             <div className="space-y-0.5 font-mono text-[11px]">
                               {effectiveEmail ? (
-                                <div className="flex items-center gap-1 text-indigo-600">
+                                <div className="flex items-center gap-1 text-[#4ADE80]">
                                   <Mail className="w-3 h-3 shrink-0" />
                                   <span className="truncate max-w-[180px]">{effectiveEmail}</span>
                                 </div>
@@ -599,7 +599,7 @@ export default function AdminBandManager({ userEmail }: AdminBandManagerProps) {
                           type="button"
                           onClick={() => handleOpenEdit(band)}
                           id={`edit-band-btn-${band.name.toLowerCase().replace(/[^a-z0-9]/g, "-")}`}
-                          className="px-3 py-1.5 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-extrabold rounded-lg text-xs transition-all border border-indigo-200 flex items-center gap-1 cursor-pointer"
+                          className="px-3 py-1.5 bg-[#4ADE80]/10 hover:bg-[#4ADE80]/15 text-[#4ADE80] font-extrabold rounded-lg text-xs transition-all border border-[#4ADE80]/30 flex items-center gap-1 cursor-pointer"
                           title="Edit Band Information"
                         >
                           <Edit3 className="w-3.5 h-3.5" />
@@ -609,7 +609,7 @@ export default function AdminBandManager({ userEmail }: AdminBandManagerProps) {
                         <button
                           type="button"
                           onClick={() => setDeleteConfirmBand(band)}
-                          className="p-1.5 hover:bg-rose-50 text-rose-500 hover:text-rose-700 font-extrabold rounded-lg transition-all cursor-pointer"
+                          className="p-1.5 hover:bg-rose-500/10 text-rose-500 hover:text-rose-300 font-extrabold rounded-lg transition-all cursor-pointer"
                           title="Remove Band"
                         >
                           <Trash2 className="w-3.5 h-3.5" />
@@ -634,18 +634,18 @@ export default function AdminBandManager({ userEmail }: AdminBandManagerProps) {
 
         {/* Pagination Bar */}
         {totalPages > 1 && (
-          <div className="p-4 bg-slate-50 border-t border-slate-200 flex items-center justify-between text-xs">
+          <div className="p-4 bg-[#0B0E11] border-t border-white/10 flex items-center justify-between text-xs">
             <button
               type="button"
               disabled={currentPage === 1}
               onClick={() => setCurrentPage(p => Math.max(1, p - 1))}
-              className="px-3 py-1.5 bg-white border border-slate-200 rounded-lg font-bold text-slate-700 hover:bg-slate-100 disabled:opacity-40 disabled:cursor-not-allowed flex items-center gap-1 cursor-pointer"
+              className="px-3 py-1.5 bg-[#11161C] border border-white/10 rounded-lg font-bold text-slate-200 hover:bg-white/[0.06] disabled:opacity-40 disabled:cursor-not-allowed flex items-center gap-1 cursor-pointer"
             >
               <ChevronLeft className="w-3.5 h-3.5" />
               <span>Previous</span>
             </button>
 
-            <span className="font-extrabold text-slate-700">
+            <span className="font-extrabold text-slate-200">
               Page {currentPage} of {totalPages}
             </span>
 
@@ -653,7 +653,7 @@ export default function AdminBandManager({ userEmail }: AdminBandManagerProps) {
               type="button"
               disabled={currentPage === totalPages}
               onClick={() => setCurrentPage(p => Math.min(totalPages, p + 1))}
-              className="px-3 py-1.5 bg-white border border-slate-200 rounded-lg font-bold text-slate-700 hover:bg-slate-100 disabled:opacity-40 disabled:cursor-not-allowed flex items-center gap-1 cursor-pointer"
+              className="px-3 py-1.5 bg-[#11161C] border border-white/10 rounded-lg font-bold text-slate-200 hover:bg-white/[0.06] disabled:opacity-40 disabled:cursor-not-allowed flex items-center gap-1 cursor-pointer"
             >
               <span>Next</span>
               <ChevronRight className="w-3.5 h-3.5" />
@@ -665,18 +665,18 @@ export default function AdminBandManager({ userEmail }: AdminBandManagerProps) {
       {/* Edit / Create Band Modal */}
       {editingBand && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs overflow-y-auto">
-          <div className="bg-white rounded-3xl max-w-xl w-full p-6 sm:p-8 shadow-2xl border border-slate-200 space-y-6 animate-in fade-in zoom-in-95">
-            <div className="flex items-center justify-between border-b border-slate-100 pb-4">
+          <div className="bg-[#11161C] rounded-3xl max-w-xl w-full p-6 sm:p-8 shadow-2xl border border-white/10 space-y-6 animate-in fade-in zoom-in-95">
+            <div className="flex items-center justify-between border-b border-white/10 pb-4">
               <div className="flex items-center gap-2.5">
-                <div className="p-2 bg-amber-50 rounded-xl text-amber-600 border border-amber-200">
+                <div className="p-2 bg-amber-500/10 rounded-xl text-amber-600 border border-amber-500/30">
                   <Edit3 className="w-5 h-5" />
                 </div>
                 <div>
-                  <h3 className="text-lg font-black text-slate-900">
+                  <h3 className="text-lg font-black text-white">
                     {isNewBand ? "Add New Band (Owner)" : `Edit Band: ${editingBand.name}`}
                   </h3>
-                  <p className="text-xs text-slate-500">
-                    Modifications are saved with Master Owner privileges (<strong className="text-amber-700">{AUTHORIZED_OWNER_EMAIL}</strong>).
+                  <p className="text-xs text-slate-400">
+                    Modifications are saved with Master Owner privileges (<strong className="text-amber-300">{AUTHORIZED_OWNER_EMAIL}</strong>).
                   </p>
                 </div>
               </div>
@@ -684,7 +684,7 @@ export default function AdminBandManager({ userEmail }: AdminBandManagerProps) {
               <button
                 type="button"
                 onClick={() => setEditingBand(null)}
-                className="p-1.5 hover:bg-slate-100 rounded-full text-slate-400 hover:text-slate-700 cursor-pointer"
+                className="p-1.5 hover:bg-white/[0.06] rounded-full text-slate-400 hover:text-slate-200 cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -693,8 +693,8 @@ export default function AdminBandManager({ userEmail }: AdminBandManagerProps) {
             {statusMessage && (
               <div className={`p-3 rounded-xl border text-xs font-bold ${
                 statusMessage.type === "success" 
-                  ? "bg-emerald-50 text-emerald-900 border-emerald-200" 
-                  : "bg-rose-50 text-rose-900 border-rose-200"
+                  ? "bg-[#4ADE80]/10 text-[#4ADE80] border-[#4ADE80]/30" 
+                  : "bg-rose-500/10 text-rose-300 border-rose-500/30"
               }`}>
                 {statusMessage.text}
               </div>
@@ -703,35 +703,35 @@ export default function AdminBandManager({ userEmail }: AdminBandManagerProps) {
             <form onSubmit={handleSaveEdit} className="space-y-4 text-xs">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-1 sm:col-span-2">
-                  <label className="font-extrabold text-slate-700">Band / Artist Name *</label>
+                  <label className="font-extrabold text-slate-200">Band / Artist Name *</label>
                   <input
                     type="text"
                     required
                     value={editFormData.name}
                     onChange={(e) => setEditFormData({ ...editFormData, name: e.target.value })}
                     placeholder="e.g. Dr Hadit"
-                    className="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl font-medium focus:ring-2 focus:ring-amber-500 focus:outline-none"
+                    className="w-full p-2.5 bg-[#0B0E11] border border-white/10 rounded-xl font-medium focus:ring-2 focus:ring-amber-500 focus:outline-none"
                   />
                 </div>
 
                 <div className="space-y-1">
-                  <label className="font-extrabold text-slate-700">City & State *</label>
+                  <label className="font-extrabold text-slate-200">City & State *</label>
                   <input
                     type="text"
                     required
                     value={editFormData.city}
                     onChange={(e) => setEditFormData({ ...editFormData, city: e.target.value })}
                     placeholder="e.g. Seattle, WA"
-                    className="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl font-medium focus:ring-2 focus:ring-amber-500 focus:outline-none"
+                    className="w-full p-2.5 bg-[#0B0E11] border border-white/10 rounded-xl font-medium focus:ring-2 focus:ring-amber-500 focus:outline-none"
                   />
                 </div>
 
                 <div className="space-y-1">
-                  <label className="font-extrabold text-slate-700">Experience / Touring Level</label>
+                  <label className="font-extrabold text-slate-200">Experience / Touring Level</label>
                   <select
                     value={editFormData.experienceLevel}
                     onChange={(e) => setEditFormData({ ...editFormData, experienceLevel: e.target.value as any })}
-                    className="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl font-semibold focus:ring-2 focus:ring-amber-500 focus:outline-none"
+                    className="w-full p-2.5 bg-[#0B0E11] border border-white/10 rounded-xl font-semibold focus:ring-2 focus:ring-amber-500 focus:outline-none"
                   >
                     <option value="Local">Local Act</option>
                     <option value="Regional Tour">Regional Touring Artist</option>
@@ -740,53 +740,53 @@ export default function AdminBandManager({ userEmail }: AdminBandManagerProps) {
                 </div>
 
                 <div className="space-y-1 sm:col-span-2">
-                  <label className="font-extrabold text-slate-700">Genres (Comma separated)</label>
+                  <label className="font-extrabold text-slate-200">Genres (Comma separated)</label>
                   <input
                     type="text"
                     value={editFormData.genres}
                     onChange={(e) => setEditFormData({ ...editFormData, genres: e.target.value })}
                     placeholder="e.g. Indie Rock, Post-Punk, Shoegaze"
-                    className="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl font-medium focus:ring-2 focus:ring-amber-500 focus:outline-none"
+                    className="w-full p-2.5 bg-[#0B0E11] border border-white/10 rounded-xl font-medium focus:ring-2 focus:ring-amber-500 focus:outline-none"
                   />
                 </div>
 
                 <div className="space-y-1">
-                  <label className="font-extrabold text-slate-700">Direct Contact Email</label>
+                  <label className="font-extrabold text-slate-200">Direct Contact Email</label>
                   <input
                     type="email"
                     value={editFormData.contactEmail}
                     onChange={(e) => setEditFormData({ ...editFormData, contactEmail: e.target.value })}
                     placeholder="booking@banddomain.com"
-                    className="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl font-medium focus:ring-2 focus:ring-amber-500 focus:outline-none"
+                    className="w-full p-2.5 bg-[#0B0E11] border border-white/10 rounded-xl font-medium focus:ring-2 focus:ring-amber-500 focus:outline-none"
                   />
                 </div>
 
                 <div className="space-y-1">
-                  <label className="font-extrabold text-slate-700">Direct Phone Number</label>
+                  <label className="font-extrabold text-slate-200">Direct Phone Number</label>
                   <input
                     type="text"
                     value={editFormData.contactPhone}
                     onChange={(e) => setEditFormData({ ...editFormData, contactPhone: e.target.value })}
                     placeholder="(206) 555-0142"
-                    className="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl font-medium focus:ring-2 focus:ring-amber-500 focus:outline-none"
+                    className="w-full p-2.5 bg-[#0B0E11] border border-white/10 rounded-xl font-medium focus:ring-2 focus:ring-amber-500 focus:outline-none"
                   />
                 </div>
 
                 <div className="space-y-1 sm:col-span-2">
-                  <label className="font-extrabold text-slate-700">Official Website</label>
+                  <label className="font-extrabold text-slate-200">Official Website</label>
                   <input
                     type="text"
                     value={editFormData.website}
                     onChange={(e) => setEditFormData({ ...editFormData, website: e.target.value })}
                     placeholder="e.g. www.bandwebsite.com"
-                    className="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl font-medium focus:ring-2 focus:ring-amber-500 focus:outline-none"
+                    className="w-full p-2.5 bg-[#0B0E11] border border-white/10 rounded-xl font-medium focus:ring-2 focus:ring-amber-500 focus:outline-none"
                   />
                 </div>
 
                 <div className="space-y-1 sm:col-span-2">
                   <div className="flex items-center justify-between">
-                    <label className="font-extrabold text-slate-700 flex items-center gap-1.5">
-                      <FileText className="w-3.5 h-3.5 text-indigo-600" />
+                    <label className="font-extrabold text-slate-200 flex items-center gap-1.5">
+                      <FileText className="w-3.5 h-3.5 text-[#4ADE80]" />
                       <span>Electronic Press Kit (EPK) URL</span>
                     </label>
                     {editFormData.epkUrl && (
@@ -794,7 +794,7 @@ export default function AdminBandManager({ userEmail }: AdminBandManagerProps) {
                         href={editFormData.epkUrl.startsWith("http") ? editFormData.epkUrl : `https://${editFormData.epkUrl}`}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-[11px] font-bold text-indigo-600 hover:text-indigo-800 flex items-center gap-0.5"
+                        className="text-[11px] font-bold text-[#4ADE80] hover:text-[#4ADE80] flex items-center gap-0.5"
                       >
                         <span>Test EPK</span>
                         <ExternalLink className="w-2.5 h-2.5" />
@@ -806,17 +806,17 @@ export default function AdminBandManager({ userEmail }: AdminBandManagerProps) {
                     value={editFormData.epkUrl}
                     onChange={(e) => setEditFormData({ ...editFormData, epkUrl: e.target.value })}
                     placeholder="e.g. https://epk.bandzoogle.com/band or Sonicbids / Google Drive press kit"
-                    className="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl font-medium focus:ring-2 focus:ring-amber-500 focus:outline-none"
+                    className="w-full p-2.5 bg-[#0B0E11] border border-white/10 rounded-xl font-medium focus:ring-2 focus:ring-amber-500 focus:outline-none"
                   />
-                  <p className="text-[10.5px] text-slate-500">
+                  <p className="text-[10.5px] text-slate-400">
                     Links to the band's EPK. Displayed as a "View EPK" button on the band's profile.
                   </p>
                 </div>
 
                 <div className="space-y-1 sm:col-span-2">
                   <div className="flex items-center justify-between">
-                    <label className="font-extrabold text-slate-700 flex items-center gap-1.5">
-                      <Headphones className="w-3.5 h-3.5 text-emerald-600" />
+                    <label className="font-extrabold text-slate-200 flex items-center gap-1.5">
+                      <Headphones className="w-3.5 h-3.5 text-[#4ADE80]" />
                       <span>Online Music Streaming URL ("Listen" Button)</span>
                     </label>
                     {editFormData.musicUrl && (
@@ -824,7 +824,7 @@ export default function AdminBandManager({ userEmail }: AdminBandManagerProps) {
                         href={editFormData.musicUrl.startsWith("http") ? editFormData.musicUrl : `https://${editFormData.musicUrl}`}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-[11px] font-bold text-emerald-600 hover:text-emerald-800 flex items-center gap-0.5"
+                        className="text-[11px] font-bold text-[#4ADE80] hover:text-[#4ADE80] flex items-center gap-0.5"
                       >
                         <span>Test Listen</span>
                         <ExternalLink className="w-2.5 h-2.5" />
@@ -836,30 +836,30 @@ export default function AdminBandManager({ userEmail }: AdminBandManagerProps) {
                     value={editFormData.musicUrl}
                     onChange={(e) => setEditFormData({ ...editFormData, musicUrl: e.target.value })}
                     placeholder="e.g. https://bandname.bandcamp.com or Spotify artist link"
-                    className="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl font-medium focus:ring-2 focus:ring-amber-500 focus:outline-none"
+                    className="w-full p-2.5 bg-[#0B0E11] border border-white/10 rounded-xl font-medium focus:ring-2 focus:ring-amber-500 focus:outline-none"
                   />
-                  <p className="text-[10.5px] text-slate-500">
+                  <p className="text-[10.5px] text-slate-400">
                     Direct music streaming link. If left blank, the system automatically finds online music on Bandcamp/Spotify by artist name.
                   </p>
                 </div>
 
                 <div className="space-y-1 sm:col-span-2">
-                  <label className="font-extrabold text-slate-700">Artist Bio & Description</label>
+                  <label className="font-extrabold text-slate-200">Artist Bio & Description</label>
                   <textarea
                     rows={3}
                     value={editFormData.bio}
                     onChange={(e) => setEditFormData({ ...editFormData, bio: e.target.value })}
                     placeholder="Describe band sound, performance style, notable releases..."
-                    className="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl font-medium focus:ring-2 focus:ring-amber-500 focus:outline-none"
+                    className="w-full p-2.5 bg-[#0B0E11] border border-white/10 rounded-xl font-medium focus:ring-2 focus:ring-amber-500 focus:outline-none"
                   />
                 </div>
               </div>
 
-              <div className="flex items-center justify-end gap-3 pt-4 border-t border-slate-100">
+              <div className="flex items-center justify-end gap-3 pt-4 border-t border-white/10">
                 <button
                   type="button"
                   onClick={() => setEditingBand(null)}
-                  className="px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-xl cursor-pointer"
+                  className="px-4 py-2.5 bg-white/[0.06] hover:bg-white/[0.08] text-slate-200 font-bold rounded-xl cursor-pointer"
                 >
                   Cancel
                 </button>
@@ -880,28 +880,28 @@ export default function AdminBandManager({ userEmail }: AdminBandManagerProps) {
       {/* Delete Confirmation Modal */}
       {deleteConfirmBand && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
-          <div className="bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl border border-slate-200 space-y-5 animate-in fade-in zoom-in-95 text-xs">
+          <div className="bg-[#11161C] rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl border border-white/10 space-y-5 animate-in fade-in zoom-in-95 text-xs">
             <div className="flex items-center gap-3 text-rose-600">
-              <div className="p-2.5 bg-rose-50 rounded-2xl border border-rose-200">
+              <div className="p-2.5 bg-rose-500/10 rounded-2xl border border-rose-500/30">
                 <AlertTriangle className="w-6 h-6" />
               </div>
               <div>
-                <h4 className="text-base font-black text-slate-900">Remove Band from Directory</h4>
-                <p className="text-slate-500 font-medium">Are you sure you want to remove this band?</p>
+                <h4 className="text-base font-black text-white">Remove Band from Directory</h4>
+                <p className="text-slate-400 font-medium">Are you sure you want to remove this band?</p>
               </div>
             </div>
 
-            <div className="p-3.5 bg-slate-50 border border-slate-200 rounded-2xl space-y-1">
-              <p className="font-extrabold text-slate-900">{deleteConfirmBand.name}</p>
-              <p className="text-slate-500">{deleteConfirmBand.city} • {deleteConfirmBand.genres?.join(", ")}</p>
-              <p className="text-[11px] font-mono text-slate-600">{deleteConfirmBand.contactEmail}</p>
+            <div className="p-3.5 bg-[#0B0E11] border border-white/10 rounded-2xl space-y-1">
+              <p className="font-extrabold text-white">{deleteConfirmBand.name}</p>
+              <p className="text-slate-400">{deleteConfirmBand.city} • {deleteConfirmBand.genres?.join(", ")}</p>
+              <p className="text-[11px] font-mono text-slate-300">{deleteConfirmBand.contactEmail}</p>
             </div>
 
             <div className="flex items-center justify-end gap-3 pt-2">
               <button
                 type="button"
                 onClick={() => setDeleteConfirmBand(null)}
-                className="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-xl cursor-pointer"
+                className="px-4 py-2 bg-white/[0.06] hover:bg-white/[0.08] text-slate-200 font-bold rounded-xl cursor-pointer"
               >
                 Cancel
               </button>

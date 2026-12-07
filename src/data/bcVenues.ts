@@ -46,7 +46,7 @@ export const BC_VENUES: Venue[] = [
     contactPhone: "(604) 688-7576",
     hasPA: true,
     hasLighting: true,
-    description: "[Capacity: 150 guests] Iconic underground rock and punk club on Main Street. Gritty, intimate room with punchy house PA, high energy crowds, and DIY touring roots.",
+    description: "[Capacity: 150 guests] Iconic underground rock and punk stage on Main Street. Gritty, intimate room with punchy house PA, high energy crowds, and DIY touring roots.",
     website: "www.thecobaltcabaret.com"
   },
   {

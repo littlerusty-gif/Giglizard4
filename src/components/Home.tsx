@@ -840,7 +840,7 @@ export default function Home({
         free_unlocks: DEFAULT_FREE_UNLOCKS,
         unlocked_band_ids: [],
         genre: formData.genre || (accountType === "Band" ? "Alternative Rock" : (accountType === "Venue" ? "Live Music" : "Front of House (FOH) / Audio Tech")),
-        bio: formData.bio || (accountType === "Band" ? "Performing live music with enthusiasm." : (accountType === "Venue" ? "A gorgeous live music environment." : "Live sound engineer ready for tour & club dates.")),
+        bio: formData.bio || (accountType === "Band" ? "Performing live music with enthusiasm." : (accountType === "Venue" ? "A gorgeous live music environment." : "Live promoter ready for tour & stage dates.")),
         capacity: accountType === "Venue" ? Number(formData.capacity) || 150 : undefined,
         address: accountType === "Venue" ? formData.address.trim() : undefined,
         contactPhone: formData.contactPhone || undefined,
@@ -1004,1277 +1004,528 @@ export default function Home({
   };
 
   return (
-    <div className="space-y-10 animate-fade-in" id="homepage-dashboard">
-      
+    <div className="bg-[#0B0E11] text-slate-100 animate-fade-in" id="homepage-dashboard">
+
       {/* Dynamic Success Alert Banner */}
       {successMessage && (
-        <div className="bg-emerald-50 border-2 border-emerald-300 rounded-2xl p-4 text-emerald-950 text-xs font-bold flex items-center gap-3 shadow-md" id="home-alert-success">
-          <Check className="w-5 h-5 text-emerald-600 flex-shrink-0 bg-emerald-150 p-0.5 rounded-full" />
-          <span>{successMessage}</span>
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 pt-6" id="home-alert-success">
+          <div className="bg-[#4ADE80]/10 border border-[#4ADE80]/40 rounded-2xl p-4 text-[#86EFAC] text-sm font-semibold flex items-center gap-3">
+            <Check className="w-5 h-5 text-[#4ADE80] shrink-0" />
+            <span>{successMessage}</span>
+          </div>
         </div>
       )}
 
-      {/* Hero Welcome Panel */}
-      <section className="relative overflow-hidden bg-slate-950 text-white rounded-3xl p-5 sm:p-8 md:p-12 lg:p-14 border border-slate-900 shadow-2xl space-y-6 sm:space-y-8" id="home-hero-panel">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
-          <div className="lg:col-span-7 flex flex-col justify-between space-y-5 text-center lg:text-left">
-            <div className="space-y-4">
-              <div className="inline-flex items-center gap-2 text-indigo-400 text-xs font-semibold uppercase tracking-wider justify-center lg:justify-start">
-                <span>Independent Touring Directory</span>
-                <span aria-hidden="true">·</span>
-                <span>{venueCountStr} Venues Across the USA</span>
+      {/* =====================================================================
+          SECTION 1: HERO + KPI METRICS STRIP ("One Idea Per Screen")
+      ====================================================================== */}
+      <section
+        className="relative overflow-hidden pt-20 pb-24 md:pt-28 md:pb-28 px-4 sm:px-6 lg:px-8"
+        id="home-hero-panel"
+      >
+        {/* Subtle emerald ambient glow behind hero headline */}
+        <div
+          className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-[780px] h-[360px] bg-[#4ADE80]/[0.06] blur-[120px] rounded-full"
+          aria-hidden="true"
+        />
+
+        <div className="relative max-w-5xl mx-auto text-center space-y-8">
+          {/* Unboxed uppercase eyebrow */}
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-400">
+            Independent Touring &amp; Stage Directory
+            <span className="mx-2 text-[#4ADE80]" aria-hidden="true">·</span>
+            Lower 48
+          </p>
+
+          {/* Single H1 in Bold Condensed Uppercase Oswald */}
+          <h1 className="font-display uppercase font-bold text-5xl sm:text-6xl md:text-[72px] leading-[1.03] tracking-tight text-white max-w-4xl mx-auto [text-wrap:balance]">
+            The <span className="text-[#4ADE80]">DIY Touring Engine</span> for Independent Bands.
+          </h1>
+
+          {/* Capped 60-65 char body paragraph (17px-18px, 1.6 line-height) */}
+          <p className="text-[17px] sm:text-lg leading-[1.6] text-slate-300 max-w-[650px] mx-auto font-normal [text-wrap:pretty]">
+            Fill your open middle dates across {venueCountStr} verified Lower 48 venues and {bandCountStr} active touring bands. Build pro stage plots, route multi-city runs, and book shows directly with zero subscriptions.
+          </p>
+
+          {/* Single Dominant Primary Hero CTA + Quiet Secondary Links (D2.2) */}
+          <div className="pt-2 flex flex-col items-center gap-5">
+            <button
+              type="button"
+              onClick={() => onSelectTab("venues")}
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-[#4ADE80] hover:bg-[#5CE68F] text-[#0B0E11] font-bold text-base px-8 py-4 rounded-full transition-all cursor-pointer active:scale-95 shadow-[0_0_32px_rgba(74,222,128,0.22)]"
+            >
+              <span>Browse {venueCountStr} Venues Free</span>
+              <ArrowRight className="w-4 h-4" />
+            </button>
+
+            <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-slate-400">
+              <a
+                href="/bands"
+                onClick={(e) => { e.preventDefault(); onSelectTab("bands"); }}
+                id="hero-btn-browse-bands"
+                className="text-slate-300 hover:text-[#4ADE80] font-medium transition-colors inline-flex items-center gap-1"
+              >
+                <span>Browse Active Bands</span>
+                <span aria-hidden="true">&rarr;</span>
+              </a>
+              <span className="text-slate-700" aria-hidden="true">·</span>
+              <a
+                href="/college-radio"
+                onClick={(e) => { e.preventDefault(); onSelectTab("college-radio"); }}
+                id="hero-btn-browse-college-radio"
+                className="text-slate-400 hover:text-[#4ADE80] font-medium transition-colors inline-flex items-center gap-1"
+              >
+                <span>College Radio Contacts</span>
+                <span aria-hidden="true">&rarr;</span>
+              </a>
+              {!currentAccount && (
+                <>
+                  <span className="text-slate-700" aria-hidden="true">·</span>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      onOpenSignIn
+                        ? onOpenSignIn("Band")
+                        : window.dispatchEvent(new CustomEvent("open-login-modal", { detail: { role: "Band" } }))
+                    }
+                    className="text-slate-400 hover:text-white font-medium transition-colors cursor-pointer"
+                  >
+                    Returning Member? Sign In
+                  </button>
+                </>
+              )}
+            </div>
+          </div>
+
+          {/* Compact Member Status Bar (only when signed in) */}
+          {currentAccount && (
+            <div className="max-w-2xl mx-auto bg-[#11161C] border border-white/10 rounded-2xl px-5 py-3.5 flex flex-wrap items-center justify-between gap-3 text-left text-sm">
+              <div className="space-y-0.5">
+                <p className="font-bold text-white">
+                  {(currentAccount.contactEmail?.trim().toLowerCase() === "littlerusty@gmail.com" || currentAccount.name === "littlerusty")
+                    ? "Dr Hadit"
+                    : currentAccount.name}{" "}
+                  <span className="text-xs font-normal text-slate-400">· {currentAccount.city}</span>
+                </p>
+                <p className="text-xs text-slate-400">
+                  Pass Status:{" "}
+                  <span className={activeAccess ? "text-[#4ADE80] font-semibold" : "text-slate-300 font-semibold"}>
+                    {activeAccess ? `Active (${accessDetails.remainingDays} days left)` : "Free Account (Venues Unlocked)"}
+                  </span>
+                </p>
               </div>
+              <div className="flex items-center gap-2">
+                {onTriggerEditAccount && (
+                  <button
+                    type="button"
+                    onClick={onTriggerEditAccount}
+                    className="px-3.5 py-2 rounded-lg bg-white/[0.06] hover:bg-white/10 text-slate-200 text-xs font-semibold cursor-pointer transition-colors"
+                  >
+                    Edit Profile
+                  </button>
+                )}
+                {!activeAccess && (
+                  <button
+                    type="button"
+                    onClick={() => setShowPayPalModal(true)}
+                    className="px-3.5 py-2 rounded-lg bg-[#4ADE80] hover:bg-[#5CE68F] text-[#0B0E11] text-xs font-bold cursor-pointer transition-colors"
+                  >
+                    Unlock Pass ($9.99/mo)
+                  </button>
+                )}
+              </div>
+            </div>
+          )}
 
-              {/* H1 Headline optimized with text-wrap balance and responsive clamp scale */}
-              <h1 className="text-2xl sm:text-4xl lg:text-5xl font-black tracking-tight leading-[1.16] text-white [text-wrap:balance]">
-                Independent Bands: Find Venues, Book Shows —{" "}
-                <span className="block sm:inline text-indigo-300 sm:text-slate-350 text-lg sm:text-2xl lg:text-3xl font-extrabold sm:font-bold mt-1.5 sm:mt-0">
-                  {venueCountStr} Venues Across the Lower 48
-                </span>
-              </h1>
-
-              <p className="text-sm sm:text-base text-slate-300 leading-relaxed max-w-xl mx-auto lg:mx-0 font-normal [text-wrap:pretty]">
-                Fill your open middle dates with verified venues and bookable bands — free venue discovery across {venueCountStr} Lower 48 clubs, {bandCountStr} active touring acts, AI tour routing, and pro stage plots with zero subscriptions.
+          {/* 4-Column Green-Top-Accent Proof Metrics Strip (Reconciled Counts) */}
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 pt-8" id="proof-metrics-banner">
+            <div className="bg-[#11161C] border border-white/10 border-t-2 border-t-[#4ADE80] rounded-xl px-5 py-6 text-center space-y-1.5">
+              <div className="font-display text-3xl sm:text-4xl font-bold text-[#4ADE80] tabular-nums tracking-tight">
+                {venueCountStr}
+              </div>
+              <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-400">
+                Verified Stages · Lower 48
               </p>
             </div>
 
-            {/* 2x2 Bulleted Feature Chips Grid for ADHD-Friendly Scanning */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-2.5 max-w-xl mx-auto lg:mx-0 text-left pt-0.5">
-              <div className="flex items-center gap-2.5 px-3 py-2.5 rounded-xl bg-slate-900/90 border border-slate-800 text-xs text-slate-200 shadow-xs">
-                <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
-                <span className="font-semibold">Verified talent buyer inboxes</span>
+            <div className="bg-[#11161C] border border-white/10 border-t-2 border-t-[#4ADE80] rounded-xl px-5 py-6 text-center space-y-1.5">
+              <div className="font-display text-3xl sm:text-4xl font-bold text-[#4ADE80] tabular-nums tracking-tight">
+                {bandCountStr}
               </div>
-              <div className="flex items-center gap-2.5 px-3 py-2.5 rounded-xl bg-slate-900/90 border border-slate-800 text-xs text-slate-200 shadow-xs">
-                <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
-                <span className="font-semibold">Van gas &amp; route calculations</span>
-              </div>
-              <div className="flex items-center gap-2.5 px-3 py-2.5 rounded-xl bg-slate-900/90 border border-slate-800 text-xs text-slate-200 shadow-xs">
-                <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
-                <span className="font-semibold">1-click PDF stage plots</span>
-              </div>
-              <div className="flex items-center gap-2.5 px-3 py-2.5 rounded-xl bg-slate-900/90 border border-slate-800 text-xs text-slate-200 shadow-xs">
-                <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
-                <span className="font-semibold">Direct show swaps with local acts</span>
-              </div>
+              <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-400">
+                Active Touring Acts
+              </p>
             </div>
 
-            {/* Single Dominant Primary Hero CTA + Quiet Secondary Text Links (D2.2) */}
-            <div className="flex flex-col sm:flex-row sm:flex-wrap items-center justify-center lg:justify-start gap-3 sm:gap-5 pt-1">
-              <button
-                type="button"
-                onClick={() => onSelectTab("venues")}
-                className="w-full sm:w-auto bg-indigo-600 hover:bg-indigo-500 text-white text-xs sm:text-sm font-black py-3.5 px-6 min-h-[48px] rounded-xl transition-all cursor-pointer flex items-center justify-center gap-2 shadow-lg hover:shadow-indigo-500/25 active:scale-95"
-              >
-                <span>Browse Venues (Free)</span>
-                <ArrowRight className="w-4 h-4" />
-              </button>
-              <div className="flex flex-wrap items-center justify-center lg:justify-start gap-x-5 gap-y-2 text-xs sm:text-sm">
-                <a
-                  href="/bands"
-                  onClick={(e) => { e.preventDefault(); onSelectTab("bands"); }}
-                  className="text-slate-300 hover:text-white font-semibold underline-offset-4 hover:underline transition-colors cursor-pointer inline-flex items-center gap-1.5"
-                  id="hero-btn-browse-bands"
-                >
-                  <span>Browse Active Bands</span>
-                  <span aria-hidden="true">&rarr;</span>
-                </a>
-                <a
-                  href="/college-radio"
-                  onClick={(e) => { e.preventDefault(); onSelectTab("college-radio"); }}
-                  className="text-slate-400 hover:text-emerald-300 font-semibold underline-offset-4 hover:underline transition-colors cursor-pointer inline-flex items-center gap-1.5"
-                  id="hero-btn-browse-college-radio"
-                >
-                  <span>College Radio Contacts</span>
-                  <span aria-hidden="true">&rarr;</span>
-                </a>
+            <div className="bg-[#11161C] border border-white/10 border-t-2 border-t-[#4ADE80] rounded-xl px-5 py-6 text-center space-y-1.5">
+              <div className="font-display text-3xl sm:text-4xl font-bold text-[#4ADE80] tabular-nums tracking-tight">
+                50,000+
               </div>
+              <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-400">
+                Tour Miles Routed
+              </p>
             </div>
 
-            {/* Mobile-Optimized Inline Sign-In & Sign-Up Panel */}
-            {!currentAccount && (
-              <div className="pt-2 max-w-xl mx-auto lg:mx-0 w-full" id="hero-inline-auth-panel">
-                <div className="bg-slate-900/95 border border-slate-800 rounded-2xl p-4 sm:p-5 shadow-2xl backdrop-blur-xs space-y-3.5">
-                  
-                  {/* Role Selector Header - Framed for returning members so first-time visitors focus on Browse Venues (D2.2) */}
-                  <div className="space-y-2 border-b border-slate-800/80 pb-3">
-                    <div className="flex items-center justify-between text-xs font-bold text-slate-300">
-                      <span className="flex items-center gap-1.5">
-                        <LogIn className="w-3.5 h-3.5 text-indigo-400" />
-                        <span>Returning Member? Sign in below:</span>
-                      </span>
-                      <span className="text-[11px] text-slate-400 font-normal">
-                        First time? Free discovery above
-                      </span>
-                    </div>
-                    
-                    {/* 4 Role Selector Tabs - Stacked icon + label on mobile for thumb friendliness */}
-                    <div className="grid grid-cols-4 gap-1 p-1 rounded-xl bg-slate-950/90 border border-slate-800">
-                      <button
-                        type="button"
-                        onClick={() => { setHeroRole("Band"); setHeroLoginError(""); setHeroShowForgotLink(false); }}
-                        className={`py-2 px-1 rounded-lg text-xs font-bold transition-all flex flex-col sm:flex-row items-center justify-center gap-1 cursor-pointer min-h-[44px] sm:min-h-[38px] ${
-                          heroRole === "Band"
-                            ? "bg-indigo-600 text-white shadow-xs"
-                            : "text-slate-400 hover:text-white hover:bg-slate-800/60"
-                        }`}
-                      >
-                        <Users className="w-3.5 h-3.5 text-indigo-200 shrink-0" />
-                        <span className="text-[11px] sm:text-xs">Band</span>
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => { setHeroRole("Venue"); setHeroLoginError(""); setHeroShowForgotLink(false); }}
-                        className={`py-2 px-1 rounded-lg text-xs font-bold transition-all flex flex-col sm:flex-row items-center justify-center gap-1 cursor-pointer min-h-[44px] sm:min-h-[38px] ${
-                          heroRole === "Venue"
-                            ? "bg-emerald-600 text-white shadow-xs"
-                            : "text-slate-400 hover:text-white hover:bg-slate-800/60"
-                        }`}
-                      >
-                        <Building className="w-3.5 h-3.5 text-emerald-200 shrink-0" />
-                        <span className="text-[11px] sm:text-xs">Venue</span>
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => { setHeroRole("Sound Engineer"); setHeroLoginError(""); setHeroShowForgotLink(false); }}
-                        className={`py-2 px-1 rounded-lg text-xs font-bold transition-all flex flex-col sm:flex-row items-center justify-center gap-1 cursor-pointer min-h-[44px] sm:min-h-[38px] ${
-                          heroRole === "Sound Engineer"
-                            ? "bg-amber-500 text-slate-950 font-black shadow-xs"
-                            : "text-slate-400 hover:text-white hover:bg-slate-800/60"
-                        }`}
-                        title="Sound Engineer / Audio Tech"
-                      >
-                        <Headphones className="w-3.5 h-3.5 text-amber-200 shrink-0" />
-                        <span className="text-[11px] sm:text-xs">Sound</span>
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => { setHeroRole("Guest"); setHeroLoginError(""); setHeroShowForgotLink(false); }}
-                        className={`py-2 px-1 rounded-lg text-xs font-bold transition-all flex flex-col sm:flex-row items-center justify-center gap-1 cursor-pointer min-h-[44px] sm:min-h-[38px] ${
-                          heroRole === "Guest"
-                            ? "bg-purple-600 text-white shadow-xs"
-                            : "text-slate-400 hover:text-white hover:bg-slate-800/60"
-                        }`}
-                      >
-                        <User className="w-3.5 h-3.5 text-purple-200 shrink-0" />
-                        <span className="text-[11px] sm:text-xs">Guest</span>
-                      </button>
-                    </div>
-                  </div>
-
-                  {/* Feedback / Error Message with Forgot Password Link */}
-                  {heroLoginError && (
-                    <div className="p-3 bg-rose-500/10 border border-rose-500/30 rounded-xl text-xs text-rose-300 space-y-2 animate-in fade-in">
-                      <div className="flex items-center gap-2">
-                        <AlertCircle className="w-4 h-4 text-rose-400 shrink-0" />
-                        <span className="font-semibold">{heroLoginError}</span>
-                      </div>
-                      <div className="pt-1.5 border-t border-rose-500/20 flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-[11.5px]">
-                        <span className="text-slate-400">Can't remember your password?</span>
-                        <button
-                          type="button"
-                          onClick={handleHeroForgotPassword}
-                          className="text-amber-400 hover:text-amber-300 font-bold underline cursor-pointer text-left sm:text-right"
-                        >
-                          Forgot password? Reset here →
-                        </button>
-                      </div>
-                    </div>
-                  )}
-
-                  {heroLoginSuccess && (
-                    <div className="p-3 bg-emerald-500/10 border border-emerald-500/30 rounded-xl text-xs text-emerald-300 flex items-center gap-2">
-                      <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
-                      <span className="font-semibold">{heroLoginSuccess}</span>
-                    </div>
-                  )}
-
-                  {/* Inputs & Actions */}
-                  {heroRole === "Guest" ? (
-                    <div className="space-y-3 py-1">
-                      <p className="text-xs text-slate-300 leading-snug">
-                        Instant access to {venueCountStr} venues, drag-and-drop stage plots, and van fuel calculators with zero password or signup friction.
-                      </p>
-                      <button
-                        type="button"
-                        onClick={handleHeroGuestSignIn}
-                        className="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white font-black text-xs sm:text-sm transition-all shadow-md flex items-center justify-center gap-2 cursor-pointer active:scale-98 min-h-[48px]"
-                      >
-                        <Sparkles className="w-4 h-4 text-purple-200" />
-                        <span>Continue as Guest Explorer (Instant Access)</span>
-                      </button>
-                    </div>
-                  ) : (
-                    <form onSubmit={handleHeroSignIn} className="space-y-3">
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                        <div>
-                          <label className="block text-[11px] font-semibold text-slate-300 mb-1">
-                            Email Address
-                          </label>
-                          <input
-                            type="email"
-                            value={heroEmail}
-                            onChange={(e) => { setHeroEmail(e.target.value); setHeroLoginError(""); }}
-                            placeholder={
-                              heroRole === "Band" ? "band@email.com" : heroRole === "Venue" ? "booking@venue.com" : "tech@domain.com"
-                            }
-                            autoComplete="email"
-                            className="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700/80 text-white placeholder-slate-500 text-sm focus:outline-hidden focus:border-indigo-500 transition-colors min-h-[44px]"
-                          />
-                        </div>
-                        <div>
-                          <div className="flex items-center justify-between mb-1">
-                            <label className="block text-[11px] font-semibold text-slate-300">
-                              Password
-                            </label>
-                            <button
-                              type="button"
-                              onClick={handleHeroForgotPassword}
-                              className="text-[10.5px] text-slate-400 hover:text-amber-400 transition-colors cursor-pointer"
-                            >
-                              Forgot password?
-                            </button>
-                          </div>
-                          <div className="relative">
-                            <input
-                              type={heroShowPassword ? "text" : "password"}
-                              value={heroPassword}
-                              onChange={(e) => { setHeroPassword(e.target.value); setHeroLoginError(""); }}
-                              placeholder="Enter your password"
-                              autoComplete="current-password"
-                              className="w-full pl-3.5 pr-10 py-2.5 rounded-xl bg-slate-950 border border-slate-700/80 text-white placeholder-slate-500 text-sm focus:outline-hidden focus:border-indigo-500 transition-colors min-h-[44px]"
-                            />
-                            <button
-                              type="button"
-                              onClick={() => setHeroShowPassword(prev => !prev)}
-                              className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-200 p-1 cursor-pointer min-h-[36px] min-w-[36px] flex items-center justify-center"
-                              aria-label="Toggle password visibility"
-                            >
-                              {heroShowPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
-                            </button>
-                          </div>
-                        </div>
-                      </div>
-
-                      <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 pt-1">
-                        <button
-                          type="submit"
-                          disabled={heroLoginLoading}
-                          className="w-full sm:flex-1 py-3 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-black text-xs sm:text-sm transition-all shadow-md flex items-center justify-center gap-2 cursor-pointer active:scale-98 disabled:opacity-60 min-h-[46px]"
-                        >
-                          {heroLoginLoading ? (
-                            <>
-                              <RefreshCw className="w-4 h-4 animate-spin" />
-                              <span>Signing In...</span>
-                            </>
-                          ) : (
-                            <>
-                              <LogIn className="w-4 h-4" />
-                              <span>Sign In as {heroRole === "Sound Engineer" ? "Sound Tech" : heroRole}</span>
-                            </>
-                          )}
-                        </button>
-
-                        <button
-                          type="button"
-                          onClick={handleHeroSignUp}
-                          className="w-full sm:w-auto py-3 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 hover:text-white border border-slate-700 font-bold text-xs sm:text-sm transition-all cursor-pointer flex items-center justify-center gap-1.5 min-h-[46px]"
-                          title="Register a new account"
-                        >
-                          <span>Sign Up Free</span>
-                        </button>
-                      </div>
-                    </form>
-                  )}
-                </div>
+            <div className="bg-[#11161C] border border-white/10 border-t-2 border-t-[#4ADE80] rounded-xl px-5 py-6 text-center space-y-1.5">
+              <div className="font-display text-3xl sm:text-4xl font-bold text-[#4ADE80] tabular-nums tracking-tight">
+                0%
               </div>
-            )}
-
-            {/* Retention & Discovery Section: Popular Tour Hubs */}
-            <div className="pt-2 text-left space-y-2 border-t border-slate-900">
-              <div className="flex items-center justify-between text-xs text-slate-400">
-                <span className="font-bold text-slate-300 flex items-center gap-1.5">
-                  <MapPin className="w-3.5 h-3.5 text-indigo-400" />
-                  <span>Popular Tour Hubs:</span>
-                </span>
-                <span className="text-[11px] text-slate-400 hidden sm:inline">Tap to inspect verified stages</span>
-              </div>
-              <div className="flex flex-wrap items-center gap-1.5">
-                {[
-                  { name: "Austin, TX", slug: "austin-tx", count: "182" },
-                  { name: "Seattle, WA", slug: "seattle-wa", count: "114" },
-                  { name: "Chicago, IL", slug: "chicago-il", count: "168" },
-                  { name: "Nashville, TN", slug: "nashville-tn", count: "146" },
-                  { name: "Brooklyn, NY", slug: "brooklyn-ny", count: "195" },
-                  { name: "Denver, CO", slug: "denver-co", count: "108" },
-                  { name: "Los Angeles, CA", slug: "los-angeles-ca", count: "210" },
-                  { name: "Portland, OR", slug: "portland-or", count: "98" }
-                ].map((hub) => (
-                  <a
-                    key={hub.slug}
-                    href={`/venues/${hub.slug}`}
-                    onClick={(e) => {
-                      e.preventDefault();
-                      onSelectTab("venues");
-                      try {
-                        window.history.pushState(null, '', `/venues/${hub.slug}`);
-                      } catch (_) {}
-                    }}
-                    className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-900/90 hover:bg-slate-800 text-[11.5px] text-slate-300 hover:text-white border border-slate-800 hover:border-indigo-500/50 transition-all cursor-pointer active:scale-95"
-                  >
-                    <span className="font-medium">{hub.name}</span>
-                    <span className="text-[10px] text-indigo-400 font-mono font-semibold">({hub.count})</span>
-                  </a>
-                ))}
-              </div>
-            </div>
-
-            {/* Micro Quick-Launch Free Tools Row for Mobile ADHD-Friendly Scanning */}
-            <div className="grid grid-cols-3 gap-2 pt-1 text-center">
-              <a
-                href="/tools/stage-plot"
-                onClick={(e) => {
-                  e.preventDefault();
-                  onSelectTab("plot");
-                  try { window.history.pushState(null, '', '/tools/stage-plot'); } catch (_) {}
-                }}
-                className="p-2.5 rounded-xl bg-slate-900/80 hover:bg-slate-800/90 border border-slate-800 text-left transition-all cursor-pointer group"
-              >
-                <div className="flex items-center gap-1.5 text-xs font-bold text-slate-200 group-hover:text-indigo-300">
-                  <Sliders className="w-3.5 h-3.5 text-indigo-400 shrink-0" />
-                  <span className="truncate">Stage Plot</span>
-                </div>
-                <p className="text-[10.5px] text-slate-400 truncate mt-0.5">Drag &amp; drop gear</p>
-              </a>
-
-              <a
-                href="/rider"
-                onClick={(e) => {
-                  e.preventDefault();
-                  onSelectTab("rider");
-                  try { window.history.pushState(null, '', '/rider'); } catch (_) {}
-                }}
-                className="p-2.5 rounded-xl bg-slate-900/80 hover:bg-slate-800/90 border border-slate-800 text-left transition-all cursor-pointer group"
-              >
-                <div className="flex items-center gap-1.5 text-xs font-bold text-slate-200 group-hover:text-emerald-300">
-                  <FileText className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
-                  <span className="truncate">Tech Rider</span>
-                </div>
-                <p className="text-[10.5px] text-slate-400 truncate mt-0.5">1-click PDF builder</p>
-              </a>
-
-              <a
-                href="/tour"
-                onClick={(e) => {
-                  e.preventDefault();
-                  onSelectTab("tour");
-                  try { window.history.pushState(null, '', '/tour'); } catch (_) {}
-                }}
-                className="p-2.5 rounded-xl bg-slate-900/80 hover:bg-slate-800/90 border border-slate-800 text-left transition-all cursor-pointer group"
-              >
-                <div className="flex items-center gap-1.5 text-xs font-bold text-slate-200 group-hover:text-amber-300">
-                  <Navigation className="w-3.5 h-3.5 text-amber-400 shrink-0" />
-                  <span className="truncate">Van Mileage</span>
-                </div>
-                <p className="text-[10.5px] text-slate-400 truncate mt-0.5">Drive times &amp; gas</p>
-              </a>
-            </div>
-
-            <div className="flex flex-wrap items-center justify-center lg:justify-start gap-x-3 gap-y-1 text-xs text-slate-400 pt-1">
-              <span>100% free venue discovery forever</span>
-              <span aria-hidden="true">·</span>
-              <span>No credit card needed</span>
-              <span aria-hidden="true">·</span>
-              <span>7-day money-back guarantee</span>
-              <span aria-hidden="true">·</span>
-              <a 
-                href="/compare" 
-                onClick={(e) => { e.preventDefault(); onSelectTab("compare"); window.history.pushState(null, '', '/compare'); }}
-                className="text-indigo-400 hover:text-indigo-300 hover:underline font-semibold"
-              >
-                Compare vs Rivals →
-              </a>
+              <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-400">
+                Booking Commissions
+              </p>
             </div>
           </div>
 
-          {/* Hero Visual Preview / Logged-in Summary */}
-          <div className="lg:col-span-5 space-y-4">
-            {currentAccount ? (
-              <div className="bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-3.5 shadow-xl text-xs">
-                <div className="flex justify-between items-center pb-2.5 border-b border-slate-800">
-                  <div className="flex items-center gap-2">
-                    <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                    <span className="font-bold text-white text-sm">
-                      {(currentAccount.contactEmail?.trim().toLowerCase() === "littlerusty@gmail.com" || currentAccount.name === "littlerusty") ? "Dr Hadit" : currentAccount.name}
-                    </span>
-                  </div>
-                  <span className="px-2 py-0.5 rounded text-[10px] font-bold uppercase bg-slate-800 text-slate-300 border border-slate-700">
-                    {currentAccount.type}
-                  </span>
-                </div>
-
-                <div className="flex items-center justify-between text-slate-400 text-xs">
-                  <span>Hometown:</span>
-                  <span className="text-white font-medium">{currentAccount.city}</span>
-                </div>
-
-                <div className="flex items-center justify-between text-slate-400 text-xs">
-                  <span>30-Day Pass:</span>
-                  <span className={`font-bold ${activeAccess ? "text-emerald-400" : "text-amber-400"}`}>
-                    {activeAccess ? `Active (${accessDetails.remainingDays}d)` : "Free Account (Venue Access Active)"}
-                  </span>
-                </div>
-
-                <div className="pt-2 flex gap-2">
-                  {onTriggerEditAccount && (
-                    <button
-                      type="button"
-                      onClick={onTriggerEditAccount}
-                      className="flex-1 bg-slate-800 hover:bg-slate-700 text-white font-semibold py-2 px-3 rounded-lg text-xs transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
-                    >
-                      <Settings className="w-3.5 h-3.5" />
-                      <span>Edit Profile</span>
-                    </button>
-                  )}
-                  {!activeAccess && (
-                    <button
-                      type="button"
-                      onClick={() => setShowPayPalModal(true)}
-                      className="flex-1 bg-amber-400 hover:bg-amber-300 text-slate-950 font-black py-2 px-3 rounded-lg text-xs transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
-                    >
-                      <Lock className="w-3.5 h-3.5" />
-                      <span>Unlock Pass ($9.99)</span>
-                    </button>
-                  )}
-                </div>
-              </div>
-            ) : null}
-
-            <div className="rounded-2xl overflow-hidden border border-slate-800 shadow-2xl">
-              <VenueDirectoryScreenshot className="w-full h-auto" />
-            </div>
-          </div>
-        </div>
-      </section>
-      
-      {/* Verified Scale Metrics & Live Proof */}
-      <section className="bg-slate-900 border border-slate-800 rounded-3xl p-6 md:p-8 text-white shadow-xl space-y-6" id="proof-metrics-banner">
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
-          <div className="space-y-1">
-            <div className="text-2xl md:text-3xl font-black text-emerald-400 font-mono tabular-nums">{venueCountStr}</div>
-            <p className="text-xs font-bold text-slate-200 uppercase tracking-wider">Independent Venues</p>
-            <p className="text-xs text-slate-400">All 48 Lower States + DC</p>
-          </div>
-          <div className="space-y-1">
-            <div className="text-2xl md:text-3xl font-black text-amber-400 font-mono tabular-nums">{bandCountStr}</div>
-            <p className="text-xs font-bold text-slate-200 uppercase tracking-wider">Active Touring Acts</p>
-            <div className="flex items-center justify-center gap-1.5 pt-0.5">
-              <div className="flex -space-x-1.5 overflow-hidden">
-                <span className="inline-flex items-center justify-center w-5 h-5 rounded-full bg-indigo-700 text-white text-[9px] font-bold border border-slate-900" title="The Static Tide (Portland, OR)">ST</span>
-                <span className="inline-flex items-center justify-center w-5 h-5 rounded-full bg-amber-600 text-white text-[9px] font-bold border border-slate-900" title="Albert Castiglia (Miami, FL)">AC</span>
-                <span className="inline-flex items-center justify-center w-5 h-5 rounded-full bg-emerald-700 text-white text-[9px] font-bold border border-slate-900" title="The Steepwater Band (Chicago, IL)">SB</span>
-                <span className="inline-flex items-center justify-center w-5 h-5 rounded-full bg-purple-700 text-white text-[9px] font-bold border border-slate-900" title="Lowdown Brass Band (Chicago, IL)">LB</span>
-              </div>
-              <span className="text-[10px] text-slate-400 font-medium">{bandCountStr} Verified Bands</span>
-            </div>
-          </div>
-          <div className="space-y-1">
-            <div className="text-2xl md:text-3xl font-black text-indigo-400 font-mono tabular-nums">50,000+</div>
-            <p className="text-xs font-bold text-slate-200 uppercase tracking-wider">Tour Miles Mapped</p>
-            <p className="text-xs text-slate-400">Real Drive Times &amp; Gas Budgets</p>
-          </div>
-          <div className="space-y-1">
-            <div className="text-2xl md:text-3xl font-black text-emerald-400 font-mono tabular-nums">100%</div>
-            <p className="text-xs font-bold text-slate-200 uppercase tracking-wider">Money-Back Guarantee</p>
-            <p className="text-xs text-slate-400">7-Day Risk-Free Full Refund</p>
-          </div>
-        </div>
-
-        {/* Live Substantiation, Star Rating & Verification Links (D1.4, D3.1, D3.5, D2.3) */}
-        <div className="pt-4 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400">
-          <div className="flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-            <span>14 club contacts re-verified this week • 42 active tour routes planned this month</span>
-            <span aria-hidden="true">·</span>
+          {/* Dated Verification & Plain Trustpilot Row (D3.1, D3.5) */}
+          <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs text-slate-400 pt-1">
             <a
               href="/verification"
-              onClick={(e) => { e.preventDefault(); onSelectTab("verification"); window.history.pushState(null, '', '/verification'); }}
-              className="text-emerald-400 hover:underline font-bold inline-flex items-center gap-1"
-            >
-              <span>Verification Log</span>
-              <ArrowRight className="w-3 h-3" />
-            </a>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-2.5">
-            <a
-              href="/verification"
-              onClick={(e) => { e.preventDefault(); onSelectTab("verification"); window.history.pushState(null, '', '/verification'); }}
-              className="text-emerald-400 hover:text-emerald-300 font-mono text-[11px] font-bold inline-flex items-center gap-1.5 hover:underline"
+              onClick={(e) => { e.preventDefault(); onSelectTab("verification"); window.history.pushState(null, "", "/verification"); }}
+              className="text-[#4ADE80] hover:underline font-mono font-semibold inline-flex items-center gap-1.5"
               title="Inspect GigLizard's dated directory verification audit log"
             >
-              <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
+              <ShieldCheck className="w-3.5 h-3.5 shrink-0" />
               <span>Directory Freshness Verified • Oct 2026</span>
             </a>
-            <span aria-hidden="true">·</span>
+            <span className="text-slate-700" aria-hidden="true">·</span>
+            <span>No credit card required</span>
+            <span className="text-slate-700" aria-hidden="true">·</span>
             <a
               href="https://www.trustpilot.com/review/giglizard.us"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-slate-400 hover:text-white inline-flex items-center gap-1 hover:underline text-[11px]"
-              title="View or leave a review on GigLizard's Trustpilot profile"
+              className="text-slate-400 hover:text-white inline-flex items-center gap-1 transition-colors"
             >
               <span>Review on Trustpilot</span>
-              <ExternalLink className="w-3 h-3 text-slate-400" />
+              <ExternalLink className="w-3 h-3" />
             </a>
-            <span aria-hidden="true">·</span>
-            <button
-              type="button"
-              onClick={() => {
-                const target = document.getElementById("pricing-section-container") || document.getElementById("compare-plans-cta");
-                if (target) {
-                  target.scrollIntoView({ behavior: "smooth" });
-                } else {
-                  onSelectTab("pricing");
-                }
-              }}
-              className="text-amber-400 hover:text-amber-300 font-bold hover:underline cursor-pointer"
-            >
-              Jump to Pricing ($9.99 / $0) ↓
-            </button>
-            <span aria-hidden="true">·</span>
-            <button
-              type="button"
-              onClick={() => onSelectTab("about")}
-              className="text-indigo-400 hover:text-indigo-300 hover:underline cursor-pointer"
-            >
-              About Founder
-            </button>
           </div>
         </div>
       </section>
 
-      {/* Registration Confirmation Modal */}
-      {registeredSuccessAccount && (
-        <div className="fixed inset-0 z-50 overflow-y-auto flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-xs" id="registration-success-overlay">
-          <div className="bg-white rounded-3xl border border-gray-100 max-w-lg w-full p-6 md:p-8 space-y-5 shadow-2xl relative animate-scale-up" id="registration-success-dialog">
-            <button 
-              onClick={() => setRegisteredSuccessAccount(null)}
-              className="absolute top-4 right-4 p-2 text-gray-400 hover:text-gray-600 rounded-full hover:bg-gray-100 transition-all cursor-pointer"
-            >
-              <X className="w-5 h-5" />
-            </button>
+      {/* =====================================================================
+          SECTION 2: VENUE DIRECTORY & FREE TOUR TOOLKIT (STATED ONCE)
+      ====================================================================== */}
+      <section
+        className="py-24 md:py-28 px-4 sm:px-6 lg:px-8 border-t border-white/[0.07]"
+        id="home-featured-matrix-section"
+      >
+        <div className="max-w-6xl mx-auto space-y-14">
+          <div className="text-center space-y-4">
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#4ADE80]">
+              One Workspace for the Whole Run
+            </p>
+            <h2 className="font-display uppercase font-bold text-4xl sm:text-5xl tracking-tight text-white">
+              Direct Venues &amp; Free Production Tools
+            </h2>
+            <p className="text-[17px] sm:text-lg leading-[1.6] text-slate-400 max-w-[650px] mx-auto">
+              Search stage booking emails, build stage plots, write promoter-ready riders, estimate van fuel, and design gig posters in one place—always $0.
+            </p>
+          </div>
 
-            <div className="text-center space-y-2">
-              <div className="bg-emerald-100 text-emerald-700 p-3 rounded-full w-16 h-16 flex items-center justify-center mx-auto shadow-inner">
-                <CheckCircle className="w-9 h-9 text-emerald-600" />
+          {/* 2-Column Dark Bento Showcase matching attached reference aesthetic */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch" id="four-core-elements-row">
+            {/* Left Column (7 cols): Live Venue Directory Preview */}
+            <div className="lg:col-span-7 bg-[#11161C] border border-white/10 rounded-2xl p-6 sm:p-8 flex flex-col justify-between gap-6">
+              <div className="space-y-5">
+                <div className="flex items-center justify-between gap-3">
+                  <h3 className="font-display text-lg uppercase tracking-wider font-bold text-white">
+                    Active Venue Directory
+                  </h3>
+                  <span className="text-xs font-mono text-[#4ADE80]">
+                    {venueCountStr} US Stages · Free
+                  </span>
+                </div>
+
+                {/* Clickable sample rooms showing exact data density */}
+                <div className="space-y-3">
+                  {[
+                    {
+                      name: "The Crocodile",
+                      city: "Seattle, WA",
+                      cap: "550 Cap",
+                      genre: "Rock / Indie",
+                      spec: "PA + Tech Included · Direct Booker Email",
+                      href: "/venues/seattle-wa",
+                    },
+                    {
+                      name: "Mohawk",
+                      city: "Austin, TX",
+                      cap: "600 Cap",
+                      genre: "Indie / Punk",
+                      spec: "Indoor + Outdoor Stages · Verified Inbox",
+                      href: "/venues/austin-tx",
+                    },
+                    {
+                      name: "Empty Bottle",
+                      city: "Chicago, IL",
+                      cap: "400 Cap",
+                      genre: "Alt / Garage",
+                      spec: "Backline Notes · Verified Booking Contact",
+                      href: "/venues/chicago-il",
+                    },
+                  ].map((club) => (
+                    <a
+                      key={club.name}
+                      href={club.href}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        onSelectTab("venues");
+                        try {
+                          window.history.pushState(null, "", club.href);
+                        } catch (_) {}
+                      }}
+                      className="block rounded-xl bg-[#0B0E11] border border-white/[0.08] hover:border-[#4ADE80]/50 p-4 transition-colors group"
+                    >
+                      <div className="flex items-start justify-between gap-3">
+                        <div className="space-y-1">
+                          <div className="font-display text-lg uppercase tracking-wide font-bold text-white group-hover:text-[#4ADE80] transition-colors">
+                            {club.name}
+                          </div>
+                          <p className="text-sm text-slate-400">
+                            {club.city} <span className="mx-1.5 text-slate-600">·</span> {club.cap}{" "}
+                            <span className="mx-1.5 text-slate-600">·</span>{" "}
+                            <span className="text-slate-300">{club.genre}</span>
+                          </p>
+                        </div>
+                        <ArrowRight className="w-4 h-4 text-slate-500 group-hover:text-[#4ADE80] group-hover:translate-x-0.5 transition-all shrink-0 mt-1" />
+                      </div>
+                      <p className="text-xs text-[#4ADE80]/90 font-mono mt-2.5 flex items-center gap-1.5">
+                        <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
+                        <span>{club.spec}</span>
+                      </p>
+                    </a>
+                  ))}
+                </div>
               </div>
-              <h3 className="text-xl font-black text-slate-900 tracking-tight">
-                {registeredSuccessAccount.type === "Band"
-                  ? "Band Successfully Registered! 🎉"
-                  : registeredSuccessAccount.type === "Venue"
-                  ? "Venue Successfully Registered! 🎉"
-                  : "Sound Engineer Successfully Registered! 🎉"}
-              </h3>
-              <p className="text-xs text-gray-500 leading-relaxed max-w-sm mx-auto">
-                Welcome, <strong className="text-slate-800">{registeredSuccessAccount.name}</strong>. Your profile is now saved and active in the directory.
-              </p>
+
+              <div className="pt-2">
+                <button
+                  type="button"
+                  onClick={() => onSelectTab("venues")}
+                  className="w-full py-3.5 px-6 rounded-xl bg-[#4ADE80] hover:bg-[#5CE68F] text-[#0B0E11] font-bold text-sm transition-colors cursor-pointer inline-flex items-center justify-center gap-2"
+                >
+                  <span>Search All {venueCountStr} Venues Free</span>
+                  <ArrowRight className="w-4 h-4" />
+                </button>
+              </div>
             </div>
 
-            <div className="bg-slate-50 p-4 rounded-2xl border border-gray-200 space-y-2.5 text-xs">
-              <div className="flex justify-between items-center text-slate-700 pb-2 border-b border-gray-200">
-                <span className="text-gray-500 font-semibold">Registered Entity:</span>
-                <span className="font-extrabold text-slate-900">{registeredSuccessAccount.name} ({registeredSuccessAccount.city})</span>
+            {/* Right Column (5 cols): The 4 Free Tour & Stage Tools (Stated Once) */}
+            <div className="lg:col-span-5 bg-[#11161C] border border-white/10 rounded-2xl p-6 sm:p-8 flex flex-col justify-between gap-6">
+              <div className="space-y-5">
+                <div className="flex items-center justify-between gap-3">
+                  <h3 className="font-display text-lg uppercase tracking-wider font-bold text-white">
+                    Tour &amp; Stage Toolkit
+                  </h3>
+                  <span className="text-xs font-mono text-slate-400">4 Free Tools</span>
+                </div>
+
+                <div className="divide-y divide-white/[0.07]">
+                  <a
+                    href="/tools/stage-plot"
+                    onClick={(e) => { e.preventDefault(); onSelectTab("plot"); }}
+                    id="element-responsive-stage"
+                    className="group py-4 first:pt-0 flex items-start gap-4 no-underline"
+                  >
+                    <div className="w-10 h-10 rounded-xl bg-[#4ADE80]/10 border border-[#4ADE80]/25 text-[#4ADE80] flex items-center justify-center shrink-0 mt-0.5">
+                      <Sliders className="w-5 h-5" />
+                    </div>
+                    <div className="flex-1 min-w-0 space-y-1">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="text-base font-bold text-white group-hover:text-[#4ADE80] transition-colors">
+                          Stage Plot Maker
+                        </span>
+                        <ArrowRight className="w-4 h-4 text-slate-500 group-hover:text-[#4ADE80] group-hover:translate-x-0.5 transition-all shrink-0" />
+                      </div>
+                      <p className="text-sm text-slate-400 leading-relaxed">
+                        Drag-and-drop drums, amps, and wedges with 1-click PDF export for venues.
+                      </p>
+                    </div>
+                  </a>
+
+                  <a
+                    href="/rider"
+                    onClick={(e) => { e.preventDefault(); onSelectTab("rider"); }}
+                    id="element-professional-tech"
+                    className="group py-4 flex items-start gap-4 no-underline"
+                  >
+                    <div className="w-10 h-10 rounded-xl bg-[#4ADE80]/10 border border-[#4ADE80]/25 text-[#4ADE80] flex items-center justify-center shrink-0 mt-0.5">
+                      <FileText className="w-5 h-5" />
+                    </div>
+                    <div className="flex-1 min-w-0 space-y-1">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="text-base font-bold text-white group-hover:text-[#4ADE80] transition-colors">
+                          Tech Rider Builder
+                        </span>
+                        <ArrowRight className="w-4 h-4 text-slate-500 group-hover:text-[#4ADE80] group-hover:translate-x-0.5 transition-all shrink-0" />
+                      </div>
+                      <p className="text-sm text-slate-400 leading-relaxed">
+                        Formatted input patch lists, monitor mixes, and +48V notes ready for promoters.
+                      </p>
+                    </div>
+                  </a>
+
+                  <a
+                    href="/tour"
+                    onClick={(e) => { e.preventDefault(); onSelectTab("tour"); }}
+                    id="element-ai-tour-scheduler"
+                    className="group py-4 flex items-start gap-4 no-underline"
+                  >
+                    <div className="w-10 h-10 rounded-xl bg-[#4ADE80]/10 border border-[#4ADE80]/25 text-[#4ADE80] flex items-center justify-center shrink-0 mt-0.5">
+                      <Compass className="w-5 h-5" />
+                    </div>
+                    <div className="flex-1 min-w-0 space-y-1">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="text-base font-bold text-white group-hover:text-[#4ADE80] transition-colors">
+                          Tour Planner
+                        </span>
+                        <ArrowRight className="w-4 h-4 text-slate-500 group-hover:text-[#4ADE80] group-hover:translate-x-0.5 transition-all shrink-0" />
+                      </div>
+                      <p className="text-sm text-slate-400 leading-relaxed">
+                        Map realistic drive times, corridor cities, and van gas budgets between anchor dates.
+                      </p>
+                    </div>
+                  </a>
+
+                  <a
+                    href="/tools/poster-designer"
+                    onClick={(e) => { e.preventDefault(); onSelectTab("poster"); }}
+                    id="element-promo-poster"
+                    className="group py-4 last:pb-0 flex items-start gap-4 no-underline"
+                  >
+                    <div className="w-10 h-10 rounded-xl bg-[#4ADE80]/10 border border-[#4ADE80]/25 text-[#4ADE80] flex items-center justify-center shrink-0 mt-0.5">
+                      <Image className="w-5 h-5" />
+                    </div>
+                    <div className="flex-1 min-w-0 space-y-1">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="text-base font-bold text-white group-hover:text-[#4ADE80] transition-colors">
+                          Concert Poster Studio
+                        </span>
+                        <ArrowRight className="w-4 h-4 text-slate-500 group-hover:text-[#4ADE80] group-hover:translate-x-0.5 transition-all shrink-0" />
+                      </div>
+                      <p className="text-sm text-slate-400 leading-relaxed">
+                        Print-ready halftone flyers and social gig posters with zero design subscriptions.
+                      </p>
+                    </div>
+                  </a>
+                </div>
               </div>
-              <div className="flex justify-between items-center text-slate-700 pb-2 border-b border-gray-200">
-                <span className="text-gray-500 font-semibold">Account Tier:</span>
-                <span className="font-extrabold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">
-                  Free Account Active
-                </span>
+
+              <div className="pt-2 border-t border-white/[0.07] flex items-center justify-between text-xs">
+                <span className="text-slate-400">Built for 50–1,500 cap stage runs</span>
+                <a
+                  href="/features"
+                  onClick={(e) => { e.preventDefault(); onSelectTab("features"); }}
+                  className="text-[#4ADE80] hover:underline font-semibold"
+                >
+                  All Features &rarr;
+                </a>
               </div>
-              <div className="flex justify-between items-center text-slate-700">
-                <span className="text-gray-500 font-semibold">Booking Email:</span>
-                <span className="font-mono text-slate-900 font-bold">{registeredSuccessAccount.contactEmail}</span>
-              </div>
-              {registeredSuccessAccount.type === "Band" && (() => {
-                const musicInfo = resolveBandMusicLinks(registeredSuccessAccount);
-                return (
-                  <div className="flex justify-between items-center text-slate-700 pt-2 border-t border-gray-200">
-                    <span className="text-gray-500 font-semibold">Music / EPK:</span>
-                    {musicInfo.hasMusic && musicInfo.listenUrl ? (
-                      <a
-                        href={musicInfo.listenUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 text-emerald-700 font-black bg-emerald-100 hover:bg-emerald-200 px-2.5 py-1 rounded text-xs transition-colors"
-                      >
-                        <Headphones className="w-3.5 h-3.5" />
-                        <span>Listen ({musicInfo.platformLabel})</span>
-                        <ExternalLink className="w-2.5 h-2.5" />
-                      </a>
-                    ) : musicInfo.hasEpk && musicInfo.epkUrl ? (
-                      <a
-                        href={musicInfo.epkUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 text-indigo-700 font-black bg-indigo-100 hover:bg-indigo-200 px-2.5 py-1 rounded text-xs transition-colors"
-                      >
-                        <FileText className="w-3.5 h-3.5" />
-                        <span>View EPK</span>
-                      </a>
-                    ) : (
-                      <span className="text-xs text-gray-400 italic">Not listed</span>
-                    )}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* =====================================================================
+          SECTION 3: SIMPLE PRICING (STATED ONCE) + COMPACT FAQ
+      ====================================================================== */}
+      <section
+        className="py-24 md:py-28 px-4 sm:px-6 lg:px-8 border-t border-white/[0.07]"
+        id="tiers-comparer-block"
+      >
+        <div className="max-w-5xl mx-auto space-y-14">
+          <div className="text-center space-y-4">
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#4ADE80]">
+              Transparent Pricing · Cancel Anytime
+            </p>
+            <h2 className="font-display uppercase font-bold text-4xl sm:text-5xl tracking-tight text-white">
+              Free for Bands, $9.99 Band &amp; Radio Contacts
+            </h2>
+            <p className="text-[17px] sm:text-lg leading-[1.6] text-slate-400 max-w-[650px] mx-auto">
+              Every venue email and touring tool is free for good. Grab a $9.99/mo pass when you want direct contacts for touring bands and college radio stations—cancel anytime.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6" id="role-tiers-selector">
+            {/* Tier 1: Free Forever */}
+            <div className="bg-[#11161C] border border-white/10 rounded-2xl p-8 flex flex-col justify-between gap-8">
+              <div className="space-y-6">
+                <div className="space-y-2 pb-6 border-b border-white/[0.08]">
+                  <p className="text-xs font-semibold uppercase tracking-widest text-slate-400">
+                    Venues &amp; Stage Suite
+                  </p>
+                  <div className="flex items-baseline gap-2">
+                    <span className="font-display text-5xl font-bold text-white">$0</span>
+                    <span className="text-sm text-slate-400">/ forever</span>
                   </div>
-                );
-              })()}
-            </div>
-
-            <div className="space-y-2 text-xs text-gray-600 bg-indigo-50/50 p-4 rounded-xl border border-indigo-100">
-              <h4 className="font-black text-indigo-950 text-xs uppercase tracking-wider flex items-center gap-1.5">
-                <Sparkles className="w-3.5 h-3.5 text-indigo-600" />
-                What's Unlocked On Your Free Account:
-              </h4>
-              <ul className="space-y-1.5 pl-1 pt-1 text-[11.5px]">
-                <li className="flex items-start gap-1.5">
-                  <Check className="w-3.5 h-3.5 text-emerald-600 flex-shrink-0 mt-0.5" />
-                  <span><strong>100% Free Nationwide Venue Directory:</strong> Access all venue addresses, capacities, and booking emails across all 48 continental states.</span>
-                </li>
-                <li className="flex items-start gap-1.5">
-                  <Check className="w-3.5 h-3.5 text-emerald-600 flex-shrink-0 mt-0.5" />
-                  <span><strong>Stage Plot & Tech Rider Sync:</strong> Your band details automatically populate the stage plot and rider builders.</span>
-                </li>
-                <li className="flex items-start gap-1.5">
-                  <Lock className="w-3.5 h-3.5 text-amber-600 flex-shrink-0 mt-0.5" />
-                  <span><strong>Band-to-Band Contacts:</strong> Other band booking contacts remain protected/blurred for free accounts (unlock with a $9.99 30-day pass anytime).</span>
-                </li>
-              </ul>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
-              <button
-                type="button"
-                onClick={() => {
-                  setRegisteredSuccessAccount(null);
-                  onSelectTab("venues");
-                }}
-                className="py-3 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-xs shadow-md cursor-pointer transition-all flex items-center justify-center gap-1.5"
-              >
-                <MapPin className="w-3.5 h-3.5" />
-                Browse Venues (Free)
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setRegisteredSuccessAccount(null);
-                  onSelectTab("bands");
-                }}
-                className="py-3 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-extrabold text-xs cursor-pointer transition-all flex items-center justify-center gap-1.5"
-              >
-                <Users className="w-3.5 h-3.5 text-slate-600" />
-                View Band Directory
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* Core Touring Features Grid */}
-      <section className="space-y-6" id="home-featured-matrix-section">
-        <div className="space-y-2 text-center md:text-left">
-          <div className="text-xs font-semibold uppercase tracking-wider text-indigo-600">
-            Included Production &amp; Touring Suite
-          </div>
-          <h2 className="text-2xl md:text-3xl font-black text-slate-900 tracking-tight">
-            Feel in Control of Every Leg of the Tour
-          </h2>
-          <p className="text-xs md:text-sm text-gray-500 max-w-2xl leading-relaxed">
-            Book the gig. Fill open middle dates. Route the van. Eliminate soundcheck chaos. Four free, musician-built tools to keep your tour calm, organized, and on schedule.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6" id="four-core-elements-row">
-          
-          {/* Feature 1: Stage Plot Designer */}
-          <a 
-            href="/tools/stage-plot"
-            onClick={(e) => {
-              e.preventDefault();
-              onSelectTab("plot");
-            }}
-            className="group bg-white rounded-2xl border border-gray-200/80 hover:border-orange-300 p-5 space-y-4 transition-all hover:shadow-lg cursor-pointer flex flex-col justify-between text-left no-underline" 
-            id="element-responsive-stage"
-          >
-            <div className="space-y-3">
-              <div className="flex items-center justify-between">
-                <div className="bg-orange-500 text-white p-2.5 rounded-xl w-10 h-10 flex items-center justify-center shadow-xs">
-                  <Sliders className="w-5 h-5" />
+                  <p className="text-sm text-slate-400">
+                    No credit card required. Start booking immediately.
+                  </p>
                 </div>
-                <span className="text-xs text-orange-700 font-semibold">
-                  Free Stage Plot Tool
-                </span>
-              </div>
-              <div>
-                <h3 className="text-base font-bold text-slate-900 group-hover:text-orange-600 transition-colors">
-                  Stage Plot Designer
-                </h3>
-                <p className="text-xs text-gray-500 mt-1 leading-relaxed">
-                  Drag and drop gear to map drum kits, amps, and monitor wedges. Export a sharp PDF so venue promoters know your exact stage requirements and soundchecks run smooth.
-                </p>
-              </div>
 
-              <div className="rounded-xl overflow-hidden border border-slate-200 shadow-2xs group-hover:scale-[1.01] transition-transform">
-                <StagePlotScreenshot />
-              </div>
-            </div>
-
-            <div className="pt-2 text-xs font-bold text-orange-600 flex items-center gap-1 group-hover:translate-x-0.5 transition-transform">
-              Open Plot Designer Page ($0) <ArrowRight className="w-3.5 h-3.5" />
-            </div>
-          </a>
-
-          {/* Feature 2: Tech Rider Builder */}
-          <a 
-            href="/rider"
-            onClick={(e) => {
-              e.preventDefault();
-              onSelectTab("rider");
-            }}
-            className="group bg-white rounded-2xl border border-gray-200/80 hover:border-blue-300 p-5 space-y-4 transition-all hover:shadow-lg cursor-pointer flex flex-col justify-between text-left no-underline" 
-            id="element-professional-tech"
-          >
-            <div className="space-y-3">
-              <div className="flex items-center justify-between">
-                <div className="bg-blue-600 text-white p-2.5 rounded-xl w-10 h-10 flex items-center justify-center shadow-xs">
-                  <FileText className="w-5 h-5" />
-                </div>
-                <span className="text-xs text-blue-700 font-semibold">
-                  Dedicated Tool (/rider)
-                </span>
-              </div>
-              <div>
-                <h3 className="text-base font-bold text-slate-900 group-hover:text-blue-600 transition-colors">
-                  Tech Rider Builder
-                </h3>
-                <p className="text-xs text-gray-500 mt-1 leading-relaxed">
-                  Build formatted channel patch lists, vocal mic choices, and +48V phantom power notes. Eliminate venue soundcheck chaos and keep the sound engineer prepared before load-in.
-                </p>
+                <ul className="space-y-3.5 text-sm text-slate-300">
+                  <li className="flex items-start gap-2.5">
+                    <Check className="w-4 h-4 text-[#4ADE80] shrink-0 mt-0.5" />
+                    <span>All {venueCountStr} Lower 48 venues &amp; direct booking emails</span>
+                  </li>
+                  <li className="flex items-start gap-2.5">
+                    <Check className="w-4 h-4 text-[#4ADE80] shrink-0 mt-0.5" />
+                    <span>Stage Plot Maker, Tech Rider, Poster Studio &amp; Tour Planner</span>
+                  </li>
+                  <li className="flex items-start gap-2.5">
+                    <Check className="w-4 h-4 text-[#4ADE80] shrink-0 mt-0.5" />
+                    <span>Free public profile listing for your band, venue, or promoter roster</span>
+                  </li>
+                </ul>
               </div>
 
-              <div className="rounded-xl overflow-hidden border border-slate-200 shadow-2xs group-hover:scale-[1.01] transition-transform">
-                <TechRiderScreenshot />
-              </div>
-            </div>
-
-            <div className="pt-2 text-xs font-bold text-blue-700 flex items-center gap-1 group-hover:translate-x-0.5 transition-transform">
-              Open Tech Rider Page ($0) <ArrowRight className="w-3.5 h-3.5" />
-            </div>
-          </a>
-
-          {/* Feature 3: Concert Poster Designer */}
-          <a 
-            href="/tools/poster-designer"
-            onClick={(e) => {
-              e.preventDefault();
-              onSelectTab("poster");
-            }}
-            className="group bg-white rounded-2xl border border-gray-200/80 hover:border-emerald-300 p-5 space-y-4 transition-all hover:shadow-lg cursor-pointer flex flex-col justify-between text-left no-underline" 
-            id="element-promo-poster"
-          >
-            <div className="space-y-3">
-              <div className="flex items-center justify-between">
-                <div className="bg-emerald-600 text-white p-2.5 rounded-xl w-10 h-10 flex items-center justify-center shadow-xs">
-                  <Image className="w-5 h-5" />
-                </div>
-                <span className="text-xs text-emerald-700 font-semibold">
-                  Free Print Studio
-                </span>
-              </div>
-              <div>
-                <h3 className="text-base font-bold text-slate-900 group-hover:text-emerald-600 transition-colors">
-                  Concert Poster Designer
-                </h3>
-                <p className="text-xs text-gray-500 mt-1 leading-relaxed">
-                  Design vintage halftone flyers and custom tour posters with ticket stamps and custom dates. Print-ready without expensive design software.
-                </p>
-              </div>
-
-              <div className="rounded-xl overflow-hidden border border-slate-200 shadow-2xs group-hover:scale-[1.01] transition-transform">
-                <PosterScreenshot />
-              </div>
-            </div>
-
-            <div className="pt-2 text-xs font-bold text-emerald-600 flex items-center gap-1 group-hover:translate-x-0.5 transition-transform">
-              Open Poster Studio Page ($0) <ArrowRight className="w-3.5 h-3.5" />
-            </div>
-          </a>
-
-          {/* Feature 4: Smart Tour Planner */}
-          <a 
-            href="/tour"
-            onClick={(e) => {
-              e.preventDefault();
-              onSelectTab("tour");
-            }}
-            className="group bg-white rounded-2xl border border-gray-200/80 hover:border-rose-300 p-5 space-y-4 transition-all hover:shadow-lg cursor-pointer flex flex-col justify-between text-left no-underline" 
-            id="element-ai-tour-scheduler"
-          >
-            <div className="space-y-3">
-              <div className="flex items-center justify-between">
-                <div className="bg-rose-600 text-white p-2.5 rounded-xl w-10 h-10 flex items-center justify-center shadow-xs">
-                  <Compass className="w-5 h-5" />
-                </div>
-                <span className="text-xs text-rose-700 font-semibold">
-                  Dedicated Tool (/tour)
-                </span>
-              </div>
-              <div>
-                <h3 className="text-base font-bold text-slate-900 group-hover:text-rose-600 transition-colors">
-                  Smart Tour Planner
-                </h3>
-                <p className="text-xs text-gray-500 mt-1 leading-relaxed">
-                  Map realistic highway drive times, van gas budgets, and corridor stop suggestions between anchor dates to avoid exhausting overnight drives.
-                </p>
-              </div>
-
-              <div className="rounded-xl overflow-hidden border border-slate-200 shadow-2xs group-hover:scale-[1.01] transition-transform">
-                <TourPlannerScreenshot />
-              </div>
-            </div>
-
-            <div className="pt-2 text-xs font-bold text-rose-600 flex items-center gap-1 group-hover:translate-x-0.5 transition-transform">
-              Open Tour Planner Page ($0) <ArrowRight className="w-3.5 h-3.5" />
-            </div>
-          </a>
-
-        </div>
-      </section>
-
-      {/* Tour Advice & Road Playbooks (20 Dedicated Articles) */}
-      <section className="space-y-6 scroll-mt-20" id="tour-advice-playbooks">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-          <div className="space-y-1">
-            <div className="flex items-center gap-2">
-              <span className="text-xs font-black uppercase tracking-wider text-emerald-600 flex items-center gap-1.5">
-                <BookOpen className="w-3.5 h-3.5" />
-                <span>20 Tour Advice Playbooks</span>
-              </span>
-              <span className="px-2 py-0.5 rounded text-[10px] font-extrabold bg-emerald-100 text-emerald-800">
-                100% Free / No Paywalls
-              </span>
-            </div>
-            <h2 className="text-2xl md:text-3xl font-black text-slate-900 tracking-tight">
-              Real Road Wisdom from Working Musicians
-            </h2>
-            <p className="text-xs md:text-sm text-gray-500 max-w-2xl leading-relaxed">
-              Written by Pacific Northwest touring artist Little Rusty. Master van fuel budgets, cold venue outreach, stage plots, line checks, and midnight settlements without fluff or amateur theory.
-            </p>
-          </div>
-
-          <a
-            href="/articles"
-            onClick={(e) => {
-              e.preventDefault();
-              onSelectTab("articles");
-            }}
-            className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition-all shadow-md shrink-0 cursor-pointer group"
-          >
-            <span>View All 20 Playbooks (/articles)</span>
-            <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
-          </a>
-        </div>
-
-        {/* 3 Featured Articles Preview Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-          {TOUR_ARTICLES.slice(0, 3).map((art) => (
-            <a
-              key={art.id}
-              href={`/articles/${art.slug}`}
-              onClick={(e) => {
-                e.preventDefault();
-                if (onSelectArticle) {
-                  onSelectArticle(art.slug);
-                } else {
-                  onSelectTab("articles");
-                }
-              }}
-              className="group bg-white rounded-2xl border border-gray-200/80 hover:border-emerald-400 p-5 space-y-3 transition-all hover:shadow-lg cursor-pointer flex flex-col justify-between text-left no-underline"
-            >
-              <div className="space-y-2.5">
-                <div className="flex items-center justify-between text-[11px]">
-                  <span className="px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 font-extrabold uppercase tracking-wider text-[10px] border border-emerald-200/60">
-                    {art.category}
-                  </span>
-                  <span className="text-gray-400 flex items-center gap-1">
-                    <Clock className="w-3 h-3" />
-                    <span>{art.readTimeMinutes} min</span>
-                  </span>
-                </div>
-                <h3 className="text-base font-bold text-slate-900 group-hover:text-emerald-700 transition-colors leading-snug line-clamp-2">
-                  {art.title}
-                </h3>
-                <p className="text-xs text-gray-500 line-clamp-2 leading-relaxed">
-                  {art.excerpt}
-                </p>
-              </div>
-
-              <div className="pt-2 border-t border-gray-100 flex items-center justify-between text-xs font-bold text-emerald-700">
-                <span>By {art.author.name}</span>
-                <span className="flex items-center gap-1 group-hover:translate-x-0.5 transition-transform">
-                  Read Guide <ArrowRight className="w-3 h-3" />
-                </span>
-              </div>
-            </a>
-          ))}
-        </div>
-      </section>
-
-      {/* Verified Touring Musician & Venue Testimonials */}
-      <section className="space-y-6 scroll-mt-20" id="stories-from-the-road">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-          <div className="space-y-1">
-            <div className="text-xs font-semibold uppercase tracking-wider text-indigo-600">
-              Touring Musician Reports
-            </div>
-            <h2 className="text-2xl md:text-3xl font-black text-slate-900 tracking-tight">
-              How DIY Bands &amp; Venues Book Real Shows
-            </h2>
-            <p className="text-xs md:text-sm text-gray-500 max-w-xl leading-relaxed">
-              Real feedback from independent touring musicians and club bookers across the Lower 48.
-            </p>
-          </div>
-
-          <div className="flex items-center gap-2.5 bg-white px-4 py-2.5 rounded-xl border border-gray-200/80 shadow-2xs shrink-0 text-xs">
-            <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-            <span className="font-extrabold text-slate-900">Verified Touring Reports</span>
-            <span className="text-gray-400">· Active Directory Registrants</span>
-          </div>
-        </div>
-
-        {/* 4 Authentic Testimonials Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
-          {/* Testimonial 1: The Static Tide (Independent Touring Act, D3.2) */}
-          <div className="bg-white rounded-2xl border border-gray-200/80 p-5 space-y-4 shadow-2xs flex flex-col justify-between">
-            <div className="space-y-2">
-              <div className="text-xs text-slate-500 font-medium">
-                <span>Pacific Northwest Corridor</span>
-                <span aria-hidden="true" className="mx-1.5">·</span>
-                <span className="text-emerald-700 font-semibold">Verified Band</span>
-              </div>
-              <p className="text-xs text-slate-700 leading-relaxed italic">
-                “Finding venues that actually reply is usually brutal. We routed our 10-city run and booked 6 club dates across Texas and Louisiana without cold-email black holes. Paid for itself on night one.”
-              </p>
-            </div>
-            <div className="pt-3 border-t border-gray-100 flex items-center justify-between gap-2">
-              <div className="flex items-center gap-2.5">
-                <BandVisualBadge 
-                  code="ST" 
-                  gradient="from-indigo-500 to-purple-600" 
-                  symbol="🎸" 
-                  name="The Static Tide"
-                />
-                <div>
-                  <p className="text-xs font-bold text-slate-900">The Static Tide</p>
-                  <p className="text-[11px] text-gray-500">Marcus Vance · Portland, OR</p>
-                </div>
-              </div>
-              <a
-                href="https://thestatictide.bandcamp.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-xs font-semibold text-indigo-600 hover:text-indigo-800 shrink-0 inline-flex items-center gap-0.5"
-              >
-                <span>Bandcamp</span>
-                <ExternalLink className="w-3 h-3" />
-              </a>
-            </div>
-          </div>
-
-          {/* Testimonial 2: Albert Castiglia */}
-          <div className="bg-white rounded-2xl border border-gray-200/80 p-5 space-y-4 shadow-2xs flex flex-col justify-between">
-            <div className="space-y-2">
-              <div className="text-xs text-slate-500 font-medium">
-                <span>National Club Circuit</span>
-                <span aria-hidden="true" className="mx-1.5">·</span>
-                <span className="text-emerald-700 font-semibold">Verified Artist</span>
-              </div>
-              <p className="text-xs text-slate-700 leading-relaxed italic">
-                “Having verified venue specs, stage dimensions, and direct talent buyer inboxes before routing a multi-state run cuts out weeks of bounced emails.”
-              </p>
-            </div>
-            <div className="pt-3 border-t border-gray-100 flex items-center justify-between gap-2">
-              <div className="flex items-center gap-2.5">
-                <BandVisualBadge 
-                  code="AC" 
-                  gradient="from-emerald-500 to-teal-600" 
-                  symbol="⚡" 
-                  name="Albert Castiglia"
-                />
-                <div>
-                  <p className="text-xs font-bold text-slate-900">Albert Castiglia</p>
-                  <p className="text-[11px] text-gray-500">Blues Rock Artist</p>
-                </div>
-              </div>
-              <a
-                href="https://www.albertcastiglia.net"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-xs font-semibold text-emerald-600 hover:text-emerald-800 shrink-0 inline-flex items-center gap-0.5"
-              >
-                <span>Website</span>
-                <ExternalLink className="w-3 h-3" />
-              </a>
-            </div>
-          </div>
-
-          {/* Testimonial 3: The Steepwater Band */}
-          <div className="bg-white rounded-2xl border border-gray-200/80 p-5 space-y-4 shadow-2xs flex flex-col justify-between">
-            <div className="space-y-2">
-              <div className="text-xs text-slate-500 font-medium">
-                <span>Midwest Corridor</span>
-                <span aria-hidden="true" className="mx-1.5">·</span>
-                <span className="text-emerald-700 font-semibold">Verified Band</span>
-              </div>
-              <p className="text-xs text-slate-700 leading-relaxed italic">
-                “Getting an organized channel patch list and gear plot into the sound tech's hands before soundcheck ensures our 4-piece show runs smooth every night.”
-              </p>
-            </div>
-            <div className="pt-3 border-t border-gray-100 flex items-center justify-between gap-2">
-              <div className="flex items-center gap-2.5">
-                <BandVisualBadge 
-                  code="SW" 
-                  gradient="from-amber-500 to-orange-600" 
-                  symbol="🏛️" 
-                  name="The Steepwater Band"
-                />
-                <div>
-                  <p className="text-xs font-bold text-slate-900">The Steepwater Band</p>
-                  <p className="text-[11px] text-gray-500">Chicago, IL</p>
-                </div>
-              </div>
-              <a
-                href="https://www.steepwater.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-xs font-semibold text-amber-700 hover:text-amber-900 shrink-0 inline-flex items-center gap-0.5"
-              >
-                <span>Website</span>
-                <ExternalLink className="w-3 h-3" />
-              </a>
-            </div>
-          </div>
-
-          {/* Testimonial 4: Community Road Report */}
-          <div className="bg-slate-900 text-white rounded-2xl border border-slate-800 p-5 space-y-4 shadow-2xs flex flex-col justify-between">
-            <div className="space-y-2">
-              <div className="text-xs text-slate-400 font-medium">
-                <span>Community Report</span>
-                <span aria-hidden="true" className="mx-1.5">·</span>
-                <span className="text-amber-400 font-semibold">Open Call</span>
-              </div>
-              <p className="text-xs text-slate-300 leading-relaxed">
-                Touring band that booked dates or routed shows with GigLizard? Submit your tour story and live photo through our web form to be featured.
-              </p>
-            </div>
-            <div className="pt-3 border-t border-slate-800 flex items-center justify-between gap-2">
-              <div>
-                <p className="text-xs font-bold text-white">Your Band Here</p>
-                <p className="text-[11px] text-slate-400">Verified Touring Artists</p>
-              </div>
-              <button
-                type="button"
-                onClick={() => window.dispatchEvent(new CustomEvent("open-contact-modal"))}
-                className="text-xs font-bold text-emerald-400 hover:text-emerald-300 hover:underline cursor-pointer shrink-0"
-              >
-                Submit Story →
-              </button>
-            </div>
-          </div>
-        </div>
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-3 p-4 bg-slate-50 border border-slate-200/80 rounded-2xl">
-          <p className="text-xs text-slate-500 font-medium text-center sm:text-left">
-            Verified Musician & Venue Touring Case Studies • Direct public directory profiles registered across Lower 48 corridor markets.
-          </p>
-          <a
-            href="/customers"
-            onClick={(e) => {
-              e.preventDefault();
-              window.history.pushState({}, "", "/customers");
-              onSelectTab("customers");
-            }}
-            className="inline-flex items-center gap-1.5 text-xs font-bold text-indigo-600 hover:text-indigo-800 shrink-0 transition-colors"
-          >
-            <span>Read All Touring Case Studies (/customers)</span>
-            <ArrowRight className="w-3.5 h-3.5" />
-          </a>
-        </div>
-      </section>
-
-
-
-      {/* Scope Honesty Notice (Who GigLizard Is and Is NOT For) - D2.B */}
-      <section className="bg-white border border-gray-200/90 rounded-3xl p-6 md:p-8 space-y-5 shadow-xs">
-        <div className="space-y-1">
-          <div className="inline-flex items-center gap-1.5 text-slate-600 text-[10.5px] font-black uppercase tracking-wider">
-            <span>Scope Honesty</span>
-          </div>
-          <h3 className="text-xl md:text-2xl font-black text-slate-900 tracking-tight">
-            Who GigLizard Is (and Is NOT) For
-          </h3>
-          <p className="text-xs text-gray-600">
-            We built this toolkit specifically for grassroots touring bands. Being explicit about our focus saves everyone time.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-          <div className="p-4 bg-emerald-50/70 border border-emerald-200 rounded-2xl space-y-2">
-            <span className="font-black text-emerald-900 text-xs flex items-center gap-1.5">
-              <Check className="w-4 h-4 text-emerald-600" />
-              Built Exactly For:
-            </span>
-            <ul className="space-y-1.5 text-gray-700">
-              <li>• Independent touring bands routing regional club & hall runs (50–1,500 cap).</li>
-              <li>• Self-managed DIY original acts looking to co-bill and trade shows in new cities.</li>
-              <li>• Indie musicians who refuse to pay $240+/year subscriptions just to browse stages.</li>
-              <li>• Working touring bands who need fast, zero-fuss PDF stage plots and input lists.</li>
-            </ul>
-          </div>
-
-          <div className="p-4 bg-rose-50/70 border border-rose-200 rounded-2xl space-y-2">
-            <span className="font-black text-rose-900 text-xs flex items-center gap-1.5">
-              <X className="w-4 h-4 text-rose-600" />
-              NOT For:
-            </span>
-            <ul className="space-y-1.5 text-gray-700">
-              <li>• Arena/stadium acts with full agency representation (CAA, WME, Wasserman).</li>
-              <li>• Wedding/corporate private event cover bands seeking banquet agency rosters.</li>
-              <li>• Automated promoters seeking high-volume bulk spam email export tools.</li>
-              <li>• Multi-agent enterprise booking agencies needing calendar contract software.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* Account Type Tier Information & Trust Spine (Pricing D3.4, D4.1, D4.2, D4.3) */}
-      <section className="bg-slate-100/90 rounded-3xl p-6 md:p-8 border border-gray-200/70 space-y-6" id="tiers-comparer-block">
-        <div className="max-w-3xl mx-auto space-y-2 text-center">
-          <div className="text-xs font-semibold text-emerald-800 tracking-wide">
-            Transparent Pricing · Zero Hidden Traps
-          </div>
-          <h2 className="text-2xl md:text-3xl font-black text-slate-900 tracking-tight leading-snug">
-            Access to Venues - FREE<br />Access to Band Contacts - $9.99 / 30-Day Pass
-          </h2>
-          <p className="text-xs text-gray-600 leading-relaxed max-w-lg mx-auto">
-            Venues and tour planning tools are 100% free for all bands forever. Get a 30-day all-access pass for $9.99 (+$0.84 secure payment processing fee = $10.83 total) to unlock full direct booking contacts for all bands.
-          </p>
-        </div>
-
-        <div className="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-6 pt-2" id="role-tiers-selector">
-          
-          {/* Free Core Features Box */}
-          <div className="bg-white rounded-2xl border border-gray-200/80 p-6 space-y-4 shadow-xs flex flex-col justify-between">
-            <div className="space-y-4">
-              <div className="flex justify-between items-center pb-3 border-b border-gray-100">
-                <div>
-                  <span className="font-bold text-slate-900 text-xs flex items-center gap-1.5">
-                    <Building className="w-4 h-4 text-emerald-600" />
-                    Free Features & Venues
-                  </span>
-                  <p className="text-2xl font-black text-slate-900 mt-1">$0 <span className="text-xs text-gray-500 font-normal">/ forever</span></p>
-                </div>
-                <span className="text-xs font-semibold text-emerald-700">
-                  100% Free Forever
-                </span>
-              </div>
-              <ul className="space-y-2.5 text-xs text-gray-650">
-                <li className="flex items-start gap-2">
-                  <span className="text-emerald-500 font-bold mt-0.5">✓</span>
-                  <span><strong>{venueCountStr} Independent Venues &amp; {bandCountStr} Touring Bands:</strong> Browse all live stages across the USA with verified booking emails and coordinate shared bills.</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <span className="text-emerald-500 font-bold mt-0.5">✓</span>
-                  <span><strong>Smart Tour Planner:</strong> Drive times, corridor cities, gas estimates, and Google Maps routing.</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <span className="text-emerald-500 font-bold mt-0.5">✓</span>
-                  <span><strong>Stage Suite:</strong> Drag-and-drop Stage Plot Designer, Tech Rider Builder, and Gig Flyer Studio.</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <span className="text-emerald-500 font-bold mt-0.5">✓</span>
-                  <span><strong>Public Directory Listing:</strong> Register your band, venue, or sound engineer profile for free.</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <span className="text-emerald-500 font-bold mt-0.5">✓</span>
-                  <span><strong>No Credit Card Needed:</strong> Search venues and design stage plots immediately without payment info.</span>
-                </li>
-              </ul>
-            </div>
-            
-            <div className="pt-3 border-t border-gray-100 space-y-2">
               <button
                 type="button"
                 onClick={() => onSelectTab("venues")}
-                className="w-full py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold rounded-xl text-xs transition-all cursor-pointer flex items-center justify-center gap-1.5"
+                className="w-full py-3.5 px-6 rounded-xl bg-white/[0.07] hover:bg-white/[0.12] border border-white/15 text-white font-bold text-sm transition-colors cursor-pointer inline-flex items-center justify-center gap-2"
               >
-                <span>Browse Venues for Free (No CC Required)</span>
-                <ArrowRight className="w-3.5 h-3.5" />
+                <span>Browse Venues Free</span>
+                <ArrowRight className="w-4 h-4" />
               </button>
-              <p className="text-[11px] text-gray-500 text-center flex items-center justify-center gap-1">
-                <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500" />
-                <span>Free forever, no credit card needed - and a 7-day money-back guarantee on the pass.</span>
-              </p>
-            </div>
-          </div>
-
-          {/* Band Directory Contacts Access Box */}
-          <div className="bg-white rounded-2xl border-2 border-amber-300/80 p-6 space-y-4 shadow-md flex flex-col justify-between relative">
-            <div className="space-y-4">
-              <div className="flex justify-between items-center pb-3 border-b border-gray-100">
-                <div>
-                  <span className="font-bold text-slate-900 text-xs flex items-center gap-1.5">
-                    <Users className="w-4 h-4 text-amber-500" />
-                    Band Contacts Pass
-                  </span>
-                  <p className="text-2xl font-black text-slate-900 mt-1">$9.99 <span className="text-xs text-gray-500 font-normal">/ 30-day pass</span></p>
-                  <p className="text-[11px] text-gray-500 font-mono mt-0.5">+$0.84 processor fee = $10.83 total</p>
-                </div>
-                <span className="text-xs font-semibold text-amber-900">
-                  Single Pass · No Auto-Renew
-                </span>
-              </div>
-              <ul className="space-y-2.5 text-xs text-gray-650">
-                <li className="flex items-start gap-2">
-                  <span className="text-emerald-500 font-bold mt-0.5">✓</span>
-                  <span><strong>{bandCountStr} Verified Band Contacts:</strong> Unmask booking emails, manager contacts, EPKs, and audio links.</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <span className="text-emerald-500 font-bold mt-0.5">✓</span>
-                  <span><strong>Co-Bill & Show Swaps:</strong> Coordinate shared bills with local draws along your tour corridor.</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <span className="text-emerald-500 font-bold mt-0.5">✓</span>
-                  <span><strong>Filtered Genre & City Search:</strong> Target compatible acts across any tour stop in the USA.</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <span className="text-emerald-500 font-bold mt-0.5">✓</span>
-                  <span><strong>Zero Recurring Traps:</strong> Flat 30-day pass that automatically expires without auto-renewal.</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <span className="text-emerald-500 font-bold mt-0.5">✓</span>
-                  <span><strong>Instant Pass Activation:</strong> Immediate full access to all verified band contacts.</span>
-                </li>
-              </ul>
             </div>
 
-            <div className="space-y-3 pt-3 border-t border-gray-100">
-              {/* Promo & Co-Bill Referral Discount Mechanic (D4.3) */}
-              <div className="p-2.5 bg-amber-50 rounded-xl border border-amber-200/80 text-[11px] text-amber-950 space-y-1">
-                <div className="flex items-center gap-1.5 font-bold text-amber-900">
-                  <Tag className="w-3.5 h-3.5 text-amber-700" />
-                  <span>Tour Referral &amp; Multi-Month Promo</span>
+            {/* Tier 2: Monthly Band & Radio Pass */}
+            <div className="bg-[#11161C] border border-white/10 border-t-2 border-t-[#4ADE80] rounded-2xl p-8 flex flex-col justify-between gap-8">
+              <div className="space-y-6">
+                <div className="space-y-2 pb-6 border-b border-white/[0.08]">
+                  <p className="text-xs font-semibold uppercase tracking-widest text-[#4ADE80]">
+                    Band &amp; Radio Pass
+                  </p>
+                  <div className="flex items-baseline gap-2">
+                    <span className="font-display text-5xl font-bold text-white">$9.99</span>
+                    <span className="text-sm text-slate-400">/mo</span>
+                  </div>
+                  <p className="text-xs font-mono text-slate-400">
+                    +$0.84 processor fee = $10.83 total · Cancel anytime
+                  </p>
                 </div>
-                <p className="text-amber-850 leading-relaxed text-[10.5px]">
-                  Touring 2+ months? Use promo code <code className="px-1 py-0.5 rounded bg-amber-100 font-mono font-bold text-amber-900">COBILL20</code> at checkout for 20% off ($7.99), or refer a band to earn a free corridor pass.
-                </p>
+
+                <ul className="space-y-3.5 text-sm text-slate-300">
+                  <li className="flex items-start gap-2.5">
+                    <Check className="w-4 h-4 text-[#4ADE80] shrink-0 mt-0.5" />
+                    <span>Unmask {bandCountStr} active touring band emails, EPKs &amp; co-bill swaps</span>
+                  </li>
+                  <li className="flex items-start gap-2.5">
+                    <Check className="w-4 h-4 text-[#4ADE80] shrink-0 mt-0.5" />
+                    <span>Full access to 522+ US college radio station music directors</span>
+                  </li>
+                  <li className="flex items-start gap-2.5">
+                    <Check className="w-4 h-4 text-[#4ADE80] shrink-0 mt-0.5" />
+                    <span>
+                      7-day 100% money-back guarantee · Code{" "}
+                      <code className="px-1.5 py-0.5 rounded bg-white/10 text-[#4ADE80] font-mono text-xs">
+                        COBILL20
+                      </code>{" "}
+                      for 20% off
+                    </span>
+                  </li>
+                </ul>
               </div>
 
               <button
@@ -2286,120 +1537,74 @@ export default function Home({
                     document.getElementById("registration-block")?.scrollIntoView({ behavior: "smooth" });
                   }
                 }}
-                className="w-full py-2.5 bg-amber-400 hover:bg-amber-500 text-slate-950 font-bold rounded-xl text-xs cursor-pointer shadow-xs transition-all flex items-center justify-center gap-1.5"
+                className="w-full py-3.5 px-6 rounded-xl bg-[#4ADE80] hover:bg-[#5CE68F] text-[#0B0E11] font-bold text-sm transition-colors cursor-pointer inline-flex items-center justify-center gap-2"
               >
-                <CreditCard className="w-3.5 h-3.5" />
-                <span>Unlock 30-Day Band Pass ($9.99)</span>
+                <CreditCard className="w-4 h-4" />
+                <span>Unlock Pass ($9.99/mo)</span>
               </button>
-
-              {/* Value Anchor Line (D4.3, D4.2) */}
-              <p className="text-[11px] text-gray-600 font-medium text-center leading-relaxed px-1">
-                Less than the door split on a single gig - and it covers your whole run. No renewal unless you ask for one.
-              </p>
-
-              {/* Guarantee Pill */}
-              <div className="flex items-center justify-between text-[11px] text-gray-500 px-1">
-                <span className="flex items-center gap-1 text-emerald-600 font-semibold">
-                  <CheckCircle2 className="w-3.5 h-3.5" /> 7-Day Money-Back Guarantee
-                </span>
-                <button
-                  type="button"
-                  onClick={() => setShowGuaranteeModal(true)}
-                  className="text-indigo-600 hover:underline font-bold text-[10.5px] cursor-pointer"
-                >
-                  Guarantee Details
-                </button>
-              </div>
             </div>
           </div>
 
-        </div>
+          {/* Quiet comparison & guarantee links */}
+          <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-slate-400">
+            <a
+              href="/compare"
+              onClick={(e) => { e.preventDefault(); onSelectTab("compare"); window.history.pushState(null, "", "/compare"); }}
+              className="text-slate-300 hover:text-[#4ADE80] font-semibold transition-colors"
+            >
+              Compare vs Sonicbids, Gigwell &amp; Prism.fm &rarr;
+            </a>
+            <span className="text-slate-700" aria-hidden="true">·</span>
+            <button
+              type="button"
+              onClick={() => setShowGuaranteeModal(true)}
+              className="text-slate-400 hover:text-white transition-colors cursor-pointer"
+            >
+              7-Day Money-Back Guarantee Details
+            </button>
+          </div>
 
-
-
-        {/* In-Place FAQ: Answering Data Freshness & Renewal Objections (D1.4, D3.1) */}
-        <div className="max-w-3xl mx-auto space-y-4 pt-6 border-t border-gray-200/80" id="homepage-freshness-faq">
-          <div className="text-center space-y-1">
-            <div className="inline-flex items-center gap-1.5 text-indigo-700 text-[10.5px] font-black uppercase tracking-wider">
-              <HelpCircle className="w-3.5 h-3.5 text-indigo-600" />
-              <span>Data Freshness & Transparency FAQ</span>
-            </div>
-            <h3 className="text-xl md:text-2xl font-black text-slate-900 tracking-tight">
-              Frequently Asked Questions About Verification & Pricing
+          {/* Concise Verification & Pricing FAQ */}
+          <div className="max-w-3xl mx-auto pt-6 space-y-3" id="homepage-freshness-faq">
+            <h3 className="font-display text-xl uppercase tracking-wide font-bold text-white text-center pb-2">
+              Quick Answers on Verification &amp; Billing
             </h3>
-            <p className="text-xs text-gray-500 max-w-lg mx-auto">
-              Concrete answers on directory verification, contact checking, and refund terms.
-            </p>
-          </div>
-
-          <div className="space-y-2.5 pt-2">
             {[
               {
-                q: "How often are venue booking emails and contacts verified?",
-                a: (
-                  <span>
-                    Every venue listing in our {venueCountStr} directory is curated and verified by human moderators who corroborate live booking addresses with official venue websites, talent buyer submission channels, and past touring itineraries. When a club changes management or emails bounce, our verification queue flags it within 24 hours. Check out our{" "}
-                    <button
-                      type="button"
-                      onClick={() => onSelectTab("verification")}
-                      className="text-indigo-600 font-bold underline hover:text-indigo-800 cursor-pointer"
-                    >
-                      live Verification Log (/verification)
-                    </button>{" "}
-                    to see recent audits.
-                  </span>
-                )
+                q: "How often are venue booking emails verified?",
+                a: `Every room in our ${venueCountStr} directory is checked against official venue booking pages and active tour itineraries. Flagged or bounced contacts are reviewed and updated within 24 hours in our public Verification Log.`,
               },
               {
-                q: "How are bands added to the co-bill directory?",
-                a: "Active bands register directly or claim their profile with their official booking contact, hometown, genres, and EPK/music links. Each profile is reviewed for spam to ensure genuine touring artists seeking co-bills and shared shows across the Lower 48."
+                q: "Can I manage or cancel my $9.99/mo pass renewal?",
+                a: "Yes. Auto-renewal is checked by default at checkout so your band and college radio access stays uninterrupted while touring, and you can toggle it off at checkout or cancel anytime from Account Settings in one click.",
               },
               {
-                q: "What happens if a booking contact bounces or changes?",
-                a: (
-                  <span>
-                    We maintain an active moderation queue. If you ever encounter an invalid email, click 'Report Contact' on the listing or submit a report through our contact web form. We investigate within 24 hours, update the verified address, and notify you directly. You can inspect recent updates in our{" "}
-                    <button
-                      type="button"
-                      onClick={() => onSelectTab("verification")}
-                      className="text-indigo-600 font-bold underline hover:text-indigo-800 cursor-pointer"
-                    >
-                      Verification & Moderation Log
-                    </button>.
-                  </span>
-                )
+                q: "Why are venues free while band contacts require a pass?",
+                a: "Bands should never pay a toll just to browse stages. Shielding artist booking emails behind a $9.99/mo pass keeps spam bots and commercial scrapers out of musician inboxes.",
               },
               {
-                q: "Is the $9.99 pass a recurring subscription or a one-time purchase?",
-                a: "The $9.99 pass is a flat 30-day access key with zero recurring auto-billing traps. You are never quietly billed next month. You only renew when actively preparing your next tour run."
+                q: "How does the 7-day money-back guarantee work?",
+                a: "If you buy a $9.99/mo pass and don't find bookable bands or venues on your corridor, message us via the contact form within 7 days for a full 100% refund.",
               },
-              {
-                q: "What is the 100% Artist Satisfaction Guarantee?",
-                a: "We offer a 7-day hassle-free money-back refund. If you purchase a 30-day pass and cannot find active bands or bookable venues along your route, simply submit a request through our contact web form within 7 days for an immediate 100% refund."
-              },
-              {
-                q: "Why are venue listings 100% free while band contacts have a pass fee?",
-                a: "We believe independent artists should never pay a toll to discover live music rooms. Band booking emails, however, are shielded behind human authentication and an affordable 30-day pass to protect musician inboxes from commercial web scrapers and automated marketing bots."
-              }
             ].map((faq, idx) => (
-              <div 
+              <div
                 key={idx}
-                className="bg-white rounded-2xl border border-gray-200/90 overflow-hidden shadow-2xs transition-all"
+                className="bg-[#11161C] border border-white/10 rounded-xl overflow-hidden"
               >
                 <button
                   type="button"
                   onClick={() => setOpenFaqIndex(openFaqIndex === idx ? null : idx)}
-                  className="w-full p-4 text-left flex items-center justify-between gap-3 font-bold text-xs text-slate-900 hover:text-indigo-600 cursor-pointer"
+                  className="w-full px-5 py-4 text-left flex items-center justify-between gap-4 text-sm font-semibold text-white hover:text-[#4ADE80] transition-colors cursor-pointer"
                 >
                   <span>{faq.q}</span>
                   {openFaqIndex === idx ? (
-                    <ChevronUp className="w-4 h-4 text-indigo-600 shrink-0" />
+                    <ChevronUp className="w-4 h-4 text-[#4ADE80] shrink-0" />
                   ) : (
-                    <ChevronDown className="w-4 h-4 text-gray-400 shrink-0" />
+                    <ChevronDown className="w-4 h-4 text-slate-500 shrink-0" />
                   )}
                 </button>
                 {openFaqIndex === idx && (
-                  <div className="px-4 pb-4 pt-1 text-xs text-gray-600 leading-relaxed border-t border-gray-50">
+                  <div className="px-5 pb-4 text-sm text-slate-400 leading-[1.6] border-t border-white/[0.06] pt-3">
                     {faq.a}
                   </div>
                 )}
@@ -2409,706 +1614,847 @@ export default function Home({
         </div>
       </section>
 
-      {/* Founder Story & Platform Operator Transparency (Founder/Team D3.3 & Geo Scope) */}
-      <section className="bg-slate-950 text-white rounded-3xl p-6 md:p-8 border border-slate-900 shadow-xl space-y-6" id="founder-mission-block">
-        <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 pb-4 border-b border-slate-800">
-          <div className="flex items-center gap-3.5">
-            <FounderAvatar size="lg" className="shrink-0" />
-            <div className="space-y-0.5">
-              <div className="text-xs text-amber-400 font-semibold tracking-wide">
-                Working Musician Built · Pacific Northwest
+      {/* =====================================================================
+          SECTION 4: ROAD STORIES & TOUR ADVICE PLAYBOOKS
+      ====================================================================== */}
+      <section
+        className="py-24 md:py-28 px-4 sm:px-6 lg:px-8 border-t border-white/[0.07]"
+        id="stories-from-the-road"
+      >
+        <div className="max-w-6xl mx-auto space-y-16">
+          <div className="text-center space-y-4">
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#4ADE80]">
+              Field-Tested on Lower 48 Corridors
+            </p>
+            <h2 className="font-display uppercase font-bold text-4xl sm:text-5xl tracking-tight text-white">
+              Road Reports &amp; DIY Playbooks
+            </h2>
+            <p className="text-[17px] sm:text-lg leading-[1.6] text-slate-400 max-w-[650px] mx-auto">
+              Real feedback from working touring acts, paired with 20 free playbooks on routing, cold venue outreach, and advancing shows cleanly.
+            </p>
+          </div>
+
+          {/* 3 Authentic Musician Reports */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {[
+              {
+                corridor: "Pacific Northwest Corridor",
+                quote:
+                  "Finding venues that actually reply is usually brutal. We routed our 10-city run and booked 6 stage dates across Texas and Louisiana without cold-email black holes.",
+                band: "The Static Tide",
+                meta: "Marcus Vance · Portland, OR",
+                linkLabel: "Bandcamp",
+                href: "https://thestatictide.bandcamp.com",
+              },
+              {
+                corridor: "National Stage Circuit",
+                quote:
+                  "Having verified venue specs, stage dimensions, and direct talent buyer inboxes before routing a multi-state run cuts out weeks of bounced emails.",
+                band: "Albert Castiglia",
+                meta: "Blues Rock Artist",
+                linkLabel: "Website",
+                href: "https://www.albertcastiglia.net",
+              },
+              {
+                corridor: "Midwest Corridor",
+                quote:
+                  "Getting an organized channel patch list and gear plot into the promoter and house crew's hands before soundcheck ensures our 4-piece show runs smooth every night.",
+                band: "The Steepwater Band",
+                meta: "Chicago, IL",
+                linkLabel: "Website",
+                href: "https://www.steepwater.com",
+              },
+            ].map((item) => (
+              <div
+                key={item.band}
+                className="bg-[#11161C] border border-white/10 rounded-2xl p-6 flex flex-col justify-between gap-6"
+              >
+                <div className="space-y-3">
+                  <p className="text-[11px] font-mono uppercase tracking-wider text-[#4ADE80]">
+                    {item.corridor}
+                  </p>
+                  <p className="text-[15px] text-slate-300 leading-[1.6]">
+                    “{item.quote}”
+                  </p>
+                </div>
+                <div className="pt-4 border-t border-white/[0.07] flex items-center justify-between gap-3">
+                  <div>
+                    <p className="text-sm font-bold text-white">{item.band}</p>
+                    <p className="text-xs text-slate-400">{item.meta}</p>
+                  </div>
+                  <a
+                    href={item.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-xs font-semibold text-slate-400 hover:text-[#4ADE80] inline-flex items-center gap-1 transition-colors shrink-0"
+                  >
+                    <span>{item.linkLabel}</span>
+                    <ExternalLink className="w-3 h-3" />
+                  </a>
+                </div>
               </div>
-              <h3 className="text-xl md:text-2xl font-black tracking-tight text-white flex items-center gap-2">
-                Little Rusty built this in Portland
-              </h3>
-              <p className="text-xs text-slate-400">
-                Touring Musician · Live Sound Engineer · Frontman of Dr Hadit, Knucklebone, 7AT
-              </p>
+            ))}
+          </div>
+
+          {/* 3 Featured Tour Advice Playbooks */}
+          <div className="space-y-6" id="tour-advice-playbooks">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+              <div>
+                <h3 className="font-display text-2xl uppercase tracking-wide font-bold text-white">
+                  Featured Tour Advice Playbooks
+                </h3>
+                <p className="text-sm text-slate-400 mt-1">
+                  20 free guides written by working Pacific Northwest touring musicians.
+                </p>
+              </div>
+              <div className="flex items-center gap-5 text-sm">
+                <a
+                  href="/articles"
+                  onClick={(e) => { e.preventDefault(); onSelectTab("articles"); }}
+                  className="text-[#4ADE80] hover:underline font-semibold inline-flex items-center gap-1"
+                >
+                  <span>All 20 Playbooks</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </a>
+                <a
+                  href="/customers"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    window.history.pushState({}, "", "/customers");
+                    onSelectTab("customers");
+                  }}
+                  className="text-slate-400 hover:text-white font-medium transition-colors"
+                >
+                  Case Studies &rarr;
+                </a>
+              </div>
             </div>
-          </div>
-          <div className="flex items-center gap-2">
-            <button
-              type="button"
-              onClick={() => window.dispatchEvent(new CustomEvent("open-contact-modal"))}
-              className="px-3.5 py-2 bg-indigo-600/30 hover:bg-indigo-600/50 text-indigo-200 border border-indigo-500/40 font-bold text-xs rounded-xl cursor-pointer transition-all flex items-center gap-1.5"
-              title="Contact Support via Web Form"
-            >
-              <Mail className="w-3.5 h-3.5 text-indigo-400" />
-              <span>Contact Support</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => setShowAboutModal(true)}
-              className="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-200 hover:text-white font-bold text-xs rounded-xl cursor-pointer transition-all border border-slate-700 shrink-0 flex items-center gap-1.5"
-            >
-              <span>Origin Story</span>
-              <ArrowRight className="w-3.5 h-3.5" />
-            </button>
-          </div>
-        </div>
 
-        {/* First Person Quote from Little Rusty */}
-        <div className="bg-slate-900/80 rounded-2xl p-4 md:p-5 border border-slate-800/80 text-xs md:text-[13px] text-slate-200 leading-relaxed space-y-2">
-          <p className="italic">
-            "I spent over a decade loading tube amps and drums into vans across the Pacific Northwest and touring nationwide. Every run had the same frustration: corporate subscription directories charging $35/month for stale contacts, bounced emails, and broken booking portals. I built GigLizard so working artists never have to pay a toll just to discover live music venues."
-          </p>
-          <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-800 text-[11px] text-slate-400">
-            <span className="font-bold text-amber-300">— Little Rusty, Portland, OR</span>
-            <span className="text-emerald-400 font-semibold flex items-center gap-1">
-              <CheckCircle2 className="w-3.5 h-3.5" />
-              Direct support via our official contact web form (Under 4 hr reply guarantee)
-            </span>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5 text-xs text-slate-350 leading-relaxed pt-1">
-          <div className="space-y-1.5 bg-slate-900/40 p-3.5 rounded-xl border border-slate-800/60">
-            <p className="font-bold text-white text-xs flex items-center gap-1.5">
-              <Building className="w-3.5 h-3.5 text-emerald-400" />
-              <span>Why Venues are 100% Free</span>
-            </p>
-            <p className="text-[11.5px]">
-              Independent artists shouldn't have to pay to discover live music venues. We maintain {venueCountStr} music clubs, dive bars, theaters, and listening rooms across the Lower 48 and keep them permanently open to everyone.
-            </p>
-          </div>
-          <div className="space-y-1.5 bg-slate-900/40 p-3.5 rounded-xl border border-slate-800/60">
-            <p className="font-bold text-white text-xs flex items-center gap-1.5">
-              <ShieldCheck className="w-3.5 h-3.5 text-amber-400" />
-              <span>Why Band Contacts Need a Pass</span>
-            </p>
-            <p className="text-[11.5px]">
-              Band booking emails are prime targets for automated web crawlers and commercial spam farms. Shielding contacts behind an authenticated 30-day pass ($9.99) keeps musician inboxes clean and finances ongoing human verification.
-            </p>
-          </div>
-          <div className="space-y-1.5 bg-slate-900/40 p-3.5 rounded-xl border border-slate-800/60">
-            <p className="font-bold text-white text-xs flex items-center gap-1.5">
-              <Mail className="w-3.5 h-3.5 text-indigo-400" />
-              <span>Direct Founder Support</span>
-            </p>
-            <p className="text-[11.5px]">
-              GigLizard is built and personally operated by <strong>Little Rusty</strong> from Portland, OR. Official contact is available via our verified support web form with guaranteed human replies.
-            </p>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              {TOUR_ARTICLES.slice(0, 3).map((art) => (
+                <a
+                  key={art.id}
+                  href={`/articles/${art.slug}`}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    if (onSelectArticle) {
+                      onSelectArticle(art.slug);
+                    } else {
+                      onSelectTab("articles");
+                    }
+                  }}
+                  className="group bg-[#11161C] border border-white/10 hover:border-[#4ADE80]/40 rounded-2xl p-6 flex flex-col justify-between gap-5 transition-colors no-underline"
+                >
+                  <div className="space-y-3">
+                    <div className="flex items-center justify-between text-xs text-slate-400">
+                      <span className="font-mono uppercase tracking-wider text-[#4ADE80]">
+                        {art.category}
+                      </span>
+                      <span>{art.readTimeMinutes} min read</span>
+                    </div>
+                    <h4 className="text-lg font-bold text-white group-hover:text-[#4ADE80] transition-colors leading-snug">
+                      {art.title}
+                    </h4>
+                    <p className="text-sm text-slate-400 leading-[1.6] line-clamp-2">
+                      {art.excerpt}
+                    </p>
+                  </div>
+                  <div className="pt-3 border-t border-white/[0.07] flex items-center justify-between text-xs font-semibold text-slate-300 group-hover:text-[#4ADE80]">
+                    <span>By {art.author.name}</span>
+                    <span className="inline-flex items-center gap-1">
+                      Read Guide <ArrowRight className="w-3.5 h-3.5" />
+                    </span>
+                  </div>
+                </a>
+              ))}
+            </div>
           </div>
         </div>
       </section>
 
-      {/* User Registration Form Block - Free Accounts creation */}
-      {!currentAccount && (
-        <section className="bg-white rounded-2xl border border-gray-100 p-6 md:p-8 shadow-sm space-y-6 scroll-mt-20" id="registration-block">
-          <div className="text-center space-y-1">
-            <h2 className="text-xl md:text-2xl font-black text-slate-900 tracking-tight">Create Free Account Profile</h2>
-            <p className="text-xs text-gray-400">
-              Pick your correct role below to get instantly integrated into the nationwide co-bill network across all 48 lower states.
+      {/* =====================================================================
+          SECTION 5: FOUNDER MISSION + FREE ACCOUNT REGISTRATION
+      ====================================================================== */}
+      <section
+        className="py-24 md:py-28 px-4 sm:px-6 lg:px-8 border-t border-white/[0.07]"
+        id="founder-mission-block"
+      >
+        <div className="max-w-4xl mx-auto space-y-20">
+          {/* Concise Founder Note */}
+          <div className="text-center space-y-6 max-w-[650px] mx-auto">
+            <div className="flex justify-center">
+              <FounderAvatar size="lg" className="shrink-0" />
+            </div>
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#4ADE80]">
+              Built in Portland, OR
             </p>
-          </div>
-
-          <div className="flex items-center justify-center p-1 bg-slate-100 rounded-xl max-w-lg mx-auto gap-1" id="form-role-selectors">
-            <button
-              type="button"
-              className={`flex-1 py-2 text-xs font-black rounded-lg transition-all flex items-center justify-center gap-1 cursor-pointer ${
-                accountType === "Band" ? "bg-white text-indigo-700 shadow-xs" : "text-gray-500 hover:text-gray-800"
-              }`}
-              onClick={() => {
-                setAccountType("Band");
-                setRegisterError("");
-              }}
-            >
-              <Users className="w-3.5 h-3.5" />
-              <span>Band</span>
-            </button>
-            <button
-              type="button"
-              className={`flex-1 py-2 text-xs font-black rounded-lg transition-all flex items-center justify-center gap-1 cursor-pointer ${
-                accountType === "Venue" ? "bg-white text-emerald-700 shadow-xs" : "text-gray-500 hover:text-gray-800"
-              }`}
-              onClick={() => {
-                setAccountType("Venue");
-                setRegisterError("");
-              }}
-            >
-              <Building className="w-3.5 h-3.5" />
-              <span>Venue</span>
-            </button>
-            <button
-              type="button"
-              className={`flex-1 py-2 text-xs font-black rounded-lg transition-all flex items-center justify-center gap-1 cursor-pointer ${
-                accountType === "Sound Engineer" ? "bg-white text-amber-700 shadow-xs" : "text-gray-500 hover:text-gray-800"
-              }`}
-              onClick={() => {
-                setAccountType("Sound Engineer");
-                setRegisterError("");
-              }}
-            >
-              <Headphones className="w-3.5 h-3.5" />
-              <span>Sound Tech</span>
-            </button>
-            <button
-              type="button"
-              className={`flex-1 py-2 text-xs font-black rounded-lg transition-all flex items-center justify-center gap-1 cursor-pointer ${
-                accountType === "Guest" ? "bg-white text-purple-700 shadow-xs" : "text-gray-500 hover:text-gray-800"
-              }`}
-              onClick={() => {
-                setAccountType("Guest");
-                setRegisterError("");
-              }}
-            >
-              <User className="w-3.5 h-3.5" />
-              <span>Guest</span>
-            </button>
-          </div>
-
-          <div className="text-center">
-            <span className="text-xs text-slate-500">Already registered? </span>
-            <button
-              type="button"
-              onClick={() => onOpenSignIn ? onOpenSignIn(accountType) : window.dispatchEvent(new CustomEvent("open-login-modal", { detail: { role: accountType } }))}
-              className="text-xs font-bold text-indigo-600 hover:text-indigo-800 hover:underline cursor-pointer"
-            >
-              Sign In as {accountType} or Guest →
-            </button>
-          </div>
-
-          {emailConfirmBanner && (
-            <div className="p-4 bg-emerald-50 border-2 border-emerald-500 rounded-2xl text-emerald-950 text-xs flex items-start gap-3 max-w-2xl mx-auto shadow-md animate-fade-in mb-3" id="registration-email-confirm-banner">
-              <Mail className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
-              <div className="flex-1">
-                <p className="font-black text-sm text-emerald-950">Confirm Your Email Address</p>
-                <p className="text-emerald-800 font-semibold mt-1">{emailConfirmBanner}</p>
-                {emailConfirmAddress && (
-                  <p className="text-emerald-700 text-[11px] mt-1">
-                    Verification link dispatched to: <strong className="font-mono text-emerald-950">{emailConfirmAddress}</strong>
-                  </p>
-                )}
-              </div>
+            <h2 className="font-display uppercase font-bold text-4xl sm:text-5xl tracking-tight text-white">
+              Little Rusty Built This for Working Bands
+            </h2>
+            <p className="text-[17px] sm:text-lg leading-[1.6] text-slate-300">
+              “I spent over a decade loading tube amps into vans and getting burned by $35/month directories full of bounced emails. I built GigLizard so independent artists never pay a toll just to find real live rooms.”
+            </p>
+            <div className="flex flex-wrap items-center justify-center gap-5 pt-2 text-sm">
               <button
                 type="button"
-                onClick={() => setEmailConfirmBanner("")}
-                className="text-emerald-500 hover:text-emerald-800 p-0.5 cursor-pointer"
-                title="Dismiss"
+                onClick={() => setShowAboutModal(true)}
+                className="text-[#4ADE80] hover:underline font-semibold cursor-pointer inline-flex items-center gap-1.5"
               >
-                <X className="w-4 h-4" />
+                <span>Read the Origin Story</span>
+                <ArrowRight className="w-4 h-4" />
               </button>
-            </div>
-          )}
-
-          {registerError && (
-            <div className="p-3.5 bg-rose-50 border border-rose-200 rounded-xl text-rose-700 text-xs flex items-start gap-2.5 max-w-2xl mx-auto shadow-xs" id="registration-error-banner">
-              <AlertCircle className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" />
-              <div className="flex-1">
-                <p className="font-bold">Registration Alert</p>
-                <p className="text-rose-600 mt-0.5">{registerError}</p>
-              </div>
+              <span className="text-slate-700" aria-hidden="true">·</span>
               <button
                 type="button"
-                onClick={() => setRegisterError("")}
-                className="text-rose-400 hover:text-rose-700 p-0.5 cursor-pointer"
-                title="Dismiss"
+                onClick={() => window.dispatchEvent(new CustomEvent("open-contact-modal"))}
+                className="text-slate-400 hover:text-white transition-colors cursor-pointer"
               >
-                <X className="w-3.5 h-3.5" />
+                Contact Founder Support
               </button>
             </div>
-          )}
+          </div>
 
-          <form onSubmit={handleRegister} autoComplete="off" className="max-w-2xl mx-auto space-y-4 text-xs" id="register-raw-form">
-            {accountType === "Venue" ? (
-              /* Venue Owner / Booker Profile Questions - Matching VenueDirectory.tsx */
-              <div className="space-y-4" id="venue-form-fields-container">
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <div>
-                    <label className="block text-gray-700 font-bold mb-1">Venue Name <span className="text-rose-500">*</span></label>
-                    <input
-                      type="text"
-                      required
-                      placeholder="E.g., Starry Heavens lounge"
-                      value={formData.name}
-                      onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                      className="w-full p-2.5 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white"
-                    />
-                  </div>
-
-                  <div>
-                    <label className="block text-gray-700 font-bold mb-1">Max Capacity Audience <span className="text-rose-500">*</span></label>
-                    <input
-                      type="number"
-                      required
-                      placeholder="E.g., 200"
-                      value={formData.capacity}
-                      onChange={(e) => setFormData({ ...formData, capacity: Number(e.target.value) || 0 })}
-                      className="w-full p-2.5 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white"
-                    />
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <div>
-                    <label className="block text-gray-700 font-bold mb-1">Street Address <span className="text-rose-500">*</span></label>
-                    <input
-                      type="text"
-                      required
-                      placeholder="E.g., 555 Velvet Highway"
-                      value={formData.address}
-                      onChange={(e) => setFormData({ ...formData, address: e.target.value })}
-                      className="w-full p-2.5 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white"
-                    />
-                  </div>
-
-                  <div>
-                    <label className="block text-gray-700 font-bold mb-1">City & State <span className="text-rose-500">*</span></label>
-                    <input
-                      type="text"
-                      required
-                      placeholder="E.g., Seattle, WA"
-                      value={formData.city}
-                      onChange={(e) => setFormData({ ...formData, city: e.target.value })}
-                      className="w-full p-2.5 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white"
-                    />
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <div>
-                    <label className="block text-gray-700 font-bold mb-1">Vibe/Genres <span className="text-gray-400 font-normal">(Comma separated tags)</span></label>
-                    <input
-                      type="text"
-                      placeholder="E.g., Alternative Rock, Folk, Acoustic"
-                      value={formData.genre}
-                      onChange={(e) => setFormData({ ...formData, genre: e.target.value })}
-                      className="w-full p-2.5 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white"
-                    />
-                  </div>
-
-                  <div className="grid grid-cols-2 gap-2 pt-5">
-                    <label className="flex items-center gap-2 cursor-pointer font-semibold text-gray-700">
-                      <input
-                        type="checkbox"
-                        checked={formData.hasPA}
-                        onChange={(e) => setFormData({ ...formData, hasPA: e.target.checked })}
-                        className="w-4 h-4 text-indigo-600 rounded border-gray-300"
-                      />
-                      Has house PA System
-                    </label>
-
-                    <label className="flex items-center gap-2 cursor-pointer font-semibold text-gray-700">
-                      <input
-                        type="checkbox"
-                        checked={formData.hasLighting}
-                        onChange={(e) => setFormData({ ...formData, hasLighting: e.target.checked })}
-                        className="w-4 h-4 text-indigo-600 rounded border-gray-300"
-                      />
-                      Has Stage Lighting
-                    </label>
-                  </div>
-                </div>
-
-                <div>
-                  <label className="block text-gray-700 font-bold mb-1">Short Stage/Vibe Description</label>
-                  <textarea
-                    placeholder="Give details about your staging, floor dimensions, or load-in directives..."
-                    value={formData.bio}
-                    onChange={(e) => setFormData({ ...formData, bio: e.target.value })}
-                    className="w-full p-2.5 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 min-h-[70px] bg-white"
-                  />
-                </div>
-
-                <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-                  <div>
-                    <label className="block text-gray-700 font-bold mb-1">Booking Email <span className="text-rose-500">*</span></label>
-                    <input
-                      type="email"
-                      required
-                      autoComplete="off"
-                      placeholder="E.g., bookings@myvenue.com"
-                      value={formData.contactEmail}
-                      onChange={(e) => {
-                        setFormData({ ...formData, contactEmail: e.target.value });
-                        if (registerError) setRegisterError("");
-                      }}
-                      className="w-full p-2.5 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white"
-                    />
-                  </div>
-
-                  <div>
-                    <label className="block text-gray-700 font-bold mb-1">Account Password <span className="text-rose-500">*</span></label>
-                    <input
-                      type="password"
-                      required
-                      autoComplete="new-password"
-                      placeholder="Min 4 characters"
-                      value={formData.password}
-                      onChange={(e) => setFormData({ ...formData, password: e.target.value })}
-                      className="w-full p-2.5 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white"
-                    />
-                  </div>
-
-                  <div>
-                    <label className="block text-gray-700 font-bold mb-1">Contact Phone</label>
-                    <input
-                      type="text"
-                      placeholder="E.g., (206) 555-9000"
-                      value={formData.contactPhone}
-                      onChange={(e) => setFormData({ ...formData, contactPhone: e.target.value })}
-                      className="w-full p-2.5 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white"
-                    />
-                  </div>
-
-                  <div>
-                    <label className="block text-gray-700 font-bold mb-1">Official Website</label>
-                    <input
-                      type="text"
-                      placeholder="E.g., www.myvenue.com"
-                      value={formData.website}
-                      onChange={(e) => setFormData({ ...formData, website: e.target.value })}
-                      className="w-full p-2.5 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white"
-                    />
-                  </div>
-                </div>
+          {/* Free Account Registration Form (dark obsidian theme, all Supabase logic preserved) */}
+          {!currentAccount && (
+            <div
+              className="bg-[#11161C] border border-white/10 rounded-2xl p-6 sm:p-10 space-y-6 scroll-mt-24"
+              id="registration-block"
+            >
+              <div className="text-center space-y-2 max-w-[650px] mx-auto">
+                <h2 className="font-display uppercase font-bold text-3xl sm:text-4xl tracking-tight text-white">
+                  Create Your Free Profile
+                </h2>
+                <p className="text-base text-slate-400 leading-[1.6]">
+                  List your band, venue, or promoter roster in the Lower 48 directory and sync your stage plot &amp; rider automatically.
+                </p>
               </div>
-            ) : accountType === "Sound Engineer" ? (
-              /* Sound Engineer / Audio Tech Profile Questions */
-              <div className="space-y-4" id="engineer-form-fields-container">
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <div>
-                    <label className="block text-gray-700 font-bold mb-1">Audio Engineer / Tech Name <span className="text-rose-500">*</span></label>
-                    <input
-                      type="text"
-                      required
-                      placeholder="E.g., Alex Vance Audio"
-                      value={formData.name}
-                      onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                      className="w-full p-2.5 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white"
-                    />
-                  </div>
 
-                  <div>
-                    <label className="block text-gray-700 font-bold mb-1">Base City & State <span className="text-rose-500">*</span></label>
-                    <input
-                      type="text"
-                      required
-                      placeholder="E.g., Seattle, WA"
-                      value={formData.city}
-                      onChange={(e) => setFormData({ ...formData, city: e.target.value })}
-                      className="w-full p-2.5 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white"
-                    />
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <div>
-                    <label className="block text-gray-700 font-bold mb-1">Disciplines / Specialties</label>
-                    <input
-                      type="text"
-                      placeholder="E.g., Front of House (FOH), Monitors, Studio, Live Recording"
-                      value={formData.genre}
-                      onChange={(e) => setFormData({ ...formData, genre: e.target.value })}
-                      className="w-full p-2.5 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white"
-                    />
-                  </div>
-
-                  <div>
-                    <label className="block text-gray-700 font-bold mb-1">Touring / Experience Scope</label>
-                    <select
-                      value={formData.experienceLevel}
-                      onChange={(e) => setFormData({ ...formData, experienceLevel: e.target.value as any })}
-                      className="w-full p-2.5 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white"
-                    >
-                      <option value="Local">Local Clubs & Venues</option>
-                      <option value="Regional Tour">Regional Touring Tech</option>
-                      <option value="National Act">National / Arena Tour Tech</option>
-                    </select>
-                  </div>
-                </div>
-
-                <div>
-                  <label className="block text-gray-700 font-bold mb-1">Bio / Consoles & Gear Experience</label>
-                  <textarea
-                    placeholder="Describe your mixing experience, favorite digital/analog boards (Midas, Behringer X32/Wing, Yamaha, Allen & Heath), mic packages..."
-                    value={formData.bio}
-                    onChange={(e) => setFormData({ ...formData, bio: e.target.value })}
-                    className="w-full p-2.5 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 min-h-[70px] bg-white"
-                  />
-                </div>
-
-                <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-                  <div>
-                    <label className="block text-gray-700 font-bold mb-1">Contact Email <span className="text-rose-500">*</span></label>
-                    <input
-                      type="email"
-                      required
-                      autoComplete="off"
-                      placeholder="E.g., audio@alexvancesound.com"
-                      value={formData.contactEmail}
-                      onChange={(e) => {
-                        setFormData({ ...formData, contactEmail: e.target.value });
-                        if (registerError) setRegisterError("");
-                      }}
-                      className="w-full p-2.5 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white"
-                    />
-                  </div>
-
-                  <div>
-                    <label className="block text-gray-700 font-bold mb-1">Account Password <span className="text-rose-500">*</span></label>
-                    <input
-                      type="password"
-                      required
-                      autoComplete="new-password"
-                      placeholder="Min 4 characters"
-                      value={formData.password}
-                      onChange={(e) => setFormData({ ...formData, password: e.target.value })}
-                      className="w-full p-2.5 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white"
-                    />
-                  </div>
-
-                  <div>
-                    <label className="block text-gray-700 font-bold mb-1">Contact Phone</label>
-                    <input
-                      type="text"
-                      placeholder="E.g., (206) 555-4321"
-                      value={formData.contactPhone}
-                      onChange={(e) => setFormData({ ...formData, contactPhone: e.target.value })}
-                      className="w-full p-2.5 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white"
-                    />
-                  </div>
-
-                  <div>
-                    <label className="block text-gray-700 font-bold mb-1">Portfolio / Credits Link</label>
-                    <input
-                      type="text"
-                      placeholder="E.g., www.alexsoundportfolio.com"
-                      value={formData.website}
-                      onChange={(e) => setFormData({ ...formData, website: e.target.value })}
-                      className="w-full p-2.5 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white"
-                    />
-                  </div>
-                </div>
+              <div className="grid grid-cols-4 p-1 bg-[#0B0E11] border border-white/10 rounded-xl max-w-lg mx-auto gap-1" id="form-role-selectors">
+                <button
+                  type="button"
+                  className={`py-2.5 text-xs font-bold rounded-lg transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
+                    accountType === "Band"
+                      ? "bg-[#4ADE80] text-[#0B0E11]"
+                      : "text-slate-400 hover:text-white"
+                  }`}
+                  onClick={() => {
+                    setAccountType("Band");
+                    setRegisterError("");
+                  }}
+                >
+                  <Users className="w-3.5 h-3.5 shrink-0" />
+                  <span>Band</span>
+                </button>
+                <button
+                  type="button"
+                  className={`py-2.5 text-xs font-bold rounded-lg transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
+                    accountType === "Venue"
+                      ? "bg-[#4ADE80] text-[#0B0E11]"
+                      : "text-slate-400 hover:text-white"
+                  }`}
+                  onClick={() => {
+                    setAccountType("Venue");
+                    setRegisterError("");
+                  }}
+                >
+                  <Building className="w-3.5 h-3.5 shrink-0" />
+                  <span>Venue</span>
+                </button>
+                <button
+                  type="button"
+                  className={`py-2.5 text-xs font-bold rounded-lg transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
+                    accountType === "Sound Engineer"
+                      ? "bg-[#4ADE80] text-[#0B0E11]"
+                      : "text-slate-400 hover:text-white"
+                  }`}
+                  onClick={() => {
+                    setAccountType("Sound Engineer");
+                    setRegisterError("");
+                  }}
+                >
+                  <Headphones className="w-3.5 h-3.5 shrink-0" />
+                  <span>Promoter</span>
+                </button>
+                <button
+                  type="button"
+                  className={`py-2.5 text-xs font-bold rounded-lg transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
+                    accountType === "Guest"
+                      ? "bg-[#4ADE80] text-[#0B0E11]"
+                      : "text-slate-400 hover:text-white"
+                  }`}
+                  onClick={() => {
+                    setAccountType("Guest");
+                    setRegisterError("");
+                  }}
+                >
+                  <User className="w-3.5 h-3.5 shrink-0" />
+                  <span>Guest</span>
+                </button>
               </div>
-            ) : accountType === "Guest" ? (
-              /* Guest / Explorer Profile Form */
-              <div className="space-y-4" id="guest-form-fields-container">
-                <div className="p-3.5 rounded-xl bg-purple-50/70 border border-purple-200 text-purple-950 text-xs flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                  <span className="font-semibold">Explore verified venues, stage plot tools, tech riders &amp; tour advice as a guest.</span>
+
+              <div className="text-center text-sm text-slate-400">
+                <span>Already registered? </span>
+                <button
+                  type="button"
+                  onClick={() =>
+                    onOpenSignIn
+                      ? onOpenSignIn(accountType)
+                      : window.dispatchEvent(new CustomEvent("open-login-modal", { detail: { role: accountType } }))
+                  }
+                  className="font-semibold text-[#4ADE80] hover:underline cursor-pointer"
+                >
+                  Sign in here &rarr;
+                </button>
+              </div>
+
+              {emailConfirmBanner && (
+                <div className="p-4 bg-[#4ADE80]/10 border border-[#4ADE80]/40 rounded-xl text-[#86EFAC] text-sm flex items-start gap-3 max-w-2xl mx-auto" id="registration-email-confirm-banner">
+                  <Mail className="w-5 h-5 text-[#4ADE80] shrink-0 mt-0.5" />
+                  <div className="flex-1">
+                    <p className="font-bold text-white">Confirm Your Email Address</p>
+                    <p className="mt-1">{emailConfirmBanner}</p>
+                    {emailConfirmAddress && (
+                      <p className="text-xs text-slate-300 mt-1">
+                        Sent to: <strong className="font-mono text-white">{emailConfirmAddress}</strong>
+                      </p>
+                    )}
+                  </div>
                   <button
                     type="button"
-                    onClick={() => onOpenSignIn ? onOpenSignIn("Guest") : window.dispatchEvent(new CustomEvent("open-login-modal", { detail: { role: "Guest" } }))}
-                    className="font-bold text-purple-700 hover:text-purple-900 hover:underline text-xs shrink-0 cursor-pointer"
+                    onClick={() => setEmailConfirmBanner("")}
+                    className="text-slate-400 hover:text-white p-0.5 cursor-pointer"
+                    title="Dismiss"
                   >
-                    1-Click Instant Guest Sign In →
+                    <X className="w-4 h-4" />
                   </button>
                 </div>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <div>
-                    <label className="block text-gray-700 font-bold mb-1">Your Name / Organization <span className="text-rose-500">*</span></label>
-                    <input
-                      type="text"
-                      required
-                      placeholder="E.g., Alex Vance (Music Fan / Promoter)"
-                      value={formData.name}
-                      onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                      className="w-full p-2.5 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 bg-white"
-                    />
+              )}
+
+              {registerError && (
+                <div className="p-4 bg-rose-500/10 border border-rose-500/30 rounded-xl text-rose-200 text-sm flex items-start gap-2.5 max-w-2xl mx-auto" id="registration-error-banner">
+                  <AlertCircle className="w-4 h-4 text-rose-400 shrink-0 mt-0.5" />
+                  <div className="flex-1">
+                    <p className="font-bold">Registration Alert</p>
+                    <p className="text-rose-300 mt-0.5 text-xs">{registerError}</p>
                   </div>
-                  <div>
-                    <label className="block text-gray-700 font-bold mb-1">City &amp; State <span className="text-rose-500">*</span></label>
-                    <input
-                      type="text"
-                      required
-                      placeholder="E.g., Seattle, WA"
-                      value={formData.city}
-                      onChange={(e) => setFormData({ ...formData, city: e.target.value })}
-                      className="w-full p-2.5 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 bg-white"
-                    />
-                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setRegisterError("")}
+                    className="text-rose-300 hover:text-white p-0.5 cursor-pointer"
+                    title="Dismiss"
+                  >
+                    <X className="w-4 h-4" />
+                  </button>
                 </div>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <div>
-                    <label className="block text-gray-700 font-bold mb-1">Email Address <span className="text-rose-500">*</span></label>
-                    <input
-                      type="email"
-                      required
-                      autoComplete="off"
-                      placeholder="E.g., alex@example.com"
-                      value={formData.contactEmail}
-                      onChange={(e) => {
-                        setFormData({ ...formData, contactEmail: e.target.value });
-                        if (registerError) setRegisterError("");
-                      }}
-                      className="w-full p-2.5 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 bg-white"
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-gray-700 font-bold mb-1">Account Password <span className="text-rose-500">*</span></label>
-                    <input
-                      type="password"
-                      required
-                      autoComplete="new-password"
-                      placeholder="Min 4 characters"
-                      value={formData.password}
-                      onChange={(e) => setFormData({ ...formData, password: e.target.value })}
-                      className="w-full p-2.5 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 bg-white"
-                    />
-                  </div>
-                </div>
-              </div>
-            ) : (
-              /* Band Representative Profile Questions - Matching BandDirectory.tsx */
-              <div className="space-y-4" id="band-form-fields-container">
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <div>
-                    <label className="block text-gray-700 font-bold mb-1">Band Name <span className="text-rose-500">*</span></label>
-                    <input
-                      type="text"
-                      required
-                      placeholder="E.g., Lunar Reverberator"
-                      value={formData.name}
-                      onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                      className="w-full p-2.5 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white"
-                    />
-                  </div>
+              )}
 
-                  <div>
-                    <label className="block text-gray-700 font-bold mb-1">Hometown City & State <span className="text-rose-500">*</span></label>
-                    <input
-                      type="text"
-                      required
-                      placeholder="E.g., Seattle, WA"
-                      value={formData.city}
-                      onChange={(e) => setFormData({ ...formData, city: e.target.value })}
-                      className="w-full p-2.5 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white"
-                    />
+              <form onSubmit={handleRegister} autoComplete="off" className="max-w-2xl mx-auto space-y-5 text-sm" id="register-raw-form">
+                {accountType === "Venue" ? (
+                  <div className="space-y-4" id="venue-form-fields-container">
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      <div>
+                        <label className="block text-slate-300 font-semibold text-xs mb-1.5">Venue Name <span className="text-rose-400">*</span></label>
+                        <input
+                          type="text"
+                          required
+                          placeholder="E.g., Starry Heavens Lounge"
+                          value={formData.name}
+                          onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                          className="w-full px-3.5 py-2.5 rounded-xl bg-[#0B0E11] border border-white/15 text-white placeholder-slate-500 focus:outline-hidden focus:border-[#4ADE80]"
+                        />
+                      </div>
+                      <div>
+                        <label className="block text-slate-300 font-semibold text-xs mb-1.5">Max Capacity <span className="text-rose-400">*</span></label>
+                        <input
+                          type="number"
+                          required
+                          placeholder="E.g., 200"
+                          value={formData.capacity}
+                          onChange={(e) => setFormData({ ...formData, capacity: Number(e.target.value) || 0 })}
+                          className="w-full px-3.5 py-2.5 rounded-xl bg-[#0B0E11] border border-white/15 text-white placeholder-slate-500 focus:outline-hidden focus:border-[#4ADE80]"
+                        />
+                      </div>
+                    </div>
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      <div>
+                        <label className="block text-slate-300 font-semibold text-xs mb-1.5">Street Address <span className="text-rose-400">*</span></label>
+                        <input
+                          type="text"
+                          required
+                          placeholder="E.g., 555 Velvet Highway"
+                          value={formData.address}
+                          onChange={(e) => setFormData({ ...formData, address: e.target.value })}
+                          className="w-full px-3.5 py-2.5 rounded-xl bg-[#0B0E11] border border-white/15 text-white placeholder-slate-500 focus:outline-hidden focus:border-[#4ADE80]"
+                        />
+                      </div>
+                      <div>
+                        <label className="block text-slate-300 font-semibold text-xs mb-1.5">City &amp; State <span className="text-rose-400">*</span></label>
+                        <input
+                          type="text"
+                          required
+                          placeholder="E.g., Seattle, WA"
+                          value={formData.city}
+                          onChange={(e) => setFormData({ ...formData, city: e.target.value })}
+                          className="w-full px-3.5 py-2.5 rounded-xl bg-[#0B0E11] border border-white/15 text-white placeholder-slate-500 focus:outline-hidden focus:border-[#4ADE80]"
+                        />
+                      </div>
+                    </div>
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      <div>
+                        <label className="block text-slate-300 font-semibold text-xs mb-1.5">Genres</label>
+                        <input
+                          type="text"
+                          placeholder="E.g., Alternative Rock, Folk, Indie"
+                          value={formData.genre}
+                          onChange={(e) => setFormData({ ...formData, genre: e.target.value })}
+                          className="w-full px-3.5 py-2.5 rounded-xl bg-[#0B0E11] border border-white/15 text-white placeholder-slate-500 focus:outline-hidden focus:border-[#4ADE80]"
+                        />
+                      </div>
+                      <div className="grid grid-cols-2 gap-2 pt-6 text-xs text-slate-300">
+                        <label className="flex items-center gap-2 cursor-pointer">
+                          <input
+                            type="checkbox"
+                            checked={formData.hasPA}
+                            onChange={(e) => setFormData({ ...formData, hasPA: e.target.checked })}
+                            className="w-4 h-4 accent-[#4ADE80]"
+                          />
+                          House PA System
+                        </label>
+                        <label className="flex items-center gap-2 cursor-pointer">
+                          <input
+                            type="checkbox"
+                            checked={formData.hasLighting}
+                            onChange={(e) => setFormData({ ...formData, hasLighting: e.target.checked })}
+                            className="w-4 h-4 accent-[#4ADE80]"
+                          />
+                          Stage Lighting
+                        </label>
+                      </div>
+                    </div>
+
+                    <div>
+                      <label className="block text-slate-300 font-semibold text-xs mb-1.5">Stage &amp; Load-In Notes</label>
+                      <textarea
+                        placeholder="Stage dimensions, load-in instructions, or booking notes..."
+                        value={formData.bio}
+                        onChange={(e) => setFormData({ ...formData, bio: e.target.value })}
+                        className="w-full px-3.5 py-2.5 rounded-xl bg-[#0B0E11] border border-white/15 text-white placeholder-slate-500 focus:outline-hidden focus:border-[#4ADE80] min-h-[76px]"
+                      />
+                    </div>
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      <div>
+                        <label className="block text-slate-300 font-semibold text-xs mb-1.5">Booking Email <span className="text-rose-400">*</span></label>
+                        <input
+                          type="email"
+                          required
+                          autoComplete="off"
+                          placeholder="bookings@myvenue.com"
+                          value={formData.contactEmail}
+                          onChange={(e) => {
+                            setFormData({ ...formData, contactEmail: e.target.value });
+                            if (registerError) setRegisterError("");
+                          }}
+                          className="w-full px-3.5 py-2.5 rounded-xl bg-[#0B0E11] border border-white/15 text-white placeholder-slate-500 focus:outline-hidden focus:border-[#4ADE80]"
+                        />
+                      </div>
+                      <div>
+                        <label className="block text-slate-300 font-semibold text-xs mb-1.5">Account Password <span className="text-rose-400">*</span></label>
+                        <input
+                          type="password"
+                          required
+                          autoComplete="new-password"
+                          placeholder="Min 4 characters"
+                          value={formData.password}
+                          onChange={(e) => setFormData({ ...formData, password: e.target.value })}
+                          className="w-full px-3.5 py-2.5 rounded-xl bg-[#0B0E11] border border-white/15 text-white placeholder-slate-500 focus:outline-hidden focus:border-[#4ADE80]"
+                        />
+                      </div>
+                    </div>
                   </div>
-                </div>
+                ) : accountType === "Sound Engineer" ? (
+                  <div className="space-y-4" id="engineer-form-fields-container">
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      <div>
+                        <label className="block text-slate-300 font-semibold text-xs mb-1.5">Promoter / Booker Name <span className="text-rose-400">*</span></label>
+                        <input
+                          type="text"
+                          required
+                          placeholder="E.g., Alex Vance Presents"
+                          value={formData.name}
+                          onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                          className="w-full px-3.5 py-2.5 rounded-xl bg-[#0B0E11] border border-white/15 text-white placeholder-slate-500 focus:outline-hidden focus:border-[#4ADE80]"
+                        />
+                      </div>
+                      <div>
+                        <label className="block text-slate-300 font-semibold text-xs mb-1.5">Base City &amp; State <span className="text-rose-400">*</span></label>
+                        <input
+                          type="text"
+                          required
+                          placeholder="E.g., Seattle, WA"
+                          value={formData.city}
+                          onChange={(e) => setFormData({ ...formData, city: e.target.value })}
+                          className="w-full px-3.5 py-2.5 rounded-xl bg-[#0B0E11] border border-white/15 text-white placeholder-slate-500 focus:outline-hidden focus:border-[#4ADE80]"
+                        />
+                      </div>
+                    </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <div>
-                    <label className="block text-gray-700 font-bold mb-1">Genres <span className="text-gray-400 font-normal">(Comma separated)</span></label>
-                    <input
-                      type="text"
-                      placeholder="E.g., Grunge, Punk, Alternative Rock"
-                      value={formData.genre}
-                      onChange={(e) => setFormData({ ...formData, genre: e.target.value })}
-                      className="w-full p-2.5 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white"
-                    />
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      <div>
+                        <label className="block text-slate-300 font-semibold text-xs mb-1.5">Specialties &amp; Genres</label>
+                        <input
+                          type="text"
+                          placeholder="E.g., Indie Rock, Stage Promotions, Regional Booking"
+                          value={formData.genre}
+                          onChange={(e) => setFormData({ ...formData, genre: e.target.value })}
+                          className="w-full px-3.5 py-2.5 rounded-xl bg-[#0B0E11] border border-white/15 text-white placeholder-slate-500 focus:outline-hidden focus:border-[#4ADE80]"
+                        />
+                      </div>
+                      <div>
+                        <label className="block text-slate-300 font-semibold text-xs mb-1.5">Circuit Scope</label>
+                        <select
+                          value={formData.experienceLevel}
+                          onChange={(e) => setFormData({ ...formData, experienceLevel: e.target.value as any })}
+                          className="w-full px-3.5 py-2.5 rounded-xl bg-[#0B0E11] border border-white/15 text-white focus:outline-hidden focus:border-[#4ADE80]"
+                        >
+                          <option value="Local">Local Stages &amp; Rooms</option>
+                          <option value="Regional Tour">Regional Promoter</option>
+                          <option value="National Act">National Touring Circuit</option>
+                        </select>
+                      </div>
+                    </div>
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      <div>
+                        <label className="block text-slate-300 font-semibold text-xs mb-1.5">Contact Email <span className="text-rose-400">*</span></label>
+                        <input
+                          type="email"
+                          required
+                          autoComplete="off"
+                          placeholder="booking@alexvancepresents.com"
+                          value={formData.contactEmail}
+                          onChange={(e) => {
+                            setFormData({ ...formData, contactEmail: e.target.value });
+                            if (registerError) setRegisterError("");
+                          }}
+                          className="w-full px-3.5 py-2.5 rounded-xl bg-[#0B0E11] border border-white/15 text-white placeholder-slate-500 focus:outline-hidden focus:border-[#4ADE80]"
+                        />
+                      </div>
+                      <div>
+                        <label className="block text-slate-300 font-semibold text-xs mb-1.5">Account Password <span className="text-rose-400">*</span></label>
+                        <input
+                          type="password"
+                          required
+                          autoComplete="new-password"
+                          placeholder="Min 4 characters"
+                          value={formData.password}
+                          onChange={(e) => setFormData({ ...formData, password: e.target.value })}
+                          className="w-full px-3.5 py-2.5 rounded-xl bg-[#0B0E11] border border-white/15 text-white placeholder-slate-500 focus:outline-hidden focus:border-[#4ADE80]"
+                        />
+                      </div>
+                    </div>
                   </div>
-
-                  <div>
-                    <label className="block text-gray-700 font-bold mb-1">Touring Status / Experience Level</label>
-                    <select
-                      value={formData.experienceLevel}
-                      onChange={(e) => setFormData({ ...formData, experienceLevel: e.target.value as any })}
-                      className="w-full p-2.5 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white"
-                    >
-                      <option value="Local">Local (Mainly home city clubs)</option>
-                      <option value="Regional Tour">Regional Tour (Active regional tours / co-bills)</option>
-                      <option value="National Act">National Act (Fully established national tour circuit)</option>
-                    </select>
+                ) : accountType === "Guest" ? (
+                  <div className="space-y-4" id="guest-form-fields-container">
+                    <div className="p-3.5 rounded-xl bg-white/[0.04] border border-white/10 text-slate-300 text-xs flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                      <span>Explore venues, stage plots, and riders immediately.</span>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          onOpenSignIn
+                            ? onOpenSignIn("Guest")
+                            : window.dispatchEvent(new CustomEvent("open-login-modal", { detail: { role: "Guest" } }))
+                        }
+                        className="font-bold text-[#4ADE80] hover:underline shrink-0 cursor-pointer"
+                      >
+                        1-Click Instant Guest Sign In &rarr;
+                      </button>
+                    </div>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      <div>
+                        <label className="block text-slate-300 font-semibold text-xs mb-1.5">Your Name <span className="text-rose-400">*</span></label>
+                        <input
+                          type="text"
+                          required
+                          placeholder="E.g., Alex Vance"
+                          value={formData.name}
+                          onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                          className="w-full px-3.5 py-2.5 rounded-xl bg-[#0B0E11] border border-white/15 text-white placeholder-slate-500 focus:outline-hidden focus:border-[#4ADE80]"
+                        />
+                      </div>
+                      <div>
+                        <label className="block text-slate-300 font-semibold text-xs mb-1.5">City &amp; State <span className="text-rose-400">*</span></label>
+                        <input
+                          type="text"
+                          required
+                          placeholder="E.g., Seattle, WA"
+                          value={formData.city}
+                          onChange={(e) => setFormData({ ...formData, city: e.target.value })}
+                          className="w-full px-3.5 py-2.5 rounded-xl bg-[#0B0E11] border border-white/15 text-white placeholder-slate-500 focus:outline-hidden focus:border-[#4ADE80]"
+                        />
+                      </div>
+                    </div>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      <div>
+                        <label className="block text-slate-300 font-semibold text-xs mb-1.5">Email Address <span className="text-rose-400">*</span></label>
+                        <input
+                          type="email"
+                          required
+                          autoComplete="off"
+                          placeholder="alex@example.com"
+                          value={formData.contactEmail}
+                          onChange={(e) => {
+                            setFormData({ ...formData, contactEmail: e.target.value });
+                            if (registerError) setRegisterError("");
+                          }}
+                          className="w-full px-3.5 py-2.5 rounded-xl bg-[#0B0E11] border border-white/15 text-white placeholder-slate-500 focus:outline-hidden focus:border-[#4ADE80]"
+                        />
+                      </div>
+                      <div>
+                        <label className="block text-slate-300 font-semibold text-xs mb-1.5">Account Password <span className="text-rose-400">*</span></label>
+                        <input
+                          type="password"
+                          required
+                          autoComplete="new-password"
+                          placeholder="Min 4 characters"
+                          value={formData.password}
+                          onChange={(e) => setFormData({ ...formData, password: e.target.value })}
+                          className="w-full px-3.5 py-2.5 rounded-xl bg-[#0B0E11] border border-white/15 text-white placeholder-slate-500 focus:outline-hidden focus:border-[#4ADE80]"
+                        />
+                      </div>
+                    </div>
                   </div>
-                </div>
-
-                <div>
-                  <label className="block text-gray-700 font-bold mb-1">Band Bio / Stage Spells <span className="text-gray-400 font-normal">(Explain your vibe and draw)</span></label>
-                  <textarea
-                    placeholder="Describe your instrumentation, general crowd vibe, and performance specifications..."
-                    value={formData.bio}
-                    onChange={(e) => setFormData({ ...formData, bio: e.target.value })}
-                    className="w-full p-2.5 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 min-h-[80px] bg-white"
-                  />
-                </div>
-
-                <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-                  <div>
-                    <label className="block text-gray-700 font-bold mb-1">Booking Email <span className="text-rose-500">*</span></label>
-                    <input
-                      type="email"
-                      required
-                      autoComplete="off"
-                      placeholder="E.g., contact@lunarband.com"
-                      value={formData.contactEmail}
-                      onChange={(e) => {
-                        setFormData({ ...formData, contactEmail: e.target.value });
-                        if (registerError) setRegisterError("");
-                      }}
-                      className="w-full p-2.5 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white"
-                    />
-                  </div>
-
-                  <div>
-                    <label className="block text-gray-700 font-bold mb-1">Account Password <span className="text-rose-500">*</span></label>
-                    <input
-                      type="password"
-                      required
-                      autoComplete="new-password"
-                      placeholder="Min 4 characters"
-                      value={formData.password}
-                      onChange={(e) => setFormData({ ...formData, password: e.target.value })}
-                      className="w-full p-2.5 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white"
-                    />
-                  </div>
-
-                  <div>
-                    <label className="block text-gray-700 font-bold mb-1">Contact Phone</label>
-                    <input
-                      type="text"
-                      placeholder="E.g., (206) 555-0199"
-                      value={formData.contactPhone}
-                      onChange={(e) => setFormData({ ...formData, contactPhone: e.target.value })}
-                      className="w-full p-2.5 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white"
-                    />
-                  </div>
-
-                  <div>
-                    <label className="block text-gray-700 font-bold mb-1">Official Website</label>
-                    <input
-                      type="text"
-                      placeholder="E.g., www.lunarband.com"
-                      value={formData.website}
-                      onChange={(e) => setFormData({ ...formData, website: e.target.value })}
-                      className="w-full p-2.5 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white"
-                    />
-                  </div>
-                </div>
-
-                <div className="pt-2">
-                  <label className="block text-gray-700 font-bold mb-1">
-                    EPK or Music Link <span className="text-gray-400 font-normal text-xs">(Bandcamp, Spotify, SoundCloud, or EPK)</span>
-                  </label>
-                  <input
-                    type="url"
-                    placeholder="E.g., https://yourband.bandcamp.com or Spotify artist link"
-                    value={formData.epkOrMusicUrl}
-                    onChange={(e) => setFormData({ ...formData, epkOrMusicUrl: e.target.value })}
-                    className="w-full p-2.5 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white"
-                  />
-                  <p className="text-[11px] text-gray-500 mt-1">
-                    Add your Electronic Press Kit (EPK) or online music link. This enables the prominent "Listen" button and EPK link on your public band profile.
-                  </p>
-                </div>
-              </div>
-            )}
-
-            <div className="pt-4 text-center" id="register-btn-wrap">
-              <button
-                type="submit"
-                disabled={isSubmittingRegister}
-                className="w-full sm:w-auto py-3.5 px-8 rounded-xl bg-indigo-600 hover:bg-indigo-700 disabled:opacity-60 text-white font-black shadow-md cursor-pointer transition-all border-0 text-sm inline-flex items-center justify-center gap-2"
-                id="btn-confirm-registration"
-              >
-                {isSubmittingRegister ? (
-                  <>
-                    <RefreshCw className="w-4 h-4 animate-spin" />
-                    <span>Creating Supabase Account...</span>
-                  </>
                 ) : (
-                  <>
-                    <span>Register Free {accountType} Account</span>
-                    <ArrowRight className="w-4 h-4" />
-                  </>
+                  <div className="space-y-4" id="band-form-fields-container">
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      <div>
+                        <label className="block text-slate-300 font-semibold text-xs mb-1.5">Band Name <span className="text-rose-400">*</span></label>
+                        <input
+                          type="text"
+                          required
+                          placeholder="E.g., Lunar Reverberator"
+                          value={formData.name}
+                          onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                          className="w-full px-3.5 py-2.5 rounded-xl bg-[#0B0E11] border border-white/15 text-white placeholder-slate-500 focus:outline-hidden focus:border-[#4ADE80]"
+                        />
+                      </div>
+                      <div>
+                        <label className="block text-slate-300 font-semibold text-xs mb-1.5">Hometown City &amp; State <span className="text-rose-400">*</span></label>
+                        <input
+                          type="text"
+                          required
+                          placeholder="E.g., Seattle, WA"
+                          value={formData.city}
+                          onChange={(e) => setFormData({ ...formData, city: e.target.value })}
+                          className="w-full px-3.5 py-2.5 rounded-xl bg-[#0B0E11] border border-white/15 text-white placeholder-slate-500 focus:outline-hidden focus:border-[#4ADE80]"
+                        />
+                      </div>
+                    </div>
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      <div>
+                        <label className="block text-slate-300 font-semibold text-xs mb-1.5">Genres</label>
+                        <input
+                          type="text"
+                          placeholder="E.g., Grunge, Punk, Alternative Rock"
+                          value={formData.genre}
+                          onChange={(e) => setFormData({ ...formData, genre: e.target.value })}
+                          className="w-full px-3.5 py-2.5 rounded-xl bg-[#0B0E11] border border-white/15 text-white placeholder-slate-500 focus:outline-hidden focus:border-[#4ADE80]"
+                        />
+                      </div>
+                      <div>
+                        <label className="block text-slate-300 font-semibold text-xs mb-1.5">Touring Status</label>
+                        <select
+                          value={formData.experienceLevel}
+                          onChange={(e) => setFormData({ ...formData, experienceLevel: e.target.value as any })}
+                          className="w-full px-3.5 py-2.5 rounded-xl bg-[#0B0E11] border border-white/15 text-white focus:outline-hidden focus:border-[#4ADE80]"
+                        >
+                          <option value="Local">Local (Home city stages)</option>
+                          <option value="Regional Tour">Regional Tour (Active co-bills)</option>
+                          <option value="National Act">National Touring Act</option>
+                        </select>
+                      </div>
+                    </div>
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      <div>
+                        <label className="block text-slate-300 font-semibold text-xs mb-1.5">Booking Email <span className="text-rose-400">*</span></label>
+                        <input
+                          type="email"
+                          required
+                          autoComplete="off"
+                          placeholder="contact@lunarband.com"
+                          value={formData.contactEmail}
+                          onChange={(e) => {
+                            setFormData({ ...formData, contactEmail: e.target.value });
+                            if (registerError) setRegisterError("");
+                          }}
+                          className="w-full px-3.5 py-2.5 rounded-xl bg-[#0B0E11] border border-white/15 text-white placeholder-slate-500 focus:outline-hidden focus:border-[#4ADE80]"
+                        />
+                      </div>
+                      <div>
+                        <label className="block text-slate-300 font-semibold text-xs mb-1.5">Account Password <span className="text-rose-400">*</span></label>
+                        <input
+                          type="password"
+                          required
+                          autoComplete="new-password"
+                          placeholder="Min 4 characters"
+                          value={formData.password}
+                          onChange={(e) => setFormData({ ...formData, password: e.target.value })}
+                          className="w-full px-3.5 py-2.5 rounded-xl bg-[#0B0E11] border border-white/15 text-white placeholder-slate-500 focus:outline-hidden focus:border-[#4ADE80]"
+                        />
+                      </div>
+                    </div>
+
+                    <div>
+                      <label className="block text-slate-300 font-semibold text-xs mb-1.5">
+                        EPK or Music Link <span className="text-slate-500 font-normal">(Bandcamp, Spotify, or EPK)</span>
+                      </label>
+                      <input
+                        type="url"
+                        placeholder="https://yourband.bandcamp.com"
+                        value={formData.epkOrMusicUrl}
+                        onChange={(e) => setFormData({ ...formData, epkOrMusicUrl: e.target.value })}
+                        className="w-full px-3.5 py-2.5 rounded-xl bg-[#0B0E11] border border-white/15 text-white placeholder-slate-500 focus:outline-hidden focus:border-[#4ADE80]"
+                      />
+                    </div>
+                  </div>
                 )}
+
+                <div className="pt-2 text-center" id="register-btn-wrap">
+                  <button
+                    type="submit"
+                    disabled={isSubmittingRegister}
+                    id="btn-confirm-registration"
+                    className="w-full sm:w-auto py-3.5 px-8 rounded-full bg-[#4ADE80] hover:bg-[#5CE68F] disabled:opacity-60 text-[#0B0E11] font-bold text-sm cursor-pointer transition-all inline-flex items-center justify-center gap-2"
+                  >
+                    {isSubmittingRegister ? (
+                      <>
+                        <RefreshCw className="w-4 h-4 animate-spin" />
+                        <span>Creating Account...</span>
+                      </>
+                    ) : (
+                      <>
+                        <span>
+                          Register Free {accountType === "Sound Engineer" ? "Promoter" : accountType} Account
+                        </span>
+                        <ArrowRight className="w-4 h-4" />
+                      </>
+                    )}
+                  </button>
+                </div>
+              </form>
+            </div>
+          )}
+        </div>
+      </section>
+
+      {/* Registration Confirmation Modal */}
+      {registeredSuccessAccount && (
+        <div className="fixed inset-0 z-50 overflow-y-auto flex items-center justify-center p-4 bg-black/80 backdrop-blur-xs" id="registration-success-overlay">
+          <div className="bg-[#11161C] border border-white/10 text-slate-100 rounded-2xl max-w-lg w-full p-6 md:p-8 space-y-5 shadow-2xl relative" id="registration-success-dialog">
+            <button
+              type="button"
+              onClick={() => setRegisteredSuccessAccount(null)}
+              className="absolute top-4 right-4 p-2 text-slate-400 hover:text-white rounded-lg hover:bg-white/10 transition-colors cursor-pointer"
+            >
+              <X className="w-5 h-5" />
+            </button>
+
+            <div className="text-center space-y-2">
+              <div className="bg-[#4ADE80]/15 text-[#4ADE80] p-3 rounded-full w-14 h-14 flex items-center justify-center mx-auto">
+                <CheckCircle className="w-8 h-8" />
+              </div>
+              <h3 className="font-display uppercase text-2xl font-bold text-white tracking-tight">
+                {registeredSuccessAccount.type === "Band"
+                  ? "Band Registered"
+                  : registeredSuccessAccount.type === "Venue"
+                  ? "Venue Registered"
+                  : "Profile Registered"}
+              </h3>
+              <p className="text-sm text-slate-400 leading-relaxed max-w-sm mx-auto">
+                Welcome, <strong className="text-white">{registeredSuccessAccount.name}</strong>. Your profile is live in the GigLizard directory.
+              </p>
+            </div>
+
+            <div className="bg-[#0B0E11] p-4 rounded-xl border border-white/10 space-y-2.5 text-xs">
+              <div className="flex justify-between items-center text-slate-300 pb-2 border-b border-white/[0.07]">
+                <span className="text-slate-500 font-semibold">Entity</span>
+                <span className="font-bold text-white">{registeredSuccessAccount.name} ({registeredSuccessAccount.city})</span>
+              </div>
+              <div className="flex justify-between items-center text-slate-300 pb-2 border-b border-white/[0.07]">
+                <span className="text-slate-500 font-semibold">Account Tier</span>
+                <span className="font-bold text-[#4ADE80]">Free Account Active</span>
+              </div>
+              <div className="flex justify-between items-center text-slate-300">
+                <span className="text-slate-500 font-semibold">Booking Email</span>
+                <span className="font-mono text-white font-semibold">{registeredSuccessAccount.contactEmail}</span>
+              </div>
+              {registeredSuccessAccount.type === "Band" && (() => {
+                const musicInfo = resolveBandMusicLinks(registeredSuccessAccount);
+                return (
+                  <div className="flex justify-between items-center text-slate-300 pt-2 border-t border-white/[0.07]">
+                    <span className="text-slate-500 font-semibold">Music / EPK</span>
+                    {musicInfo.hasMusic && musicInfo.listenUrl ? (
+                      <a
+                        href={musicInfo.listenUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 text-[#4ADE80] font-bold hover:underline"
+                      >
+                        <Headphones className="w-3.5 h-3.5" />
+                        <span>Listen ({musicInfo.platformLabel})</span>
+                        <ExternalLink className="w-2.5 h-2.5" />
+                      </a>
+                    ) : musicInfo.hasEpk && musicInfo.epkUrl ? (
+                      <a
+                        href={musicInfo.epkUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 text-[#4ADE80] font-bold hover:underline"
+                      >
+                        <FileText className="w-3.5 h-3.5" />
+                        <span>View EPK</span>
+                      </a>
+                    ) : (
+                      <span className="text-slate-500 italic">Not listed</span>
+                    )}
+                  </div>
+                );
+              })()}
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+              <button
+                type="button"
+                onClick={() => {
+                  setRegisteredSuccessAccount(null);
+                  onSelectTab("venues");
+                }}
+                className="py-3 px-4 rounded-xl bg-[#4ADE80] hover:bg-[#5CE68F] text-[#0B0E11] font-bold text-xs cursor-pointer transition-colors flex items-center justify-center gap-1.5"
+              >
+                <MapPin className="w-3.5 h-3.5" />
+                Browse Venues Free
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setRegisteredSuccessAccount(null);
+                  onSelectTab("bands");
+                }}
+                className="py-3 px-4 rounded-xl bg-white/10 hover:bg-white/15 text-white font-bold text-xs cursor-pointer transition-colors flex items-center justify-center gap-1.5"
+              >
+                <Users className="w-3.5 h-3.5" />
+                View Band Directory
               </button>
             </div>
-          </form>
-        </section>
+          </div>
+        </div>
       )}
 
-      {/* Integrated PayPal 30-Day Venue Pass Gate Modal */}
+      {/* Integrated PayPal 30-Day Pass Modal */}
       <PayPalAccessModal
         isOpen={showPayPalModal || showCheckoutModal}
         onClose={() => {
@@ -3124,7 +2470,7 @@ export default function Home({
           }
           setShowPayPalModal(false);
           setShowCheckoutModal(false);
-          setSuccessMessage("✅ Payment Successful! Full contact information is unlocked for 30 days.");
+          setSuccessMessage("Payment successful! Your $9.99/mo contact pass is active.");
           setTimeout(() => setSuccessMessage(""), 5000);
         }}
       />
@@ -3155,20 +2501,20 @@ export default function Home({
           {toasts.map(toast => (
             <div
               key={toast.id}
-              className={`pointer-events-auto p-4 rounded-2xl shadow-2xl border flex items-start gap-3 text-xs transition-all animate-slide-up backdrop-blur-md ${
+              className={`pointer-events-auto p-4 rounded-xl shadow-2xl border flex items-start gap-3 text-xs backdrop-blur-md ${
                 toast.type === "error"
-                  ? "bg-rose-950/95 text-rose-100 border-rose-700 shadow-rose-950/50"
+                  ? "bg-rose-950/95 text-rose-100 border-rose-700"
                   : toast.type === "success"
-                  ? "bg-emerald-950/95 text-emerald-100 border-emerald-700 shadow-emerald-950/50"
-                  : "bg-indigo-950/95 text-indigo-100 border-indigo-700 shadow-indigo-950/50"
+                  ? "bg-[#11161C]/95 text-[#86EFAC] border-[#4ADE80]/40"
+                  : "bg-[#11161C]/95 text-slate-200 border-white/15"
               }`}
             >
               {toast.type === "error" ? (
-                <AlertCircle className="w-5 h-5 text-rose-400 shrink-0 mt-0.5" />
+                <AlertCircle className="w-4 h-4 text-rose-400 shrink-0 mt-0.5" />
               ) : toast.type === "success" ? (
-                <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" />
+                <CheckCircle2 className="w-4 h-4 text-[#4ADE80] shrink-0 mt-0.5" />
               ) : (
-                <Mail className="w-5 h-5 text-indigo-400 shrink-0 mt-0.5" />
+                <Mail className="w-4 h-4 text-[#4ADE80] shrink-0 mt-0.5" />
               )}
               <div className="flex-1 font-semibold leading-relaxed">
                 {toast.message}

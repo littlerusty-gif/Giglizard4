@@ -44,10 +44,10 @@ export default function ProtectedContact({
   }
 
   // If locked or expired behind 30-day pass requirement:
-  // Strictly hide contact details for non-subscribers and prompt for $9.99 30-day unlock (+ $0.84 fee at checkout)
+  // Strictly hide contact details for non-subscribers and prompt for $9.99/mo unlock
   if (!isUnlocked) {
     return (
-      <div 
+      <div
         className={`inline-flex items-center gap-2 select-none ${className}`}
         onCopy={(e) => {
           e.preventDefault();
@@ -59,20 +59,20 @@ export default function ProtectedContact({
         <button
           type="button"
           onClick={onRequireUnlock}
-          className="inline-flex items-center gap-1.5 bg-slate-900 hover:bg-slate-800 text-amber-300 border border-slate-700 hover:border-amber-400/50 px-2.5 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer shadow-xs select-none group"
-          title="30-Day Access Expired or Required — Click to Unlock for $9.99 (+$0.84 fee at checkout)"
+          className="inline-flex items-center gap-1.5 bg-[#0B0E11] hover:bg-white/[0.06] text-slate-200 border border-white/15 hover:border-[#4ADE80]/60 px-2.5 py-1 rounded-lg text-xs font-semibold transition-colors cursor-pointer select-none group"
+          title="Active $9.99/mo membership required — Click to unlock"
         >
           {type === "email" ? (
-            <Mail className="w-3.5 h-3.5 text-amber-400/80 group-hover:text-amber-400" />
+            <Mail className="w-3.5 h-3.5 text-[#4ADE80]" />
           ) : (
-            <Phone className="w-3.5 h-3.5 text-amber-400/80 group-hover:text-amber-400" />
+            <Phone className="w-3.5 h-3.5 text-[#4ADE80]" />
           )}
           <span className="font-mono text-slate-300 tracking-tight text-[11px]">
             --****
           </span>
-          <span className="text-[9px] bg-amber-400 text-slate-950 font-black px-1.5 py-0.5 rounded flex items-center gap-0.5 ml-1">
+          <span className="text-[10px] bg-[#4ADE80] text-[#0B0E11] font-bold px-1.5 py-0.5 rounded flex items-center gap-0.5 ml-1">
             <Lock className="w-2.5 h-2.5" />
-            Unlock ($9.99)
+            $9.99/mo
           </span>
         </button>
 
@@ -81,7 +81,7 @@ export default function ProtectedContact({
           type="button"
           disabled
           className="p-1 text-slate-600 opacity-40 cursor-not-allowed rounded select-none"
-          title="Copy disabled — 30-day pass required to view contact info"
+          title="Copy disabled — $9.99/mo membership required to view contact info"
         >
           <Copy className="w-3.5 h-3.5" />
         </button>

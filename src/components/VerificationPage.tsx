@@ -1,9 +1,10 @@
-import { 
-  CheckCircle2, ShieldCheck, Clock, RefreshCw, AlertCircle, 
-  ArrowLeft, Search, Building2, MapPin, Mail, Sparkles, 
-  ArrowRight, History, Calendar, Check
+import {
+  CheckCircle2, Clock, RefreshCw,
+  Search, Building2, MapPin, Mail,
+  History, Calendar, Check
 } from "lucide-react";
 import { useDirectoryCounts } from "../utils/directoryCounts";
+import { Breadcrumbs, RelatedLinks } from "./RelatedLinks";
 
 interface VerificationPageProps {
   onSelectTab: (tab: any) => void;
@@ -25,7 +26,7 @@ interface VerificationLogEntry {
 const RECENT_VERIFICATIONS: VerificationLogEntry[] = [
   {
     venueName: "The Subterranean Cellar",
-    city: "Seattle, WA • Belltown",
+    city: "Seattle, WA · Belltown",
     capacity: "250-Cap",
     verifiedDate: "October 19, 2026",
     moderator: "Little Rusty",
@@ -35,7 +36,7 @@ const RECENT_VERIFICATIONS: VerificationLogEntry[] = [
   },
   {
     venueName: "Mississippi Studios & Bar Bar",
-    city: "Portland, OR • North Portland",
+    city: "Portland, OR · North Portland",
     capacity: "300-Cap",
     verifiedDate: "October 14, 2026",
     moderator: "Little Rusty",
@@ -45,7 +46,7 @@ const RECENT_VERIFICATIONS: VerificationLogEntry[] = [
   },
   {
     venueName: "The Sunset Tavern",
-    city: "Seattle, WA • Ballard",
+    city: "Seattle, WA · Ballard",
     capacity: "150-Cap",
     verifiedDate: "October 8, 2026",
     moderator: "Community Moderator",
@@ -58,176 +59,159 @@ const RECENT_VERIFICATIONS: VerificationLogEntry[] = [
 export default function VerificationPage({ onSelectTab }: VerificationPageProps) {
   const { venueCountStr, bandCountStr } = useDirectoryCounts();
   return (
-    <div className="max-w-6xl mx-auto px-4 py-8 md:py-12 space-y-12 animate-fade-in" id="verification-page-root">
-      
-      {/* Back Button */}
-      <div>
-        <button
-          onClick={() => onSelectTab("home")}
-          className="inline-flex items-center gap-2 text-sm font-semibold text-slate-400 hover:text-emerald-400 transition-colors cursor-pointer"
-        >
-          <ArrowLeft className="w-4 h-4" />
-          <span>Back to Tour Hub</span>
-        </button>
-      </div>
+    <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-20 space-y-16 animate-fade-in" id="verification-page-root">
+      <Breadcrumbs items={[{ label: "Verification Log", path: "/verification" }]} />
 
       {/* Header */}
-      <div className="text-center max-w-3xl mx-auto space-y-3">
-        <div className="inline-flex items-center gap-1.5 bg-emerald-500/10 text-emerald-700 text-xs font-black uppercase tracking-wider px-3.5 py-1 rounded-full border border-emerald-300/40">
-          <ShieldCheck className="w-4 h-4 text-emerald-600" />
-          <span>Public Directory Freshness Log</span>
-        </div>
-        <h1 className="text-3xl md:text-5xl font-black text-slate-900 tracking-tight leading-tight">
-          How We Verify {venueCountStr} Venues &amp; {bandCountStr} Bands Without Stale Scraping
+      <div className="text-center max-w-3xl mx-auto space-y-5">
+        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#4ADE80]">
+          Public Directory Freshness Log
+        </p>
+        <h1 className="font-display text-4xl sm:text-5xl md:text-6xl font-bold uppercase text-white tracking-tight leading-[1.05]">
+          How We Verify {venueCountStr} Stages &amp; {bandCountStr} Bands
         </h1>
-        <p className="text-sm md:text-base text-gray-650 leading-relaxed">
-          The number one objection touring musicians have to online directories is dead data: stale emails, bounced forms, and promoters who left three years ago. Here is our live moderation workflow and dated verification history.
+        <p className="text-[17px] leading-[1.6] text-slate-400 max-w-[650px] mx-auto">
+          The biggest complaint touring musicians have about directories is dead data—bounced emails and promoters who left years ago. Here is our human moderation workflow and dated verification history.
         </p>
       </div>
 
       {/* Verification Metrics Bar */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-        <div className="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-2xs space-y-1 text-center">
-          <p className="text-2xl md:text-3xl font-black text-slate-900">14+</p>
-          <p className="text-xs font-bold text-emerald-600 flex items-center justify-center gap-1">
-            <RefreshCw className="w-3.5 h-3.5 animate-spin-slow" />
-            <span>Re-verified Weekly</span>
+        <div className="bg-[#11161C] rounded-2xl p-6 border border-white/10 border-t-2 border-t-[#4ADE80] space-y-1.5 text-center">
+          <p className="font-display text-3xl md:text-4xl font-bold text-[#4ADE80]">14+</p>
+          <p className="text-xs font-semibold uppercase tracking-wider text-white flex items-center justify-center gap-1.5">
+            <RefreshCw className="w-3.5 h-3.5 text-[#4ADE80]" />
+            <span>Re-Verified Weekly</span>
           </p>
-          <p className="text-[11px] text-gray-400">Regular human audit cadence</p>
+          <p className="text-xs text-slate-500">Rolling human audit cadence</p>
         </div>
 
-        <div className="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-2xs space-y-1 text-center">
-          <p className="text-2xl md:text-3xl font-black text-slate-900">&lt;24h</p>
-          <p className="text-xs font-bold text-indigo-600 flex items-center justify-center gap-1">
-            <Clock className="w-3.5 h-3.5" />
+        <div className="bg-[#11161C] rounded-2xl p-6 border border-white/10 border-t-2 border-t-[#4ADE80] space-y-1.5 text-center">
+          <p className="font-display text-3xl md:text-4xl font-bold text-[#4ADE80]">&lt;24h</p>
+          <p className="text-xs font-semibold uppercase tracking-wider text-white flex items-center justify-center gap-1.5">
+            <Clock className="w-3.5 h-3.5 text-[#4ADE80]" />
             <span>Moderation Queue</span>
           </p>
-          <p className="text-[11px] text-gray-400">Bounced email turnaround</p>
+          <p className="text-xs text-slate-500">Bounced email turnaround</p>
         </div>
 
-        <div className="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-2xs space-y-1 text-center">
-          <p className="text-2xl md:text-3xl font-black text-slate-900">100%</p>
-          <p className="text-xs font-bold text-amber-600 flex items-center justify-center gap-1">
-            <CheckCircle2 className="w-3.5 h-3.5" />
-            <span>Human Corroborated</span>
+        <div className="bg-[#11161C] rounded-2xl p-6 border border-white/10 border-t-2 border-t-[#4ADE80] space-y-1.5 text-center">
+          <p className="font-display text-3xl md:text-4xl font-bold text-[#4ADE80]">100%</p>
+          <p className="text-xs font-semibold uppercase tracking-wider text-white flex items-center justify-center gap-1.5">
+            <CheckCircle2 className="w-3.5 h-3.5 text-[#4ADE80]" />
+            <span>Human Checked</span>
           </p>
-          <p className="text-[11px] text-gray-400">No automated bot scraping</p>
+          <p className="text-xs text-slate-500">Zero blind bot scraping</p>
         </div>
 
-        <div className="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-2xs space-y-1 text-center">
-          <p className="text-2xl md:text-3xl font-black text-slate-900">{venueCountStr}</p>
-          <p className="text-xs font-bold text-purple-600 flex items-center justify-center gap-1">
-            <Building2 className="w-3.5 h-3.5" />
-            <span>Venues &amp; {bandCountStr} Bands</span>
+        <div className="bg-[#11161C] rounded-2xl p-6 border border-white/10 border-t-2 border-t-[#4ADE80] space-y-1.5 text-center">
+          <p className="font-display text-3xl md:text-4xl font-bold text-[#4ADE80]">{venueCountStr}</p>
+          <p className="text-xs font-semibold uppercase tracking-wider text-white flex items-center justify-center gap-1.5">
+            <Building2 className="w-3.5 h-3.5 text-[#4ADE80]" />
+            <span>Stages Verified</span>
           </p>
-          <p className="text-[11px] text-gray-400">Verified across Lower 48</p>
+          <p className="text-xs text-slate-500">Plus {bandCountStr} active bands</p>
         </div>
       </div>
 
-      {/* Moderation Standard Breakdown */}
-      <div className="bg-slate-950 text-white rounded-3xl p-6 md:p-10 border border-slate-900 space-y-6 shadow-xl">
-        <div className="space-y-1">
-          <div className="inline-flex items-center gap-1.5 text-emerald-400 text-xs font-bold uppercase tracking-wider">
-            <Sparkles className="w-3.5 h-3.5" />
-            <span>Our 3-Step Verification Standard</span>
-          </div>
-          <h2 className="text-2xl md:text-3xl font-black tracking-tight text-white">
+      {/* 3-Step Standard */}
+      <div className="bg-[#11161C] rounded-3xl p-6 md:p-10 border border-white/10 space-y-6">
+        <div className="space-y-1.5">
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#4ADE80]">
+            3-Step Verification Standard
+          </p>
+          <h2 className="font-display text-2xl md:text-3xl font-bold uppercase text-white tracking-tight">
             How Every Venue Listing Is Audited
           </h2>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-xs text-slate-300 leading-relaxed pt-2">
-          <div className="bg-slate-900/90 p-5 rounded-2xl border border-slate-800 space-y-2.5">
-            <div className="w-8 h-8 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center font-black text-sm">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="bg-[#0B0E11] p-6 rounded-2xl border border-white/10 space-y-3">
+            <div className="w-8 h-8 rounded-lg bg-[#4ADE80] text-[#0B0E11] flex items-center justify-center font-display font-bold text-base">
               1
             </div>
-            <h3 className="text-sm font-bold text-white">Official Domain & Buyer Channels</h3>
-            <p>
-              We cross-check booker email addresses with official club websites, social accounts, and past touring flyers rather than pulling from indiscriminate scraped marketing lists.
+            <h3 className="font-display text-lg font-bold uppercase text-white">Official Domain &amp; Buyer Channels</h3>
+            <p className="text-sm text-slate-400 leading-[1.6]">
+              We cross-check booker email addresses with official stage websites, social accounts, and recent show bills rather than pulling from stale scraped lists.
             </p>
           </div>
 
-          <div className="bg-slate-900/90 p-5 rounded-2xl border border-slate-800 space-y-2.5">
-            <div className="w-8 h-8 rounded-xl bg-indigo-500/20 text-indigo-400 flex items-center justify-center font-black text-sm">
+          <div className="bg-[#0B0E11] p-6 rounded-2xl border border-white/10 space-y-3">
+            <div className="w-8 h-8 rounded-lg bg-[#4ADE80] text-[#0B0E11] flex items-center justify-center font-display font-bold text-base">
               2
             </div>
-            <h3 className="text-sm font-bold text-white">Direct Anti-Bot Verification</h3>
-            <p>
-              We send direct test inquiries to ensure the recipient mail server is active and not returning automated NDR/550 bounces or dumping into inactive unmonitored mailboxes.
+            <h3 className="font-display text-lg font-bold uppercase text-white">Direct Bounce Verification</h3>
+            <p className="text-sm text-slate-400 leading-[1.6]">
+              We validate recipient mail servers so pitches aren't hitting NDR/550 dead addresses or unmonitored general inboxes.
             </p>
           </div>
 
-          <div className="bg-slate-900/90 p-5 rounded-2xl border border-slate-800 space-y-2.5">
-            <div className="w-8 h-8 rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center font-black text-sm">
+          <div className="bg-[#0B0E11] p-6 rounded-2xl border border-white/10 space-y-3">
+            <div className="w-8 h-8 rounded-lg bg-[#4ADE80] text-[#0B0E11] flex items-center justify-center font-display font-bold text-base">
               3
             </div>
-            <h3 className="text-sm font-bold text-white">Active Musician Moderation</h3>
-            <p>
-              When a touring band flags an email bounce or staff change via the listing report button, human moderators in the Pacific Northwest audit and resolve it within 24 hours.
+            <h3 className="font-display text-lg font-bold uppercase text-white">Active Musician Moderation</h3>
+            <p className="text-sm text-slate-400 leading-[1.6]">
+              When a touring band flags an email bounce or staff change, human moderators in the Pacific Northwest audit and update the record within 24 hours.
             </p>
           </div>
         </div>
       </div>
 
-      {/* 3 Real Venue Examples with Dated Change History (D1.4, D3.1) */}
+      {/* Sample Verification Log Entries */}
       <div className="space-y-6">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-gray-200 pb-4">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-white/[0.08] pb-4">
           <div>
-            <h2 className="text-2xl font-black text-slate-900 tracking-tight">
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#4ADE80]">Audit Trail</p>
+            <h2 className="font-display text-2xl sm:text-3xl font-bold uppercase text-white tracking-tight mt-1">
               Sample Verification Log Entries
             </h2>
-            <p className="text-xs text-gray-500">
-              Live examples from our rolling moderation queue showing audit dates, changes made, and verified specs.
-            </p>
           </div>
-          <span className="text-xs font-mono text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full border border-emerald-200 self-start sm:self-auto font-bold">
+          <span className="text-xs font-mono text-[#4ADE80] font-semibold">
             Audited October 2026
           </span>
         </div>
 
         <div className="space-y-4">
           {RECENT_VERIFICATIONS.map((item, idx) => (
-            <div 
+            <div
               key={idx}
-              className="bg-white rounded-2xl border border-gray-200 p-6 shadow-xs space-y-4 transition-all hover:border-indigo-300"
+              className="bg-[#11161C] rounded-2xl border border-white/10 p-6 space-y-4"
             >
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div className="space-y-1">
-                  <div className="flex items-center gap-2">
-                    <span className="text-xs font-black uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 font-mono">
-                      {item.changeType}
-                    </span>
-                    <span className="inline-flex items-center gap-1 text-xs font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full">
+                  <div className="flex items-center gap-2 text-xs">
+                    <span className="font-mono font-semibold text-slate-300">{item.changeType}</span>
+                    <span className="text-slate-600">·</span>
+                    <span className="inline-flex items-center gap-1 font-semibold text-[#4ADE80]">
                       <Check className="w-3.5 h-3.5" />
                       {item.status}
                     </span>
                   </div>
-                  <h3 className="text-lg font-black text-slate-900 tracking-tight">
+                  <h3 className="font-display text-xl font-bold uppercase text-white tracking-tight">
                     {item.venueName}
                   </h3>
-                  <p className="text-xs text-gray-500 flex items-center gap-1.5">
-                    <MapPin className="w-3.5 h-3.5 text-gray-400" />
+                  <p className="text-xs text-slate-400 flex items-center gap-1.5">
+                    <MapPin className="w-3.5 h-3.5 text-[#4ADE80]" />
                     <span>{item.city}</span>
-                    <span>•</span>
-                    <span className="font-semibold">{item.capacity}</span>
+                    <span className="text-slate-600">·</span>
+                    <span className="text-slate-200 font-semibold">{item.capacity}</span>
                   </p>
                 </div>
 
-                <div className="text-left sm:text-right space-y-0.5 text-xs text-gray-500">
-                  <p className="flex items-center sm:justify-end gap-1 font-mono text-slate-800 font-bold">
-                    <Calendar className="w-3.5 h-3.5 text-indigo-500" />
+                <div className="text-left sm:text-right space-y-0.5 text-xs text-slate-400">
+                  <p className="flex items-center sm:justify-end gap-1.5 font-mono text-white font-semibold">
+                    <Calendar className="w-3.5 h-3.5 text-[#4ADE80]" />
                     <span>{item.verifiedDate}</span>
                   </p>
-                  <p className="text-[11px] text-gray-400">
-                    Audited by: {item.moderator}
-                  </p>
+                  <p className="text-slate-500">Audited by {item.moderator}</p>
                 </div>
               </div>
 
-              <div className="bg-slate-50 rounded-xl p-4 border border-slate-100 text-xs text-slate-700 leading-relaxed flex items-start gap-2.5">
-                <History className="w-4 h-4 text-indigo-500 shrink-0 mt-0.5" />
+              <div className="bg-[#0B0E11] rounded-xl p-4 border border-white/[0.08] text-sm text-slate-300 leading-[1.6] flex items-start gap-2.5">
+                <History className="w-4 h-4 text-[#4ADE80] shrink-0 mt-1" />
                 <div>
-                  <span className="font-bold text-slate-900">Verification Notes: </span>
+                  <strong className="text-white">Verification Notes: </strong>
                   {item.details}
                 </div>
               </div>
@@ -236,40 +220,41 @@ export default function VerificationPage({ onSelectTab }: VerificationPageProps)
         </div>
       </div>
 
-      {/* Community Report & Call to Action */}
-      <div className="bg-gradient-to-r from-emerald-950 via-slate-900 to-indigo-950 text-white rounded-3xl p-8 md:p-10 border border-slate-800 space-y-6 shadow-2xl">
+      {/* Community Report CTA */}
+      <div className="bg-[#11161C] rounded-3xl p-8 md:p-10 border border-white/10 border-t-2 border-t-[#4ADE80] space-y-5">
         <div className="max-w-2xl space-y-2">
-          <span className="text-[11px] font-black uppercase tracking-wider text-emerald-400 bg-emerald-500/10 px-2.5 py-0.5 rounded-full border border-emerald-500/30">
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#4ADE80]">
             Musician Community Queue
-          </span>
-          <h2 className="text-2xl md:text-3xl font-black tracking-tight text-white">
-            Encountered a Club Closure or Promoter Change?
+          </p>
+          <h2 className="font-display text-2xl md:text-3xl font-bold uppercase text-white tracking-tight">
+            Encountered a Stage Closure or Promoter Change?
           </h2>
-          <p className="text-xs md:text-sm text-slate-300 leading-relaxed">
-            Every listing has a "Report Contact" button. Alternatively, submit a direct update through our contact web form. We audit and resolve reports within 24 hours.
+          <p className="text-sm text-slate-400 leading-[1.6]">
+            Submit a direct update through our support form. We audit and resolve contact reports within 24 hours.
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-3 pt-2">
-          <button
-            type="button"
-            onClick={() => window.dispatchEvent(new CustomEvent("open-contact-modal"))}
-            className="px-5 py-3 bg-white hover:bg-slate-100 text-slate-950 font-black text-xs rounded-xl shadow-lg transition-all cursor-pointer flex items-center gap-2"
-          >
-            <Mail className="w-4 h-4 text-indigo-600" />
-            <span>Submit Directory Correction (Web Form)</span>
-          </button>
+        <div className="flex flex-wrap items-center gap-4 pt-1">
           <button
             type="button"
             onClick={() => onSelectTab("venues")}
-            className="px-5 py-3 bg-emerald-600 hover:bg-emerald-500 text-white font-black text-xs rounded-xl shadow-lg transition-all cursor-pointer flex items-center gap-2"
+            className="px-6 py-3 bg-[#4ADE80] hover:bg-[#5CE68F] text-[#0B0E11] font-bold text-sm rounded-full transition-colors cursor-pointer inline-flex items-center gap-2"
           >
             <Search className="w-4 h-4" />
-            <span>Search {venueCountStr} Venues &amp; {bandCountStr} Bands</span>
+            <span>Browse {venueCountStr} Stages</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => window.dispatchEvent(new CustomEvent("open-contact-modal"))}
+            className="px-5 py-3 bg-white/[0.06] hover:bg-white/[0.12] border border-white/15 text-white font-semibold text-sm rounded-full transition-colors cursor-pointer inline-flex items-center gap-2"
+          >
+            <Mail className="w-4 h-4 text-[#4ADE80]" />
+            <span>Submit Directory Correction</span>
           </button>
         </div>
       </div>
 
+      <RelatedLinks currentPath="/verification" onSelectTab={onSelectTab} />
     </div>
   );
 }

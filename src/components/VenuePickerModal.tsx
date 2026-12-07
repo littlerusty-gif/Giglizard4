@@ -234,7 +234,7 @@ export const VenuePickerModal: React.FC<VenuePickerModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 overflow-y-auto bg-slate-900/80 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
-      <div className="w-full max-w-lg mx-auto sm:my-8 inset-x-0 bottom-0 sm:bottom-auto rounded-t-2xl sm:rounded-2xl max-h-[92vh] flex flex-col bg-white shadow-2xl overflow-hidden border border-slate-200 animate-in fade-in zoom-in-95 duration-150">
+      <div className="w-full max-w-lg mx-auto sm:my-8 inset-x-0 bottom-0 sm:bottom-auto rounded-t-2xl sm:rounded-2xl max-h-[92vh] flex flex-col bg-[#11161C] shadow-2xl overflow-hidden border border-white/10 animate-in fade-in zoom-in-95 duration-150">
         
         {/* Header */}
         <div className="p-4 sm:p-5 bg-slate-900 text-white flex items-center justify-between">
@@ -280,7 +280,7 @@ export const VenuePickerModal: React.FC<VenuePickerModalProps> = ({
                 }}
                 className="px-2 py-0.5 rounded-md bg-indigo-900/80 hover:bg-indigo-800 text-indigo-200 hover:text-white transition-colors cursor-pointer border border-indigo-700/50"
               >
-                Standard Club (5pm / 9pm)
+                Standard Stage (5pm / 9pm)
               </button>
               <button
                 type="button"
@@ -362,14 +362,14 @@ export const VenuePickerModal: React.FC<VenuePickerModalProps> = ({
         </div>
 
         {/* Tab Selection */}
-        <div className="flex border-b border-slate-200 bg-slate-50 px-3 sm:px-4 pt-2.5 gap-2 text-xs font-bold overflow-x-auto whitespace-nowrap scrollbar-none">
+        <div className="flex border-b border-white/10 bg-[#0B0E11] px-3 sm:px-4 pt-2.5 gap-2 text-xs font-bold overflow-x-auto whitespace-nowrap scrollbar-none">
           <button
             type="button"
             onClick={() => setActiveTab("suggested")}
             className={`pb-2.5 px-3 border-b-2 transition-colors cursor-pointer shrink-0 whitespace-nowrap ${
               activeTab === "suggested" 
-                ? "border-indigo-600 text-indigo-700 font-extrabold" 
-                : "border-transparent text-slate-500 hover:text-slate-800"
+                ? "border-indigo-600 text-[#4ADE80] font-extrabold" 
+                : "border-transparent text-slate-400 hover:text-slate-100"
             }`}
           >
             Suggested ({suggestedVenuesList.length})
@@ -379,8 +379,8 @@ export const VenuePickerModal: React.FC<VenuePickerModalProps> = ({
             onClick={() => setActiveTab("directory")}
             className={`pb-2.5 px-3 border-b-2 transition-colors cursor-pointer shrink-0 whitespace-nowrap ${
               activeTab === "directory" 
-                ? "border-indigo-600 text-indigo-700 font-extrabold" 
-                : "border-transparent text-slate-500 hover:text-slate-800"
+                ? "border-indigo-600 text-[#4ADE80] font-extrabold" 
+                : "border-transparent text-slate-400 hover:text-slate-100"
             }`}
           >
             Browse All Directory {allDirectoryVenues.length > 0 ? `(${allDirectoryVenues.length})` : ""}
@@ -390,8 +390,8 @@ export const VenuePickerModal: React.FC<VenuePickerModalProps> = ({
             onClick={() => setActiveTab("custom")}
             className={`pb-2.5 px-3 border-b-2 transition-colors cursor-pointer shrink-0 whitespace-nowrap ${
               activeTab === "custom" 
-                ? "border-indigo-600 text-indigo-700 font-extrabold" 
-                : "border-transparent text-slate-500 hover:text-slate-800"
+                ? "border-indigo-600 text-[#4ADE80] font-extrabold" 
+                : "border-transparent text-slate-400 hover:text-slate-100"
             }`}
           >
             Custom Stage &amp; Run-of-Show
@@ -403,11 +403,11 @@ export const VenuePickerModal: React.FC<VenuePickerModalProps> = ({
           {activeTab === "suggested" && (
             <div className="space-y-3">
               <div className="flex items-center justify-between pb-1">
-                <p className="text-xs text-slate-600 font-medium">
+                <p className="text-xs text-slate-300 font-medium">
                   Curated live stages in {stop.city}, {stop.state} matched to your tour routing:
                 </p>
                 {suggestedVenuesList.length > 0 && (
-                  <span className="text-[10px] font-bold text-indigo-700 bg-indigo-50 border border-indigo-200 px-2 py-0.5 rounded-full">
+                  <span className="text-[10px] font-bold text-[#4ADE80] bg-[#4ADE80]/10 border border-[#4ADE80]/30 px-2 py-0.5 rounded-full">
                     {suggestedVenuesList.length} options found
                   </span>
                 )}
@@ -423,21 +423,21 @@ export const VenuePickerModal: React.FC<VenuePickerModalProps> = ({
                       key={v.id || i}
                       className={`p-4 rounded-xl border transition-all ${
                         isSelected 
-                          ? "border-indigo-600 bg-indigo-50/60 shadow-xs" 
-                          : "border-slate-200 bg-white hover:border-slate-300 hover:shadow-xs"
+                          ? "border-indigo-600 bg-[#4ADE80]/10 shadow-xs" 
+                          : "border-white/10 bg-[#11161C] hover:border-white/10 hover:shadow-xs"
                       }`}
                     >
                       <div className="flex items-start justify-between gap-3">
                         <div className="space-y-1">
                           <div className="flex items-center gap-2 flex-wrap">
-                            <h3 className="font-extrabold text-slate-900 text-sm sm:text-base">{v.name}</h3>
+                            <h3 className="font-extrabold text-white text-sm sm:text-base">{v.name}</h3>
                             {isSelected && (
                               <span className="inline-flex items-center gap-0.5 px-2 py-0.5 bg-indigo-600 text-white text-[10px] font-bold rounded-full">
                                 <Check className="w-3 h-3" /> Selected
                               </span>
                             )}
                             {v.city && v.city.toLowerCase() !== effectiveCity.toLowerCase() && (
-                              <span className="text-[10px] font-bold text-amber-800 bg-amber-50 border border-amber-200 px-2 py-0.5 rounded-full">
+                              <span className="text-[10px] font-bold text-amber-300 bg-amber-500/10 border border-amber-500/30 px-2 py-0.5 rounded-full">
                                 Regional: {v.city}, {v.state}
                               </span>
                             )}
@@ -449,18 +449,18 @@ export const VenuePickerModal: React.FC<VenuePickerModalProps> = ({
                             reviewCount={stats.count}
                           />
                           {v.address && (
-                            <p className="text-xs text-slate-500 flex items-center gap-1 mt-0.5">
+                            <p className="text-xs text-slate-400 flex items-center gap-1 mt-0.5">
                               <MapPin className="w-3.5 h-3.5 text-slate-400" />
                               <span>{v.address}</span>
                             </p>
                           )}
                           {v.capacity && (
-                            <p className="text-xs text-slate-600 mt-1 font-medium">
+                            <p className="text-xs text-slate-300 mt-1 font-medium">
                               Capacity: {v.capacity} guests {Array.isArray(v.genres_accepted) ? `• ${v.genres_accepted.slice(0, 3).join(", ")}` : (Array.isArray(v.genres) ? `• ${v.genres.slice(0, 3).join(", ")}` : "")}
                             </p>
                           )}
                           {v.description && (
-                            <p className="text-xs text-slate-500 mt-1.5 line-clamp-2 italic">
+                            <p className="text-xs text-slate-400 mt-1.5 line-clamp-2 italic">
                               "{v.description}"
                             </p>
                           )}
@@ -469,7 +469,7 @@ export const VenuePickerModal: React.FC<VenuePickerModalProps> = ({
                         <button
                           type="button"
                           onClick={() => handleSelectPredefined(v)}
-                          className="shrink-0 px-3.5 py-1.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs rounded-xl shadow-xs transition-colors cursor-pointer"
+                          className="shrink-0 px-3.5 py-1.5 bg-[#4ADE80] hover:bg-[#5CE68F] text-[#0B0E11] font-bold text-xs rounded-xl shadow-xs transition-colors cursor-pointer"
                         >
                           {isSelected ? "Keep Selected" : "Select Venue"}
                         </button>
@@ -478,22 +478,22 @@ export const VenuePickerModal: React.FC<VenuePickerModalProps> = ({
                   );
                 })
               ) : isLoadingSuggested ? (
-                <div className="py-12 flex flex-col items-center justify-center text-slate-500 space-y-3">
+                <div className="py-12 flex flex-col items-center justify-center text-slate-400 space-y-3">
                   <div className="w-7 h-7 border-3 border-indigo-600 border-t-transparent rounded-full animate-spin" />
-                  <span className="text-xs font-bold text-slate-600">
+                  <span className="text-xs font-bold text-slate-300">
                     Finding live music stages in {effectiveCity}, {effectiveState}...
                   </span>
                 </div>
               ) : (
-                <div className="text-center py-10 px-4 space-y-3 bg-slate-50/70 rounded-2xl border border-dashed border-slate-300 my-2 animate-in fade-in duration-150">
-                  <div className="w-10 h-10 rounded-2xl bg-amber-50 text-amber-700 flex items-center justify-center mx-auto border border-amber-200">
+                <div className="text-center py-10 px-4 space-y-3 bg-[#0B0E11] rounded-2xl border border-dashed border-white/10 my-2 animate-in fade-in duration-150">
+                  <div className="w-10 h-10 rounded-2xl bg-amber-500/10 text-amber-300 flex items-center justify-center mx-auto border border-amber-500/30">
                     <Building className="w-5 h-5" />
                   </div>
                   <div className="space-y-1">
-                    <h4 className="text-sm font-black text-slate-800">
+                    <h4 className="text-sm font-black text-slate-100">
                       No verified venues listed in {effectiveCity}, {effectiveState} yet
                     </h4>
-                    <p className="text-xs text-slate-500 max-w-sm mx-auto">
+                    <p className="text-xs text-slate-400 max-w-sm mx-auto">
                       We haven't indexed rooms in this specific corridor town yet. Add your custom venue and soundcheck times in seconds.
                     </p>
                   </div>
@@ -501,7 +501,7 @@ export const VenuePickerModal: React.FC<VenuePickerModalProps> = ({
                     <button
                       type="button"
                       onClick={() => setActiveTab("custom")}
-                      className="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-black flex items-center gap-1.5 transition-colors cursor-pointer shadow-xs"
+                      className="px-4 py-2 bg-[#4ADE80] hover:bg-[#5CE68F] text-[#0B0E11] rounded-xl text-xs font-black flex items-center gap-1.5 transition-colors cursor-pointer shadow-xs"
                     >
                       <Plus className="w-4 h-4 stroke-[3]" />
                       <span>+ Add Custom Venue</span>
@@ -509,7 +509,7 @@ export const VenuePickerModal: React.FC<VenuePickerModalProps> = ({
                     <button
                       type="button"
                       onClick={() => setActiveTab("directory")}
-                      className="px-4 py-2 bg-white hover:bg-slate-100 text-slate-700 rounded-xl text-xs font-bold border border-slate-200 transition-colors cursor-pointer"
+                      className="px-4 py-2 bg-[#11161C] hover:bg-white/[0.06] text-slate-200 rounded-xl text-xs font-bold border border-white/10 transition-colors cursor-pointer"
                     >
                       Browse All Directory
                     </button>
@@ -529,14 +529,14 @@ export const VenuePickerModal: React.FC<VenuePickerModalProps> = ({
                     placeholder="Search all 62+ database venues by name, city, state, or genre..."
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    className="w-full pl-9 pr-3 py-2 text-xs rounded-xl border border-slate-300 focus:outline-hidden focus:ring-2 focus:ring-indigo-500 bg-white"
+                    className="w-full pl-9 pr-3 py-2 text-xs rounded-xl border border-white/10 focus:outline-hidden focus:ring-2 focus:ring-[#4ADE80] bg-[#11161C]"
                   />
                 </div>
                 <div className="sm:w-56 shrink-0">
                   <select
                     value={directoryStateFilter}
                     onChange={(e) => setDirectoryStateFilter(e.target.value)}
-                    className="w-full px-3 py-2 text-xs font-bold rounded-xl border border-slate-300 bg-white text-slate-800 focus:outline-hidden focus:ring-2 focus:ring-indigo-500"
+                    className="w-full px-3 py-2 text-xs font-bold rounded-xl border border-white/10 bg-[#11161C] text-slate-100 focus:outline-hidden focus:ring-2 focus:ring-[#4ADE80]"
                   >
                     <option value="All">All 48 States (+DC)</option>
                     {CONTINENTAL_US_STATES.map((st) => (
@@ -549,14 +549,14 @@ export const VenuePickerModal: React.FC<VenuePickerModalProps> = ({
               </div>
 
               {isLoadingDirectory ? (
-                <div className="py-12 flex flex-col items-center justify-center text-slate-500 space-y-3">
-                  <Loader2 className="w-6 h-6 text-indigo-600 animate-spin" />
-                  <span className="text-xs font-bold text-slate-600">Loading verified database venues...</span>
+                <div className="py-12 flex flex-col items-center justify-center text-slate-400 space-y-3">
+                  <Loader2 className="w-6 h-6 text-[#4ADE80] animate-spin" />
+                  <span className="text-xs font-bold text-slate-300">Loading verified database venues...</span>
                 </div>
               ) : (
                 <div className="space-y-2.5 max-h-[380px] overflow-y-auto pr-1">
                   {filteredDirectoryVenues.length === 0 ? (
-                    <div className="text-center py-8 text-xs text-slate-500 bg-slate-50 rounded-xl border border-dashed border-slate-200">
+                    <div className="text-center py-8 text-xs text-slate-400 bg-[#0B0E11] rounded-xl border border-dashed border-white/10">
                       No venues matched "{searchQuery}".
                     </div>
                   ) : (
@@ -568,21 +568,21 @@ export const VenuePickerModal: React.FC<VenuePickerModalProps> = ({
                           key={v.id}
                           className={`p-3 rounded-xl border flex items-center justify-between gap-3 text-xs transition-colors ${
                             isSelected 
-                              ? "border-indigo-600 bg-indigo-50/60" 
-                              : "border-slate-200 bg-white hover:border-indigo-200"
+                              ? "border-indigo-600 bg-[#4ADE80]/10" 
+                              : "border-white/10 bg-[#11161C] hover:border-[#4ADE80]/30"
                           }`}
                         >
                           <div className="space-y-0.5">
                             <div className="flex items-center gap-1.5 flex-wrap">
-                              <p className="font-bold text-slate-900">{v.name}</p>
+                              <p className="font-bold text-white">{v.name}</p>
                               {v.city && (
-                                <span className="text-[10px] font-semibold text-slate-600 bg-slate-100 px-1.5 py-0.5 rounded">
+                                <span className="text-[10px] font-semibold text-slate-300 bg-white/[0.06] px-1.5 py-0.5 rounded">
                                   {v.city}, {v.state}
                                 </span>
                               )}
                             </div>
                             <RatingStars rating={stats.average} size="xs" showNumber={true} reviewCount={stats.count} />
-                            <p className="text-[11px] text-slate-500">
+                            <p className="text-[11px] text-slate-400">
                               {v.address ? `${v.address} • ` : ""}Cap: {v.capacity || "N/A"}
                             </p>
                           </div>
@@ -605,85 +605,85 @@ export const VenuePickerModal: React.FC<VenuePickerModalProps> = ({
           {activeTab === "custom" && (
             <form onSubmit={handleSaveCustom} className="space-y-3.5 text-xs">
               <div>
-                <label className="block font-bold text-slate-700 mb-1">Venue / Club Name *</label>
+                <label className="block font-bold text-slate-200 mb-1">Venue / Stage Name *</label>
                 <input
                   type="text"
                   required
                   placeholder="e.g., The Sunset Tavern, House Show, City Arts Center"
                   value={customName}
                   onChange={(e) => setCustomName(e.target.value)}
-                  className="w-full px-3 py-2 rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:outline-hidden"
+                  className="w-full px-3 py-2 rounded-xl border border-white/10 focus:ring-2 focus:ring-[#4ADE80] focus:outline-hidden"
                 />
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block font-bold text-slate-700 mb-1">Street Address</label>
+                  <label className="block font-bold text-slate-200 mb-1">Street Address</label>
                   <input
                     type="text"
                     placeholder="e.g., 5433 Ballard Ave NW, Seattle, WA"
                     value={customAddress}
                     onChange={(e) => setCustomAddress(e.target.value)}
-                    className="w-full px-3 py-2 rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:outline-hidden"
+                    className="w-full px-3 py-2 rounded-xl border border-white/10 focus:ring-2 focus:ring-[#4ADE80] focus:outline-hidden"
                   />
                 </div>
                 <div>
-                  <label className="block font-bold text-slate-700 mb-1">Booking Email / Phone</label>
+                  <label className="block font-bold text-slate-200 mb-1">Booking Email / Phone</label>
                   <input
                     type="text"
                     placeholder="e.g., booking@venue.com or (206) 628-3151"
                     value={customContactEmail}
                     onChange={(e) => setCustomContactEmail(e.target.value)}
-                    className="w-full px-3 py-2 rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:outline-hidden"
+                    className="w-full px-3 py-2 rounded-xl border border-white/10 focus:ring-2 focus:ring-[#4ADE80] focus:outline-hidden"
                   />
                 </div>
               </div>
 
               {/* Schedule Run-of-Show */}
-              <div className="bg-slate-50 p-3 rounded-xl border border-slate-200">
-                <p className="font-bold text-slate-800 text-xs mb-2 flex items-center gap-1.5">
-                  <Clock className="w-3.5 h-3.5 text-indigo-600" />
+              <div className="bg-[#0B0E11] p-3 rounded-xl border border-white/10">
+                <p className="font-bold text-slate-100 text-xs mb-2 flex items-center gap-1.5">
+                  <Clock className="w-3.5 h-3.5 text-[#4ADE80]" />
                   <span>Run-of-Show Schedule Times</span>
                 </p>
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
                   <div>
-                    <label className="block text-[10px] text-slate-500 font-semibold mb-0.5">Load-in</label>
+                    <label className="block text-[10px] text-slate-400 font-semibold mb-0.5">Load-in</label>
                     <input
                       type="text"
                       value={customLoadIn}
                       onChange={(e) => setCustomLoadIn(e.target.value)}
                       placeholder="5:00 PM"
-                      className="w-full px-2 py-1.5 bg-white rounded-lg border border-slate-300 text-xs"
+                      className="w-full px-2 py-1.5 bg-[#11161C] rounded-lg border border-white/10 text-xs"
                     />
                   </div>
                   <div>
-                    <label className="block text-[10px] text-slate-500 font-semibold mb-0.5">Soundcheck</label>
+                    <label className="block text-[10px] text-slate-400 font-semibold mb-0.5">Soundcheck</label>
                     <input
                       type="text"
                       value={customSoundcheck}
                       onChange={(e) => setCustomSoundcheck(e.target.value)}
                       placeholder="6:30 PM"
-                      className="w-full px-2 py-1.5 bg-white rounded-lg border border-slate-300 text-xs"
+                      className="w-full px-2 py-1.5 bg-[#11161C] rounded-lg border border-white/10 text-xs"
                     />
                   </div>
                   <div>
-                    <label className="block text-[10px] text-slate-500 font-semibold mb-0.5">Doors</label>
+                    <label className="block text-[10px] text-slate-400 font-semibold mb-0.5">Doors</label>
                     <input
                       type="text"
                       value={customDoors}
                       onChange={(e) => setCustomDoors(e.target.value)}
                       placeholder="7:30 PM"
-                      className="w-full px-2 py-1.5 bg-white rounded-lg border border-slate-300 text-xs"
+                      className="w-full px-2 py-1.5 bg-[#11161C] rounded-lg border border-white/10 text-xs"
                     />
                   </div>
                   <div>
-                    <label className="block text-[10px] text-slate-500 font-semibold mb-0.5">Set Time</label>
+                    <label className="block text-[10px] text-slate-400 font-semibold mb-0.5">Set Time</label>
                     <input
                       type="text"
                       value={customSetTime}
                       onChange={(e) => setCustomSetTime(e.target.value)}
                       placeholder="9:00 PM"
-                      className="w-full px-2 py-1.5 bg-white rounded-lg border border-slate-300 text-xs font-bold text-indigo-700"
+                      className="w-full px-2 py-1.5 bg-[#11161C] rounded-lg border border-white/10 text-xs font-bold text-[#4ADE80]"
                     />
                   </div>
                 </div>
@@ -691,24 +691,24 @@ export const VenuePickerModal: React.FC<VenuePickerModalProps> = ({
 
               {/* Ticket & Door Info */}
               <div>
-                <label className="block font-bold text-slate-700 mb-1">Ticket / Door Cover Price</label>
+                <label className="block font-bold text-slate-200 mb-1">Ticket / Door Cover Price</label>
                 <input
                   type="text"
                   placeholder="e.g. $15 Adv / $18 Door (or Free / 21+)"
                   value={customTicketPrice}
                   onChange={(e) => setCustomTicketPrice(e.target.value)}
-                  className="w-full px-3 py-2 rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:outline-hidden"
+                  className="w-full px-3 py-2 rounded-xl border border-white/10 focus:ring-2 focus:ring-[#4ADE80] focus:outline-hidden"
                 />
               </div>
 
               <div>
-                <label className="block font-bold text-slate-700 mb-1">Venue Notes / Co-bills / Guest List</label>
+                <label className="block font-bold text-slate-200 mb-1">Venue Notes / Co-bills / Guest List</label>
                 <textarea
                   rows={2}
                   placeholder="e.g. Supporting local punk band, bring own DI boxes, merchandise fee 0%"
                   value={customNotes}
                   onChange={(e) => setCustomNotes(e.target.value)}
-                  className="w-full px-3 py-2 rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:outline-hidden"
+                  className="w-full px-3 py-2 rounded-xl border border-white/10 focus:ring-2 focus:ring-[#4ADE80] focus:outline-hidden"
                 />
               </div>
 
@@ -716,13 +716,13 @@ export const VenuePickerModal: React.FC<VenuePickerModalProps> = ({
                 <button
                   type="button"
                   onClick={onClose}
-                  className="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-xl"
+                  className="px-4 py-2 bg-white/[0.06] hover:bg-white/[0.08] text-slate-200 font-bold rounded-xl"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl shadow-xs"
+                  className="px-5 py-2 bg-[#4ADE80] hover:bg-[#5CE68F] text-[#0B0E11] font-bold rounded-xl shadow-xs"
                 >
                   Save Venue Selection
                 </button>

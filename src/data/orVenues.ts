@@ -325,7 +325,7 @@ export const OREGON_VENUES: Venue[] = [
     "contactPhone": "(541) 388-1106",
     "hasPA": true,
     "hasLighting": true,
-    "description": "[Capacity: 450 guests] Central Oregon's landmark independent rock club in the Midtown Complex.",
+    "description": "[Capacity: 450 guests] Central Oregon's landmark independent rock stage in the Midtown Complex.",
     "website": "www.thedominoroom.com"
   },
   {

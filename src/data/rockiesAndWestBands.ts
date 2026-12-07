@@ -860,7 +860,7 @@ export const ROCKIES_AND_WEST_BANDS: AvailableBand[] = [
     name: "Downtown LA Synth Society",
     genres: ["Synthwave", "Nu-Disco", "Indie Electronic"],
     city: "Los Angeles, CA",
-    bio: "Dynamic electronic trio blending vintage analog synthesizers, live funky bass, and pulsating dance-club rhythms.",
+    bio: "Dynamic electronic trio blending vintage analog synthesizers, live funky bass, and pulsating dance-stage rhythms.",
     contactEmail: "booking@dtlasynthsociety.com",
     contactPhone: "(213) 555-1298",
     website: "www.dtlasynthsociety.com",

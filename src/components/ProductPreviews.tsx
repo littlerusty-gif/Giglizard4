@@ -63,7 +63,7 @@ export function VenueDirectoryScreenshot({ className = "" }: { className?: strin
             </span>
           </div>
           <p className="text-[10.5px] text-slate-300 line-clamp-1">
-            Basement club with heavy brick acoustic dampening, pro active monitors.
+            Basement stage with heavy brick acoustic dampening, pro active monitors.
           </p>
           <div className="pt-1 border-t border-slate-800/80 flex items-center justify-between text-[10px]">
             <span className="font-mono text-emerald-400 font-semibold">booking@subterranean...</span>
@@ -109,7 +109,7 @@ export function StagePlotScreenshot({ className = "" }: { className?: string }) 
     <div 
       className={`rounded-2xl border border-orange-500/30 bg-slate-950 p-3.5 font-sans text-xs text-slate-200 shadow-xl overflow-hidden select-none ${className}`}
       role="img"
-      aria-label="Stage plot canvas showing a 5-piece band's drum kit, amps, monitor wedges, and vocal boom mics placed for a club stage"
+      aria-label="Stage plot canvas showing a 5-piece band's drum kit, amps, monitor wedges, and vocal boom mics placed for an indie stage"
     >
       <div className="flex items-center justify-between pb-2 border-b border-slate-800 text-[10px]">
         <div className="flex items-center gap-1.5">
@@ -356,10 +356,10 @@ export function FounderAvatar({ className = "", size = "md" }: { className?: str
 
   return (
     <div className={`relative inline-block shrink-0 ${className}`}>
-      <div className={`${sizeClasses} rounded-2xl bg-gradient-to-tr from-amber-500 via-indigo-600 to-rose-500 p-0.5 shadow-lg overflow-hidden`}>
+      <div className={`${sizeClasses} rounded-2xl bg-gradient-to-tr from-[#4ADE80] via-emerald-500 to-slate-700 p-0.5 shadow-lg overflow-hidden`}>
         <img
           src="/little_rusty_founder.webp"
-          alt="Little Rusty — Touring Musician & Live Sound Engineer"
+          alt="Little Rusty — Touring Musician & Live Promoter"
           width={64}
           height={64}
           className="w-full h-full object-cover rounded-[14px]"
@@ -369,7 +369,7 @@ export function FounderAvatar({ className = "", size = "md" }: { className?: str
           }}
         />
       </div>
-      <span className="absolute -bottom-1 -right-1 w-4 h-4 bg-emerald-500 border-2 border-slate-900 rounded-full" title="Little Rusty • Portland, OR (Active Musician & Audio Engineer)" />
+      <span className="absolute -bottom-1 -right-1 w-4 h-4 bg-[#4ADE80] border-2 border-[#0B0E11] rounded-full" title="Little Rusty • Portland, OR (Active Musician & Live Promoter)" />
     </div>
   );
 }

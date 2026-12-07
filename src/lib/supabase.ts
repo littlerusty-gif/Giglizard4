@@ -415,7 +415,7 @@ export function profileToSubscriber(p: SupabaseProfile): SubscriberMember {
     plan: isOwner
       ? "Owner (Perpetual VIP)"
       : hasActivePaidPass
-      ? "30-Day All-Access Pass ($9.99)"
+      ? "Band & Radio Contacts ($9.99/mo)"
       : "Free Tier",
     signupDate: p.created_at ? p.created_at.split("T")[0] : "",
     renewalDate: isOwner

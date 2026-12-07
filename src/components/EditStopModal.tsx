@@ -54,7 +54,7 @@ export const EditStopModal: React.FC<EditStopModalProps> = ({ stop, onSave, onCl
 
   return (
     <div className="fixed inset-0 z-50 overflow-y-auto bg-slate-900/80 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4">
-      <div className="bg-white rounded-2xl shadow-2xl max-w-lg w-full overflow-hidden border border-slate-200 animate-in fade-in zoom-in-95 duration-150">
+      <div className="bg-[#11161C] rounded-2xl shadow-2xl max-w-lg w-full overflow-hidden border border-white/10 animate-in fade-in zoom-in-95 duration-150">
         
         <div className="p-4 sm:p-5 bg-slate-900 text-white flex items-center justify-between">
           <div className="flex items-center gap-2.5">
@@ -77,19 +77,19 @@ export const EditStopModal: React.FC<EditStopModalProps> = ({ stop, onSave, onCl
 
         <form onSubmit={handleSubmit} className="p-4 sm:p-6 space-y-3.5 text-xs">
           <div>
-            <label className="block font-bold text-slate-700 mb-1">Stop Title</label>
+            <label className="block font-bold text-slate-200 mb-1">Stop Title</label>
             <input
               type="text"
               value={stopName}
               onChange={(e) => setStopName(e.target.value)}
               placeholder="e.g. Leg 2: Portland Bridge City"
-              className="w-full px-3 py-2 rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:outline-hidden"
+              className="w-full px-3 py-2 rounded-xl border border-white/10 focus:ring-2 focus:ring-[#4ADE80] focus:outline-hidden"
             />
           </div>
 
           <div className="grid grid-cols-3 gap-3">
             <div className="col-span-2">
-              <label className="block font-bold text-slate-700 mb-1">City *</label>
+              <label className="block font-bold text-slate-200 mb-1">City *</label>
               <input
                 type="text"
                 required
@@ -105,15 +105,15 @@ export const EditStopModal: React.FC<EditStopModalProps> = ({ stop, onSave, onCl
                   }
                 }}
                 placeholder="e.g. Portland or Austin, TX"
-                className="w-full px-3 py-2 rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:outline-hidden"
+                className="w-full px-3 py-2 rounded-xl border border-white/10 focus:ring-2 focus:ring-[#4ADE80] focus:outline-hidden"
               />
             </div>
             <div>
-              <label className="block font-bold text-slate-700 mb-1">State</label>
+              <label className="block font-bold text-slate-200 mb-1">State</label>
               <select
                 value={state}
                 onChange={(e) => setState(e.target.value)}
-                className="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white font-bold text-slate-800"
+                className="w-full px-3 py-2 rounded-xl border border-white/10 bg-[#11161C] font-bold text-slate-100"
               >
                 <option value="">Select State...</option>
                 {CONTINENTAL_US_STATES.map((st) => (
@@ -127,120 +127,120 @@ export const EditStopModal: React.FC<EditStopModalProps> = ({ stop, onSave, onCl
 
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="block font-bold text-slate-700 mb-1">Day #</label>
+              <label className="block font-bold text-slate-200 mb-1">Day #</label>
               <input
                 type="number"
                 min={1}
                 value={dayNumber}
                 onChange={(e) => setDayNumber(e.target.value)}
-                className="w-full px-3 py-2 rounded-xl border border-slate-300"
+                className="w-full px-3 py-2 rounded-xl border border-white/10"
               />
             </div>
             <div>
-              <label className="block font-bold text-slate-700 mb-1">Performance Date</label>
+              <label className="block font-bold text-slate-200 mb-1">Performance Date</label>
               <input
                 type="date"
                 value={date}
                 onChange={(e) => setDate(e.target.value)}
-                className="w-full px-3 py-2 rounded-xl border border-slate-300"
+                className="w-full px-3 py-2 rounded-xl border border-white/10"
               />
             </div>
           </div>
 
           <div className="grid grid-cols-3 gap-3">
             <div>
-              <label className="block font-bold text-slate-700 mb-1">Drive Time</label>
+              <label className="block font-bold text-slate-200 mb-1">Drive Time</label>
               <input
                 type="text"
                 value={driveTime}
                 onChange={(e) => setDriveTime(e.target.value)}
                 placeholder="2 hrs 15 mins"
-                className="w-full px-3 py-2 rounded-xl border border-slate-300"
+                className="w-full px-3 py-2 rounded-xl border border-white/10"
               />
             </div>
             <div>
-              <label className="block font-bold text-slate-700 mb-1">Distance (Miles)</label>
+              <label className="block font-bold text-slate-200 mb-1">Distance (Miles)</label>
               <input
                 type="number"
                 min={0}
                 value={distanceMiles}
                 onChange={(e) => setDistanceMiles(e.target.value)}
-                className="w-full px-3 py-2 rounded-xl border border-slate-300"
+                className="w-full px-3 py-2 rounded-xl border border-white/10"
               />
             </div>
             <div>
-              <label className="block font-bold text-slate-700 mb-1">Est. Gas ($)</label>
+              <label className="block font-bold text-slate-200 mb-1">Est. Gas ($)</label>
               <input
                 type="number"
                 min={0}
                 value={gasCost}
                 onChange={(e) => setGasCost(e.target.value)}
-                className="w-full px-3 py-2 rounded-xl border border-slate-300"
+                className="w-full px-3 py-2 rounded-xl border border-white/10"
               />
             </div>
           </div>
 
           {/* Run-of-Show Schedule Times */}
-          <div className="bg-indigo-50/70 p-3.5 rounded-xl border border-indigo-100 space-y-2">
+          <div className="bg-[#4ADE80]/10 p-3.5 rounded-xl border border-[#4ADE80]/30 space-y-2">
             <div className="flex items-center justify-between">
               <span className="font-bold text-indigo-950 text-xs flex items-center gap-1.5">
-                <Clock className="w-3.5 h-3.5 text-indigo-600" />
+                <Clock className="w-3.5 h-3.5 text-[#4ADE80]" />
                 <span>Run-of-Show Times {stop.selectedVenue ? `(${stop.selectedVenue.name})` : "(Default)"}</span>
               </span>
-              <span className="text-[10px] text-indigo-600 font-semibold">Load-in &bull; Soundcheck &bull; Doors &bull; Set</span>
+              <span className="text-[10px] text-[#4ADE80] font-semibold">Load-in &bull; Soundcheck &bull; Doors &bull; Set</span>
             </div>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
               <div>
-                <label className="block text-[10px] text-slate-600 font-semibold mb-0.5">Load-in</label>
+                <label className="block text-[10px] text-slate-300 font-semibold mb-0.5">Load-in</label>
                 <input
                   type="text"
                   value={loadInTime}
                   onChange={(e) => setLoadInTime(e.target.value)}
                   placeholder="5:00 PM"
-                  className="w-full px-2 py-1.5 bg-white rounded-lg border border-slate-300 text-xs"
+                  className="w-full px-2 py-1.5 bg-[#11161C] rounded-lg border border-white/10 text-xs"
                 />
               </div>
               <div>
-                <label className="block text-[10px] text-slate-600 font-semibold mb-0.5">Soundcheck</label>
+                <label className="block text-[10px] text-slate-300 font-semibold mb-0.5">Soundcheck</label>
                 <input
                   type="text"
                   value={soundcheckTime}
                   onChange={(e) => setSoundcheckTime(e.target.value)}
                   placeholder="6:30 PM"
-                  className="w-full px-2 py-1.5 bg-white rounded-lg border border-slate-300 text-xs"
+                  className="w-full px-2 py-1.5 bg-[#11161C] rounded-lg border border-white/10 text-xs"
                 />
               </div>
               <div>
-                <label className="block text-[10px] text-slate-600 font-semibold mb-0.5">Doors</label>
+                <label className="block text-[10px] text-slate-300 font-semibold mb-0.5">Doors</label>
                 <input
                   type="text"
                   value={doorsTime}
                   onChange={(e) => setDoorsTime(e.target.value)}
                   placeholder="7:30 PM"
-                  className="w-full px-2 py-1.5 bg-white rounded-lg border border-slate-300 text-xs"
+                  className="w-full px-2 py-1.5 bg-[#11161C] rounded-lg border border-white/10 text-xs"
                 />
               </div>
               <div>
-                <label className="block text-[10px] text-slate-600 font-semibold mb-0.5">Set Time</label>
+                <label className="block text-[10px] text-slate-300 font-semibold mb-0.5">Set Time</label>
                 <input
                   type="text"
                   value={setTime}
                   onChange={(e) => setSetTime(e.target.value)}
                   placeholder="9:00 PM - 10:30 PM"
-                  className="w-full px-2 py-1.5 bg-white rounded-lg border border-indigo-300 text-xs font-bold text-indigo-700"
+                  className="w-full px-2 py-1.5 bg-[#11161C] rounded-lg border border-[#4ADE80]/30 text-xs font-bold text-[#4ADE80]"
                 />
               </div>
             </div>
           </div>
 
           <div>
-            <label className="block font-bold text-slate-700 mb-1">Custom Notes / Parking Instructions</label>
+            <label className="block font-bold text-slate-200 mb-1">Custom Notes / Parking Instructions</label>
             <textarea
               rows={2}
               value={customNotes}
               onChange={(e) => setCustomNotes(e.target.value)}
               placeholder="e.g. Arrive early for load-in alley gate. Bring extra XLR cables."
-              className="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs"
+              className="w-full px-3 py-2 rounded-xl border border-white/10 text-xs"
             />
           </div>
 
@@ -248,13 +248,13 @@ export const EditStopModal: React.FC<EditStopModalProps> = ({ stop, onSave, onCl
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-xl"
+              className="px-4 py-2 bg-white/[0.06] hover:bg-white/[0.08] text-slate-200 font-bold rounded-xl"
             >
               Cancel
             </button>
             <button
               type="submit"
-              className="px-5 py-2 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl shadow-xs flex items-center gap-1.5"
+              className="px-5 py-2 bg-[#4ADE80] hover:bg-[#5CE68F] text-[#0B0E11] font-bold rounded-xl shadow-xs flex items-center gap-1.5"
             >
               <Save className="w-4 h-4" />
               <span>Save Stop</span>

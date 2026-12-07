@@ -766,16 +766,16 @@ export default function UserLoginModal({
 
         {/* Header with Mode Toggle */}
         <div className="text-center space-y-2 pt-1">
-          <div className="w-12 h-12 rounded-2xl bg-indigo-500/20 text-indigo-400 border border-indigo-500/30 flex items-center justify-center mx-auto shadow-inner">
+          <div className="w-12 h-12 rounded-2xl bg-[#4ADE80]/10 text-[#4ADE80] border border-[#4ADE80]/30 flex items-center justify-center mx-auto">
             {modalMode === "signup" ? (
               <UserPlus className="w-6 h-6" />
             ) : modalMode === "forgot" ? (
-              <KeyRound className="w-6 h-6 text-amber-400" />
+              <KeyRound className="w-6 h-6 text-[#4ADE80]" />
             ) : (
               <Lock className="w-6 h-6" />
             )}
           </div>
-          <h3 className="text-xl font-black text-white tracking-tight">
+          <h3 className="font-display text-2xl font-bold uppercase text-white tracking-tight">
             {modalMode === "signup"
               ? "Sign Up Free — Get 2 Free Band Unlocks"
               : modalMode === "forgot"
@@ -787,21 +787,21 @@ export default function UserLoginModal({
               ? "Create your free account to receive 2 Free Unlocks immediately for any band's Booking Email and Listen / EPK Link."
               : modalMode === "forgot"
               ? "Enter your account email to receive a secure recovery link dispatched directly from Supabase Auth."
-              : "Sign in to use your 2 Free Unlocks or access your 30-Day All Access Pass ($9.99) for unlimited band booking emails & listen links."}
+              : "Sign in to use your 2 Free Unlocks or access your All-Access subscription ($9.99/mo) for unlimited band & college radio contacts."}
           </p>
 
           {/* Mode Switcher Tabs */}
           {modalMode !== "forgot" ? (
-            <div className="flex items-center justify-center p-1 bg-slate-950 border border-slate-800 rounded-xl max-w-xs mx-auto mt-2">
+            <div className="flex items-center justify-center p-1 bg-[#0B0E11] border border-white/10 rounded-xl max-w-xs mx-auto mt-2">
               <button
                 type="button"
                 onClick={() => {
                   setModalMode("login");
                   setErrorMessage("");
                 }}
-                className={`flex-1 py-1.5 text-xs font-black rounded-lg transition-all cursor-pointer flex items-center justify-center gap-1.5 ${
+                className={`flex-1 py-1.5 text-xs font-bold rounded-lg transition-all cursor-pointer flex items-center justify-center gap-1.5 ${
                   modalMode === "login"
-                    ? "bg-indigo-600 text-white shadow-xs"
+                    ? "bg-[#4ADE80] text-[#0B0E11]"
                     : "text-slate-400 hover:text-white"
                 }`}
               >
@@ -814,9 +814,9 @@ export default function UserLoginModal({
                   setModalMode("signup");
                   setErrorMessage("");
                 }}
-                className={`flex-1 py-1.5 text-xs font-black rounded-lg transition-all cursor-pointer flex items-center justify-center gap-1.5 ${
+                className={`flex-1 py-1.5 text-xs font-bold rounded-lg transition-all cursor-pointer flex items-center justify-center gap-1.5 ${
                   modalMode === "signup"
-                    ? "bg-indigo-600 text-white shadow-xs"
+                    ? "bg-[#4ADE80] text-[#0B0E11]"
                     : "text-slate-400 hover:text-white"
                 }`}
               >
@@ -983,7 +983,7 @@ export default function UserLoginModal({
           {modalMode === "signup" && (
             <div className="space-y-1">
               <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-400">
-                {loginRole === "Band" ? "Band / Artist Name" : (loginRole === "Venue" ? "Venue Name" : (loginRole === "Sound Engineer" ? "Sound Engineer Name" : "Your Name / Organization"))} *
+                {loginRole === "Band" ? "Band / Artist Name" : (loginRole === "Venue" ? "Venue Name" : (loginRole === "Sound Engineer" ? "Promoter Name" : "Your Name / Organization"))} *
               </label>
               <input
                 type="text"
@@ -992,9 +992,9 @@ export default function UserLoginModal({
                   setSignupName(e.target.value);
                   setErrorMessage("");
                 }}
-                placeholder={loginRole === "Band" ? "e.g. Pacific Echoes" : (loginRole === "Venue" ? "e.g. Starry Lounge" : (loginRole === "Sound Engineer" ? "e.g. Dave Sound Tech" : "e.g. Alex (Promoter / Music Fan)"))}
+                placeholder={loginRole === "Band" ? "e.g. Pacific Echoes" : (loginRole === "Venue" ? "e.g. Starry Lounge" : (loginRole === "Sound Engineer" ? "e.g. Dave Live Promoter" : "e.g. Alex (Promoter / Music Fan)"))}
                 required={modalMode === "signup"}
-                className="w-full p-2.5 bg-slate-950 border border-slate-800 rounded-xl text-xs text-white placeholder-slate-500 outline-none focus:border-indigo-500 transition-all"
+                className="w-full p-2.5 bg-[#0B0E11] border border-white/15 rounded-xl text-xs text-white placeholder-slate-500 outline-none focus:border-[#4ADE80] transition-all"
               />
             </div>
           )}
@@ -1081,22 +1081,24 @@ export default function UserLoginModal({
             </div>
           )}
 
-          {/* Role selector with 4 roles: Band, Venue, Sound Engineer, Guest */}
+          {/* Role selector with 4 roles: Band, Venue, Promoter, Guest */}
           <div className="space-y-1.5 pt-1">
             <div className="flex justify-between items-center">
               <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
                 Sign In / Register As:
               </span>
-              <span className="text-[10px] text-indigo-400 font-semibold">{loginRole} Role</span>
+              <span className="text-[10px] text-[#4ADE80] font-semibold">
+                {loginRole === "Sound Engineer" ? "Promoter" : loginRole} Role
+              </span>
             </div>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
               <button
                 type="button"
                 onClick={() => setLoginRole("Band")}
-                className={`text-[11px] font-black px-2 py-2 rounded-xl transition-all cursor-pointer flex flex-col items-center justify-center gap-1 ${
-                  loginRole === "Band" 
-                    ? "bg-indigo-600 text-white shadow-xs border border-indigo-400" 
-                    : "bg-slate-950 text-slate-400 hover:text-slate-200 border border-slate-800"
+                className={`text-[11px] font-bold px-2 py-2 rounded-xl transition-all cursor-pointer flex flex-col items-center justify-center gap-1 ${
+                  loginRole === "Band"
+                    ? "bg-[#4ADE80] text-[#0B0E11] border border-[#4ADE80]"
+                    : "bg-[#0B0E11] text-slate-400 hover:text-slate-200 border border-white/10"
                 }`}
               >
                 <Users className="w-3.5 h-3.5" />
@@ -1105,10 +1107,10 @@ export default function UserLoginModal({
               <button
                 type="button"
                 onClick={() => setLoginRole("Venue")}
-                className={`text-[11px] font-black px-2 py-2 rounded-xl transition-all cursor-pointer flex flex-col items-center justify-center gap-1 ${
-                  loginRole === "Venue" 
-                    ? "bg-emerald-600 text-white shadow-xs border border-emerald-400" 
-                    : "bg-slate-950 text-slate-400 hover:text-slate-200 border border-slate-800"
+                className={`text-[11px] font-bold px-2 py-2 rounded-xl transition-all cursor-pointer flex flex-col items-center justify-center gap-1 ${
+                  loginRole === "Venue"
+                    ? "bg-[#4ADE80] text-[#0B0E11] border border-[#4ADE80]"
+                    : "bg-[#0B0E11] text-slate-400 hover:text-slate-200 border border-white/10"
                 }`}
               >
                 <Building className="w-3.5 h-3.5" />
@@ -1117,22 +1119,22 @@ export default function UserLoginModal({
               <button
                 type="button"
                 onClick={() => setLoginRole("Sound Engineer")}
-                className={`text-[11px] font-black px-2 py-2 rounded-xl transition-all cursor-pointer flex flex-col items-center justify-center gap-1 ${
-                  loginRole === "Sound Engineer" 
-                    ? "bg-amber-600 text-white shadow-xs border border-amber-400" 
-                    : "bg-slate-950 text-slate-400 hover:text-slate-200 border border-slate-800"
+                className={`text-[11px] font-bold px-2 py-2 rounded-xl transition-all cursor-pointer flex flex-col items-center justify-center gap-1 ${
+                  loginRole === "Sound Engineer"
+                    ? "bg-[#4ADE80] text-[#0B0E11] border border-[#4ADE80]"
+                    : "bg-[#0B0E11] text-slate-400 hover:text-slate-200 border border-white/10"
                 }`}
               >
                 <Headphones className="w-3.5 h-3.5" />
-                <span>Sound Tech</span>
+                <span>Promoter</span>
               </button>
               <button
                 type="button"
                 onClick={() => setLoginRole("Guest")}
-                className={`text-[11px] font-black px-2 py-2 rounded-xl transition-all cursor-pointer flex flex-col items-center justify-center gap-1 ${
-                  loginRole === "Guest" 
-                    ? "bg-purple-600 text-white shadow-xs border border-purple-400" 
-                    : "bg-slate-950 text-slate-400 hover:text-slate-200 border border-slate-800"
+                className={`text-[11px] font-bold px-2 py-2 rounded-xl transition-all cursor-pointer flex flex-col items-center justify-center gap-1 ${
+                  loginRole === "Guest"
+                    ? "bg-[#4ADE80] text-[#0B0E11] border border-[#4ADE80]"
+                    : "bg-[#0B0E11] text-slate-400 hover:text-slate-200 border border-white/10"
                 }`}
               >
                 <User className="w-3.5 h-3.5" />
@@ -1177,17 +1179,17 @@ export default function UserLoginModal({
           {/* Submit Button */}
           <button
             type="submit"
-            className="w-full py-3 bg-indigo-600 hover:bg-indigo-500 text-white rounded-xl text-xs font-black transition-all cursor-pointer shadow-lg flex items-center justify-center gap-2 mt-2"
+            className="w-full py-3 bg-[#4ADE80] hover:bg-[#5CE68F] text-[#0B0E11] rounded-full text-xs font-bold transition-all cursor-pointer flex items-center justify-center gap-2 mt-2"
           >
             {modalMode === "signup" ? (
               <>
                 <UserPlus className="w-4 h-4" />
-                <span>Create Free {loginRole} Account</span>
+                <span>Create Free {loginRole === "Sound Engineer" ? "Promoter" : loginRole} Account</span>
               </>
             ) : (
               <>
                 <LogIn className="w-4 h-4" />
-                <span>Sign In as {loginRole}</span>
+                <span>Sign In as {loginRole === "Sound Engineer" ? "Promoter" : loginRole}</span>
               </>
             )}
           </button>
@@ -1196,10 +1198,10 @@ export default function UserLoginModal({
           <div className="pt-2 text-center">
             <div className="relative my-2">
               <div className="absolute inset-0 flex items-center">
-                <div className="w-full border-t border-slate-800" />
+                <div className="w-full border-t border-white/10" />
               </div>
               <div className="relative flex justify-center text-[10px] uppercase font-bold tracking-wider">
-                <span className="bg-slate-900 px-2 text-slate-500">or explore freely</span>
+                <span className="bg-[#11161C] px-2 text-slate-500">or explore freely</span>
               </div>
             </div>
 
@@ -1207,9 +1209,9 @@ export default function UserLoginModal({
               type="button"
               onClick={handleGuestSignIn}
               id="btn-guest-sign-in"
-              className="w-full py-2.5 px-3 bg-slate-950 hover:bg-slate-800 text-slate-200 hover:text-white border border-slate-800 hover:border-purple-500/50 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center justify-center gap-2 shadow-xs"
+              className="w-full py-2.5 px-3 bg-[#0B0E11] hover:bg-white/[0.06] text-slate-200 hover:text-white border border-white/15 rounded-full text-xs font-semibold transition-all cursor-pointer flex items-center justify-center gap-2"
             >
-              <User className="w-3.5 h-3.5 text-purple-400" />
+              <User className="w-3.5 h-3.5 text-[#4ADE80]" />
               <span>Continue as Guest (No Password Required)</span>
             </button>
           </div>
@@ -1217,9 +1219,9 @@ export default function UserLoginModal({
         )}
 
         {/* Upgrade / Subscribe Option */}
-        <div className="pt-3 border-t border-slate-800/80 text-center space-y-2">
+        <div className="pt-3 border-t border-white/10 text-center space-y-2">
           <p className="text-[11px] text-slate-400">
-            Need an active subscription to unmask contact info?
+            Need full access to unmask band &amp; radio contact info?
           </p>
           {onOpenCheckout && (
             <button
@@ -1228,10 +1230,10 @@ export default function UserLoginModal({
                 onClose();
                 onOpenCheckout();
               }}
-              className="w-full py-2.5 px-3 bg-amber-400 hover:bg-amber-300 text-slate-950 rounded-xl text-xs font-black transition-all cursor-pointer flex items-center justify-center gap-1.5 shadow-sm"
+              className="w-full py-2.5 px-3 bg-white/[0.06] hover:bg-white/[0.12] border border-white/15 text-white rounded-full text-xs font-semibold transition-all cursor-pointer flex items-center justify-center gap-1.5"
             >
-              <Lock className="w-3.5 h-3.5" />
-              <span>Get 30-Day Pass ($9.99)</span>
+              <Lock className="w-3.5 h-3.5 text-[#4ADE80]" />
+              <span>Unlock Band &amp; Radio Contacts ($9.99/mo)</span>
             </button>
           )}
         </div>

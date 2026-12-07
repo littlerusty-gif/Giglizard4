@@ -19,14 +19,14 @@ export const WEEKLY_BLOG_POSTS: HeyCatchArticleDetail[] = [
   <li><strong>Advance every date 14 days out:</strong> Confirm load-in doors, backline sharing, stage plot receipt, and exact settlement math in a single concise email thread.</li>
   <li><strong>Master the 15-minute changeover:</strong> Stage your amps and pedals off-stage before your set slot and clear hardware off the stage before wrapping a single cable.</li>
   <li><strong>Run your merch booth like a business:</strong> Stock heavy on L/XL shirts, place an instant QR email-list sign-up next to Venmo/Square, and track cost-per-head every night.</li>
-  <li><strong>Keep your routing tight:</strong> String Tuesday and Wednesday club dates along direct interstate corridors between paid Friday/Saturday anchors instead of bleeding van gas on 600-mile jumps.</li>
+  <li><strong>Keep your routing tight:</strong> String Tuesday and Wednesday stage dates along direct interstate corridors between paid Friday/Saturday anchors instead of bleeding van gas on 600-mile jumps.</li>
 </ul>
 
-<p>Every independent band hits the same crossroads once local bars start feeling small. You have strong songs, tight rehearsals, and a handful of weekend regional gigs under your belt—yet jumping to reliable paid club runs and stronger festival slots feels opaque. The difference between bands that stall after two noisy runs and acts that get invited back year after year rarely comes down to hype. It comes down to quiet, repeatable operational habits.</p>
+<p>Every independent band hits the same crossroads once local bars start feeling small. You have strong songs, tight rehearsals, and a handful of weekend regional gigs under your belt—yet jumping to reliable paid stage runs and stronger festival slots feels opaque. The difference between bands that stall after two noisy runs and acts that get invited back year after year rarely comes down to hype. It comes down to quiet, repeatable operational habits.</p>
 
 <h2 id="advance-every-show-like-a-tour-manager">1. Advance every show like a pro tour manager</h2>
 <p>Talent buyers and production managers are juggling four to ten shows a week. Nothing signals amateur hour faster than a band rolling up to the alley door at 5:30 PM asking where to park, whether the house owns a drum rug, or what time doors open.</p>
-<p>Ten to fourteen days before every date, send a single-screen advance email to the club booker and house sound engineer containing:</p>
+<p>Ten to fourteen days before every date, send a single-screen advance email to the stage booker and house sound engineer containing:</p>
 <ul>
   <li>Confirmed arrival, load-in, line-check, and set times.</li>
   <li>Backline sharing plan (who is bringing the shell pack, bass rig, or 2x12 cab).</li>
@@ -36,12 +36,12 @@ export const WEEKLY_BLOG_POSTS: HeyCatchArticleDetail[] = [
 <p>When a house engineer prints your plot at noon and every label matches your drum kit, pedalboard, and vocal positions—especially custom acoustic instruments, upright basses, or keys—soundcheck drops from 40 chaotic minutes to 12 relaxed minutes.</p>
 
 <h2 id="respect-the-clock-and-clear-the-stage">2. Respect curfews and execute the 15-minute rapid strike</h2>
-<p>Club managers judge opening and supporting acts on two metrics before ticket counts even settle: how many patrons stayed through your set and whether you kept the night on schedule.</p>
+<p>Stage managers judge opening and supporting acts on two metrics before ticket counts even settle: how many patrons stayed through your set and whether you kept the night on schedule.</p>
 <blockquote><p>Clear your gear off the stage completely before chatting with friends, scrolling your phone, or neatly wrapping XLR cables. Wrap cables in the green room or beside the van while the next band sets up.</p></blockquote>
 <p>For new and up-and-coming acts, tight stage discipline creates immediate goodwill with headliners. When headliners notice your band loads out cleanly in six minutes, runs zero stage-volume ego battles, and sends fans straight to the bar and merch table afterward, they put your band on the top of their call list for their next regional run.</p>
 
 <h2 id="route-smarter-before-booking-anchors">3. Lock weekend anchors first, then bridge the midweek corridor</h2>
-<p>First-time touring bands lose money by accepting scattered offers in opposite directions. Before confirming random Wednesday club dates, lock down your high-margin Friday and Saturday anchors first—ideally strong regional markets where you have co-bill partners from the <a href="/bands">GigLizard active bands directory</a> or local radio support.</p>
+<p>First-time touring bands lose money by accepting scattered offers in opposite directions. Before confirming random Wednesday stage dates, lock down your high-margin Friday and Saturday anchors first—ideally strong regional markets where you have co-bill partners from the <a href="/bands">GigLizard active bands directory</a> or local radio support.</p>
 
 <table>
   <thead>
@@ -74,7 +74,7 @@ export const WEEKLY_BLOG_POSTS: HeyCatchArticleDetail[] = [
   </tbody>
 </table>
 
-<p>Once Friday and Saturday anchors are held on the calendar, map Tuesday, Wednesday, and Thursday club shows strictly along the highway line connecting them using our <a href="/tour">tour route and van fuel planner</a> and free <a href="/venues">independent venue directory</a>.</p>
+<p>Once Friday and Saturday anchors are held on the calendar, map Tuesday, Wednesday, and Thursday stage shows strictly along the highway line connecting them using our <a href="/tour">tour planner</a> and free <a href="/venues">independent venue directory</a>.</p>
 
 <h2 id="merch-table-math-and-fan-capture">4. Fix your merch table math and capture every real fan</h2>
 <p>Streaming pennies do not pay for van tires or alternator replacements in Nebraska. On the road, your merch bin and your direct fan email/SMS list are your lifeline.</p>
@@ -90,7 +90,7 @@ export const WEEKLY_BLOG_POSTS: HeyCatchArticleDetail[] = [
 
 <h2 id="faq">Frequently asked questions</h2>
 <h3>How far ahead should new touring acts reach out to venues?</h3>
-<p>For club and showcase rooms (150–400 capacity), aim for 10 to 16 weeks before your target run. Have local support co-bills lined up and ready to attach in your first pitch email whenever possible.</p>
+<p>For stage and showcase rooms (150–400 capacity), aim for 10 to 16 weeks before your target run. Have local support co-bills lined up and ready to attach in your first pitch email whenever possible.</p>
 <h3>Do opening acts really need a custom stage plot and tech rider?</h3>
 <p>Yes. A crisp 1-page <a href="/tools/stage-plot">stage plot</a> saves venue audio crews 15 minutes per band, prevents awkward missing DI boxes or vocal mic stands during rushed line checks, and makes even a brand-new regional band look organized and ready to tour.</p>
 <h3>What is the fastest way to keep momentum between tours?</h3>

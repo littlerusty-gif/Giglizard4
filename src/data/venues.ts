@@ -66,7 +66,7 @@ const NATIONAL_BASE_VENUES: Venue[] = [
     contactPhone: "(512) 524-1584",
     hasPA: true,
     hasLighting: true,
-    description: "[Capacity: 350 guests] Iconic East Austin rock club and patio stage. Center of Austin's garage, psych, and punk circuits with tight drum risers and high-energy crowds.",
+    description: "[Capacity: 350 guests] Iconic East Austin rock stage and patio stage. Center of Austin's garage, psych, and punk circuits with tight drum risers and high-energy crowds.",
     website: "https://www.hotelvegasaustin.com"
   },
   {
@@ -226,7 +226,7 @@ const NATIONAL_BASE_VENUES: Venue[] = [
     contactPhone: "(619) 232-4355",
     hasPA: true,
     hasLighting: true,
-    description: "[Capacity: 285 guests] Legendary San Diego independent music club operating since 1989 near Little Italy. Essential touring stop with impeccable stage sound and loyal crowds.",
+    description: "[Capacity: 285 guests] Legendary San Diego independent music stage operating since 1989 near Little Italy. Essential touring stop with impeccable stage sound and loyal crowds.",
     website: "https://www.casbahmusic.com"
   }
 ];

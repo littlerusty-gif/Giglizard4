@@ -255,395 +255,397 @@ Date:                                     Date:`;
   return (
     <div className="space-y-6" id="rider-builder-panel">
       {/* Page Header Banner */}
-      <div className="bg-white rounded-2xl border border-gray-100 p-6 shadow-xs flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-        <div>
-          <h1 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight flex items-center gap-2">
-            <Sliders className="w-6 h-6 text-indigo-600" />
-            Live Sound Tech Rider Builder &amp; Soundboard Patch List
+      <div className="bg-[#11161C] rounded-3xl border border-white/10 border-t-2 border-t-[#4ADE80] p-6 sm:p-8 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div className="space-y-2 max-w-[650px]">
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#4ADE80]">
+            Free Tour Toolkit · Patch List &amp; Hospitality
+          </p>
+          <h1 className="font-display text-2xl sm:text-4xl font-bold uppercase text-white tracking-tight flex items-center gap-2.5">
+            <Sliders className="w-6 h-6 text-[#4ADE80] shrink-0" />
+            Live Tech Rider Builder &amp; Patch List
           </h1>
-          <p className="text-xs sm:text-sm text-slate-500 mt-1">
-            Build standardized 16/24/32-channel audio patch sheets, mic requirements, phantom power switches, and hospitality riders for venue production engineers.
+          <p className="text-sm text-slate-300 leading-[1.6]">
+            Build standardized 16/24/32-channel audio patch sheets, mic requirements, phantom power switches, and hospitality riders for venue promoters and house crew.
           </p>
         </div>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* 2-Columns Settings Area */}
         <div className="lg:col-span-2 space-y-6" id="rider-form-section">
-          <div className="bg-white rounded-xl border border-gray-100 shadow-xs p-6 space-y-4" id="rider-meta-block">
-          <div className="flex items-center justify-between border-b border-gray-50 pb-3" id="rider-header-row">
-            <h3 className="text-sm font-bold text-slate-900 flex items-center gap-2">
-              <Sliders className="w-4 h-4 text-indigo-500" />
-              Band Contacts & General Information
-            </h3>
+          <div className="bg-[#11161C] rounded-2xl border border-white/10 p-6 space-y-4" id="rider-meta-block">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-3" id="rider-header-row">
+              <h3 className="text-sm font-bold text-white flex items-center gap-2">
+                <Sliders className="w-4 h-4 text-[#4ADE80]" />
+                Band Contacts &amp; General Information
+              </h3>
 
-            {/* Presets Loaders */}
-            <div className="flex gap-1 items-center" id="preset-controls-row">
-              <span className="text-[10px] font-bold text-gray-400 uppercase mr-1">Load Presets:</span>
-              <button
-                type="button"
-                id="btn-preset-rock"
-                onClick={() => applyPreset("rock")}
-                className="bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-[10px] font-bold px-2.5 py-1 rounded cursor-pointer"
-              >
-                Rock Band
-              </button>
-              <button
-                type="button"
-                id="btn-preset-acoustic"
-                onClick={() => applyPreset("acoustic")}
-                className="bg-teal-50 hover:bg-teal-100 text-teal-700 text-[10px] font-bold px-2.5 py-1 rounded cursor-pointer"
-              >
-                Acoustic Duo
-              </button>
-              <button
-                type="button"
-                id="btn-preset-electronic"
-                onClick={() => applyPreset("electronic")}
-                className="bg-amber-50 hover:bg-amber-100 text-amber-700 text-[10px] font-bold px-2.5 py-1 rounded cursor-pointer"
-              >
-                Live DJ/Electro
-              </button>
+              {/* Presets Loaders */}
+              <div className="flex flex-wrap gap-1.5 items-center" id="preset-controls-row">
+                <span className="text-[10px] font-semibold text-slate-400 uppercase tracking-wider mr-1">Presets:</span>
+                <button
+                  type="button"
+                  id="btn-preset-rock"
+                  onClick={() => applyPreset("rock")}
+                  className="bg-white/[0.06] hover:bg-[#4ADE80] hover:text-[#0B0E11] border border-white/10 text-slate-200 text-[11px] font-semibold px-3 py-1 rounded-full cursor-pointer transition-colors"
+                >
+                  Rock Band
+                </button>
+                <button
+                  type="button"
+                  id="btn-preset-acoustic"
+                  onClick={() => applyPreset("acoustic")}
+                  className="bg-white/[0.06] hover:bg-[#4ADE80] hover:text-[#0B0E11] border border-white/10 text-slate-200 text-[11px] font-semibold px-3 py-1 rounded-full cursor-pointer transition-colors"
+                >
+                  Acoustic Duo
+                </button>
+                <button
+                  type="button"
+                  id="btn-preset-electronic"
+                  onClick={() => applyPreset("electronic")}
+                  className="bg-white/[0.06] hover:bg-[#4ADE80] hover:text-[#0B0E11] border border-white/10 text-slate-200 text-[11px] font-semibold px-3 py-1 rounded-full cursor-pointer transition-colors"
+                >
+                  Live DJ/Electro
+                </button>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4" id="meta-inputs-grid">
+              <div id="band-name-input-group">
+                <label className="block text-[11px] font-semibold text-slate-400 uppercase tracking-wider mb-1.5" id="lbl-meta-band">
+                  Band Name
+                </label>
+                <input
+                  type="text"
+                  id="field-rider-bandName"
+                  value={rider.bandName}
+                  onChange={(e) => handleFieldChange("bandName", e.target.value)}
+                  placeholder="E.g., Dr Hadit"
+                  className="w-full text-xs p-2.5 bg-[#0B0E11] border border-white/15 rounded-xl text-white placeholder:text-slate-500 focus:outline-hidden focus:border-[#4ADE80]"
+                />
+              </div>
+
+              <div id="band-genre-input-group">
+                <label className="block text-[11px] font-semibold text-slate-400 uppercase tracking-wider mb-1.5" id="lbl-meta-genre">
+                  Live Genre
+                </label>
+                <input
+                  type="text"
+                  id="field-rider-genre"
+                  value={rider.genre}
+                  onChange={(e) => handleFieldChange("genre", e.target.value)}
+                  placeholder="E.g., Alternative Rock / Pacific NW"
+                  className="w-full text-xs p-2.5 bg-[#0B0E11] border border-white/15 rounded-xl text-white placeholder:text-slate-500 focus:outline-hidden focus:border-[#4ADE80]"
+                />
+              </div>
+
+              <div id="band-contactName-input-group">
+                <label className="block text-[11px] font-semibold text-slate-400 uppercase tracking-wider mb-1.5" id="lbl-meta-contact">
+                  Contact Person Name
+                </label>
+                <input
+                  type="text"
+                  id="field-rider-contactName"
+                  value={rider.contactName}
+                  onChange={(e) => handleFieldChange("contactName", e.target.value)}
+                  placeholder="E.g., Dr Hadit (Tour Rep)"
+                  className="w-full text-xs p-2.5 bg-[#0B0E11] border border-white/15 rounded-xl text-white placeholder:text-slate-500 focus:outline-hidden focus:border-[#4ADE80]"
+                />
+              </div>
+
+              <div id="band-contactEmail-input-group">
+                <label className="block text-[11px] font-semibold text-slate-400 uppercase tracking-wider mb-1.5" id="lbl-meta-email">
+                  Contact Email
+                </label>
+                <input
+                  type="email"
+                  id="field-rider-contactEmail"
+                  value={rider.contactEmail}
+                  onChange={(e) => handleFieldChange("contactEmail", e.target.value)}
+                  placeholder="E.g., booking@drhadit.com"
+                  className="w-full text-xs p-2.5 bg-[#0B0E11] border border-white/15 rounded-xl text-white placeholder:text-slate-500 focus:outline-hidden focus:border-[#4ADE80]"
+                />
+              </div>
+
+              <div id="band-contactPhone-input-group">
+                <label className="block text-[11px] font-semibold text-slate-400 uppercase tracking-wider mb-1.5" id="lbl-meta-phone">
+                  Contact Phone 24/7
+                </label>
+                <input
+                  type="text"
+                  id="field-rider-contactPhone"
+                  value={rider.contactPhone}
+                  onChange={(e) => handleFieldChange("contactPhone", e.target.value)}
+                  placeholder="E.g., +1 (206) 555-0144"
+                  className="w-full text-xs p-2.5 bg-[#0B0E11] border border-white/15 rounded-xl text-white placeholder:text-slate-500 focus:outline-hidden focus:border-[#4ADE80]"
+                />
+              </div>
+
+              <div id="band-bandState-input-group">
+                <label className="block text-[11px] font-semibold text-[#4ADE80] uppercase tracking-wider mb-1.5" id="lbl-meta-bandstate">
+                  Band State of Origin
+                </label>
+                <input
+                  type="text"
+                  id="field-rider-bandState"
+                  value={rider.bandState || ""}
+                  onChange={(e) => handleFieldChange("bandState", e.target.value)}
+                  placeholder="E.g., Washington"
+                  className="w-full text-xs p-2.5 bg-[#0B0E11] border border-[#4ADE80]/30 rounded-xl text-white font-semibold placeholder:text-slate-500 focus:outline-hidden focus:border-[#4ADE80]"
+                />
+              </div>
+
+              <div id="band-governingState-input-group" className="md:col-span-3">
+                <label className="block text-[11px] font-semibold text-[#4ADE80] uppercase tracking-wider mb-1.5" id="lbl-meta-governingstate">
+                  Contract Governing State Laws (Conflict Dispute Venue)
+                </label>
+                <input
+                  type="text"
+                  id="field-rider-governingState"
+                  value={rider.governingState || ""}
+                  onChange={(e) => handleFieldChange("governingState", e.target.value)}
+                  placeholder="E.g., California"
+                  className="w-full text-xs p-2.5 bg-[#0B0E11] border border-[#4ADE80]/30 rounded-xl text-white font-semibold placeholder:text-slate-500 focus:outline-hidden focus:border-[#4ADE80]"
+                />
+              </div>
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4" id="meta-inputs-grid">
-            <div id="band-name-input-group">
-              <label className="block text-[11px] font-bold text-gray-500 uppercase tracking-wider mb-1" id="lbl-meta-band">
-                Band Name
-              </label>
-              <input
-                type="text"
-                id="field-rider-bandName"
-                value={rider.bandName}
-                onChange={(e) => handleFieldChange("bandName", e.target.value)}
-                placeholder="E.g., Dr Hadit"
-                className="w-full text-xs p-2.5 bg-slate-50 border border-gray-200 rounded-lg focus:outline-none focus:ring-1 focus:ring-indigo-500"
+          {/* Input List Table Block */}
+          <div className="bg-[#11161C] rounded-2xl border border-white/10 p-6 space-y-4" id="rider-input-list-block">
+            <div className="flex flex-wrap justify-between items-center gap-3 border-b border-white/10 pb-3" id="input-list-header-row">
+              <div>
+                <h3 className="text-sm font-bold text-white tracking-tight" id="input-list-title">
+                  Patch Map &amp; Input List (FOH Patch Panel)
+                </h3>
+                <p className="text-xs text-slate-400" id="input-list-desc">
+                  Customize what equipment goes into each mixing board channel for house production.
+                </p>
+              </div>
+              <button
+                type="button"
+                id="btn-add-patch-row"
+                onClick={handleAddChannel}
+                className="bg-[#4ADE80] hover:bg-[#5CE68F] text-[#0B0E11] text-xs font-bold py-2 px-4 rounded-full cursor-pointer flex items-center gap-1.5 transition-all"
+              >
+                <PlusCircle className="w-4 h-4" />
+                Add Input Channel
+              </button>
+            </div>
+
+            {/* Table Container */}
+            <div className="overflow-x-auto" id="channels-table-wrapper">
+              <table className="w-full text-left border-collapse text-xs" id="channels-patch-table">
+                <thead>
+                  <tr className="bg-[#0B0E11] text-slate-400 border-b border-white/10 font-semibold uppercase tracking-wider text-[10px]" id="th-row">
+                    <th className="py-2.5 px-2 text-center w-12" id="th-ch">Ch</th>
+                    <th className="py-2.5 px-3 w-1/4" id="th-instrument">Instrument Source</th>
+                    <th className="py-2.5 px-3 w-1/4" id="th-mic">Mic/DI Device Spec</th>
+                    <th className="py-2.5 px-3 w-32" id="th-stand">Stand</th>
+                    <th className="py-2.5 px-2 text-center w-14 lg:w-16" id="th-phantom">+48v</th>
+                    <th className="py-2.5 px-3" id="th-notes">Mix Notes</th>
+                    <th className="py-2.5 px-2 text-center w-10" id="th-action"></th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-white/[0.06]">
+                  {rider.inputs.map((ch) => (
+                    <tr
+                      key={ch.channel}
+                      id={`row-channel-${ch.channel}`}
+                      className="hover:bg-white/[0.03] transition-colors"
+                    >
+                      <td className="py-2.5 px-2 font-mono text-center font-bold text-[#4ADE80]" id={`cell-ch-${ch.channel}`}>
+                        {ch.channel}
+                      </td>
+
+                      <td className="py-2.5 px-3" id={`cell-instrument-${ch.channel}`}>
+                        <input
+                          type="text"
+                          id={`input-instrument-${ch.channel}`}
+                          value={ch.instrument}
+                          onChange={(e) => handleChannelValueChange(ch.channel, "instrument", e.target.value)}
+                          className="w-full p-1 bg-transparent border-b border-transparent hover:border-white/15 focus:border-[#4ADE80] font-semibold text-white focus:outline-hidden"
+                        />
+                      </td>
+
+                      <td className="py-2.5 px-3" id={`cell-mic-${ch.channel}`}>
+                        <input
+                          type="text"
+                          id={`input-mic-${ch.channel}`}
+                          value={ch.micOrDi}
+                          onChange={(e) => handleChannelValueChange(ch.channel, "micOrDi", e.target.value)}
+                          className="w-full p-1 bg-transparent border-b border-transparent hover:border-white/15 focus:border-[#4ADE80] text-slate-300 focus:outline-hidden"
+                        />
+                      </td>
+
+                      <td className="py-2.5 px-3" id={`cell-stand-${ch.channel}`}>
+                        <select
+                          id={`select-stand-${ch.channel}`}
+                          value={ch.stand}
+                          onChange={(e) => handleChannelValueChange(ch.channel, "stand", e.target.value)}
+                          className="w-full p-1 bg-[#0B0E11] border border-white/10 rounded-lg focus:border-[#4ADE80] focus:outline-hidden text-slate-200"
+                        >
+                          <option value="None">None</option>
+                          <option value="Short Boom">Short Boom</option>
+                          <option value="Tall Boom">Tall Boom</option>
+                          <option value="Straight">Straight</option>
+                        </select>
+                      </td>
+
+                      <td className="py-2.5 px-2 text-center" id={`cell-phantom-${ch.channel}`}>
+                        <input
+                          type="checkbox"
+                          id={`check-phantom-${ch.channel}`}
+                          checked={ch.phantomPower}
+                          onChange={(e) => handleChannelValueChange(ch.channel, "phantomPower", e.target.checked)}
+                          className="w-3.5 h-3.5 accent-[#4ADE80] rounded cursor-pointer"
+                        />
+                      </td>
+
+                      <td className="py-2.5 px-3" id={`cell-notes-${ch.channel}`}>
+                        <input
+                          type="text"
+                          id={`input-notes-${ch.channel}`}
+                          value={ch.notes}
+                          onChange={(e) => handleChannelValueChange(ch.channel, "notes", e.target.value)}
+                          className="w-full p-1 bg-transparent border-b border-transparent hover:border-white/15 focus:border-[#4ADE80] text-slate-300 focus:outline-hidden"
+                        />
+                      </td>
+
+                      <td className="py-2.5 px-2 text-center" id={`cell-action-${ch.channel}`}>
+                        <button
+                          type="button"
+                          id={`btn-del-channel-${ch.channel}`}
+                          aria-label={`Delete input channel ${ch.channel}`}
+                          onClick={() => handleDeleteChannel(ch.channel)}
+                          className="text-slate-500 hover:text-rose-400 transition-colors cursor-pointer p-1"
+                        >
+                          <Trash2 className="w-3.5 h-3.5" />
+                        </button>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+
+            <div className="bg-[#0B0E11] p-3.5 rounded-xl text-[11px] text-slate-300 flex items-start gap-2 border border-white/10" id="tech-fact">
+              <Info className="w-4 h-4 text-[#4ADE80] flex-shrink-0 mt-0.5" />
+              <span><strong className="text-white">Technical Tip:</strong> Dynamic mics like Shure SM58/57 do not require +48V Phantom power, while active acoustic DIs and condenser mics require +48V enabled.</span>
+            </div>
+          </div>
+
+          {/* Detailed Monitor/Sound Notes & Hospitality requests */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6" id="rider-texts-row">
+            <div className="bg-[#11161C] rounded-2xl border border-white/10 p-5 space-y-3" id="audio-spec-block">
+              <h4 className="text-xs font-semibold text-[#4ADE80] uppercase tracking-[0.14em]">
+                Audio EQ &amp; Monitoring Directives
+              </h4>
+              <textarea
+                id="field-rider-audioNotes"
+                value={rider.audioNotes}
+                onChange={(e) => handleFieldChange("audioNotes", e.target.value)}
+                placeholder="E.g., We require 3 independent monitor mixes. Mix 1 (Vocals) clear with crisp top end..."
+                className="w-full text-xs p-3 bg-[#0B0E11] border border-white/15 rounded-xl text-white focus:outline-hidden focus:border-[#4ADE80] min-h-[140px] placeholder:text-slate-500"
               />
             </div>
 
-            <div id="band-genre-input-group">
-              <label className="block text-[11px] font-bold text-gray-500 uppercase tracking-wider mb-1" id="lbl-meta-genre">
-                Live Genre
-              </label>
-              <input
-                type="text"
-                id="field-rider-genre"
-                value={rider.genre}
-                onChange={(e) => handleFieldChange("genre", e.target.value)}
-                placeholder="E.g., Alternative Rock / Pacific NW"
-                className="w-full text-xs p-2.5 bg-slate-50 border border-gray-200 rounded-lg focus:outline-none focus:ring-1 focus:ring-indigo-500"
-              />
-            </div>
-
-            <div id="band-contactName-input-group">
-              <label className="block text-[11px] font-bold text-gray-500 uppercase tracking-wider mb-1" id="lbl-meta-contact">
-                Contact Person Name
-              </label>
-              <input
-                type="text"
-                id="field-rider-contactName"
-                value={rider.contactName}
-                onChange={(e) => handleFieldChange("contactName", e.target.value)}
-                placeholder="E.g., Dr Hadit (Tour Rep)"
-                className="w-full text-xs p-2.5 bg-slate-50 border border-gray-200 rounded-lg focus:outline-none focus:ring-1 focus:ring-indigo-500"
-              />
-            </div>
-
-            <div id="band-contactEmail-input-group">
-              <label className="block text-[11px] font-bold text-gray-500 uppercase tracking-wider mb-1" id="lbl-meta-email">
-                Contact Email
-              </label>
-              <input
-                type="email"
-                id="field-rider-contactEmail"
-                value={rider.contactEmail}
-                onChange={(e) => handleFieldChange("contactEmail", e.target.value)}
-                placeholder="E.g., booking@drhadit.com"
-                className="w-full text-xs p-2.5 bg-slate-50 border border-gray-200 rounded-lg focus:outline-none focus:ring-1 focus:ring-indigo-500"
-              />
-            </div>
-
-            <div id="band-contactPhone-input-group">
-              <label className="block text-[11px] font-bold text-gray-500 uppercase tracking-wider mb-1" id="lbl-meta-phone">
-                Contact Phone 24/7
-              </label>
-              <input
-                type="text"
-                id="field-rider-contactPhone"
-                value={rider.contactPhone}
-                onChange={(e) => handleFieldChange("contactPhone", e.target.value)}
-                placeholder="E.g., +1 (206) 555-0144"
-                className="w-full text-xs p-2.5 bg-slate-50 border border-gray-200 rounded-lg focus:outline-none focus:ring-1 focus:ring-indigo-500"
-              />
-            </div>
-
-            <div id="band-bandState-input-group">
-              <label className="block text-[11px] font-bold text-indigo-500 uppercase tracking-wider mb-1" id="lbl-meta-bandstate">
-                Band State of Origin / Residence
-              </label>
-              <input
-                type="text"
-                id="field-rider-bandState"
-                value={rider.bandState || ""}
-                onChange={(e) => handleFieldChange("bandState", e.target.value)}
-                placeholder="E.g., Washington"
-                className="w-full text-xs p-2.5 bg-indigo-50/50 border border-indigo-200 rounded-lg focus:outline-none focus:ring-1 focus:ring-indigo-500 text-slate-800 font-bold"
-              />
-            </div>
-
-            <div id="band-governingState-input-group" className="md:col-span-3">
-              <label className="block text-[11px] font-bold text-indigo-500 uppercase tracking-wider mb-1" id="lbl-meta-governingstate">
-                Contract Governing State Laws (Conflict Dispute Venue)
-              </label>
-              <input
-                type="text"
-                id="field-rider-governingState"
-                value={rider.governingState || ""}
-                onChange={(e) => handleFieldChange("governingState", e.target.value)}
-                placeholder="E.g., California"
-                className="w-full text-xs p-2.5 bg-indigo-50/50 border border-indigo-200 rounded-lg focus:outline-none focus:ring-1 focus:ring-indigo-500 text-slate-800 font-bold"
+            <div className="bg-[#11161C] rounded-2xl border border-white/10 p-5 space-y-3" id="hospitality-spec-block">
+              <h4 className="text-xs font-semibold text-[#4ADE80] uppercase tracking-[0.14em]">
+                Dressing Room &amp; Hospitality Rider
+              </h4>
+              <textarea
+                id="field-rider-hospitalityNotes"
+                value={rider.hospitalityNotes}
+                onChange={(e) => handleFieldChange("hospitalityNotes", e.target.value)}
+                placeholder="E.g., Clean drinking water, light meals/snacks for 4 touring members, 4 clean stage towels..."
+                className="w-full text-xs p-3 bg-[#0B0E11] border border-white/15 rounded-xl text-white focus:outline-hidden focus:border-[#4ADE80] min-h-[140px] placeholder:text-slate-500"
               />
             </div>
           </div>
         </div>
 
-        {/* Input List Table Block */}
-        <div className="bg-white rounded-xl border border-gray-100 shadow-xs p-6 space-y-4" id="rider-input-list-block">
-          <div className="flex justify-between items-center border-b border-gray-50 pb-3" id="input-list-header-row">
-            <div>
-              <h3 className="text-sm font-bold text-slate-900 tracking-tight" id="input-list-title">
-                Patch Map & Input List (FOH Patch Panel)
-              </h3>
-              <p className="text-[10px] text-gray-400 font-medium" id="input-list-desc">
-                Customize what equipment goes into each mixing board channel for the stage engineer.
+        {/* Export & Review sidebar panel */}
+        <div className="space-y-6" id="export-rider-sidebar">
+          <div className="bg-[#11161C] text-white rounded-2xl p-6 border border-white/10 border-t-2 border-t-[#4ADE80] space-y-5" id="spec-review-card">
+            <div className="space-y-1.5" id="sidebar-label">
+              <span className="text-[10px] uppercase font-semibold tracking-[0.18em] text-[#4ADE80]">Rider Compiler</span>
+              <h4 className="font-display text-xl font-bold uppercase text-white tracking-tight" id="sidebar-sec-title">
+                Tech Sheet Preview
+              </h4>
+              <p className="text-xs text-slate-400" id="sidebar-sec-desc">
+                Review and export your completed stage and patch list sheets to advance directly with venue promoters.
               </p>
             </div>
-            <button
-              type="button"
-              id="btn-add-patch-row"
-              onClick={handleAddChannel}
-              className="bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold py-1.5 px-3 rounded-lg cursor-pointer flex items-center gap-1.5 transition-all shadow-xs"
-            >
-              <PlusCircle className="font-extrabold w-4 h-4" />
-              Add Input Channel
-            </button>
+
+            {/* Plain Text Paper Preview Container (preserved for crisp document readability) */}
+            <div className="bg-[#FAF9F5] border border-white/20 rounded-xl p-4 max-h-[350px] overflow-y-auto font-mono text-[9.5px] text-stone-800 whitespace-pre scrollbar-thin shadow-inner" id="rider-live-pre" style={{ fontFamily: "Courier New, Courier, monospace" }}>
+              {compilePlainTextRider()}
+            </div>
+
+            <div className="grid grid-cols-1 gap-2" id="export-btns-top">
+              <button
+                type="button"
+                id="btn-copy-rider-raw"
+                onClick={handleCopy}
+                className="w-full bg-white/[0.06] hover:bg-white/[0.12] border border-white/15 text-white text-xs font-semibold py-2.5 px-3 rounded-full transition-all flex items-center justify-center gap-1.5 cursor-pointer"
+              >
+                {copiedPrompt ? (
+                  <>
+                    <Check className="w-3.5 h-3.5 text-[#4ADE80]" />
+                    Copied Text Rider!
+                  </>
+                ) : (
+                  <>
+                    <Copy className="w-3.5 h-3.5 text-slate-300" />
+                    Copy Plain Text Rider
+                  </>
+                )}
+              </button>
+            </div>
+
+            <div className="grid grid-cols-2 gap-2" id="export-btns">
+              <button
+                type="button"
+                id="btn-export-rider-pdf"
+                onClick={downloadPDFRider}
+                className="bg-[#4ADE80] hover:bg-[#5CE68F] text-[#0B0E11] text-xs font-bold py-2.5 px-3 rounded-full transition-all flex items-center justify-center gap-1.5 cursor-pointer"
+              >
+                <Download className="w-3.5 h-3.5" />
+                Download .PDF
+              </button>
+
+              <button
+                type="button"
+                id="btn-export-rider-txt"
+                onClick={() => {
+                  const element = document.createElement("a");
+                  const file = new Blob([compilePlainTextRider()], { type: "text/plain" });
+                  element.href = URL.createObjectURL(file);
+                  element.download = `${rider.bandName.replace(/\s+/g, "_")}_Tech_Rider.txt`;
+                  document.body.appendChild(element);
+                  element.click();
+                  document.body.removeChild(element);
+                }}
+                className="bg-white/[0.06] hover:bg-white/[0.12] border border-white/15 text-white text-xs font-semibold py-2.5 px-3 rounded-full transition-all flex items-center justify-center gap-1.5 cursor-pointer"
+              >
+                <Download className="w-3.5 h-3.5" />
+                Download .TXT
+              </button>
+            </div>
           </div>
 
-          {/* Table Container */}
-          <div className="overflow-x-auto" id="channels-table-wrapper">
-            <table className="w-full text-left border-collapse text-xs" id="channels-patch-table">
-              <thead>
-                <tr className="bg-slate-50 text-slate-500 border-b border-gray-100 font-extrabold" id="th-row">
-                  <th className="py-2.5 px-2 text-center w-12" id="th-ch">Ch</th>
-                  <th className="py-2.5 px-3 w-1/4" id="th-instrument">Instrument Source</th>
-                  <th className="py-2.5 px-3 w-1/4" id="th-mic">Mic/DI Device Spec</th>
-                  <th className="py-2.5 px-3 w-32" id="th-stand">Stand</th>
-                  <th className="py-2.5 px-2 text-center w-14 lg:w-16" id="th-phantom">+48v</th>
-                  <th className="py-2.5 px-3" id="th-notes">Engineer Mix Notes</th>
-                  <th className="py-2.5 px-2 text-center w-10" id="th-action"></th>
-                </tr>
-              </thead>
-              <tbody>
-                {rider.inputs.map((ch, idx) => (
-                  <tr
-                    key={ch.channel}
-                    id={`row-channel-${ch.channel}`}
-                    className="border-b border-gray-50 hover:bg-slate-50/50 transition-colors"
-                  >
-                    <td className="py-2.5 px-2 font-mono text-center font-bold text-gray-400" id={`cell-ch-${ch.channel}`}>
-                      {ch.channel}
-                    </td>
-
-                    <td className="py-2.5 px-3" id={`cell-instrument-${ch.channel}`}>
-                      <input
-                        type="text"
-                        id={`input-instrument-${ch.channel}`}
-                        value={ch.instrument}
-                        onChange={(e) => handleChannelValueChange(ch.channel, "instrument", e.target.value)}
-                        className="w-full p-1 bg-transparent border-b border-transparent hover:border-gray-200 focus:border-indigo-500 font-bold text-gray-800 focus:outline-none"
-                      />
-                    </td>
-
-                    <td className="py-2.5 px-3" id={`cell-mic-${ch.channel}`}>
-                      <input
-                        type="text"
-                        id={`input-mic-${ch.channel}`}
-                        value={ch.micOrDi}
-                        onChange={(e) => handleChannelValueChange(ch.channel, "micOrDi", e.target.value)}
-                        className="w-full p-1 bg-transparent border-b border-transparent hover:border-gray-200 focus:border-indigo-500 text-gray-600 focus:outline-none"
-                      />
-                    </td>
-
-                    <td className="py-2.5 px-3" id={`cell-stand-${ch.channel}`}>
-                      <select
-                        id={`select-stand-${ch.channel}`}
-                        value={ch.stand}
-                        onChange={(e) => handleChannelValueChange(ch.channel, "stand", e.target.value)}
-                        className="w-full p-1 bg-transparent border border-transparent rounded hover:border-gray-200 focus:border-indigo-500 focus:outline-none text-gray-600 bg-white"
-                      >
-                        <option value="None">None</option>
-                        <option value="Short Boom">Short Boom</option>
-                        <option value="Tall Boom">Tall Boom</option>
-                        <option value="Straight">Straight</option>
-                      </select>
-                    </td>
-
-                    <td className="py-2.5 px-2 text-center" id={`cell-phantom-${ch.channel}`}>
-                      <input
-                        type="checkbox"
-                        id={`check-phantom-${ch.channel}`}
-                        checked={ch.phantomPower}
-                        onChange={(e) => handleChannelValueChange(ch.channel, "phantomPower", e.target.checked)}
-                        className="w-3.5 h-3.5 text-indigo-600 focus:ring-indigo-500 rounded border-gray-300 cursor-pointer"
-                      />
-                    </td>
-
-                    <td className="py-2.5 px-3" id={`cell-notes-${ch.channel}`}>
-                      <input
-                        type="text"
-                        id={`input-notes-${ch.channel}`}
-                        value={ch.notes}
-                        onChange={(e) => handleChannelValueChange(ch.channel, "notes", e.target.value)}
-                        className="w-full p-1 bg-transparent border-b border-transparent hover:border-gray-200 focus:border-indigo-500 text-gray-600 focus:outline-none"
-                      />
-                    </td>
-
-                    <td className="py-2.5 px-2 text-center" id={`cell-action-${ch.channel}`}>
-                      <button
-                        type="button"
-                        id={`btn-del-channel-${ch.channel}`}
-                        aria-label={`Delete input channel ${ch.channel}`}
-                        onClick={() => handleDeleteChannel(ch.channel)}
-                        className="text-gray-300 hover:text-rose-600 transition-colors cursor-pointer p-1"
-                      >
-                        <Trash2 className="w-3.5 h-3.5" />
-                      </button>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-
-          <div className="bg-slate-50 p-3 rounded-lg text-[11px] text-slate-500 flex items-start gap-1.5 border border-slate-100" id="tech-fact">
-            <Info className="w-4 h-4 text-indigo-500 flex-shrink-0 mt-0.5" />
-            <span><strong>Technical Tip:</strong> Dynamic mics like Shure SM58/57 do not request +48V Phantom power, but electrostatic acoustic DI instruments and high-impedance keyboard direct line-boxes do request active juice!</span>
-          </div>
-        </div>
-
-        {/* Detailed Monitor/Sound Notes & Hospitality requests */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6" id="rider-texts-row">
-          <div className="bg-white rounded-xl border border-gray-100 p-5 space-y-3" id="audio-spec-block">
-            <h4 className="text-xs font-black text-slate-500 uppercase tracking-widest flex items-center gap-1">
-              Audio EQ & Monitoring Directives
+          <div className="bg-[#11161C] rounded-2xl border border-white/10 p-5 space-y-2.5" id="rider-soundcheck-tip">
+            <h4 className="font-bold text-sm text-white flex items-center gap-1.5">
+              <CheckSquare className="w-4 h-4 text-[#4ADE80]" />
+              Soundcheck Preparedness Check
             </h4>
-            <textarea
-              id="field-rider-audioNotes"
-              value={rider.audioNotes}
-              onChange={(e) => handleFieldChange("audioNotes", e.target.value)}
-              placeholder="E.g., We require 3 independent monitor mixes. Mix 1 (Vocals) must be exceptionally loud with rich high ends. Drummer prefers a wired headphone tap. Reverberation on lead vocals is highly appreciated..."
-              className="w-full text-xs p-3 border border-gray-200 rounded-lg focus:outline-none focus:ring-1 focus:ring-indigo-500 min-h-[140px] placeholder:text-gray-400"
-            />
-          </div>
-
-          <div className="bg-white rounded-xl border border-gray-100 p-5 space-y-3" id="hospitality-spec-block">
-            <h4 className="text-xs font-black text-slate-500 uppercase tracking-widest flex items-center gap-1">
-              Dressing Room & Hospitality Rider
-            </h4>
-            <textarea
-              id="field-rider-hospitalityNotes"
-              value={rider.hospitalityNotes}
-              onChange={(e) => handleFieldChange("hospitalityNotes", e.target.value)}
-              placeholder="E.g., Clean hydration required! Please provide solid drinking water (bottles or filter). Small vegan/vegetarian meals or light snack trays for 4 touring members. 4 clean towels available for stage use."
-              className="w-full text-xs p-3 border border-gray-200 rounded-lg focus:outline-none focus:ring-1 focus:ring-indigo-500 min-h-[140px] placeholder:text-gray-400"
-            />
-          </div>
-        </div>
-      </div>
-
-      {/* Export & Review sidebar panel */}
-      <div className="space-y-6" id="export-rider-sidebar">
-        <div className="bg-slate-900 text-white rounded-xl p-6 shadow-sm border border-slate-950 space-y-5" id="spec-review-card">
-          <div className="space-y-1.5" id="sidebar-label">
-            <span className="text-[10px] uppercase font-black tracking-widest text-indigo-300">Rider Compiler</span>
-            <h4 className="text-base font-bold text-white tracking-tight" id="sidebar-sec-title">
-              Tech Sheet Preview
-            </h4>
-            <p className="text-xs text-slate-400" id="sidebar-sec-desc">
-              Review and copy your completed stage and patch list sheets to send directly to venue sound engineering teams.
+            <p className="text-xs text-slate-400 leading-relaxed">
+              Sending this patch sheet to the house promoter and production crew <strong className="text-white">2 weeks</strong> before show date lets them pre-patch lines, confirm DI boxes, and cut changeover time in half.
             </p>
           </div>
-
-          {/* Plain Text Preview Container */}
-          <div className="bg-[#FAF9F5] border-2 border-dashed border-amber-800/30 rounded-lg p-4 max-h-[350px] overflow-y-auto font-mono text-[9.5px] text-stone-800 whitespace-pre scrollbar-thin shadow-inner" id="rider-live-pre" style={{ fontFamily: "Courier New, Courier, monospace" }}>
-            {compilePlainTextRider()}
-          </div>
-
-          <div className="grid grid-cols-1 gap-2" id="export-btns-top">
-            <button
-              type="button"
-              id="btn-copy-rider-raw"
-              onClick={handleCopy}
-              className="w-full bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold py-2.5 px-3 rounded-lg transition-all flex items-center justify-center gap-1.5 cursor-pointer"
-            >
-              {copiedPrompt ? (
-                <>
-                  <Check className="w-3.5 h-3.5 text-emerald-400" />
-                  Copied Text Rider!
-                </>
-              ) : (
-                <>
-                  <Copy className="w-3.5 h-3.5 text-slate-300" />
-                  Copy Plain Text Rider
-                </>
-              )}
-            </button>
-          </div>
-
-          <div className="grid grid-cols-2 gap-2" id="export-btns">
-            <button
-              type="button"
-              id="btn-export-rider-pdf"
-              onClick={downloadPDFRider}
-              className="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold py-2.5 px-3 rounded-lg transition-all flex items-center justify-center gap-1.5 cursor-pointer"
-            >
-              <Download className="w-3.5 h-3.5" />
-              Download .PDF
-            </button>
-
-            <button
-              type="button"
-              id="btn-export-rider-txt"
-              onClick={() => {
-                const element = document.createElement("a");
-                const file = new Blob([compilePlainTextRider()], { type: "text/plain" });
-                element.href = URL.createObjectURL(file);
-                element.download = `${rider.bandName.replace(/\s+/g, "_")}_Tech_Rider.txt`;
-                document.body.appendChild(element);
-                element.click();
-                document.body.removeChild(element);
-              }}
-              className="bg-slate-700 hover:bg-slate-605 text-white text-xs font-extrabold py-2.5 px-3 rounded-lg transition-all flex items-center justify-center gap-1.5 cursor-pointer"
-            >
-              <Download className="w-3.5 h-3.5" />
-              Download .TXT
-            </button>
-          </div>
-        </div>
-
-        {/* Action Prompt help panel about embedding */}
-        <div className="bg-white rounded-xl border border-gray-100 p-5 space-y-4" id="rider-soundcheck-tip">
-          <h4 className="font-bold text-sm text-gray-900 flex items-center gap-1.5">
-            <CheckSquare className="w-4 h-4 text-emerald-500" />
-            Soundcheck Preparedness Check
-          </h4>
-          <p className="text-[11px] text-gray-500 leading-relaxed">
-            Sending this simple text documentation to local sound technicians exactly **2 weeks** prior to show date improves your evening immensely. Sound techs can match your patches, pre-patch lines on-stage, check DI systems, and reduce your live latency load significantly!
-          </p>
         </div>
       </div>
     </div>
-  </div>
-);
+  );
 }

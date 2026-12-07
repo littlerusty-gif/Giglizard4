@@ -1105,13 +1105,13 @@ export default function EditAccountModal({
                       {isOwner ? "👑" : activeAccess ? "🟢" : "🔒"}
                     </span>
                     <div>
-                      <h3 className="text-sm font-black text-white">
+                      <h3 className="text-sm font-bold text-white">
                         {isOwner 
                           ? "Lifetime VIP Owner Account" 
                           : activeAccess 
-                          ? `30-Day Pass Active (${accessDetails.remainingDays} ${accessDetails.remainingDays === 1 ? "day" : "days"} remaining)` 
+                          ? `Monthly Subscription Active (${accessDetails.remainingDays} ${accessDetails.remainingDays === 1 ? "day" : "days"} remaining)` 
                           : accessDetails.isExpired 
-                          ? "30-Day Pass Expired" 
+                          ? "Monthly Subscription Expired" 
                           : "Free Tier Account"}
                       </h3>
                       <p className="text-[11px] text-slate-400">
@@ -1120,47 +1120,47 @@ export default function EditAccountModal({
                     </div>
                   </div>
 
-                  <span className={`text-[10px] font-black uppercase px-2.5 py-1 rounded-lg ${
+                  <span className={`text-[10px] font-bold uppercase px-2.5 py-1 rounded-lg ${
                     isOwner 
-                      ? "bg-amber-400 text-slate-950" 
+                      ? "bg-[#4ADE80] text-[#0B0E11]" 
                       : activeAccess 
-                      ? "bg-emerald-500 text-slate-950" 
-                      : "bg-slate-800 text-amber-300"
+                      ? "bg-[#4ADE80] text-[#0B0E11]" 
+                      : "bg-white/[0.06] text-slate-300 border border-white/10"
                   }`}>
-                    {isOwner ? "VIP Lifetime" : activeAccess ? "Active Pass" : "Masked"}
+                    {isOwner ? "VIP Lifetime" : activeAccess ? "Active" : "Masked"}
                   </span>
                 </div>
 
-                <p className="text-xs text-slate-300 leading-relaxed border-t border-slate-800/80 pt-2.5">
+                <p className="text-xs text-slate-300 leading-relaxed border-t border-white/10 pt-2.5">
                   {isOwner 
                     ? "Perpetual lifetime owner access active with unmasked band contacts, unlimited booking access, EPKs, and private admin analytics."
                     : activeAccess 
-                    ? `Full booking emails and verified contacts across all registered live bands are currently unmasked. ${currentAccount.autoRenew ? "Automatic 30-day renewal is enabled." : "Pass expires in " + accessDetails.remainingDays + " days."}`
-                    : "Band contact emails, EPKs, and streaming Listen links are currently masked. Upgrade to an active 30-day pass to unlock full unmasked contact data across all registered live bands."}
+                    ? `Full booking emails and verified contacts across all registered live bands and college radio stations are currently unmasked. ${currentAccount.autoRenew ? "Automatic monthly renewal ($9.99/mo) is enabled." : "Current cycle expires in " + accessDetails.remainingDays + " days."}`
+                    : "Band contact emails, EPKs, and streaming Listen links are currently masked. Upgrade to $9.99/mo to unlock full unmasked contact data across all registered live bands and college radio stations."}
                 </p>
               </div>
 
               {/* Status Feature Grid */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-                <div className="p-3 bg-slate-950 rounded-xl border border-slate-800 space-y-1.5">
+                <div className="p-3 bg-[#0B0E11] rounded-xl border border-white/10 space-y-1.5">
                   <div className="flex items-center justify-between">
                     <span className="font-bold text-slate-400">Band Contact Emails:</span>
-                    <span className={`font-black text-[10px] px-2 py-0.5 rounded ${
-                      activeAccess ? "bg-emerald-900/60 text-emerald-300" : "bg-slate-800 text-slate-400"
+                    <span className={`font-bold text-[10px] px-2 py-0.5 rounded ${
+                      activeAccess ? "bg-[#4ADE80]/15 text-[#4ADE80]" : "bg-white/[0.06] text-slate-400"
                     }`}>
                       {activeAccess ? "✓ Unmasked" : "🔒 Masked (--****)"}
                     </span>
                   </div>
                   <p className="text-[10.5px] text-slate-500">
-                    {activeAccess ? "Direct mailto: links unlocked." : "Requires active paid pass."}
+                    {activeAccess ? "Direct mailto: links unlocked." : "Requires $9.99/mo subscription."}
                   </p>
                 </div>
 
-                <div className="p-3 bg-slate-950 rounded-xl border border-slate-800 space-y-1.5">
+                <div className="p-3 bg-[#0B0E11] rounded-xl border border-white/10 space-y-1.5">
                   <div className="flex items-center justify-between">
                     <span className="font-bold text-slate-400">EPK & Listen Links:</span>
-                    <span className={`font-black text-[10px] px-2 py-0.5 rounded ${
-                      activeAccess ? "bg-emerald-900/60 text-emerald-300" : "bg-slate-800 text-slate-400"
+                    <span className={`font-bold text-[10px] px-2 py-0.5 rounded ${
+                      activeAccess ? "bg-[#4ADE80]/15 text-[#4ADE80]" : "bg-white/[0.06] text-slate-400"
                     }`}>
                       {activeAccess ? "✓ Unlocked" : "🔒 Protected"}
                     </span>
@@ -1170,10 +1170,10 @@ export default function EditAccountModal({
                   </p>
                 </div>
 
-                <div className="p-3 bg-slate-950 rounded-xl border border-slate-800 space-y-1.5">
+                <div className="p-3 bg-[#0B0E11] rounded-xl border border-white/10 space-y-1.5">
                   <div className="flex items-center justify-between">
                     <span className="font-bold text-slate-400">Directory Listing:</span>
-                    <span className="font-black text-[10px] px-2 py-0.5 rounded bg-emerald-900/60 text-emerald-300">
+                    <span className="font-bold text-[10px] px-2 py-0.5 rounded bg-[#4ADE80]/15 text-[#4ADE80]">
                       ✓ Active & Searchable
                     </span>
                   </div>
@@ -1182,26 +1182,26 @@ export default function EditAccountModal({
                   </p>
                 </div>
 
-                <div className="p-3 bg-slate-950 rounded-xl border border-slate-800 space-y-1.5">
+                <div className="p-3 bg-[#0B0E11] rounded-xl border border-white/10 space-y-1.5">
                   <div className="flex items-center justify-between">
                     <span className="font-bold text-slate-400">Venue Directory:</span>
-                    <span className="font-black text-[10px] px-2 py-0.5 rounded bg-emerald-900/60 text-emerald-300">
+                    <span className="font-bold text-[10px] px-2 py-0.5 rounded bg-[#4ADE80]/15 text-[#4ADE80]">
                       ✓ 100% Free
                     </span>
                   </div>
                   <p className="text-[10.5px] text-slate-500">
-                    Free access to 600+ music venues nationwide (Lower 48).
+                    Free access to 650+ music stages nationwide (Lower 48).
                   </p>
                 </div>
               </div>
 
               {/* Renewal / Upgrade CTA */}
               {!isOwner && (
-                <div className="p-4 bg-gradient-to-r from-slate-950 to-indigo-950/40 rounded-2xl border border-indigo-500/30 flex flex-col sm:flex-row items-center justify-between gap-3">
+                <div className="p-4 bg-[#0B0E11] rounded-2xl border border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3">
                   <div>
                     <h4 className="text-xs font-bold text-white flex items-center gap-1.5">
-                      <CreditCard className="w-3.5 h-3.5 text-amber-400" />
-                      <span>{activeAccess ? "Extend 30-Day Subscription" : "Upgrade to 30-Day All-Access ($9.99)"}</span>
+                      <CreditCard className="w-3.5 h-3.5 text-[#4ADE80]" />
+                      <span>{activeAccess ? "Extend Monthly Subscription ($9.99/mo)" : "Unlock Band & Radio Contacts ($9.99/mo)"}</span>
                     </h4>
                     <p className="text-[11px] text-slate-400 mt-0.5">
                       Secure checkout with PayPal or card. Instant contact unmasking.
@@ -1214,11 +1214,11 @@ export default function EditAccountModal({
                       onClose();
                       if (onOpenCheckout) onOpenCheckout();
                     }}
-                    className="w-full sm:w-auto bg-amber-400 hover:bg-amber-300 active:scale-98 text-slate-950 font-black py-2.5 px-4 rounded-xl cursor-pointer transition-all shadow-md text-xs flex items-center justify-center gap-1.5 flex-shrink-0"
+                    className="w-full sm:w-auto bg-[#4ADE80] hover:bg-[#5CE68F] text-[#0B0E11] font-bold py-2.5 px-5 rounded-full cursor-pointer transition-all text-xs flex items-center justify-center gap-1.5 flex-shrink-0"
                     id="btn-status-upgrade-pass"
                   >
                     <Lock className="w-3.5 h-3.5" />
-                    <span>{activeAccess ? "Extend Pass ($9.99)" : "Get 30-Day Pass ($9.99)"}</span>
+                    <span>{activeAccess ? "Extend ($9.99/mo)" : "Unlock ($9.99/mo)"}</span>
                   </button>
                 </div>
               )}

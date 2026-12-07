@@ -41,7 +41,7 @@ export interface CalendarIngestSummary {
 }
 
 /**
- * Curated regional active lineups & touring calendar feeder data for Pacific NW and West Coast clubs
+ * Curated regional active lineups & touring calendar feeder data for Pacific NW and West Coast stages
  * Used when direct CORS prevents raw HTML scraping in browser or as verified verified show extractions.
  */
 const REGIONAL_CALENDAR_FEED: Record<string, Array<{ artist: string; coBills?: string[]; date: string; genres: string[]; tier: "Local" | "Regional Tour" | "National Act" }>> = {
@@ -242,24 +242,24 @@ export async function executeCalendarIngestion(
         contactPhone: v.phone || "(206) 555-0100",
         hasPA: true,
         hasLighting: true,
-        description: v.description || `Verified live music club in ${v.city || "Seattle"}.`
+        description: v.description || `Verified live music stage in ${v.city || "Seattle"}.`
       }));
     }
   } catch (err) {
     console.warn("Notice querying Supabase venues for calendar crawl:", err);
   }
 
-  // If fewer than 10 venues from DB, merge with top local clubs to ensure thorough coverage
+  // If fewer than 10 venues from DB, merge with top local stages to ensure thorough coverage
   const fallbackVenues: Venue[] = [
     { id: "v-shakedown", name: "The Shakedown", city: "Bellingham", state: "WA", website: "https://shakedownbellingham.com", capacity: 250, genres: ["Punk", "Indie Rock"], contactEmail: "booking@shakedownbellingham.com", contactPhone: "(360) 778-1067", address: "1212 N State St", hasPA: true, hasLighting: true, description: "Live rock room in Bellingham." },
     { id: "v-wildbuffalo", name: "Wild Buffalo House of Music", city: "Bellingham", state: "WA", website: "https://wildbuffalo.net", capacity: 450, genres: ["Funk", "Rock"], contactEmail: "booking@wildbuffalo.net", contactPhone: "(360) 746-8733", address: "208 W Holly St", hasPA: true, hasLighting: true, description: "Premier music room in Bellingham." },
     { id: "v-blueroom", name: "The Blue Room", city: "Bellingham", state: "WA", website: "https://blueroombham.com", capacity: 200, genres: ["All Ages", "Indie"], contactEmail: "booking@blueroombham.com", contactPhone: "(360) 306-8968", address: "202 E Holly St", hasPA: true, hasLighting: true, description: "All-ages music space in Bellingham." },
     { id: "v-tractor", name: "Tractor Tavern", city: "Seattle", state: "WA", website: "https://tractortavern.com", capacity: 400, genres: ["Americana", "Folk"], contactEmail: "booking@tractortavern.com", contactPhone: "(206) 789-3599", address: "5213 Ballard Ave NW", hasPA: true, hasLighting: true, description: "Historic Ballard live music venue." },
-    { id: "v-sunset", name: "Sunset Tavern", city: "Seattle", state: "WA", website: "https://sunsettavern.com", capacity: 150, genres: ["Indie Rock", "Psych"], contactEmail: "booking@sunsettavern.com", contactPhone: "(206) 784-4880", address: "5433 Ballard Ave NW", hasPA: true, hasLighting: true, description: "Intimate Ballard live rock club." },
+    { id: "v-sunset", name: "Sunset Tavern", city: "Seattle", state: "WA", website: "https://sunsettavern.com", capacity: 150, genres: ["Indie Rock", "Psych"], contactEmail: "booking@sunsettavern.com", contactPhone: "(206) 784-4880", address: "5433 Ballard Ave NW", hasPA: true, hasLighting: true, description: "Intimate Ballard live rock stage." },
     { id: "v-crocodile", name: "The Crocodile", city: "Seattle", state: "WA", website: "https://thecrocodile.com", capacity: 750, genres: ["Alternative", "Rock"], contactEmail: "booking@thecrocodile.com", contactPhone: "(206) 441-4618", address: "2505 1st Ave", hasPA: true, hasLighting: true, description: "Legendary Seattle venue." },
     { id: "v-neumos", name: "Neumos", city: "Seattle", state: "WA", website: "https://neumos.com", capacity: 650, genres: ["Indie", "Hip-Hop"], contactEmail: "booking@neumos.com", contactPhone: "(206) 709-9442", address: "925 E Pike St", hasPA: true, hasLighting: true, description: "Capitol Hill live music venue." },
     { id: "v-realart", name: "Real Art Tacoma", city: "Tacoma", state: "WA", website: "https://realarttacoma.com", capacity: 220, genres: ["Hardcore", "Indie"], contactEmail: "booking@realarttacoma.com", contactPhone: "(253) 292-1413", address: "5412 S Tacoma Way", hasPA: true, hasLighting: true, description: "All-ages creative arts space." },
-    { id: "v-dantes", name: "Dante's", city: "Portland", state: "OR", website: "https://danteslive.com", capacity: 350, genres: ["Metal", "Punk"], contactEmail: "booking@danteslive.com", contactPhone: "(503) 226-6630", address: "350 W Burnside St", hasPA: true, hasLighting: true, description: "Historic rock club in Portland." },
+    { id: "v-dantes", name: "Dante's", city: "Portland", state: "OR", website: "https://danteslive.com", capacity: 350, genres: ["Metal", "Punk"], contactEmail: "booking@danteslive.com", contactPhone: "(503) 226-6630", address: "350 W Burnside St", hasPA: true, hasLighting: true, description: "Historic rock stage in Portland." },
     { id: "v-dougfir", name: "Doug Fir Lounge", city: "Portland", state: "OR", website: "https://dougfirlounge.com", capacity: 290, genres: ["Indie", "Folk"], contactEmail: "booking@dougfirlounge.com", contactPhone: "(503) 231-9663", address: "830 E Burnside St", hasPA: true, hasLighting: true, description: "Modernist log-cabin music lounge." },
     { id: "v-mississippi", name: "Mississippi Studios", city: "Portland", state: "OR", website: "https://mississippistudios.com", capacity: 300, genres: ["Indie", "Singer-Songwriter"], contactEmail: "booking@mississippistudios.com", contactPhone: "(503) 288-3895", address: "3939 N Mississippi Ave", hasPA: true, hasLighting: true, description: "Intimate music venue in Portland." },
     { id: "v-rickshaw", name: "Rickshaw Theatre", city: "Vancouver", state: "BC", website: "https://rickshawtheatre.com", capacity: 600, genres: ["Punk", "Sludge"], contactEmail: "booking@rickshawtheatre.com", contactPhone: "(604) 681-8910", address: "254 E Hastings St", hasPA: true, hasLighting: true, description: "East Vancouver live stage." },
@@ -298,7 +298,7 @@ export async function executeCalendarIngestion(
   } catch (_) {}
 
   // 3. Scan & parse venue calendars
-  onProgress?.(`Crawling verified club calendars across ${venuesToScan.length} venues...`);
+  onProgress?.(`Crawling verified stage calendars across ${venuesToScan.length} venues...`);
 
   const discoveredBands: Array<{
     name: string;

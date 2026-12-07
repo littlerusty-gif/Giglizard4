@@ -20,6 +20,7 @@ import {
   getIndexableCityHubs
 } from "./venueSeoRoutes";
 import { fetchAllHeyCatchArticles } from "./heycatchBlog";
+import { VS_COMPETITORS } from "../data/vsCompetitors";
 
 export interface SitemapEntry {
   url: string;
@@ -172,6 +173,12 @@ export function getCoreSitemapEntries(): SitemapEntry[] {
       changefreq: "weekly",
       priority: "0.85"
     },
+    ...VS_COMPETITORS.map((rival) => ({
+      url: `https://www.giglizard.us${rival.canonicalPath}`,
+      lastmod: rival.updatedDate || today,
+      changefreq: "monthly" as const,
+      priority: "0.85"
+    })),
     {
       url: "https://www.giglizard.us/privacy",
       lastmod: today,

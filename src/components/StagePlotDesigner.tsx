@@ -982,30 +982,24 @@ export default function StagePlotDesigner({
       )}
 
       {/* Main Designer Controls Header */}
-      <div className="bg-slate-900 border border-slate-800 rounded-3xl p-5 sm:p-6 text-white shadow-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
-        <div>
-          <div className="flex items-center gap-2 mb-1">
-            <span className="text-[10px] font-black uppercase tracking-widest text-indigo-400 bg-indigo-500/20 px-2.5 py-0.5 rounded-full border border-indigo-500/30">
-              Concert Rider &amp; Stage Plot
-            </span>
-            <span className="text-[10px] text-slate-400 font-mono">
-              {lastSavedTime ? `Synced: ${lastSavedTime}` : "Ready to export"}
-            </span>
-          </div>
-          <h1 className="text-xl sm:text-2xl font-black text-white tracking-tight flex items-center gap-2">
-            <span>{effectiveBandName || "Band Stage Plot"}</span>
-            <span className="text-slate-500 font-normal text-sm hidden sm:inline">• Free Stage Plot &amp; Input List Maker</span>
+      <div className="bg-[#11161C] border border-white/10 border-t-2 border-t-[#4ADE80] rounded-3xl p-6 sm:p-7 text-white flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+        <div className="space-y-1.5 max-w-[650px]">
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#4ADE80]">
+            Free Tour Toolkit · {lastSavedTime ? `Synced ${lastSavedTime}` : "Ready to Export"}
+          </p>
+          <h1 className="font-display text-2xl sm:text-4xl font-bold uppercase text-white tracking-tight leading-tight">
+            {effectiveBandName || "Band Stage Plot"} · Stage Plot Maker
           </h1>
-          <p className="text-xs text-slate-300 mt-0.5">
-            The GigLizard Stage Plot Maker is a free drag-and-drop gear layout canvas and input patch list builder that exports 300 DPI PDF sheets for venue promoters.
+          <p className="text-sm text-slate-300 leading-[1.6]">
+            Free drag-and-drop gear layout canvas and input patch list builder that exports 300 DPI PDF sheets for venue promoters.
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2 w-full md:w-auto">
+        <div className="flex flex-wrap items-center gap-2 w-full md:w-auto shrink-0">
           <button
             type="button"
             onClick={() => setShowExportModal(true)}
-            className="flex-1 md:flex-initial bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-extrabold py-2.5 px-4 rounded-xl transition-all flex items-center justify-center gap-1.5 cursor-pointer shadow-lg"
+            className="flex-1 md:flex-initial bg-[#4ADE80] hover:bg-[#5CE68F] text-[#0B0E11] text-xs font-bold py-2.5 px-5 rounded-full transition-all flex items-center justify-center gap-1.5 cursor-pointer"
           >
             <Download className="w-4 h-4" />
             <span>Export Sheet (PDF / PNG)</span>
@@ -1015,19 +1009,19 @@ export default function StagePlotDesigner({
             type="button"
             onClick={handleSaveStagePlot}
             disabled={isSaving}
-            className="flex-1 md:flex-initial bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold py-2.5 px-3.5 rounded-xl transition-all border border-slate-700 flex items-center justify-center gap-1.5 cursor-pointer"
+            className="flex-1 md:flex-initial bg-white/[0.06] hover:bg-white/[0.12] text-white text-xs font-semibold py-2.5 px-4 rounded-full transition-all border border-white/15 flex items-center justify-center gap-1.5 cursor-pointer"
           >
-            {isSaving ? <RefreshCw className="w-3.5 h-3.5 animate-spin text-indigo-400" /> : <Save className="w-3.5 h-3.5" />}
+            {isSaving ? <RefreshCw className="w-3.5 h-3.5 animate-spin text-[#4ADE80]" /> : <Save className="w-3.5 h-3.5" />}
             <span>{isSaving ? "Saving..." : "Save to Cloud"}</span>
           </button>
 
           <button
             type="button"
             onClick={handleCopyPublicLink}
-            className="flex-1 md:flex-initial bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold py-2.5 px-3 rounded-xl transition-all border border-slate-700 flex items-center justify-center gap-1.5 cursor-pointer"
+            className="flex-1 md:flex-initial bg-white/[0.06] hover:bg-white/[0.12] text-white text-xs font-semibold py-2.5 px-4 rounded-full transition-all border border-white/15 flex items-center justify-center gap-1.5 cursor-pointer"
             title="Copy shareable link for venue talent buyers and promoters"
           >
-            {copiedLink ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Share2 className="w-3.5 h-3.5" />}
+            {copiedLink ? <Check className="w-3.5 h-3.5 text-[#4ADE80]" /> : <Share2 className="w-3.5 h-3.5" />}
             <span>{copiedLink ? "Copied" : "Share"}</span>
           </button>
         </div>
@@ -1046,17 +1040,17 @@ export default function StagePlotDesigner({
           onTouchEnd={handleStopDrag}
         >
           {/* Canvas Sub-Header & Controls */}
-          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 bg-white p-3.5 rounded-2xl border border-slate-200 shadow-xs">
+          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 bg-[#11161C] p-3.5 rounded-2xl border border-white/10 shadow-xs">
             <div className="flex items-center gap-3">
-              <span className="text-xs font-black text-slate-800 uppercase tracking-wider flex items-center gap-1.5">
-                <Compass className="w-4 h-4 text-indigo-600" />
+              <span className="text-xs font-black text-slate-100 uppercase tracking-wider flex items-center gap-1.5">
+                <Compass className="w-4 h-4 text-[#4ADE80]" />
                 Stage Canvas ({elements.length} placed items)
               </span>
               <button
                 type="button"
                 onClick={() => setSnapToGrid(!snapToGrid)}
                 className={`text-[11px] font-bold px-2 py-1 rounded-lg border flex items-center gap-1 cursor-pointer transition-colors ${
-                  snapToGrid ? "bg-indigo-50 border-indigo-200 text-indigo-700" : "bg-slate-50 border-slate-200 text-slate-500"
+                  snapToGrid ? "bg-[#4ADE80]/10 border-[#4ADE80]/30 text-[#4ADE80]" : "bg-[#0B0E11] border-white/10 text-slate-400"
                 }`}
                 title="Toggle Snap to Grid alignment"
               >
@@ -1068,13 +1062,13 @@ export default function StagePlotDesigner({
             {/* Display Aesthetic Mode */}
             <div className="flex items-center gap-2">
               <span className="text-[11px] text-slate-400 font-bold hidden sm:inline">Theme:</span>
-              <div className="flex items-center gap-1 bg-slate-100 p-1 rounded-xl border border-slate-200" id="theme-pills-frame">
+              <div className="flex items-center gap-1 bg-white/[0.06] p-1 rounded-xl border border-white/10" id="theme-pills-frame">
                 <button 
                   type="button"
                   id="btn-theme-print"
                   onClick={() => setStageTheme("print")}
                   className={`text-[11px] px-2.5 py-1 font-bold rounded-lg transition-all cursor-pointer ${
-                    stageTheme === 'print' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-500 hover:text-slate-800'
+                    stageTheme === 'print' ? 'bg-[#11161C] text-white shadow-xs' : 'text-slate-400 hover:text-slate-100'
                   }`}
                 >
                   📄 Studio White (Clean)
@@ -1084,7 +1078,7 @@ export default function StagePlotDesigner({
                   id="btn-theme-blueprint"
                   onClick={() => setStageTheme("blueprint")}
                   className={`text-[11px] px-2.5 py-1 font-bold rounded-lg transition-all cursor-pointer ${
-                    stageTheme === 'blueprint' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-500 hover:text-slate-800'
+                    stageTheme === 'blueprint' ? 'bg-[#11161C] text-white shadow-xs' : 'text-slate-400 hover:text-slate-100'
                   }`}
                 >
                   📐 CAD Blueprint
@@ -1094,7 +1088,7 @@ export default function StagePlotDesigner({
                   id="btn-theme-stage"
                   onClick={() => setStageTheme("stage")}
                   className={`text-[11px] px-2.5 py-1 font-bold rounded-lg transition-all cursor-pointer ${
-                    stageTheme === 'stage' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-500 hover:text-slate-800'
+                    stageTheme === 'stage' ? 'bg-[#11161C] text-white shadow-xs' : 'text-slate-400 hover:text-slate-100'
                   }`}
                 >
                   🏟️ Concert Stage
@@ -1439,26 +1433,26 @@ export default function StagePlotDesigner({
         </div>
 
         {/* Directly Below Stage Canvas: Stage Gear Library & Presets */}
-        <div className="bg-white rounded-3xl border border-slate-200 p-4 sm:p-6 space-y-4 shadow-xs" id="plot-toolbox">
+        <div className="bg-[#11161C] rounded-3xl border border-white/10 p-4 sm:p-6 space-y-4 shadow-xs" id="plot-toolbox">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
-              <h3 className="text-xs font-black text-slate-900 uppercase tracking-wider flex items-center gap-2">
+              <h3 className="text-xs font-black text-white uppercase tracking-wider flex items-center gap-2">
                 <span>Stage Gear Library</span>
                 <span className="text-[10px] font-normal text-slate-400">Click to add gear onto the stage above</span>
               </h3>
-              <p className="text-[11px] text-slate-500 mt-0.5">
+              <p className="text-[11px] text-slate-400 mt-0.5">
                 Add instruments, vocal mics, and floor wedges to your stage setup.
               </p>
             </div>
 
             {/* Categorized Filter Tabs + Custom Instrument CTA */}
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 sm:w-auto w-full">
-              <div className="flex items-center gap-1 bg-slate-100 p-1 rounded-xl text-[10px] font-bold sm:w-auto w-full">
+              <div className="flex items-center gap-1 bg-white/[0.06] p-1 rounded-xl text-[10px] font-bold sm:w-auto w-full">
                 <button
                   type="button"
                   onClick={() => setActiveToolboxTab("all")}
                   className={`flex-1 sm:flex-initial px-3 py-1.5 rounded-lg transition-colors cursor-pointer text-center whitespace-nowrap ${
-                    activeToolboxTab === "all" ? "bg-white text-slate-900 shadow-2xs" : "text-slate-500 hover:text-slate-900"
+                    activeToolboxTab === "all" ? "bg-[#11161C] text-white shadow-2xs" : "text-slate-400 hover:text-white"
                   }`}
                 >
                   All
@@ -1467,7 +1461,7 @@ export default function StagePlotDesigner({
                   type="button"
                   onClick={() => setActiveToolboxTab("backline")}
                   className={`flex-1 sm:flex-initial px-3 py-1.5 rounded-lg transition-colors cursor-pointer text-center whitespace-nowrap ${
-                    activeToolboxTab === "backline" ? "bg-white text-slate-900 shadow-2xs" : "text-slate-500 hover:text-slate-900"
+                    activeToolboxTab === "backline" ? "bg-[#11161C] text-white shadow-2xs" : "text-slate-400 hover:text-white"
                   }`}
                 >
                   Instruments
@@ -1476,7 +1470,7 @@ export default function StagePlotDesigner({
                   type="button"
                   onClick={() => setActiveToolboxTab("monitoring")}
                   className={`flex-1 sm:flex-initial px-3 py-1.5 rounded-lg transition-colors cursor-pointer text-center whitespace-nowrap ${
-                    activeToolboxTab === "monitoring" ? "bg-white text-slate-900 shadow-2xs" : "text-slate-500 hover:text-slate-900"
+                    activeToolboxTab === "monitoring" ? "bg-[#11161C] text-white shadow-2xs" : "text-slate-400 hover:text-white"
                   }`}
                 >
                   Monitors
@@ -1485,7 +1479,7 @@ export default function StagePlotDesigner({
                   type="button"
                   onClick={() => setActiveToolboxTab("mics")}
                   className={`flex-1 sm:flex-initial px-3 py-1.5 rounded-lg transition-colors cursor-pointer text-center whitespace-nowrap ${
-                    activeToolboxTab === "mics" ? "bg-white text-slate-900 shadow-2xs" : "text-slate-500 hover:text-slate-900"
+                    activeToolboxTab === "mics" ? "bg-[#11161C] text-white shadow-2xs" : "text-slate-400 hover:text-white"
                   }`}
                 >
                   Mics/DI
@@ -1496,7 +1490,7 @@ export default function StagePlotDesigner({
                 type="button"
                 id="btn-header-custom-gear"
                 onClick={handleOpenCustomGearModal}
-                className="px-3 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-[11px] font-bold transition-colors cursor-pointer flex items-center justify-center gap-1.5 shadow-xs whitespace-nowrap shrink-0"
+                className="px-3 py-2 rounded-xl bg-[#4ADE80] hover:bg-[#5CE68F] text-[#0B0E11] text-[11px] font-bold transition-colors cursor-pointer flex items-center justify-center gap-1.5 shadow-xs whitespace-nowrap shrink-0"
               >
                 <Plus className="w-3.5 h-3.5" />
                 <span>Custom Instrument / Gear</span>
@@ -1512,10 +1506,10 @@ export default function StagePlotDesigner({
                 type="button"
                 id={`btn-toolbox-${tmpl.type}-${tmpl.kickType || "default"}`}
                 onClick={() => handleAddTemplateToStage(tmpl)}
-                className="w-full flex items-center justify-between text-left p-2.5 rounded-xl border border-slate-200/90 hover:border-indigo-400 hover:bg-indigo-50/30 text-xs font-bold text-slate-800 group transition-all cursor-pointer shadow-2xs"
+                className="w-full flex items-center justify-between text-left p-2.5 rounded-xl border border-white/10 hover:border-indigo-400 hover:bg-[#4ADE80]/10 text-xs font-bold text-slate-100 group transition-all cursor-pointer shadow-2xs"
               >
                 <div className="flex items-center gap-2.5 truncate">
-                  <div className="w-8 h-9 rounded-lg bg-slate-50 flex items-center justify-center p-0.5 shrink-0 border border-slate-200 group-hover:border-indigo-300">
+                  <div className="w-8 h-9 rounded-lg bg-[#0B0E11] flex items-center justify-center p-0.5 shrink-0 border border-white/10 group-hover:border-[#4ADE80]/30">
                     {tmpl.type === "bass_guitar" ? (
                       <BassGuitarSvg className="w-5 h-8 shrink-0 select-none" />
                     ) : tmpl.type === "electric_guitar" ? (
@@ -1525,11 +1519,11 @@ export default function StagePlotDesigner({
                     )}
                   </div>
                   <div className="truncate">
-                    <div className="truncate text-xs text-slate-900">{tmpl.label}</div>
+                    <div className="truncate text-xs text-white">{tmpl.label}</div>
                     <div className="text-[10px] font-normal text-slate-400 truncate">{tmpl.defaultMic}</div>
                   </div>
                 </div>
-                <Plus className="w-3.5 h-3.5 shrink-0 text-slate-400 group-hover:text-indigo-600 group-hover:scale-110 transition-transform" />
+                <Plus className="w-3.5 h-3.5 shrink-0 text-slate-400 group-hover:text-[#4ADE80] group-hover:scale-110 transition-transform" />
               </button>
             ))}
 
@@ -1538,22 +1532,22 @@ export default function StagePlotDesigner({
               type="button"
               id="btn-toolbox-custom-gear"
               onClick={handleOpenCustomGearModal}
-              className="w-full flex items-center justify-between text-left p-2.5 rounded-xl border-2 border-dashed border-indigo-300 bg-indigo-50/40 hover:border-indigo-500 hover:bg-indigo-50/80 text-xs font-bold text-indigo-900 group transition-all cursor-pointer"
+              className="w-full flex items-center justify-between text-left p-2.5 rounded-xl border-2 border-dashed border-[#4ADE80]/30 bg-[#4ADE80]/10 hover:border-indigo-500 hover:bg-[#4ADE80]/10 text-xs font-bold text-[#4ADE80] group transition-all cursor-pointer"
             >
               <div className="flex items-center gap-2.5 truncate">
-                <div className="w-8 h-9 rounded-lg bg-white flex items-center justify-center p-1 shrink-0 border border-indigo-200 group-hover:border-indigo-400 text-indigo-600">
+                <div className="w-8 h-9 rounded-lg bg-[#11161C] flex items-center justify-center p-1 shrink-0 border border-[#4ADE80]/30 group-hover:border-indigo-400 text-[#4ADE80]">
                   <Plus className="w-4 h-4" />
                 </div>
                 <div className="truncate">
                   <div className="truncate text-xs text-indigo-950 font-extrabold">Custom Instrument / Gear</div>
-                  <div className="text-[10px] font-normal text-indigo-600 truncate">Upright, Grand Piano, Horns...</div>
+                  <div className="text-[10px] font-normal text-[#4ADE80] truncate">Upright, Grand Piano, Horns...</div>
                 </div>
               </div>
-              <Plus className="w-3.5 h-3.5 shrink-0 text-indigo-500 group-hover:text-indigo-700 group-hover:scale-110 transition-transform" />
+              <Plus className="w-3.5 h-3.5 shrink-0 text-indigo-500 group-hover:text-[#4ADE80] group-hover:scale-110 transition-transform" />
             </button>
           </div>
 
-          <hr className="border-slate-100" />
+          <hr className="border-white/10" />
 
           {/* Band Layout Presets */}
           <div className="space-y-2">
@@ -1564,29 +1558,29 @@ export default function StagePlotDesigner({
               <button
                 type="button"
                 onClick={() => handleLoadPreset("standard")}
-                className="p-2.5 rounded-xl border border-indigo-200 bg-indigo-50/50 hover:bg-indigo-100/70 text-indigo-900 text-left transition-all cursor-pointer flex items-center justify-between"
+                className="p-2.5 rounded-xl border border-[#4ADE80]/30 bg-[#4ADE80]/10 hover:bg-[#4ADE80]/15 text-[#4ADE80] text-left transition-all cursor-pointer flex items-center justify-between"
               >
                 <span>⭐ Clean Rider Standard (Reference)</span>
-                <ChevronRight className="w-3.5 h-3.5 text-indigo-600 shrink-0" />
+                <ChevronRight className="w-3.5 h-3.5 text-[#4ADE80] shrink-0" />
               </button>
               <button
                 type="button"
                 onClick={() => handleLoadPreset("rock")}
-                className="p-2.5 rounded-xl border border-slate-200 hover:border-indigo-300 hover:bg-indigo-50/30 text-slate-700 text-left transition-all cursor-pointer"
+                className="p-2.5 rounded-xl border border-white/10 hover:border-[#4ADE80]/30 hover:bg-[#4ADE80]/10 text-slate-200 text-left transition-all cursor-pointer"
               >
                 🎸 4-Piece Rock Band
               </button>
               <button
                 type="button"
                 onClick={() => handleLoadPreset("acoustic")}
-                className="p-2.5 rounded-xl border border-slate-200 hover:border-indigo-300 hover:bg-indigo-50/30 text-slate-700 text-left transition-all cursor-pointer"
+                className="p-2.5 rounded-xl border border-white/10 hover:border-[#4ADE80]/30 hover:bg-[#4ADE80]/10 text-slate-200 text-left transition-all cursor-pointer"
               >
                 🪕 Acoustic Trio / Folk
               </button>
               <button
                 type="button"
                 onClick={() => handleLoadPreset("clear")}
-                className="p-2.5 rounded-xl border border-rose-100 hover:border-rose-300 hover:bg-rose-50 text-rose-600 text-left transition-all cursor-pointer"
+                className="p-2.5 rounded-xl border border-rose-500/30 hover:border-rose-500/30 hover:bg-rose-500/10 text-rose-600 text-left transition-all cursor-pointer"
               >
                 🗑️ Clear Stage
               </button>
@@ -1595,8 +1589,8 @@ export default function StagePlotDesigner({
         </div>
 
         {/* Clean Channel Patch List & Monitor Specs Section */}
-          <div className="bg-white rounded-3xl border border-slate-200 p-5 sm:p-6 space-y-5 shadow-xs" id="patch-list-card">
-            <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+          <div className="bg-[#11161C] rounded-3xl border border-white/10 p-5 sm:p-6 space-y-5 shadow-xs" id="patch-list-card">
+            <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 border-b border-white/10 pb-4">
               <div className="flex items-center gap-2">
                 <button
                   type="button"
@@ -1604,7 +1598,7 @@ export default function StagePlotDesigner({
                   className={`text-xs font-black uppercase tracking-wider px-3.5 py-2 rounded-xl transition-all cursor-pointer ${
                     activeTabSection === "patch" 
                       ? "bg-slate-900 text-white shadow-xs" 
-                      : "bg-slate-100 text-slate-600 hover:bg-slate-200"
+                      : "bg-white/[0.06] text-slate-300 hover:bg-white/[0.08]"
                   }`}
                 >
                   📋 Clean Patch Sheet (3 Columns)
@@ -1616,7 +1610,7 @@ export default function StagePlotDesigner({
                   className={`text-xs font-black uppercase tracking-wider px-3.5 py-2 rounded-xl transition-all cursor-pointer ${
                     activeTabSection === "table" 
                       ? "bg-slate-900 text-white shadow-xs" 
-                      : "bg-slate-100 text-slate-600 hover:bg-slate-200"
+                      : "bg-white/[0.06] text-slate-300 hover:bg-white/[0.08]"
                   }`}
                 >
                   📊 Full Table Editor
@@ -1628,7 +1622,7 @@ export default function StagePlotDesigner({
                   className={`text-xs font-black uppercase tracking-wider px-3.5 py-2 rounded-xl transition-all cursor-pointer ${
                     activeTabSection === "specs" 
                       ? "bg-slate-900 text-white shadow-xs" 
-                      : "bg-slate-100 text-slate-600 hover:bg-slate-200"
+                      : "bg-white/[0.06] text-slate-300 hover:bg-white/[0.08]"
                   }`}
                 >
                   🔊 Monitors &amp; PA Specs
@@ -1639,7 +1633,7 @@ export default function StagePlotDesigner({
                 <button
                   type="button"
                   onClick={handleAddChannelRow}
-                  className="bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold py-1.5 px-3 rounded-lg border border-slate-200 flex items-center justify-center gap-1.5 cursor-pointer"
+                  className="bg-white/[0.06] hover:bg-white/[0.08] text-slate-100 text-xs font-bold py-1.5 px-3 rounded-lg border border-white/10 flex items-center justify-center gap-1.5 cursor-pointer"
                 >
                   <Plus className="w-3.5 h-3.5" /> Add Channel
                 </button>
@@ -1653,16 +1647,16 @@ export default function StagePlotDesigner({
                   {/* Column 1 (Ch 1 - 7) */}
                   <div className="space-y-2.5">
                     {column1.map((ch) => (
-                      <div key={ch.channel} className="flex items-center justify-between border-b border-slate-100 pb-1.5">
+                      <div key={ch.channel} className="flex items-center justify-between border-b border-white/10 pb-1.5">
                         <div className="flex items-center gap-2.5">
                           <span className="w-6 h-6 rounded-full bg-slate-900 text-white font-black text-[11px] flex items-center justify-center shrink-0">
                             {ch.channel}
                           </span>
-                          <span className="font-extrabold text-slate-900 tracking-tight">
+                          <span className="font-extrabold text-white tracking-tight">
                             {ch.instrument}
                           </span>
                         </div>
-                        <span className="text-[11px] font-semibold text-slate-500 uppercase">
+                        <span className="text-[11px] font-semibold text-slate-400 uppercase">
                           ({ch.micOrDi})
                         </span>
                       </div>
@@ -1672,16 +1666,16 @@ export default function StagePlotDesigner({
                   {/* Column 2 (Ch 8 - 14) */}
                   <div className="space-y-2.5">
                     {column2.map((ch) => (
-                      <div key={ch.channel} className="flex items-center justify-between border-b border-slate-100 pb-1.5">
+                      <div key={ch.channel} className="flex items-center justify-between border-b border-white/10 pb-1.5">
                         <div className="flex items-center gap-2.5">
                           <span className="w-6 h-6 rounded-full bg-slate-900 text-white font-black text-[11px] flex items-center justify-center shrink-0">
                             {ch.channel}
                           </span>
-                          <span className="font-extrabold text-slate-900 tracking-tight">
+                          <span className="font-extrabold text-white tracking-tight">
                             {ch.instrument}
                           </span>
                         </div>
-                        <span className="text-[11px] font-semibold text-slate-500 uppercase">
+                        <span className="text-[11px] font-semibold text-slate-400 uppercase">
                           ({ch.micOrDi})
                         </span>
                       </div>
@@ -1691,16 +1685,16 @@ export default function StagePlotDesigner({
                   {/* Column 3 (Ch 15 - 19) */}
                   <div className="space-y-2.5">
                     {column3.map((ch) => (
-                      <div key={ch.channel} className="flex items-center justify-between border-b border-slate-100 pb-1.5">
+                      <div key={ch.channel} className="flex items-center justify-between border-b border-white/10 pb-1.5">
                         <div className="flex items-center gap-2.5">
                           <span className="w-6 h-6 rounded-full bg-slate-900 text-white font-black text-[11px] flex items-center justify-center shrink-0">
                             {ch.channel}
                           </span>
-                          <span className="font-extrabold text-slate-900 tracking-tight">
+                          <span className="font-extrabold text-white tracking-tight">
                             {ch.instrument}
                           </span>
                         </div>
-                        <span className="text-[11px] font-semibold text-slate-500 uppercase">
+                        <span className="text-[11px] font-semibold text-slate-400 uppercase">
                           ({ch.micOrDi})
                         </span>
                       </div>
@@ -1708,21 +1702,21 @@ export default function StagePlotDesigner({
                   </div>
                 </div>
 
-                <hr className="border-slate-100 my-4" />
+                <hr className="border-white/10 my-4" />
 
                 {/* Monitors, PA & Day-of-Show Contact Blocks */}
                 <div className="space-y-3 text-xs leading-relaxed">
                   <div>
-                    <h4 className="font-black text-slate-900 uppercase tracking-wider text-[11px]">
+                    <h4 className="font-black text-white uppercase tracking-wider text-[11px]">
                       MONITORS:
                     </h4>
-                    <p className="text-slate-700 mt-0.5">
+                    <p className="text-slate-200 mt-0.5">
                       {monitorNotes}
                     </p>
                     <div className="flex flex-wrap gap-2 mt-1.5">
                       {placedMonitors.length > 0 ? (
                         placedMonitors.map((mon, idx) => (
-                          <span key={mon.id} className="bg-red-50 text-red-700 border border-red-200 px-2 py-0.5 rounded text-[10px] font-bold flex items-center gap-1.5">
+                          <span key={mon.id} className="bg-rose-500/10 text-rose-300 border border-rose-500/30 px-2 py-0.5 rounded text-[10px] font-bold flex items-center gap-1.5">
                             <span className="bg-red-600 text-white px-1.5 py-0.2 rounded font-black text-[9px]">
                               OUT {mon.mixNumber || idx + 1}
                             </span>
@@ -1736,24 +1730,24 @@ export default function StagePlotDesigner({
                   </div>
 
                   <div>
-                    <h4 className="font-black text-slate-900 uppercase tracking-wider text-[11px]">
+                    <h4 className="font-black text-white uppercase tracking-wider text-[11px]">
                       PA:
                     </h4>
-                    <p className="text-slate-700 mt-0.5">
+                    <p className="text-slate-200 mt-0.5">
                       {paNotes}
                     </p>
                   </div>
 
-                  <div className="pt-3 border-t border-slate-100 text-xs text-slate-700 space-y-2.5">
+                  <div className="pt-3 border-t border-white/10 text-xs text-slate-200 space-y-2.5">
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                      <div className="font-black text-slate-900 uppercase tracking-wider text-[11px]">
+                      <div className="font-black text-white uppercase tracking-wider text-[11px]">
                         Band &amp; Technical Contacts:
                       </div>
                       {!isLoggedIn && onTriggerLogin && (
                         <button
                           type="button"
                           onClick={onTriggerLogin}
-                          className="inline-flex items-center gap-1.5 text-xs font-bold text-indigo-600 hover:text-indigo-800 bg-indigo-50 hover:bg-indigo-100 px-2.5 py-1 rounded-lg border border-indigo-200 transition-colors cursor-pointer w-fit"
+                          className="inline-flex items-center gap-1.5 text-xs font-bold text-[#4ADE80] hover:text-[#4ADE80] bg-[#4ADE80]/10 hover:bg-[#4ADE80]/15 px-2.5 py-1 rounded-lg border border-[#4ADE80]/30 transition-colors cursor-pointer w-fit"
                         >
                           <LogIn className="w-3.5 h-3.5" />
                           <span>Sign in to auto-fill with band contact info</span>
@@ -1763,7 +1757,7 @@ export default function StagePlotDesigner({
 
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
                       <div>
-                        <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1">
+                        <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">
                           Sound technical contact
                         </label>
                         <input
@@ -1771,11 +1765,11 @@ export default function StagePlotDesigner({
                           value={techContactPhone}
                           onChange={(e) => setTechContactPhone(e.target.value)}
                           placeholder={isLoggedIn ? "Phone number..." : "e.g. (555) 234-5678"}
-                          className="w-full text-xs font-semibold px-2.5 py-1.5 border border-slate-200 rounded-lg bg-slate-50 focus:bg-white focus:outline-none focus:ring-1 focus:ring-indigo-500 text-slate-900 placeholder:text-slate-400 placeholder:font-normal"
+                          className="w-full text-xs font-semibold px-2.5 py-1.5 border border-white/10 rounded-lg bg-[#0B0E11] focus:bg-[#11161C] focus:outline-none focus:ring-1 focus:ring-[#4ADE80] text-white placeholder:text-slate-400 placeholder:font-normal"
                         />
                       </div>
                       <div>
-                        <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1">
+                        <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">
                           Production contact
                         </label>
                         <input
@@ -1783,11 +1777,11 @@ export default function StagePlotDesigner({
                           value={prodContactPhone}
                           onChange={(e) => setProdContactPhone(e.target.value)}
                           placeholder={isLoggedIn ? "Phone number..." : "e.g. (555) 345-6789"}
-                          className="w-full text-xs font-semibold px-2.5 py-1.5 border border-slate-200 rounded-lg bg-slate-50 focus:bg-white focus:outline-none focus:ring-1 focus:ring-indigo-500 text-slate-900 placeholder:text-slate-400 placeholder:font-normal"
+                          className="w-full text-xs font-semibold px-2.5 py-1.5 border border-white/10 rounded-lg bg-[#0B0E11] focus:bg-[#11161C] focus:outline-none focus:ring-1 focus:ring-[#4ADE80] text-white placeholder:text-slate-400 placeholder:font-normal"
                         />
                       </div>
                       <div>
-                        <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1">
+                        <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">
                           Email
                         </label>
                         <input
@@ -1795,7 +1789,7 @@ export default function StagePlotDesigner({
                           value={contactEmail}
                           onChange={(e) => setContactEmail(e.target.value)}
                           placeholder={isLoggedIn ? "band@contact.com" : "contact@yourband.com"}
-                          className="w-full text-xs font-semibold px-2.5 py-1.5 border border-slate-200 rounded-lg bg-slate-50 focus:bg-white focus:outline-none focus:ring-1 focus:ring-indigo-500 text-slate-900 placeholder:text-slate-400 placeholder:font-normal"
+                          className="w-full text-xs font-semibold px-2.5 py-1.5 border border-white/10 rounded-lg bg-[#0B0E11] focus:bg-[#11161C] focus:outline-none focus:ring-1 focus:ring-[#4ADE80] text-white placeholder:text-slate-400 placeholder:font-normal"
                         />
                       </div>
                     </div>
@@ -1809,7 +1803,7 @@ export default function StagePlotDesigner({
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs border-collapse">
                   <thead>
-                    <tr className="bg-slate-50 text-slate-500 font-bold uppercase tracking-wider text-[10px] border-b border-slate-200">
+                    <tr className="bg-[#0B0E11] text-slate-400 font-bold uppercase tracking-wider text-[10px] border-b border-white/10">
                       <th className="py-2.5 px-3 w-12 text-center">Ch</th>
                       <th className="py-2.5 px-3">Instrument / Source</th>
                       <th className="py-2.5 px-3">Mic / Transducer Spec</th>
@@ -1819,10 +1813,10 @@ export default function StagePlotDesigner({
                       <th className="py-2.5 px-2 w-10 text-center"></th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-100">
+                  <tbody className="divide-y divide-white/[0.08]">
                     {inputChannels.map((ch) => (
-                      <tr key={ch.channel} className="hover:bg-slate-50/70 transition-colors">
-                        <td className="py-2 px-3 text-center font-bold text-slate-900 font-mono">
+                      <tr key={ch.channel} className="hover:bg-[#0B0E11] transition-colors">
+                        <td className="py-2 px-3 text-center font-bold text-white font-mono">
                           {ch.channel}
                         </td>
                         <td className="py-2 px-3">
@@ -1830,7 +1824,7 @@ export default function StagePlotDesigner({
                             type="text"
                             value={ch.instrument}
                             onChange={(e) => handleUpdateChannelField(ch.channel, "instrument", e.target.value)}
-                            className="w-full bg-transparent border-0 border-b border-transparent hover:border-slate-300 focus:border-indigo-500 focus:ring-0 text-xs font-bold text-slate-900 px-1 py-0.5 rounded-sm"
+                            className="w-full bg-transparent border-0 border-b border-transparent hover:border-white/10 focus:border-[#4ADE80] focus:ring-0 text-xs font-bold text-white px-1 py-0.5 rounded-sm"
                           />
                         </td>
                         <td className="py-2 px-3">
@@ -1838,14 +1832,14 @@ export default function StagePlotDesigner({
                             type="text"
                             value={ch.micOrDi}
                             onChange={(e) => handleUpdateChannelField(ch.channel, "micOrDi", e.target.value)}
-                            className="w-full bg-transparent border-0 border-b border-transparent hover:border-slate-300 focus:border-indigo-500 focus:ring-0 text-xs text-slate-700 px-1 py-0.5 rounded-sm"
+                            className="w-full bg-transparent border-0 border-b border-transparent hover:border-white/10 focus:border-[#4ADE80] focus:ring-0 text-xs text-slate-200 px-1 py-0.5 rounded-sm"
                           />
                         </td>
                         <td className="py-2 px-3">
                           <select
                             value={ch.stand}
                             onChange={(e) => handleUpdateChannelField(ch.channel, "stand", e.target.value)}
-                            className="bg-transparent border border-slate-200 rounded-md text-[11px] text-slate-700 px-2 py-1 focus:ring-1 focus:ring-indigo-500"
+                            className="bg-transparent border border-white/10 rounded-md text-[11px] text-slate-200 px-2 py-1 focus:ring-1 focus:ring-[#4ADE80]"
                           >
                             <option value="None">None (Clamped / DI)</option>
                             <option value="Short Boom">Short Boom</option>
@@ -1858,7 +1852,7 @@ export default function StagePlotDesigner({
                             type="checkbox"
                             checked={ch.phantomPower}
                             onChange={(e) => handleUpdateChannelField(ch.channel, "phantomPower", e.target.checked)}
-                            className="rounded border-slate-300 text-indigo-600 focus:ring-indigo-500 w-4 h-4 cursor-pointer"
+                            className="rounded border-white/10 text-[#4ADE80] focus:ring-[#4ADE80] w-4 h-4 cursor-pointer"
                           />
                         </td>
                         <td className="py-2 px-3">
@@ -1867,7 +1861,7 @@ export default function StagePlotDesigner({
                             value={ch.notes}
                             onChange={(e) => handleUpdateChannelField(ch.channel, "notes", e.target.value)}
                             placeholder="Foldback / mix notes..."
-                            className="w-full bg-transparent border-0 border-b border-transparent hover:border-slate-300 focus:border-indigo-500 focus:ring-0 text-xs text-slate-600 px-1 py-0.5 rounded-sm placeholder:text-slate-300"
+                            className="w-full bg-transparent border-0 border-b border-transparent hover:border-white/10 focus:border-[#4ADE80] focus:ring-0 text-xs text-slate-300 px-1 py-0.5 rounded-sm placeholder:text-slate-300"
                           />
                         </td>
                         <td className="py-2 px-2 text-center">
@@ -1892,11 +1886,11 @@ export default function StagePlotDesigner({
               <div className="space-y-4">
                 <div>
                   <div className="flex items-center justify-between mb-1">
-                    <label className="block text-xs font-bold text-slate-800">
+                    <label className="block text-xs font-bold text-slate-100">
                       Monitor Specification
                     </label>
                     <div className="flex items-center gap-2">
-                      <span className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-indigo-50 text-indigo-700 border border-indigo-200">
+                      <span className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-[#4ADE80]/10 text-[#4ADE80] border border-[#4ADE80]/30">
                         Stage Layout: {monitorUnitCount} units
                       </span>
                       {userCustomizedMonitors && (
@@ -1907,7 +1901,7 @@ export default function StagePlotDesigner({
                             setMonitorNotes(`${monitorUnitCount} units 12" monitors. They must all be the same model and with independent sends.`);
                             triggerToast("Reset monitor specs to current stage layout.", "info");
                           }}
-                          className="text-[10px] font-bold text-indigo-600 hover:text-indigo-800 underline cursor-pointer"
+                          className="text-[10px] font-bold text-[#4ADE80] hover:text-[#4ADE80] underline cursor-pointer"
                         >
                           Sync with Stage ({monitorUnitCount} units)
                         </button>
@@ -1921,25 +1915,25 @@ export default function StagePlotDesigner({
                       setUserCustomizedMonitors(true);
                       setMonitorNotes(e.target.value);
                     }}
-                    className="w-full p-3 border border-slate-200 rounded-xl text-xs text-slate-800 leading-relaxed focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                    className="w-full p-3 border border-white/10 rounded-xl text-xs text-slate-100 leading-relaxed focus:outline-none focus:ring-2 focus:ring-[#4ADE80]"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-slate-800 mb-1">
+                  <label className="block text-xs font-bold text-slate-100 mb-1">
                     FOH PA Specification
                   </label>
                   <textarea
                     rows={3}
                     value={paNotes}
                     onChange={(e) => setPaNotes(e.target.value)}
-                    className="w-full p-3 border border-slate-200 rounded-xl text-xs text-slate-800 leading-relaxed focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                    className="w-full p-3 border border-white/10 rounded-xl text-xs text-slate-100 leading-relaxed focus:outline-none focus:ring-2 focus:ring-[#4ADE80]"
                   />
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                   <div>
-                    <label className="block text-xs font-bold text-slate-800 mb-1">
+                    <label className="block text-xs font-bold text-slate-100 mb-1">
                       Sound Technical Contact Phone
                     </label>
                     <input
@@ -1947,11 +1941,11 @@ export default function StagePlotDesigner({
                       value={techContactPhone}
                       placeholder={isLoggedIn ? "" : "e.g. (555) 234-5678"}
                       onChange={(e) => setTechContactPhone(e.target.value)}
-                      className="w-full p-2.5 border border-slate-200 rounded-lg text-xs"
+                      className="w-full p-2.5 border border-white/10 rounded-lg text-xs"
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-bold text-slate-800 mb-1">
+                    <label className="block text-xs font-bold text-slate-100 mb-1">
                       Production Contact Phone
                     </label>
                     <input
@@ -1959,11 +1953,11 @@ export default function StagePlotDesigner({
                       value={prodContactPhone}
                       placeholder={isLoggedIn ? "" : "e.g. (555) 345-6789"}
                       onChange={(e) => setProdContactPhone(e.target.value)}
-                      className="w-full p-2.5 border border-slate-200 rounded-lg text-xs"
+                      className="w-full p-2.5 border border-white/10 rounded-lg text-xs"
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-bold text-slate-800 mb-1">
+                    <label className="block text-xs font-bold text-slate-100 mb-1">
                       Official Contact Email
                     </label>
                     <input
@@ -1971,7 +1965,7 @@ export default function StagePlotDesigner({
                       value={contactEmail}
                       placeholder={isLoggedIn ? "" : "contact@yourband.com"}
                       onChange={(e) => setContactEmail(e.target.value)}
-                      className="w-full p-2.5 border border-slate-200 rounded-lg text-xs"
+                      className="w-full p-2.5 border border-white/10 rounded-lg text-xs"
                     />
                   </div>
                 </div>
@@ -1983,21 +1977,21 @@ export default function StagePlotDesigner({
       {/* Export Modal */}
       {showExportModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-xs animate-in fade-in">
-          <div className="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-200 space-y-5">
-            <div className="flex items-center justify-between pb-3 border-b border-slate-100">
+          <div className="bg-[#11161C] rounded-3xl max-w-md w-full p-6 shadow-2xl border border-white/10 space-y-5">
+            <div className="flex items-center justify-between pb-3 border-b border-white/10">
               <div className="flex items-center gap-2.5">
-                <div className="w-10 h-10 rounded-xl bg-indigo-50 border border-indigo-100 flex items-center justify-center text-indigo-600 font-bold">
+                <div className="w-10 h-10 rounded-xl bg-[#4ADE80]/10 border border-[#4ADE80]/30 flex items-center justify-center text-[#4ADE80] font-bold">
                   <Download className="w-5 h-5" />
                 </div>
                 <div>
-                  <h3 className="text-base font-black text-slate-900">Export Venue Tech Sheet</h3>
-                  <p className="text-xs text-slate-500">Print-ready 300 DPI stage plot &amp; channel patch</p>
+                  <h3 className="text-base font-black text-white">Export Venue Tech Sheet</h3>
+                  <p className="text-xs text-slate-400">Print-ready 300 DPI stage plot &amp; channel patch</p>
                 </div>
               </div>
               <button
                 type="button"
                 onClick={() => setShowExportModal(false)}
-                className="text-slate-400 hover:text-slate-600 p-1 cursor-pointer"
+                className="text-slate-400 hover:text-slate-300 p-1 cursor-pointer"
               >
                 ✕
               </button>
@@ -2008,44 +2002,44 @@ export default function StagePlotDesigner({
                 type="button"
                 onClick={() => handleExportVenueSheet("pdf")}
                 disabled={isExporting}
-                className="w-full p-4 rounded-2xl border-2 border-indigo-500/20 hover:border-indigo-600 hover:bg-indigo-50/20 transition-all flex items-center justify-between text-left group cursor-pointer"
+                className="w-full p-4 rounded-2xl border-2 border-indigo-500/20 hover:border-indigo-600 hover:bg-[#4ADE80]/10 transition-all flex items-center justify-between text-left group cursor-pointer"
               >
                 <div className="flex items-center gap-3">
                   <div className="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-bold shadow-xs">
                     <FileText className="w-5 h-5" />
                   </div>
                   <div>
-                    <h4 className="text-sm font-bold text-slate-900 group-hover:text-indigo-600 transition-colors">
+                    <h4 className="text-sm font-bold text-white group-hover:text-[#4ADE80] transition-colors">
                       Venue Tech Sheet (PDF)
                     </h4>
-                    <p className="text-xs text-slate-500">
+                    <p className="text-xs text-slate-400">
                       Standard letter format matching live touring rider specs.
                     </p>
                   </div>
                 </div>
-                <Download className="w-4 h-4 text-slate-300 group-hover:text-indigo-600 group-hover:scale-110 transition-all" />
+                <Download className="w-4 h-4 text-slate-300 group-hover:text-[#4ADE80] group-hover:scale-110 transition-all" />
               </button>
 
               <button
                 type="button"
                 onClick={() => handleExportVenueSheet("png")}
                 disabled={isExporting}
-                className="w-full p-4 rounded-2xl border border-slate-200 hover:border-slate-400 hover:bg-slate-50/50 transition-all flex items-center justify-between text-left group cursor-pointer"
+                className="w-full p-4 rounded-2xl border border-white/10 hover:border-white/20 hover:bg-[#0B0E11] transition-all flex items-center justify-between text-left group cursor-pointer"
               >
                 <div className="flex items-center gap-3">
                   <div className="w-10 h-10 rounded-xl bg-slate-900 text-white flex items-center justify-center font-bold shadow-xs">
                     <ImageIcon className="w-5 h-5 text-indigo-300" />
                   </div>
                   <div>
-                    <h4 className="text-sm font-bold text-slate-900 group-hover:text-slate-800 transition-colors">
+                    <h4 className="text-sm font-bold text-white group-hover:text-slate-100 transition-colors">
                       Stage Graphic Image (PNG)
                     </h4>
-                    <p className="text-xs text-slate-500">
+                    <p className="text-xs text-slate-400">
                       High-resolution PNG with stage canvas, gear, and patch list.
                     </p>
                   </div>
                 </div>
-                <Download className="w-4 h-4 text-slate-300 group-hover:text-slate-800 group-hover:scale-110 transition-all" />
+                <Download className="w-4 h-4 text-slate-300 group-hover:text-slate-100 group-hover:scale-110 transition-all" />
               </button>
             </div>
 
@@ -2053,7 +2047,7 @@ export default function StagePlotDesigner({
               <button
                 type="button"
                 onClick={() => setShowExportModal(false)}
-                className="text-xs font-bold text-slate-500 hover:text-slate-800 px-4 py-2 cursor-pointer"
+                className="text-xs font-bold text-slate-400 hover:text-slate-100 px-4 py-2 cursor-pointer"
               >
                 Cancel
               </button>
@@ -2075,21 +2069,21 @@ export default function StagePlotDesigner({
           <form
             onSubmit={handleCreateCustomGear}
             onClick={(e) => e.stopPropagation()}
-            className="bg-white rounded-2xl max-w-lg w-full p-5 sm:p-6 shadow-2xl border border-slate-200 space-y-4 text-left"
+            className="bg-[#11161C] rounded-2xl max-w-lg w-full p-5 sm:p-6 shadow-2xl border border-white/10 space-y-4 text-left"
           >
-            <div className="flex items-center justify-between pb-3 border-b border-slate-100">
+            <div className="flex items-center justify-between pb-3 border-b border-white/10">
               <div>
-                <h3 id="custom-gear-modal-title" className="text-base font-black text-slate-900">
+                <h3 id="custom-gear-modal-title" className="text-base font-black text-white">
                   Add Custom Instrument or Gear
                 </h3>
-                <p className="text-xs text-slate-500">
+                <p className="text-xs text-slate-400">
                   Place any custom stage item and optionally append it to your Input Patch List.
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() => setShowCustomGearModal(false)}
-                className="text-slate-400 hover:text-slate-700 p-1.5 rounded-lg cursor-pointer"
+                className="text-slate-400 hover:text-slate-200 p-1.5 rounded-lg cursor-pointer"
                 aria-label="Close modal"
               >
                 ✕
@@ -2098,7 +2092,7 @@ export default function StagePlotDesigner({
 
             {/* 1. Instrument / Gear Name (Required) */}
             <div className="space-y-1.5">
-              <label htmlFor="custom-gear-name-input" className="block text-xs font-bold text-slate-800">
+              <label htmlFor="custom-gear-name-input" className="block text-xs font-bold text-slate-100">
                 Instrument / Gear Name <span className="text-rose-600">*</span>
               </label>
               <input
@@ -2112,7 +2106,7 @@ export default function StagePlotDesigner({
                   if (customGearError) setCustomGearError(null);
                 }}
                 placeholder="e.g., Grand Piano, Upright Bass, Cello, Pedal Steel"
-                className="w-full px-3 py-2.5 border border-slate-200 rounded-xl text-xs font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                className="w-full px-3 py-2.5 border border-white/10 rounded-xl text-xs font-semibold text-white focus:outline-none focus:ring-2 focus:ring-[#4ADE80]"
               />
               {customGearError && (
                 <p className="text-[11px] font-semibold text-rose-600">{customGearError}</p>
@@ -2135,7 +2129,7 @@ export default function StagePlotDesigner({
                       if (!customGearMic.trim()) setCustomGearMic(preset.mic);
                       setCustomGearError(null);
                     }}
-                    className="px-2 py-1 rounded-md bg-slate-100 hover:bg-indigo-50 hover:text-indigo-700 text-[10px] font-semibold text-slate-600 border border-slate-200 cursor-pointer transition-colors"
+                    className="px-2 py-1 rounded-md bg-white/[0.06] hover:bg-[#4ADE80]/10 hover:text-[#4ADE80] text-[10px] font-semibold text-slate-300 border border-white/10 cursor-pointer transition-colors"
                   >
                     {preset.label}
                   </button>
@@ -2145,7 +2139,7 @@ export default function StagePlotDesigner({
 
             {/* 2. Category / Icon Shape Selector */}
             <div className="space-y-1.5">
-              <div className="text-xs font-bold text-slate-800">Category / Icon Shape</div>
+              <div className="text-xs font-bold text-slate-100">Category / Icon Shape</div>
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
                 {CUSTOM_GEAR_ICON_OPTIONS.map((opt) => {
                   const isSelectedShape = customGearShape === opt.shape;
@@ -2156,11 +2150,11 @@ export default function StagePlotDesigner({
                       onClick={() => setCustomGearShape(opt.shape)}
                       className={`p-2.5 rounded-xl border text-left flex items-center gap-2.5 transition-all cursor-pointer ${
                         isSelectedShape
-                          ? "border-indigo-600 bg-indigo-50/70 ring-1 ring-indigo-500 text-indigo-950"
-                          : "border-slate-200 hover:border-slate-300 bg-white text-slate-700"
+                          ? "border-indigo-600 bg-[#4ADE80]/10 ring-1 ring-indigo-500 text-indigo-950"
+                          : "border-white/10 hover:border-white/10 bg-[#11161C] text-slate-200"
                       }`}
                     >
-                      <div className="w-8 h-9 rounded-lg bg-slate-50 border border-slate-200 flex items-center justify-center p-1 shrink-0">
+                      <div className="w-8 h-9 rounded-lg bg-[#0B0E11] border border-white/10 flex items-center justify-center p-1 shrink-0">
                         <CustomGearVectorSvg shape={opt.shape} className="w-full h-full select-none" />
                       </div>
                       <span className="text-[11px] font-bold leading-tight">{opt.label}</span>
@@ -2172,7 +2166,7 @@ export default function StagePlotDesigner({
 
             {/* 3. Mic / DI Preference (Optional) */}
             <div className="space-y-1">
-              <label htmlFor="custom-gear-mic-input" className="block text-xs font-bold text-slate-800">
+              <label htmlFor="custom-gear-mic-input" className="block text-xs font-bold text-slate-100">
                 Mic / DI Preference <span className="text-slate-400 font-normal">(optional)</span>
               </label>
               <input
@@ -2181,15 +2175,15 @@ export default function StagePlotDesigner({
                 value={customGearMic}
                 onChange={(e) => setCustomGearMic(e.target.value)}
                 placeholder={`e.g., ${CUSTOM_GEAR_ICON_OPTIONS.find(o => o.shape === customGearShape)?.defaultMic || "DPA 4099 / Radial J48 DI"}`}
-                className="w-full px-3 py-2 border border-slate-200 rounded-xl text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                className="w-full px-3 py-2 border border-white/10 rounded-xl text-xs text-white focus:outline-none focus:ring-2 focus:ring-[#4ADE80]"
               />
             </div>
 
             {/* 4. Auto-Add to Input Patch List Toggle (Default ON) */}
-            <div className="flex items-center justify-between gap-3 p-3 rounded-xl bg-slate-50 border border-slate-200">
+            <div className="flex items-center justify-between gap-3 p-3 rounded-xl bg-[#0B0E11] border border-white/10">
               <div className="space-y-0.5">
-                <div className="text-xs font-bold text-slate-900">Auto-Add to Input Patch List</div>
-                <div className="text-[11px] text-slate-500">
+                <div className="text-xs font-bold text-white">Auto-Add to Input Patch List</div>
+                <div className="text-[11px] text-slate-400">
                   Appends as Channel {inputChannels.length > 0 ? Math.max(...inputChannels.map(c => c.channel)) + 1 : 1} with mic/DI specs.
                 </div>
               </div>
@@ -2204,7 +2198,7 @@ export default function StagePlotDesigner({
                 }`}
               >
                 <span
-                  className={`pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow-xs transition duration-200 ease-in-out ${
+                  className={`pointer-events-none inline-block h-5 w-5 transform rounded-full bg-[#11161C] shadow-xs transition duration-200 ease-in-out ${
                     autoAddCustomToPatch ? "translate-x-5" : "translate-x-0"
                   }`}
                 />
@@ -2212,18 +2206,18 @@ export default function StagePlotDesigner({
             </div>
 
             {/* Modal Footer Actions */}
-            <div className="pt-2 flex items-center justify-end gap-2 border-t border-slate-100">
+            <div className="pt-2 flex items-center justify-end gap-2 border-t border-white/10">
               <button
                 type="button"
                 onClick={() => setShowCustomGearModal(false)}
-                className="px-4 py-2 rounded-xl text-xs font-bold text-slate-600 hover:bg-slate-100 cursor-pointer"
+                className="px-4 py-2 rounded-xl text-xs font-bold text-slate-300 hover:bg-white/[0.06] cursor-pointer"
               >
                 Cancel
               </button>
               <button
                 type="submit"
                 id="btn-submit-custom-gear"
-                className="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-extrabold cursor-pointer shadow-sm flex items-center gap-1.5"
+                className="px-4 py-2 rounded-xl bg-[#4ADE80] hover:bg-[#5CE68F] text-[#0B0E11] text-xs font-extrabold cursor-pointer shadow-sm flex items-center gap-1.5"
               >
                 <Plus className="w-3.5 h-3.5" />
                 <span>Add to Stage Plot</span>
@@ -2242,17 +2236,17 @@ export default function StagePlotDesigner({
         <div 
           ref={exportCardRef}
           style={{ width: "950px", backgroundColor: "#ffffff" }}
-          className="bg-white text-slate-900 p-8 font-sans space-y-6"
+          className="bg-[#11161C] text-white p-8 font-sans space-y-6"
         >
           {/* Header */}
           <div className="text-center pb-2">
-            <div role="heading" aria-level={1} className="text-3xl font-black text-slate-900 tracking-tight">
+            <div role="heading" aria-level={1} className="text-3xl font-black text-white tracking-tight">
               {effectiveBandName}
             </div>
           </div>
 
           {/* Visual Stage Diagram Section */}
-          <div className="relative border-2 border-slate-900 rounded-lg h-[500px] w-full overflow-hidden bg-white">
+          <div className="relative border-2 border-slate-900 rounded-lg h-[500px] w-full overflow-hidden bg-[#11161C]">
             {/* Top Pleated Stage Backdrop Curtain */}
             <div className="absolute top-0 left-0 right-0 h-12 pointer-events-none z-10 overflow-hidden">
               <svg className="w-full h-full select-none" viewBox="0 0 1000 48" preserveAspectRatio="none" fill="none">
@@ -2316,8 +2310,8 @@ export default function StagePlotDesigner({
 
             {/* Downstage Edge Marker: "To Crowd" */}
             <div className="absolute bottom-0 left-0 right-0 z-10 pointer-events-none flex flex-col items-center pb-2 select-none">
-              <div className="w-full border-t border-dashed border-slate-300 mb-1.5" />
-              <div className="flex items-center gap-2 px-5 py-1 rounded-full text-xs font-black uppercase tracking-widest bg-slate-100 text-slate-900 border border-slate-300 shadow-xs">
+              <div className="w-full border-t border-dashed border-white/10 mb-1.5" />
+              <div className="flex items-center gap-2 px-5 py-1 rounded-full text-xs font-black uppercase tracking-widest bg-white/[0.06] text-white border border-white/10 shadow-xs">
                 <span className="text-[10px] text-red-600 font-bold">▼</span>
                 <span>To Crowd</span>
                 <span className="text-[10px] text-red-600 font-bold">▼</span>
@@ -2343,16 +2337,16 @@ export default function StagePlotDesigner({
               {/* Column 1 */}
               <div className="space-y-2">
                 {column1.map((ch) => (
-                  <div key={ch.channel} className="flex items-center justify-between border-b border-slate-200 pb-1">
+                  <div key={ch.channel} className="flex items-center justify-between border-b border-white/10 pb-1">
                     <div className="flex items-center gap-2">
                       <span className="w-5 h-5 rounded-full bg-slate-900 text-white font-bold text-[10px] flex items-center justify-center shrink-0">
                         {ch.channel}
                       </span>
-                      <span className="font-extrabold text-slate-900">
+                      <span className="font-extrabold text-white">
                         {ch.instrument}
                       </span>
                     </div>
-                    <span className="text-[10px] font-semibold text-slate-600 uppercase">
+                    <span className="text-[10px] font-semibold text-slate-300 uppercase">
                       ({ch.micOrDi})
                     </span>
                   </div>
@@ -2362,16 +2356,16 @@ export default function StagePlotDesigner({
               {/* Column 2 */}
               <div className="space-y-2">
                 {column2.map((ch) => (
-                  <div key={ch.channel} className="flex items-center justify-between border-b border-slate-200 pb-1">
+                  <div key={ch.channel} className="flex items-center justify-between border-b border-white/10 pb-1">
                     <div className="flex items-center gap-2">
                       <span className="w-5 h-5 rounded-full bg-slate-900 text-white font-bold text-[10px] flex items-center justify-center shrink-0">
                         {ch.channel}
                       </span>
-                      <span className="font-extrabold text-slate-900">
+                      <span className="font-extrabold text-white">
                         {ch.instrument}
                       </span>
                     </div>
-                    <span className="text-[10px] font-semibold text-slate-600 uppercase">
+                    <span className="text-[10px] font-semibold text-slate-300 uppercase">
                       ({ch.micOrDi})
                     </span>
                   </div>
@@ -2381,16 +2375,16 @@ export default function StagePlotDesigner({
               {/* Column 3 */}
               <div className="space-y-2">
                 {column3.map((ch) => (
-                  <div key={ch.channel} className="flex items-center justify-between border-b border-slate-200 pb-1">
+                  <div key={ch.channel} className="flex items-center justify-between border-b border-white/10 pb-1">
                     <div className="flex items-center gap-2">
                       <span className="w-5 h-5 rounded-full bg-slate-900 text-white font-bold text-[10px] flex items-center justify-center shrink-0">
                         {ch.channel}
                       </span>
-                      <span className="font-extrabold text-slate-900">
+                      <span className="font-extrabold text-white">
                         {ch.instrument}
                       </span>
                     </div>
-                    <span className="text-[10px] font-semibold text-slate-600 uppercase">
+                    <span className="text-[10px] font-semibold text-slate-300 uppercase">
                       ({ch.micOrDi})
                     </span>
                   </div>
@@ -2400,24 +2394,24 @@ export default function StagePlotDesigner({
           </div>
 
           {/* Monitors & PA Text Blocks */}
-          <div className="space-y-3 text-xs leading-relaxed border-t border-slate-200 pt-3">
+          <div className="space-y-3 text-xs leading-relaxed border-t border-white/10 pt-3">
             <div>
-              <div className="font-black text-slate-900 uppercase">MONITORS:</div>
-              <p className="text-slate-800">{monitorNotes}</p>
+              <div className="font-black text-white uppercase">MONITORS:</div>
+              <p className="text-slate-100">{monitorNotes}</p>
               {placedMonitors.length > 0 && (
-                <p className="text-slate-600 text-[11px] mt-1 font-medium">
-                  <span className="font-bold text-slate-700">Mix Sends: </span>
+                <p className="text-slate-300 text-[11px] mt-1 font-medium">
+                  <span className="font-bold text-slate-200">Mix Sends: </span>
                   {placedMonitors.map((m, idx) => `OUT ${m.mixNumber ?? idx + 1}: ${m.label} (${m.type === "dual_wedge" ? 'Dual 12" Wedge' : '12" Wedge'})`).join(" • ")}
                 </p>
               )}
             </div>
 
             <div>
-              <div className="font-black text-slate-900 uppercase">PA:</div>
-              <p className="text-slate-800">{paNotes}</p>
+              <div className="font-black text-white uppercase">PA:</div>
+              <p className="text-slate-100">{paNotes}</p>
             </div>
 
-            <div className="text-[11px] text-slate-800 space-y-0.5 pt-1">
+            <div className="text-[11px] text-slate-100 space-y-0.5 pt-1">
               <div>Sound technical contact: {techContactPhone || "________________________"}</div>
               <div>Production contact: {prodContactPhone || "________________________"}</div>
               <div>Email: {contactEmail || "________________________"}</div>
@@ -2425,8 +2419,8 @@ export default function StagePlotDesigner({
           </div>
 
           {/* Footer */}
-          <div className="border-t border-slate-200 pt-3 flex items-center justify-between text-[10px] text-slate-600">
-            <span>Generated with <strong className="text-indigo-600">GigLizard</strong></span>
+          <div className="border-t border-white/10 pt-3 flex items-center justify-between text-[10px] text-slate-300">
+            <span>Generated with <strong className="text-[#4ADE80]">GigLizard</strong></span>
             <span>1 / 1</span>
           </div>
         </div>

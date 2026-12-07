@@ -57,7 +57,7 @@ export const ItineraryValidationModal: React.FC<ItineraryValidationModalProps> =
       id="itinerary-validation-modal-overlay"
     >
       <div 
-        className="bg-white rounded-3xl shadow-2xl max-w-2xl w-full max-h-[90vh] flex flex-col overflow-hidden border border-slate-200"
+        className="bg-[#11161C] rounded-3xl shadow-2xl max-w-2xl w-full max-h-[90vh] flex flex-col overflow-hidden border border-white/10"
         id="itinerary-validation-modal-container"
       >
         {/* Header */}
@@ -96,22 +96,22 @@ export const ItineraryValidationModal: React.FC<ItineraryValidationModalProps> =
         <div className="flex-1 overflow-y-auto p-5 sm:p-6 space-y-4">
           {hasIssues ? (
             <>
-              <div className="p-3.5 bg-amber-50 rounded-2xl border border-amber-200 text-xs sm:text-sm text-amber-900 flex items-start gap-2.5">
+              <div className="p-3.5 bg-amber-500/10 rounded-2xl border border-amber-500/30 text-xs sm:text-sm text-amber-300 flex items-start gap-2.5">
                 <AlertCircle className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
                 <div>
                   <p className="font-bold text-amber-950">
                     We noticed {issues.length} item{issues.length > 1 ? "s" : ""} requiring attention before final export.
                   </p>
-                  <p className="text-amber-800 text-xs mt-0.5">
+                  <p className="text-amber-300 text-xs mt-0.5">
                     You can resolve them individually below, auto-fill them with suggested Northwest stages and lodging, or proceed directly to print/export.
                   </p>
                 </div>
               </div>
 
               {/* Quick Auto-Fill Action */}
-              <div className="flex flex-col sm:flex-row items-center justify-between gap-3 p-3.5 bg-indigo-50/80 rounded-2xl border border-indigo-100">
+              <div className="flex flex-col sm:flex-row items-center justify-between gap-3 p-3.5 bg-[#4ADE80]/10 rounded-2xl border border-[#4ADE80]/30">
                 <div className="flex items-center gap-2">
-                  <Sparkles className="w-4 h-4 text-indigo-600" />
+                  <Sparkles className="w-4 h-4 text-[#4ADE80]" />
                   <span className="text-xs font-bold text-indigo-950">
                     Auto-Fill all missing stops with top recommendations?
                   </span>
@@ -119,7 +119,7 @@ export const ItineraryValidationModal: React.FC<ItineraryValidationModalProps> =
                 <button
                   type="button"
                   onClick={onAutoFillMissing}
-                  className="w-full sm:w-auto px-3.5 py-1.5 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold rounded-xl transition-colors cursor-pointer shrink-0"
+                  className="w-full sm:w-auto px-3.5 py-1.5 bg-[#4ADE80] hover:bg-[#5CE68F] text-[#0B0E11] text-xs font-bold rounded-xl transition-colors cursor-pointer shrink-0"
                 >
                   Auto-Fill All Missing
                 </button>
@@ -134,15 +134,15 @@ export const ItineraryValidationModal: React.FC<ItineraryValidationModalProps> =
                 {issues.map((issue, idx) => (
                   <div 
                     key={idx}
-                    className="p-3.5 rounded-2xl border border-slate-200 bg-white hover:border-slate-300 transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+                    className="p-3.5 rounded-2xl border border-white/10 bg-[#11161C] hover:border-white/10 transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-3"
                   >
                     <div className="flex items-start gap-3">
                       <div className={`p-2 rounded-xl shrink-0 mt-0.5 ${
                         issue.type === "missing_venue" 
-                          ? "bg-indigo-100 text-indigo-700" 
+                          ? "bg-[#4ADE80]/15 text-[#4ADE80]" 
                           : issue.type === "missing_lodging" 
-                          ? "bg-amber-100 text-amber-800" 
-                          : "bg-slate-100 text-slate-700"
+                          ? "bg-amber-500/15 text-amber-300" 
+                          : "bg-white/[0.06] text-slate-200"
                       }`}>
                         {issue.type === "missing_venue" && <Building className="w-4 h-4" />}
                         {issue.type === "missing_lodging" && <Hotel className="w-4 h-4" />}
@@ -151,11 +151,11 @@ export const ItineraryValidationModal: React.FC<ItineraryValidationModalProps> =
                       </div>
                       <div>
                         <div className="flex items-center gap-2">
-                          <span className="text-xs font-black text-slate-900">
+                          <span className="text-xs font-black text-white">
                             Stop {issue.stop.dayNumber || issue.stopIndex + 1}: {issue.stop.city}, {issue.stop.state}
                           </span>
                         </div>
-                        <p className="text-xs text-slate-600 mt-0.5">
+                        <p className="text-xs text-slate-300 mt-0.5">
                           {issue.description}
                         </p>
                       </div>
@@ -170,7 +170,7 @@ export const ItineraryValidationModal: React.FC<ItineraryValidationModalProps> =
                             onClose();
                             onFixVenue(issue.stopIndex);
                           }}
-                          className="px-3 py-1.5 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold rounded-xl transition-colors cursor-pointer"
+                          className="px-3 py-1.5 bg-[#4ADE80] hover:bg-[#5CE68F] text-[#0B0E11] text-xs font-bold rounded-xl transition-colors cursor-pointer"
                         >
                           Select Venue
                         </button>
@@ -206,13 +206,13 @@ export const ItineraryValidationModal: React.FC<ItineraryValidationModalProps> =
             </>
           ) : (
             <div className="py-8 text-center space-y-3">
-              <div className="w-16 h-16 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto">
+              <div className="w-16 h-16 bg-[#4ADE80]/15 text-[#4ADE80] rounded-full flex items-center justify-center mx-auto">
                 <CheckCircle2 className="w-8 h-8" />
               </div>
-              <h3 className="text-lg font-black text-slate-900">
+              <h3 className="text-lg font-black text-white">
                 All {tourPlan.stops.length} Tour Stops Completely Configured!
               </h3>
-              <p className="text-xs text-slate-500 max-w-md mx-auto">
+              <p className="text-xs text-slate-400 max-w-md mx-auto">
                 Every stop has a confirmed stage venue, load-in schedule, direct contact details, and secure lodging reserved.
               </p>
             </div>
@@ -220,11 +220,11 @@ export const ItineraryValidationModal: React.FC<ItineraryValidationModalProps> =
         </div>
 
         {/* Modal Footer */}
-        <div className="p-4 sm:p-5 bg-slate-50 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-3">
+        <div className="p-4 sm:p-5 bg-[#0B0E11] border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3">
           <button
             type="button"
             onClick={onClose}
-            className="w-full sm:w-auto px-4 py-2 text-slate-600 hover:text-slate-900 text-xs font-bold rounded-xl cursor-pointer"
+            className="w-full sm:w-auto px-4 py-2 text-slate-300 hover:text-white text-xs font-bold rounded-xl cursor-pointer"
           >
             Back to Planner
           </button>

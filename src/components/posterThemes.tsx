@@ -52,7 +52,7 @@ export const POSTER_TYPE_PRESETS: PosterTypePreset[] = [
   {
     id: "single-show",
     label: "Single Show",
-    shortDesc: "Classic club gig flyer with headliner, support, venue & ticket details",
+    shortDesc: "Classic stage gig flyer with headliner, support, venue & ticket details",
     recommendedAspect: "2:3",
     recommendedExport: "11x17",
   },
@@ -161,7 +161,7 @@ export const POSTER_THEMES = [
   { id: "metal-hellfire", label: "Metal / Hardcore", swatch: "#ef4444" },
   { id: "folk-acoustic", label: "Organic Folk", swatch: "#92400e" },
   { id: "jazz-vanguard", label: "Jazz Midnight", swatch: "#f59e0b" },
-  { id: "dubstep-laser", label: "Club / Electronic", swatch: "#06b6d4" },
+  { id: "dubstep-laser", label: "Stage / Electronic", swatch: "#06b6d4" },
   { id: "pop-bubblegum", label: "Pop Bright", swatch: "#db2777" },
   { id: "americana-western", label: "Americana Press", swatch: "#b45309" },
   { id: "hiphop-street", label: "Street Concrete", swatch: "#eab308" },

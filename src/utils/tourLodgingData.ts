@@ -276,7 +276,7 @@ export const findLodgingForCity = (cityName: string, stateName: string): TourLod
         city: "Yakima",
         address: "321 E Yakima Ave, Yakima, WA",
         estPricePerNight: "$110 - $135 / night",
-        distanceToVenues: "0.2 mi to Seasons Performance Hall & downtown clubs",
+        distanceToVenues: "0.2 mi to Seasons Performance Hall & downtown stages",
         amenities: ["Boutique Historic Suites", "Gated Guest Parking", "Complimentary Breakfast", "24/7 Desk"],
         gearSecurityNote: "Gated parking directly behind the property with security lighting. Central walking distance.",
         bookingSearchUrl: `https://www.google.com/travel/hotels/${encodedCity}`

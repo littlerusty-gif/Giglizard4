@@ -79,6 +79,36 @@ export const EXTRA_TOUR_ARTICLES: TourArticle[] = [
           "The professional solution is laying down scratch guitar and scratch vocal guide tracks. Have the rhythm guitarist and singer perform alongside the drummer into isolated DI lines and dynamic microphones with zero bleed into the drum mics.",
           "These scratch tracks serve as sonic guideposts for the drummer's verse-to-chorus transitions and fills. Once the master drum takes are nailed, the scratch tracks are muted and pristine rhythm guitars, bass lines, and lead vocals are layered on top."
         ]
+      },
+      {
+        id: "studio-budget-math",
+        heading: "5. How much money does sloppy pre-production actually waste on a 4-day EP session?",
+        content: [
+          "To see why pre-production discipline saves real cash, run the numbers on a standard 5-song indie rock EP booked at a mid-tier commercial studio charging $85/hour (or a $680/day 8-hour lockout) plus $250/song for mixing and $75/song for mastering.",
+          "An unprepared band burns 4 hours on Day 1 arguing over bridge chord voicings, 3 hours troubleshooting a rattling snare throw-off and buzzing guitar ground wire, 6 hours re-tracking drums after realizing the chorus feels sluggish at 122 BPM instead of 128 BPM, and another 5 hours rewriting half-finished second-verse lyrics at the vocal mic. That is 18 wasted studio hours—$1,530 in burned lockout cash—before the mix engineer even opens a fader.",
+          "By contrast, a pre-produced band locks every tempo, arrangement, lyric, and guitar tuning in a $25/hour rehearsal space before Day 1. Here is how a disciplined 4-day (32-hour) 5-song EP schedule breaks down cleanly inside a $2,720 tracking budget:"
+        ],
+        bulletList: [
+          "Day 1 (Hours 1–8): Load-in, drum miking, phase checks, and scratch guides (3 hours), followed by tracking final drums and bass for Songs 1–3 (5 hours).",
+          "Day 2 (Hours 9–16): Track final drums and bass for Songs 4–5 (3 hours), then dial in amp tones and track double-tracked rhythm guitars across all 5 songs (5 hours).",
+          "Day 3 (Hours 17–24): Lead guitar overdubs, solos, keyboards, percussion, and auxiliary textures across all 5 songs (8 hours).",
+          "Day 4 (Hours 25–32): Lead vocal comping (4 hours), backing harmonies and gang vocals (2.5 hours), plus final file consolidation and hard-drive backup (1.5 hours)."
+        ],
+        proTip: "Never schedule lead vocals at the end of a 12-hour tracking day when the singer's voice is exhausted from yelling cues in the live room. Book vocals fresh on Day 4 morning after 8 hours of sleep."
+      },
+      {
+        id: "arrangement-lock-and-backups",
+        heading: "6. What arrangement edge cases and file backup rules protect your session on Day 4?",
+        content: [
+          "Two silent session killers catch bands off guard even when instruments are well-maintained: unverified vocal keys and unbacked-up session drives. Always record a rough full-band rehearsal demo at full performance energy at least 14 days out and listen back critically to the singer's highest chorus notes. If the vocalist is straining at the top of their chest range in rehearsal, dropping the song a half-step or whole-step in pre-production takes five minutes—discovering it after drums and bass are already tracked costs an entire studio day.",
+          "Bring two separate physical storage drives to the session (a fast USB-C SSD for active working files and a backup drive for end-of-day copies) and verify before paying the final invoice that you walk out with consolidated, bar-1-aligned 24-bit / 48 kHz WAV multitracks alongside the raw DAW session folder.",
+          "Request that the engineer export three deliverables at the close of tracking: the raw unedited session folder (Pro Tools, Logic, or Reaper), consolidated start-at-zero dry WAV stems labeled clearly by instrument (e.g., 01_Kick_In.wav, 02_Kick_Out.wav), and rough board mixes of all five songs with tempo and key written in the filenames."
+        ],
+        bulletList: [
+          "Freeze your lyric sheets 7 days out and print 3 paper copies in 14-point font—reading lyrics off a glowing phone screen causes neck tension and distracting screen notifications.",
+          "Limit studio guests to paying band members and your producer; friends hanging out on the control room couch slow down vocal comping and erode focus.",
+          "Check every pedalboard power supply for 60 Hz hum on an isolated brick (like a Strymon Zuma or Voodoo Lab) instead of daisy-chain wall warts before arriving."
+        ]
       }
     ],
     faq: [
@@ -89,6 +119,14 @@ export const EXTRA_TOUR_ARTICLES: TourArticle[] = [
       {
         q: "Should we tune our instruments between every single take?",
         a: "Yes, without exception. Studio microphones pick up minute pitch variations that go unnoticed at loud rehearsals. Use a precision strobe tuner (like a Peterson StroboStomp) to verify tuning before every take."
+      },
+      {
+        q: "What sample rate and bit depth should we ask the studio to track at?",
+        a: "Track at 24-bit / 48 kHz as the universal modern standard for streaming, video sync, and vinyl mastering. Higher sample rates like 96 kHz double hard-drive storage and CPU load with negligible audible benefit for rock and indie productions."
+      },
+      {
+        q: "Should we track with amp modelers or real tube amplifiers in the studio?",
+        a: "Record a clean, dry DI track simultaneously alongside your mic'd tube amp using a passive splitter (like a Radial J48). That gives your mix engineer the option to re-amp a flubby guitar tone later without re-booking the band."
       }
     ]
   },
@@ -157,6 +195,35 @@ export const EXTRA_TOUR_ARTICLES: TourArticle[] = [
           "Never allow drummers to track with semi-open or open-back hi-fi headphones. Use industrial-grade isolation headphones (such as Vic Firth SIH2 or Extreme Isolation EX-29) that attenuate external sound by 25 to 29 dB.",
           "If the drummer prefers in-ear monitors (IEMs), ensure they use custom-molded silicone sleeves or expanding memory foam tips that completely seal the ear canal. Additionally, switch the click sound from a harsh 2 kHz sine beep to a wooden cowbell or marimba sample, which blends naturally with snare bleed."
         ]
+      },
+      {
+        id: "overhead-arrays-compared",
+        heading: "4. Which overhead stereo mic array works best for your studio room size?",
+        content: [
+          "Overhead microphones are not merely cymbal mics—they are the primary picture of the entire drum kit, supplying 60% to 70% of the punch, stereo imaging, and tonal glue in a finished rock mix. Choosing the wrong stereo array for your room's ceiling height is the fastest way to capture harsh, phasey cymbals with a weak snare center.",
+          "Measure your ceiling height and room reflections before hanging stands. Low drywall ceilings (8 to 9 feet) bounce early comb-filtering reflections straight back into wide spaced overheads, whereas 14-foot treated timber rooms reward wider stereo capture. Compare these four proven overhead configurations and their exact physical measurements:"
+        ],
+        bulletList: [
+          "Recorderman Technique (Best for small/untreated rooms under 10 ft ceiling): Place Overhead Left exactly two drumsticks' length (~32 inches) directly above the snare center pointing straight down; place Overhead Right over the drummer's right shoulder at the exact same distance to both the snare center and kick beater. Delivers bulletproof mono phase coherence.",
+          "ORTF Stereo Pair (Best for natural jazz, indie, and balanced rooms): Mount two small-diaphragm cardioid condensers with capsules spaced exactly 17 cm (6.7 inches) apart and angled outward at 110 degrees, centered 36 to 44 inches above the snare.",
+          "Spaced Pair / A-B (Best for tall 12+ ft treated rooms): Place two large-diaphragm condensers 40 to 50 inches above the kit, equidistant from the center of the snare drum (measured with a tape measure) rather than centered geometrically over the cymbal stands.",
+          "Glyn Johns 4-Mic Method (Best for vintage classic-rock vibe): Position one overhead 40 inches straight above the snare and a second side mic 40 inches out past the floor tom pointing across the snare toward the hi-hat, paired with kick and snare spot mics."
+        ],
+        proTip: "Before committing to a full track, record a 15-second drum fill, pan both overheads hard left/right, then toggle the master bus mono button. If the snare body drops more than 2 dB in mono, re-measure your overhead-to-snare distances."
+      },
+      {
+        id: "dampening-and-cymbal-dynamics",
+        heading: "5. How do dampening limits and cymbal-to-shell balance affect mixability?",
+        content: [
+          "Beginners frequently strangle great wooden drums with half a roll of duct tape and four Moongels per tom because the drums ring loudly in the live room. That high overtone ring is what makes drums sound huge and alive once distorted guitars and bass enter the mix. Over-dampened shells sound like wet cardboard boxes and cannot be revived with EQ.",
+          "Cap your dampening at one Moongel or a single thin O-ring on the snare edge and half a gel on the floor tom—only enough to tame an obnoxious harmonic ping above 800 Hz without choking sustain. If the snare wires rattle uncontrollably whenever the rack tom is struck, detune the two bottom snare lugs closest to the snare bed by a quarter turn rather than choking the batter head.",
+          "Equally critical is internal drummer self-mixing: hit the snare and kick shells hard (80% to 90% velocity) while playing hi-hats and crash cymbals 25% softer than you would in a loud garage rehearsal. Loud, heavy bright cymbals (like thick B8 metal crashes) bleed into the snare top mic so aggressively that the mix engineer cannot brighten the snare with a 5 kHz shelf without turning the hi-hat into piercing static."
+        ],
+        bulletList: [
+          "Swap thick, clangy heavy rock crashes for thinner, darker hand-hammered B20 bronze cymbals (18–20 inch medium-thin) that decay quickly and sit smoothly beneath vocals.",
+          "Raise crash cymbals at least 6 to 8 inches higher than the rack toms so tom spot mics gain acoustic separation from cymbal wash.",
+          "Place a small foam baffle or gobos around the drum kit only if tracking live amps in the same room—otherwise let the drums breathe into the room mics."
+        ]
       }
     ],
     faq: [
@@ -167,6 +234,14 @@ export const EXTRA_TOUR_ARTICLES: TourArticle[] = [
       {
         q: "How far away should drum room mics be placed?",
         a: "If your studio tracking room has a high ceiling (12+ feet), place stereo room mics 12 to 18 feet back from the kit to capture rich room decay. In smaller rooms with low ceilings, place a mono 'crush mic' 6 feet in front of the kit compressed aggressively with an 1176 limiter."
+      },
+      {
+        q: "Should we record drum samples or trigger replacements during the tracking session?",
+        a: "At the end of drum tracking—before breaking down a single mic—have the drummer play 4 clean, isolated single hits (soft, medium, hard, rimshot) on the kick, snare, and each tom with zero cymbal ring. Those real-kit samples let your mix engineer reinforce a weak hit later without using generic artificial libraries."
+      },
+      {
+        q: "What causes the hi-hat to bleed too loudly into the top snare microphone?",
+        a: "Pointing the rear null of your cardioid snare mic (typically a Shure SM57 at 180 degrees behind the capsule) directly toward the hi-hat stand minimizes bleed by up to 15 dB. Also raise the hi-hat 2 inches higher so the stick does not strike right beside the snare mic grille."
       }
     ]
   },
@@ -234,6 +309,31 @@ export const EXTRA_TOUR_ARTICLES: TourArticle[] = [
           "At a standard $30 retail selling price at the merch table, a $6.20 production cost yields a gross profit margin of 79% ($23.80 profit per shirt). On a 150-shirt tour run, that price break translates to over $700 in extra cash directly in the band's fuel fund.",
           "Limit shirt designs to 1 or 2 ink colors for tour merch runs. Every additional ink color requires burning an extra screen ($20–$30 fee per screen) and adds $0.75 to $1.25 per garment in print-run charges."
         ]
+      },
+      {
+        id: "exact-order-tables-and-genre-curves",
+        heading: "4. What are the exact unit counts for 36, 72, 100, and 144-shirt orders by genre?",
+        content: [
+          "Percentages are great on paper, but screen printers ask for integer counts per size on the purchase order. Using the baseline indie rock bell curve (10% S / 25% M / 35% L / 20% XL / 10% 2XL), here are the exact plug-and-play size breakdowns for the four most common screen-print order tiers:",
+          "• 36-Shirt Run (Weekend Regional Run): 4 Small, 9 Medium, 13 Large, 7 XL, 3 2XL.\n• 72-Shirt Run (1-Week Tour): 7 Small, 18 Medium, 25 Large, 15 XL, 7 2XL.\n• 100-Shirt Run (2-Week Tour): 10 Small, 25 Medium, 35 Large, 20 XL, 10 2XL.\n• 144-Shirt Run (Full Month / Best Price Break): 14 Small, 36 Medium, 50 Large, 29 XL, 15 2XL.",
+          "Before finalizing your purchase order, adjust that baseline curve for your actual audience demographics—genre skew is real and can shift sell-through by 10% to 15% at either end of the rack:"
+        ],
+        bulletList: [
+          "Metal, Doom, Punk, Hardcore & Southern Rock: Shift to 5% Small, 20% Medium, 35% Large, 25% XL, 12% 2XL, and 3% 3XL. Fans in heavy scenes strongly prefer boxy oversized fits and 2XL/3XL frequently sell out first.",
+          "Indie-Pop, Bedroom Pop, Shoegaze & College-Market Acts: Shift to 15% Small, 30% Medium, 35% Large, 15% XL, 5% 2XL, and swap 10% of the Small allocation into boxy cropped tees if your crowd skews younger.",
+          "Americana, Folk & Jam-Band Crowds (30–55 age bracket): Stick tightly to 10% S, 25% M, 35% L, 20% XL, 10% 2XL, and invest heavily in baseball hats, koozies, and heavyweight hoodies—older fans spend higher dollars per transaction on outerwear.",
+          "Hoodies & Crewneck Sweatshirts: Fans almost universally size up one full size in fleece outerwear. Shift your hoodie ratio up one notch (5% S, 20% M, 35% L, 25% XL, 15% 2XL)."
+        ]
+      },
+      {
+        id: "van-storage-and-reorder-triggers",
+        heading: "5. How do you pack tour merch inventory and trigger mid-tour reorders without running dry?",
+        content: [
+          "Merch inventory occupies real cubic footage and payload weight inside a touring van or 5x8 trailer. One standard 27-gallon heavy-duty black-and-yellow storage tote (like a HDX Commander bin) neatly holds approximately 45 folded heavyweight 6.1 oz tees (weighing ~28 lbs loaded) or 18 pullover hoodies (~26 lbs). That means a 144-shirt tour order requires exactly 3 to 4 totes and adds roughly 110 lbs of cargo.",
+          "Never toss mixed sizes loose into cardboard boxes that disintegrate in rainy alley load-ins. Fold every shirt with the size tag facing upward, stack them vertically by size inside clear labeled gallon zip-bags or divided plastic totes (S/M in Bin 1, L in Bin 2, XL/2XL in Bin 3), and tape a master count sheet inside the lid so you can audit stock in 90 seconds after load-out.",
+          "Apply the 15% Reorder Trigger Rule on tours longer than two weeks: the moment your core sizes (Medium and Large) drop to 15% remaining inventory—for example, 5 Large shirts left out of a 35-shirt starting stack—wire a reprint immediately to a local printer 5 to 7 days ahead on your routing, or arrange a UPS Hold-for-Pickup drop shipment to a trusted venue or friend's house."
+        ],
+        proTip: "Never keep your entire cash float inside the merch tote. Sweep excess $20 bills out of the cash box into a locked vehicle safe or hidden tour-manager envelope every time the box crosses $300."
       }
     ],
     faq: [
@@ -244,6 +344,14 @@ export const EXTRA_TOUR_ARTICLES: TourArticle[] = [
       {
         q: "What should we do if we run out of Large shirts mid-tour?",
         a: "Set up a print-on-demand QR code standee on your merch table. When a fan wants an out-of-stock Large, have them scan the QR code to order with free direct shipping. You still pocket a $12 margin without losing the sale."
+      },
+      {
+        q: "How many hoodies should we order compared to t-shirts?",
+        a: "Order roughly 1 hoodie for every 4 to 5 t-shirts during fall and winter tours (e.g., 24 to 36 hoodies alongside a 144-shirt order). In peak summer months (June–August), skip heavy hoodies and offer $20–$25 embroidered dad hats or $15 tote bags instead."
+      },
+      {
+        q: "How much extra do 2XL and 3XL blanks cost from screen printers?",
+        a: "Wholesale blank distributors add a $1.50 to $2.50 surcharge on 2XL garments and $2.50 to $4.00 on 3XL garments. Either price all sizes uniformly at $30–$35 (absorbing the ~$25 total surcharge across a 100-shirt run for goodwill) or add a clean $5 step-up on 3XL only."
       }
     ]
   },
@@ -320,6 +428,35 @@ export const EXTRA_TOUR_ARTICLES: TourArticle[] = [
           "Discharge printing produces a breathable, ultra-soft vintage hand feel where you cannot feel the ink with your fingertips. When combined with garment-dyed ring-spun cotton, discharge printing converts hesitant booth browsers into paying fans willing to drop $35 without batting an eye."
         ],
         proTip: "Discharge ink only works on 100% natural cotton garments. If you choose 50/50 poly-cotton or heather tri-blends, instruct your screen printer to use a soft-hand plastisol additive with a 230-mesh count screen."
+      },
+      {
+        id: "blank-comparison-matrix",
+        heading: "5. How do the top 6 band merch t-shirt blanks compare on weight, wholesale cost, and retail ceiling?",
+        content: [
+          "Choosing a garment blank is a margin calculation, not just a fashion preference. Paying an extra $2.50 wholesale for a superior blank often unlocks $10.00 more in retail pricing power—turning a $25 impulse tee into a $35 centerpiece that generates $7.50 more net profit per shirt. Here is the exact real-world comparison of the six most popular touring blanks in 2026 (wholesale blank cost before printing, S–XL):"
+        ],
+        bulletList: [
+          "Comfort Colors 1717 (6.1 oz, 100% ring-spun garment-dyed cotton | ~$5.75–$6.80 blank): Relaxed vintage boxy fit, zero wash shrinkage, massive color range. Commands $35–$40 retail effortlessly across rock, indie, folk, and metal.",
+          "AS Colour 5026 Classic Tee (6.5 oz, 100% combed cotton | ~$6.20–$7.20 blank): Structured heavyweight streetwear drape with a thick, non-sagging collar rib. Ideal for boutique indie, punk, and design-forward acts selling at $35–$40.",
+          "Los Angeles Apparel 1801GD (6.5 oz, 100% USA garment-dyed cotton | ~$8.50–$9.80 blank): Ultra-high-end boxy streetwear silhouette favored by hype-driven bands and headliners pricing tour shirts at $40–$45.",
+          "Bella+Canvas 3001 (4.2 oz, 100% Airlume combed ring-spun cotton | ~$3.90–$4.80 blank): Lightweight, retail-fitted, ultra-smooth weave for detailed halftones. Best priced at $30 for indie-pop, synth, and summer outdoor runs.",
+          "Next Level 3600 (4.3 oz, 100% combed ring-spun cotton | ~$3.75–$4.50 blank): Slightly snugger through the chest and arms than Bella+Canvas with a tear-away neck label ideal for custom inside-neck re-branding at $25–$30 retail.",
+          "Gildan Hammer H000 (6.0 oz, 100% combed ring-spun cotton | ~$3.60–$4.30 blank): The smartest heavyweight budget upgrade over Gildan 5000—thick feel and smooth print deck that comfortably supports a $30 price tag with ~75% gross margin."
+        ]
+      },
+      {
+        id: "hoodies-and-print-specs",
+        heading: "6. Which hoodie blanks and artwork file specs avoid costly print shop rejections?",
+        content: [
+          "For cold-weather tours, pullover hoodies routinely deliver the highest single-item profit on the table ($55 to $65 retail on an $18 to $24 printed cost). Skip thin, pill-prone 8 oz economy hoodies (like Gildan 18500) that lose their fleece softness after two washes. Specify the Independent Trading Co. IND4000 (10.0 oz heavyweight ring-spun cotton/poly fleece, ~$16–$18 blank) or Lane Seven LS14001 (8.25 oz ultra-soft vintage fleece) if you want fans wearing your hoodie every winter for five years.",
+          "Just as many merch runs go sideways because of bad artwork files as bad garment blanks. Sending your screen printer a flattened 72 DPI JPEG exported from Instagram forces the shop to charge $60–$120 in art-rebuild fees or produces jagged, pixelated chest prints. Deliver print-ready files meeting these exact technical specs:"
+        ],
+        bulletList: [
+          "Resolution & Format: Submit 300 DPI transparent PNGs, layered Adobe Illustrator (.AI/.EPS) vector files with all fonts converted to outlines, or layered Photoshop (.PSD) files built at exact physical print dimensions.",
+          "Standard Print Size Limits: Keep standard front chest graphics between 10.5 and 12 inches wide (max 14 inches on Large/XL—remember a 14-inch screen looks absurdly cramped on a Small shirt). Place left-chest pocket logos at 3.5 to 4 inches wide.",
+          "Mesh Count & Halftones: Specify 110–156 mesh screens for bold opaque solid blocks on dark shirts, and 200–230 mesh screens with 45–55 LPI halftones for photographic or vintage distressed shading.",
+          "Inside Neck Tagless Prints: Add a 2.5-inch single-color light-gray print inside the collar (band name, size letter, and website) for ~$0.75/unit—tearing off the factory label and printing your own makes the garment feel like an independent clothing brand."
+        ]
       }
     ],
     faq: [
@@ -330,6 +467,14 @@ export const EXTRA_TOUR_ARTICLES: TourArticle[] = [
       {
         q: "Do garment-dyed shirts like Comfort Colors shrink in the wash?",
         a: "Virtually zero shrinkage occurs with garment-dyed tees because the high-temperature industrial dye and wash process preshrinks the cotton completely at the factory."
+      },
+      {
+        q: "Do pigment-dyed Comfort Colors shirts bleed color onto discharge ink?",
+        a: "Because Comfort Colors uses reactive pigment dyes, certain dye lots (especially Pepper, Crimson, and Espresso) discharge slightly warmer or darker than standard reactive black shirts. Always ask your printer to run a single test discharge print before running the full batch."
+      },
+      {
+        q: "Should we print on the front, the back, or both sides of tour shirts?",
+        a: "A bold front graphic plus tour dates on the back converts roughly 20% to 30% better on road runs than a front-only print, while adding only $1.50 to $2.25 per shirt in print labor. For evergreen web-store stock, stick to front-only or left-chest + full-back so the shirt never expires after tour ends."
       }
     ]
   },
@@ -398,6 +543,31 @@ export const EXTRA_TOUR_ARTICLES: TourArticle[] = [
           "Display merchandise vertically: use an inexpensive folding wire grid or hang shirts on wooden hangers from a telescoping backdrop stand. People rarely look down at a flat tabletop; they buy what is positioned at eye level.",
           "Print large, laminated price cards with bold contrasting text: '$30 - Premium Vintage Tee', '$25 - Heavyweight Vinyl LP', '$10 - Enamel Pin & Patch Combo'. Never make fans awkwardly ask 'How much is this?'"
         ]
+      },
+      {
+        id: "negotiating-cuts-and-deductions",
+        heading: "4. What exact scripts reduce venue merch cuts and protect your net margin?",
+        content: [
+          "Even when a 500-to-1,200 capacity corporate venue refuses to waive its house merch cut completely, the headline percentage is rarely the final number. Professional tour managers negotiate three specific carve-outs in writing during the offer stage—long before load-in day when the venue holds all the leverage.",
+          "First, always separate 'Band-Vended' from 'House-Vended' splits. A venue charging 80/20 when providing a union seller will routinely accept 85/15 or 90/10 if you supply your own seller and POS terminal. Second, insist on 90/10 or 100/0 on hard goods (vinyl, CDs, cassettes, and books). Third, specify that sales tax and 3% credit card processing fees come strictly 'off the top' before the venue calculates its percentage.",
+          "Look at the real dollar difference on a $1,200 gross merch night ($900 soft goods + $300 vinyl, with 8% local sales tax and 3% Square processing on 75% card sales):"
+        ],
+        bulletList: [
+          "Unnegotiated 80/20 Gross Cut: Venue takes 20% of $1,200 = $240, plus you still absorb $89 in sales tax and $27 in card fees. Artist keeps $844 (70.3% of gross).",
+          "Negotiated 85/15 Soft / 100% Hard Off-The-Top Cut: Deduct $89 sales tax and $27 card fees first ($784 net soft goods). Venue takes 15% of $784 = $117.60 and $0 on vinyl. Artist keeps $966.40—an extra $122.40 cash in one night.",
+          "Copy-Paste Advance Script: 'Hi [Buyer], since we are supplying our own merch seller and POS terminal, can we amend the merch clause to 90/10 artist-vended on soft goods and 100% artist retention on recorded music (vinyl/CDs), calculated net of sales tax and credit card processing?'"
+        ]
+      },
+      {
+        id: "count-in-settlement-and-seller-pay",
+        heading: "5. How do you run a bulletproof count-in/count-out settlement and pay a merch seller?",
+        content: [
+          "Whenever a venue enforces a merch cut—especially if a house seller staffs the table—never rely on rough guesses or Square dashboard totals alone. Execute a formal two-signature Inventory Count Sheet before doors open and immediately after curfew.",
+          "Before doors: lay out every SKU and size with the venue merch rep watching, write the exact opening count (e.g., Design A: 8 S, 20 M, 28 L, 16 XL, 8 2XL; Vinyl: 25), and have both parties initial the Opening column. If you give away 2 free comps to friends or band crew, mark them explicitly in a 'Comps/Shrink' column right away so you are not billed 20% on unpaid gifts.",
+          "At settlement: recount every remaining garment together, subtract Closing + Comps from Opening to derive Units Sold, multiply by sticker price, and verify that Total Gross matches Cash-in-Box + Square Terminal batch total within $5. If the cash box is $60 short of the inventory count, you catch the discrepancy immediately while everyone is still in the building.",
+          "If you hire a local friend or road merch seller to work the booth so the band can greet fans and load out cleanly, standard indie club compensation is $50 to $75 flat guarantee (plus venue guest list and drink tickets) or 10% of gross sales—whichever is higher—giving your seller a strong financial incentive to upsell bundle deals."
+        ],
+        proTip: "Put a tip jar next to the Square reader labeled 'Van Gas Fund' or 'Tip Your Merch Hero' seeded with two $1 bills and a $5 bill. A visible tip jar routinely pulls $30 to $60 extra per night to cover your merch seller's dinner."
       }
     ],
     faq: [
@@ -408,6 +578,14 @@ export const EXTRA_TOUR_ARTICLES: TourArticle[] = [
       {
         q: "Should sales tax be included in the shirt price or added at checkout?",
         a: "Always include state and local sales tax in your sticker price ($30 flat, tax included). Adding odd change amounts like $32.47 slows down lines and frustrates fans."
+      },
+      {
+        q: "What happens if an offline Square payment declines after we leave the venue?",
+        a: "Square Offline Mode accepts payments without real-time bank authorization, meaning expired or over-limit cards can decline once synced within 24 hours. Cap offline single transactions at $100 in Square settings and verify cardholder chip/tap reads rather than manually keying numbers."
+      },
+      {
+        q: "Can opening bands negotiate out of a headliner's venue merch cut?",
+        a: "Often yes—many mid-size venues waive the 15%–20% cut for local or regional support acts grossing under $500 if asked politely in advance, because the paperwork costs the house manager more time than the $40 split is worth."
       }
     ]
   },
@@ -475,6 +653,36 @@ export const EXTRA_TOUR_ARTICLES: TourArticle[] = [
           "To fix this, clamp two small-diaphragm condenser microphones (like Shure SM81s or Rode M5s) to the corners of your rack or downstage mic stands, pointing outward into the crowd.",
           "Blend these ambient microphones into the band's ear mixes (but never send them to FOH). This restores the visceral roar of the audience cheering between songs and allows band members to communicate onstage without pulling an earbud out."
         ]
+      },
+      {
+        id: "iem-rack-bom-budget",
+        heading: "4. What is the exact line-item budget for a tour-ready 16-channel IEM rack under $2,500?",
+        content: [
+          "Bands routinely blow past $4,000 on an in-ear rack by buying unnecessary rack accessories or overspending on wireless units for stationary players. Below is the exact real-world Bill of Materials (BOM) for a 4-piece rock band (2 wireless frontline mixes + 2 wired drummer/bassist mixes) housed in a single 8U rolling shallow rack for ~$2,445:"
+        ],
+        bulletList: [
+          "Digital Rack Mixer — Behringer X32 Rack (3U, 16 XLR ins / 8 XLR outs): ~$1,099 (or Behringer XR18 at ~$650 if you only need 6 mono monitor buses).",
+          "16-Channel Analog Splitter — Two Behringer MS8000 8-channel rack splitters (2U total, ~$109 each) + 16x short 1.5 ft XLR patch cables (~$65) + 25 ft 16-channel FOH XLR fan-out snake (~$145): ~$428 total.",
+          "Power Conditioner & Rack Case — Furman M-8X2 1U power conditioner (~$95) + Gator GRR-8L 8U rolling rack case (~$289): ~$384 total.",
+          "Dedicated 5 GHz Rack Router — TP-Link Archer or Ubiquiti dual-band router Velcro-mounted inside rear lid with hidden SSID and WPA2 password: ~$55.",
+          "Hybrid Monitoring — 2x Behringer Powerplay P2 wired beltpacks for drummer/keys (~$90 total) + 1x stereo Sennheiser or Shure PSM300 transmitter split into two Dual-Mono mixes with a second receiver pack (or two Phenyx Pro PTM-10 UHF packs for starter runs): ~$389–$479 depending on new vs used.",
+          "Total Build Cost: ~$2,445 — under $615 per band member, completely self-contained and rolling into any venue in 60 seconds."
+        ]
+      },
+      {
+        id: "rf-frequency-and-ground-hum",
+        heading: "5. Which FCC wireless frequency bands are legal and how do you fix 60 Hz splitter hum?",
+        content: [
+          "Two technical edge cases ruin DIY IEM rigs on their first out-of-state tour: illegal or congested RF frequency bands, and ground-loop hum caused by plugging the IEM rack into a different wall circuit than the house PA console.",
+          "First, stay completely away from cheap 2.4 GHz wireless monitor packs (which share spectrum with venue Wi-Fi and 300 audience smartphones, causing crackling dropouts the second doors open) and avoid used transmitters operating in the FCC-banned 600 MHz band (617–652 MHz and 663–698 MHz) or 700 MHz band. In the United States, stick strictly to clean UHF TV bands between 470 MHz and 608 MHz (such as Shure G20/H20 or Sennheiser Band A1/A) or the 902–928 MHz ISM band for short-range stages.",
+          "Second, understand phantom power (+48V) and ground-lift rules on your MS8000 or ART S8 splitter before soundcheck:"
+        ],
+        bulletList: [
+          "Direct Out vs Transformer Iso Out: Wire the 'Direct Out' side of your splitter to FOH (so the venue console can cleanly pass +48V phantom power to active DIs and condenser drum overheads) and wire the 'Transformer Isolated Out' to your X32 Rack—or vice versa if your rack supplies phantom power—never turn +48V on at BOTH consoles simultaneously.",
+          "Killing 60 Hz Buzz: Flip the front-panel Ground Lift switch on any channel exhibiting low-end hum between the FOH snake and your rack. Transformer isolation breaks the electrical ground loop instantly without muting audio.",
+          "Set Hard Output Limiters: Insert a brickwall limiter at -6 dBFS on every IEM bus inside your X32 Rack so an accidental unplugged bass cable or dropped SM58 never blasts 120 dB straight into a bandmate's eardrums."
+        ],
+        proTip: "Store a printed 1-page channel patch chart laminated and taped to the inside of your rack's front lid so any sound tech can verify Channels 1–16 in ten seconds in the dark."
       }
     ],
     faq: [
@@ -485,6 +693,14 @@ export const EXTRA_TOUR_ARTICLES: TourArticle[] = [
       {
         q: "What should we do if we get wireless RF interference in a new city?",
         a: "Always run an RF frequency scan on your wireless receiver pack before soundcheck. Shure and Sennheiser systems feature automatic group/channel scanning that locks onto clean local frequencies away from TV broadcast towers."
+      },
+      {
+        q: "How many stereo vs mono IEM mixes can a Behringer X32 Rack run?",
+        a: "The X32 Rack features 8 rear XLR outputs plus 6 1/4-inch TRS Aux outputs (14 physical outputs total). That lets you run up to 4 stereo IEM mixes (8 XLR outs) or up to 8 independent mono mixes with zero extra stagebox hardware."
+      },
+      {
+        q: "What earbuds should a band buy to start using an IEM rack without spending $1,000 each?",
+        a: "Skip single-driver consumer earbuds. Start with $50–$100 multi-driver universal IEMs like the KZ ZS10 Pro, Truthear Hexa, or Shure SE215 paired with Comply T-400 memory foam tips—the foam seal delivers 25 dB of bass isolation for $20."
       }
     ]
   },
@@ -550,6 +766,34 @@ export const EXTRA_TOUR_ARTICLES: TourArticle[] = [
           "Explicitly ask in your advance: 'Does the venue provide street parking permits, or do you have a reserved loading zone behind the venue?'",
           "If the venue cannot provide trailer parking, locate a secure, well-lit surface parking lot within walking distance in advance using parking reservation apps (like SpotHero), and budget the parking fee directly into your tour expenses."
         ]
+      },
+      {
+        id: "fifteen-point-advance-sheet",
+        heading: "4. What belongs on a complete 15-point Day-of-Show Production Advance Sheet?",
+        content: [
+          "Once the venue replies to your 14-day advance email, consolidate every confirmed detail into a single 1-page Day Sheet saved offline on every band member's phone (and printed in your van binder). Never dig through 40-message email threads while circling a one-way downtown block looking for the load-in door.",
+          "Verify all 15 checkpoints below during your advance so zero surprises derail load-in or settlement:"
+        ],
+        bulletList: [
+          "1–3 (Contacts): Venue legal address + separate rear alley load-in GPS pin, Production Manager / FOH Engineer cell number, and Promoter Rep / Settlement Manager name.",
+          "4–6 (Schedule): Confirmed load-in time, soundcheck order (headliner checks first, opener checks last in reverse running order), doors open, exact set lengths, and hard local noise curfew.",
+          "7–9 (Stage & Audio): House PA console model (e.g., Midas M32 / Allen & Heath SQ6), number of wedge monitor mixes available, and whether house backline shells or bass cabs are provided.",
+          "10–12 (Vehicle & Access): Load-in path (stairs, freight elevator weight limit, or street-level ramp), overnight van+trailer clearance height (watch for 7-foot parking garage ceilings!), and green room security lock code.",
+          "13–15 (Money & Merch): Confirmed deal structure (guarantee, door split, or versus), ticket price (advance vs DOS) & current presale ticket count, plus venue merch split policy, Wi-Fi password, and guest list cap/cutoff time."
+        ]
+      },
+      {
+        id: "advancing-edge-cases",
+        heading: "5. How do you handle tricky advance edge cases: radio silence, festivals, all-ages rooms, and border crossings?",
+        content: [
+          "Not every show advances like a tidy 250-cap indie club. Veteran tour managers plan explicitly for four recurring edge cases that trip up first-time touring bands:",
+          "If a DIY or dive-bar venue ignores your 14-day advance email, send a 3-line bump at Day 7, then call the bar during setup hours (2:00 PM–4:30 PM local time) at Day 3. If the show is part of a 10-band festival with 15-minute changeovers, skip requesting a full 30-minute soundcheck—advance strictly your backline sharing plan, input count, and stage-wing pre-staging time so the festival A2 loves you.",
+          "Always confirm age restrictions (All Ages vs 18+ vs 21+) during the advance: if a band member or merch seller is under 21 at a 21+ club, the venue must pre-approve minor access with security so your drummer isn't refused entry at load-in. For US bands advancing Canadian dates (Toronto, Montreal, Vancouver), request an official signed Promoter Letter of Invitation on venue letterhead at least 30 days out, and prepare a serialized Gear Carnet / Manifest listing every instrument's brand, model, serial number, and replacement value for CBSA border officers."
+        ],
+        bulletList: [
+          "48-Hour Confirmation Text Script: 'Hey [FOH Name], [Your Name] w/ [Band Name] playing [Venue] this [Day]. Confirming we're still good for 4:30 PM load-in at the rear alley and attached 12-ch input list. Let us know if anything shifted—see you Thursday!'",
+          "Ticket Count Check-In: Ask the promoter politely at Day 10 and Day 3 for the current advance ticket count—if presales are under 20 tickets, pivot immediately to local radio giveaways, college-campus flyering, and co-bill cross-promo reels."
+        ]
       }
     ],
     faq: [
@@ -560,6 +804,14 @@ export const EXTRA_TOUR_ARTICLES: TourArticle[] = [
       {
         q: "Should we advance drink tickets and hospitality meal buyouts?",
         a: "Yes. Clarify whether food buyouts (usually $15–$20 per band member in cash) are included in the agreement or if meals are ordered from the venue kitchen."
+      },
+      {
+        q: "How early should we submit our guest list to the venue?",
+        a: "Email your final alphabetized guest list (First + Last Name, plus '+1' only if authorized) at least 24 hours before doors open, or no later than 2:00 PM day of show. Never text random last-minute names to the talent buyer at 8:30 PM."
+      },
+      {
+        q: "Should the opening band advance directly with the venue or through the headliner?",
+        a: "Send one polite advance email directly to the venue production contact (CC'ing the headliner's tour manager) so both parties coordinate shared drum shells, backline cabs, and soundcheck slots without duplicated work."
       }
     ]
   },
@@ -637,6 +889,34 @@ export const EXTRA_TOUR_ARTICLES: TourArticle[] = [
           "Provide the stage manager with an updated physical 1-page stage plot and input list clearly indicating any shared backline decisions, custom wireless IEM frequencies, and whether direct power drops are required downstage center."
         ],
         proTip: "Never tune guitar amplifiers at full volume during the changeover while the stage manager is shouting cue lines. Use a mute pedal or headstock tuner until the house sound tech gives you the line check nod."
+      },
+      {
+        id: "ten-minute-choreography",
+        heading: "5. What does a minute-by-minute 10-minute changeover look like on a tight club bill?",
+        content: [
+          "Fast changeovers are won in the backstage wings 15 minutes BEFORE the previous band finishes—never on the stage itself. Before the preceding act starts their final song, your guitars should already be out of hard cases, tuned, strapped, and sitting on a multi-guitar rack; your pedalboards should be uncased with power supplies coiled neatly; and your drummer's cymbals should already be screwed onto sleeves with felts pre-stacked.",
+          "The second the outgoing band rings their final chord, execute this exact 10-minute choreography:"
+        ],
+        bulletList: [
+          "Minutes 0:00–2:00 (Outgoing Strike): Outgoing band unplugs instruments, lifts pedalboards, amps, and drum breakables completely off the deck without touching cases. Incoming band stays out of the stage doorway until the deck is clear.",
+          "Minutes 2:00–5:00 (Incoming Roll-In): Drummer drops snare, kick pedal, throne, and cymbals onto the shared shell kit (zero tom-repositioning unless cleared with the host). Guitarists and bassist drop amp heads on shared cabs, plug speaker cables in BEFORE turning power on, and place pedalboards at downstage quad boxes.",
+          "Minutes 5:00–8:00 (Patch & Mic Check): House engineer re-patches vocal mics, amp mics, and bass DI while band stays completely silent (muted tuners engaged). Never noodle riffs while the tech is kneeling in front of your 4x12 cab with their ear two inches from a speaker cone.",
+          "Minutes 8:00–10:00 (Line Check): Engineer calls channels one by one ('Kick... Snare... Bass... Guitar L... Vocals 1-2-3'). Give 3 seconds of full show-volume playing per prompt, request one quick monitor tweak, and launch straight into Song 1 on schedule."
+        ]
+      },
+      {
+        id: "hardware-and-cable-edge-cases",
+        heading: "6. Which backline sharing edge cases destroy gear (and how do spike tape and speaker cables save you)?",
+        content: [
+          "Three recurring hardware mistakes during hurried changeovers cause blown amplifiers, ruined relationships with co-billing bands, and 15-minute delays:",
+          "First, never plug a thin, shielded 1/4-inch guitar instrument cable between an amplifier head and a shared speaker cabinet. Instrument cables carry millivolt signals and melt or short out under 100–300 watts of tube power, instantly frying the output transformer ($400+ repair). Carry two clearly labeled, bright-colored 14-gauge or 12-gauge unshielded speaker cables (3-foot length) in your amp gig bag.",
+          "Second, if you are the host band sharing your drum shells, place neon gaffer 'spike tape' marks on your drum rug outlining the kick spurs, hi-hat tripod legs, snare stand, and cymbal bases—and tighten memory locks on every tom arm. That lets a guest drummer slide their own throne or snare stand in and allows you to snap the kit back to your exact ergonomics in 45 seconds.",
+          "Third, never touch another guitarist's amplifier knobs or pedalboard power strip without explicit permission. If a host lets you share their combo amp or head, snap a quick smartphone photo of every EQ, gain, and master-volume dial BEFORE you tweak a single knob, then restore every dial to the exact photo positions before stepping offstage."
+        ],
+        bulletList: [
+          "Left-Handed Drummer Edge Case: Always advance a left-handed drummer 10 days out. Flipping a full shared 5-piece kit takes 12 minutes; the clean solution is putting the left-handed drummer first or last on the bill, or rolling their pre-assembled kit on a second drum rug.",
+          "Tube Warm-Up Etiquette: Flip shared tube heads to Standby for 60 seconds before switching fully off or unplugging speaker cables, and give a hot shared tube head 5 minutes of cooling before jostling it into a van."
+        ]
       }
     ],
     faq: [
@@ -647,6 +927,14 @@ export const EXTRA_TOUR_ARTICLES: TourArticle[] = [
       {
         q: "How fast should a professional changeover take on a 3-band bill?",
         a: "With shared backline, a professional changeover should take between 8 and 12 minutes. With line check only, the next band can strike their opening chord within 10 minutes of the previous band's exit."
+      },
+      {
+        q: "Are drummers expected to share snare drums or cymbals?",
+        a: "Never. Snare heads, drumsticks, hi-hat clutches, kick pedals, and bronze cymbals are personal 'breakables' that crack under heavy hitters. Every drummer brings their own breakables unless an emergency breaks a head mid-set."
+      },
+      {
+        q: "What happens if our set runs 10 minutes long on a 3-band bill?",
+        a: "Running long steals directly from the headliner's set time or triggers a venue curfew fine ($250–$1,000 in strict city ordinances). Place a bright digital kitchen timer or phone stopwatch on your pedalboard and cut your final song cleanly if you hit T-minus 4 minutes."
       }
     ]
   },
@@ -724,6 +1012,34 @@ export const EXTRA_TOUR_ARTICLES: TourArticle[] = [
           "Avoid sleeping directly underneath forced-air heating vents in budget highway motels. Hang damp bath towels over room radiators or run the bathroom hot shower for ten minutes before sleeping to create a humid microclimate."
         ],
         proTip: "Drink room temperature water rather than iced water before going on stage. Ice water induces muscular constriction in laryngeal swallowing muscles, requiring five to ten minutes of extra warmups to relax."
+      },
+      {
+        id: "show-day-vocal-schedule",
+        heading: "5. What does a concrete 24-hour show-day vocal preservation schedule look like?",
+        content: [
+          "Systemic vocal fold hydration takes 4 to 6 hours to travel from your digestive tract into laryngeal tissue—chugging a bottle of water ten minutes before stage call does almost nothing for dry vocal cords. Treat show days like an endurance athlete with concrete timing and intake limits:"
+        ],
+        bulletList: [
+          "Morning Drive (Wake-Up to 2:00 PM): Enforce van vocal rest—wear noise-canceling headphones instead of shouting over 75 dB highway tire roar for four hours. Drink at least 48 oz of water plus one electrolyte packet before load-in.",
+          "Pre-Show Fuel Cutoff (3 Hours Before Stage): Finish your last full meal at least 3 hours prior to singing, and avoid heavy tomato sauces, fried foods, mint, caffeine overload, and alcohol. Acid reflux (LPR) silently burns the back of the vocal folds while bending over pedalboards or sleeping flat.",
+          "Hydration Target (80–100 oz Daily): Sip room-temperature water steadily throughout soundcheck and green-room downtime, paired with 5–8 minutes of 0.9% sterile saline ultrasonic nebulization 45 minutes before doors.",
+          "Pre-Set Warmup (30 Mins Out) & Post-Set Cool-Down (Immediately After): Run 10 minutes of SOVT straw slides and lip trills before going on. Just as vital, spend 5 minutes doing gentle downward humming slides after your encore—cooling down flushes lactic acid and reduces overnight vocal fold swelling by half.",
+          "Post-Show Merch Table Rule: Never scream over a 95 dB house DJ system while chatting with fans at the merch booth after your set. That 45-minute bar yell inflicts more vocal cord trauma than your entire concert."
+        ]
+      },
+      {
+        id: "mic-technique-and-medical-red-flags",
+        heading: "6. How does proper microphone technique prevent strain, and what red-flag symptoms demand immediate rest?",
+        content: [
+          "Poor handheld microphone habits force singers to push 2x harder for half the volume. Always sing straight into the center axis of a cardioid vocal mic (like a Shure SM58, Beta 58A, or Sennheiser e935) within 1 to 2 inches of the grille on quiet verses, backing off 3 to 4 inches on belted high notes so you naturally compress dynamics.",
+          "Never cup your hand around the metal mesh ball grille of a cardioid microphone. Covering the rear acoustic ports turns a directional cardioid mic into an omnidirectional mic, triggering instant 8 to 10 dB feedback squeals around 2 kHz–4 kHz and forcing the sound engineer to hack away your vocal clarity in the monitors just to keep the PA from howling.",
+          "Finally, know the hard clinical boundary between normal road fatigue and an acute vocal fold hemorrhage (a burst blood vessel on the vocal cord that can cause permanent scarring if you keep singing through it):"
+        ],
+        bulletList: [
+          "Red Flag #1 — Sudden Pain or Loss of Upper Falsetto: If your voice suddenly cuts out mid-song with a sharp scratch or you completely lose the ability to produce a soft, quiet high head-voice hum ('the quiet falsetto test'), stop pushing immediately.",
+          "Red Flag #2 — Zero Recovery After 48 Hours: Normal tour edema noticeably improves after 10 hours of sleep and morning silence. Hoarseness lasting longer than 7–10 days warrants an ENT laryngologist stroboscopy exam.",
+          "Emergency Setlist Triage: If your voice is compromised mid-tour and canceling isn't an option, drop your two most vocally punishing songs, tune guitars down a half-step (Eb standard) to shave tension off top chorus notes, and let your bandmates cover backing screams and between-song crowd banter."
+        ]
       }
     ],
     faq: [
@@ -734,6 +1050,14 @@ export const EXTRA_TOUR_ARTICLES: TourArticle[] = [
       {
         q: "What should a singer do if their speaking voice is completely gone?",
         a: "Complete vocal rest. Do not whisper (whispering puts more abrasive mechanical friction on cords than quiet speaking). Use an ultrasonic saline nebulizer, drink water, sleep, and notify the band immediately."
+      },
+      {
+        q: "Are menthol cough drops or numbing throat sprays safe before singing?",
+        a: "No! Menthol and benzocaine/phenol numbing sprays mask pain signals while drying out laryngeal mucosa. Singing on numbed vocal cords is like sprinting on a numbed sprained ankle—you will cause severe structural tissue tearing without feeling it."
+      },
+      {
+        q: "Does alcohol before a show really hurt singing stamina?",
+        a: "Yes. Even two beers or a shot of whiskey act as a diuretic that dries vocal cord lubrication, dilates blood vessels (raising hemorrhage risk), and relaxes lower esophageal tone, triggering acid reflux onto the vocal folds."
       }
     ]
   },
@@ -800,6 +1124,36 @@ export const EXTRA_TOUR_ARTICLES: TourArticle[] = [
           "Ensure your EPK page features five clean, direct links that do not require logins or permissions:",
           "• High-Res Press Photos: 300 DPI CMYK photo files for print flyers, plus 72 DPI RGB files for Instagram and Facebook event banners.\n• 3-Sentence Bio: Two sentences describing your musical sound, genre, and city, followed by one sentence detailing recent milestones (e.g. 'Featured on Spotify Fresh Finds, opened for [Headliner], selling out hometown album release').\n• Streamable Music: A clean Spotify or Bandcamp widget featuring your top 2 most popular tracks.\n• Technical Stage Plot & Input List: A direct link to your GigLizard stage diagram PDF for venue sound crew.\n• Direct Booking Contact: Cell phone and email for your dedicated tour manager or booking liaison."
         ]
+      },
+      {
+        id: "ticket-draw-and-asset-specs",
+        heading: "4. How should bands present ticket draw history and exact downloadable file specs?",
+        content: [
+          "Talent buyers evaluate risk in dollars and headcount. Claiming 'we always pack venues!' without numbers immediately signals an amateur band, while inflating a 35-ticket draw into '150+ every night' gets you blacklisted the first time you pull 22 people on a Friday.",
+          "Include a compact, transparent 'Recent Market History' table directly below your live video listing 4 to 6 real recent gigs with city, venue name, bill role, and verified paid ticket count (for example: 'Portland, OR — Mississippi Studios (Support for [Band]) — 185 sold / 65 band-attributed tickets' or 'Boise, ID — Neurolux (Co-Headline) — 92 paid tickets'). If you are routing into a brand-new market for the first time, state honestly: 'First visit to Columbus — pairing with [Local Band, 80-cap draw] and supported by college radio rotation on WCBE.' Buyers respect honest routing math far more than hype.",
+          "Right below your market history, host a public 'Promoter Media Kit' folder (Google Drive or Dropbox set to 'Anyone with link can view'—never requiring sign-in) containing pre-formatted graphics sized to exact venue marketing specs:"
+        ],
+        bulletList: [
+          "Landscape Press Photo: 3000 x 2000 px (3:2 ratio, 300 DPI, under 5 MB JPG) with generous breathing room around the band so promoters can overlay event dates and venue logos without covering your faces.",
+          "Vertical / Square Social Crops: 2000 x 2500 px (4:5 Instagram feed) and 1080 x 1920 px (9:16 Stories/Reels) plus a clean 1:1 2000 x 2000 px square for ticketing platforms like Eventbrite, Dice, and SeeTickets.",
+          "Transparent Vector Logos: Two transparent PNGs (2400 px wide) and SVG/EPS vectors—one solid pure-white logo for dark flyers and one solid pure-black logo for light poster backgrounds.",
+          "Press Quotes & Pull-Lines: 3 short, one-sentence blurbs (max 15 words each) from real blogs, zines, college radio music directors, or festival bookers that promoters can copy-paste straight into ticketing blurbs."
+        ]
+      },
+      {
+        id: "five-epk-mistakes",
+        heading: "5. What 5 common EPK mistakes kill booking callbacks even for great bands?",
+        content: [
+          "Even bands with killer records lose club dates because their EPK introduces friction or outdated information during a buyer's 30-second mobile review. Audit your EPK page against these five conversion killers before launching a booking campaign:"
+        ],
+        bulletList: [
+          "1. Broken or Private Streaming Links: Linking to an expired SoundCloud private link, an unplayable Dropbox audio file, or a YouTube video set to 'Private' instead of 'Unlisted' guarantees an instant delete.",
+          "2. 800-Word Origin Stories: Nobody booking a Wednesday night club bill cares that your drummer and bassist met in 9th-grade marching band. Cap your short bio at 60–80 words and move the full 250-word press bio to a collapsible section or downloadable doc.",
+          "3. Stale Past-Member Photos & 2-Year-Old Releases: If your EPK hero photo shows a 5-piece lineup with a keyboardist who quit in 2024—or lists an upcoming tour from last spring—buyers assume the band is inactive.",
+          "4. Auto-Playing Audio & Heavy Pop-Ups: Never embed auto-playing tracks or newsletter signup modals on your `/epk` route. Buyers frequently scan EPKs in loud venue offices or during phone calls; surprise audio makes them close your tab in two seconds.",
+          "5. Missing Contact Info Above the Fold: Put your booking email, cell phone, hometown city, and direct GigLizard stage plot PDF link visibly in the top header—forcing a promoter to hunt for an email address in a footer costs you gigs."
+        ],
+        proTip: "Test your EPK link in an incognito mobile browser on cellular data before emailing a single talent buyer. If your live video takes more than 3 seconds to appear or any Drive photo prompts a Google sign-in screen, fix permissions immediately."
       }
     ],
     faq: [
@@ -810,6 +1164,14 @@ export const EXTRA_TOUR_ARTICLES: TourArticle[] = [
       {
         q: "Is it better to host our EPK on our own domain or an EPK platform?",
         a: "Hosting your EPK on your own custom domain (e.g. yourbandname.com/epk) or a dedicated clean landing page looks infinitely more professional than dated third-party booking aggregator portals."
+      },
+      {
+        q: "How often should a touring band update its EPK?",
+        a: "Refresh your EPK before every new single, album cycle, or regional booking push (roughly every 3 to 6 months)—updating your top live clip, latest verified ticket counts, current press photos, and newest streaming numbers."
+      },
+      {
+        q: "Should we include our guarantee price or financial expectations inside the EPK?",
+        a: "No. Never post fee demands or guarantee figures on a public EPK page. Keep the EPK focused on music, live energy, press proof, and market history—discuss deal terms privately in email once a buyer expresses interest in a specific date."
       }
     ]
   }

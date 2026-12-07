@@ -3825,6 +3825,11 @@ function getRouteNoscriptSnippet(cleanPath: string): string {
                   ${sec.bulletList.map(bp => `<li style="margin-bottom: 8px; color: #334155;">${bp}</li>`).join("\n                  ")}
                 </ul>
               ` : ""}
+              ${sec.proTip ? `
+                <aside style="background: #fffbeb; border-left: 4px solid #f59e0b; padding: 14px 16px; border-radius: 6px; margin-top: 12px; color: #78350f; font-size: 14px;">
+                  <strong>Pro Tip:</strong> ${sec.proTip}
+                </aside>
+              ` : ""}
             </section>
           `).join("\n          ")}
 

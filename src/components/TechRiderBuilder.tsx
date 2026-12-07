@@ -201,7 +201,11 @@ and safety specifications outlined in this technical stage documentation.
 
 BUYER REPRESENTATIVE:                 ARTIST REPRESENTATIVE (TM/Rep):
 __________________________________        __________________________________
-Date:                                     Date:`;
+Date:                                     Date:
+
+--------------------------------------------------------------------------------
+Made with GigLizard — Free Stage Plots, Tech Riders & 650+ Stages
+https://www.giglizard.us`;
 
     return output;
   };
@@ -232,13 +236,24 @@ Date:                                     Date:`;
       
       let y = 30;
       lines.forEach((line: string) => {
-        if (y > 280) {
+        if (y > 276) {
           doc.addPage();
           y = 15;
         }
         doc.text(line, 15, y);
         y += 4.5;
       });
+
+      const pageCount = doc.getNumberOfPages();
+      for (let i = 1; i <= pageCount; i++) {
+        doc.setPage(i);
+        doc.setFont("courier", "normal");
+        doc.setFontSize(8);
+        doc.setTextColor(100, 116, 139);
+        doc.text(`Made with GigLizard (https://www.giglizard.us)`, 15, 290);
+        doc.text(`Page ${i} / ${pageCount}`, 195, 290, { align: "right" });
+        doc.setTextColor(0, 0, 0);
+      }
       
       doc.save(fileName);
     } catch (err) {

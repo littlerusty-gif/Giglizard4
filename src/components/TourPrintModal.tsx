@@ -64,6 +64,7 @@ export const TourPrintModal: React.FC<TourPrintModalProps> = ({ tourPlan, bandNa
   const handleDownloadJson = () => {
     const exportData = {
       app: "GigLizard Tour Planner",
+      website: "https://www.giglizard.us",
       version: "2.0",
       generatedAt: new Date().toISOString(),
       disclaimer: TOUR_PLANNER_DISCLAIMER,
@@ -181,9 +182,9 @@ export const TourPrintModal: React.FC<TourPrintModalProps> = ({ tourPlan, bandNa
           {/* Header info */}
           <div className="border-b-2 border-slate-900 pb-4 mb-6 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div>
-              <div className="flex items-center gap-2 text-indigo-700 text-xs font-black uppercase tracking-widest mb-1">
+              <div className="flex items-center gap-2 text-emerald-700 text-xs font-black uppercase tracking-widest mb-1">
                 <Music className="w-4 h-4" />
-                <span>GigLizard Tour Master Run-of-Show</span>
+                <span>GigLizard Tour Master Run-of-Show · www.giglizard.us</span>
               </div>
               <div role="heading" aria-level={1} className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
                 {tourPlan.tourTitle || `${bandName || "Touring Band"} Run`}
@@ -395,9 +396,23 @@ export const TourPrintModal: React.FC<TourPrintModalProps> = ({ tourPlan, bandNa
               </p>
               <ul className="list-disc pl-4 space-y-0.5 text-[11px]">
                 <li>Never leave guitars, synthesizers, pedals, or merchandise cash in the touring van unattended overnight.</li>
-                <li>Verify load-in entrance, parking clearance, and front-of-house engineer contact prior to departure.</li>
+                <li>Verify load-in entrance, parking clearance, and front-of-house promoter contact prior to departure.</li>
                 <li>Keep physical and digital copies of your stage plot, channel input list, and tech rider handy for venue promoters.</li>
               </ul>
+            </div>
+
+            <div className="border-t border-slate-200 pt-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[11px] text-slate-600">
+              <span>
+                Made with <strong className="text-slate-900">GigLizard</strong> — Need stages, co-bills, or last-minute fill-in dates on the road?
+              </span>
+              <a
+                href="https://www.giglizard.us"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-mono font-bold text-emerald-700 hover:underline"
+              >
+                https://www.giglizard.us
+              </a>
             </div>
           </div>
         </div>

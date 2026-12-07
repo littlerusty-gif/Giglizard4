@@ -2236,17 +2236,20 @@ export default function StagePlotDesigner({
         <div 
           ref={exportCardRef}
           style={{ width: "950px", backgroundColor: "#ffffff" }}
-          className="bg-[#11161C] text-white p-8 font-sans space-y-6"
+          className="bg-white text-slate-900 p-8 font-sans space-y-6"
         >
           {/* Header */}
           <div className="text-center pb-2">
-            <div role="heading" aria-level={1} className="text-3xl font-black text-white tracking-tight">
+            <div role="heading" aria-level={1} className="text-3xl font-black text-slate-900 tracking-tight">
               {effectiveBandName}
             </div>
+            <p className="text-[11px] font-semibold text-slate-500 uppercase tracking-widest mt-1">
+              Stage Plot &amp; Input Patch Sheet · Made with GigLizard
+            </p>
           </div>
 
           {/* Visual Stage Diagram Section */}
-          <div className="relative border-2 border-slate-900 rounded-lg h-[500px] w-full overflow-hidden bg-[#11161C]">
+          <div className="relative border-2 border-slate-900 rounded-lg h-[500px] w-full overflow-hidden bg-white">
             {/* Top Pleated Stage Backdrop Curtain */}
             <div className="absolute top-0 left-0 right-0 h-12 pointer-events-none z-10 overflow-hidden">
               <svg className="w-full h-full select-none" viewBox="0 0 1000 48" preserveAspectRatio="none" fill="none">
@@ -2310,8 +2313,8 @@ export default function StagePlotDesigner({
 
             {/* Downstage Edge Marker: "To Crowd" */}
             <div className="absolute bottom-0 left-0 right-0 z-10 pointer-events-none flex flex-col items-center pb-2 select-none">
-              <div className="w-full border-t border-dashed border-white/10 mb-1.5" />
-              <div className="flex items-center gap-2 px-5 py-1 rounded-full text-xs font-black uppercase tracking-widest bg-white/[0.06] text-white border border-white/10 shadow-xs">
+              <div className="w-full border-t border-dashed border-slate-300 mb-1.5" />
+              <div className="flex items-center gap-2 px-5 py-1 rounded-full text-xs font-black uppercase tracking-widest bg-slate-100 text-slate-900 border border-slate-300 shadow-xs">
                 <span className="text-[10px] text-red-600 font-bold">▼</span>
                 <span>To Crowd</span>
                 <span className="text-[10px] text-red-600 font-bold">▼</span>
@@ -2320,12 +2323,12 @@ export default function StagePlotDesigner({
 
             {/* Subtle Stage Left / Stage Right Orientations */}
             <div className="absolute bottom-2 left-4 pointer-events-none z-10 select-none">
-              <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">
+              <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">
                 Stage Right
               </span>
             </div>
             <div className="absolute bottom-2 right-4 pointer-events-none z-10 select-none">
-              <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">
+              <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">
                 Stage Left
               </span>
             </div>
@@ -2337,16 +2340,16 @@ export default function StagePlotDesigner({
               {/* Column 1 */}
               <div className="space-y-2">
                 {column1.map((ch) => (
-                  <div key={ch.channel} className="flex items-center justify-between border-b border-white/10 pb-1">
+                  <div key={ch.channel} className="flex items-center justify-between border-b border-slate-200 pb-1">
                     <div className="flex items-center gap-2">
                       <span className="w-5 h-5 rounded-full bg-slate-900 text-white font-bold text-[10px] flex items-center justify-center shrink-0">
                         {ch.channel}
                       </span>
-                      <span className="font-extrabold text-white">
+                      <span className="font-extrabold text-slate-900">
                         {ch.instrument}
                       </span>
                     </div>
-                    <span className="text-[10px] font-semibold text-slate-300 uppercase">
+                    <span className="text-[10px] font-semibold text-slate-600 uppercase">
                       ({ch.micOrDi})
                     </span>
                   </div>
@@ -2356,16 +2359,16 @@ export default function StagePlotDesigner({
               {/* Column 2 */}
               <div className="space-y-2">
                 {column2.map((ch) => (
-                  <div key={ch.channel} className="flex items-center justify-between border-b border-white/10 pb-1">
+                  <div key={ch.channel} className="flex items-center justify-between border-b border-slate-200 pb-1">
                     <div className="flex items-center gap-2">
                       <span className="w-5 h-5 rounded-full bg-slate-900 text-white font-bold text-[10px] flex items-center justify-center shrink-0">
                         {ch.channel}
                       </span>
-                      <span className="font-extrabold text-white">
+                      <span className="font-extrabold text-slate-900">
                         {ch.instrument}
                       </span>
                     </div>
-                    <span className="text-[10px] font-semibold text-slate-300 uppercase">
+                    <span className="text-[10px] font-semibold text-slate-600 uppercase">
                       ({ch.micOrDi})
                     </span>
                   </div>
@@ -2375,16 +2378,16 @@ export default function StagePlotDesigner({
               {/* Column 3 */}
               <div className="space-y-2">
                 {column3.map((ch) => (
-                  <div key={ch.channel} className="flex items-center justify-between border-b border-white/10 pb-1">
+                  <div key={ch.channel} className="flex items-center justify-between border-b border-slate-200 pb-1">
                     <div className="flex items-center gap-2">
                       <span className="w-5 h-5 rounded-full bg-slate-900 text-white font-bold text-[10px] flex items-center justify-center shrink-0">
                         {ch.channel}
                       </span>
-                      <span className="font-extrabold text-white">
+                      <span className="font-extrabold text-slate-900">
                         {ch.instrument}
                       </span>
                     </div>
-                    <span className="text-[10px] font-semibold text-slate-300 uppercase">
+                    <span className="text-[10px] font-semibold text-slate-600 uppercase">
                       ({ch.micOrDi})
                     </span>
                   </div>
@@ -2394,24 +2397,24 @@ export default function StagePlotDesigner({
           </div>
 
           {/* Monitors & PA Text Blocks */}
-          <div className="space-y-3 text-xs leading-relaxed border-t border-white/10 pt-3">
+          <div className="space-y-3 text-xs leading-relaxed border-t border-slate-200 pt-3">
             <div>
-              <div className="font-black text-white uppercase">MONITORS:</div>
-              <p className="text-slate-100">{monitorNotes}</p>
+              <div className="font-black text-slate-900 uppercase">MONITORS:</div>
+              <p className="text-slate-700">{monitorNotes}</p>
               {placedMonitors.length > 0 && (
-                <p className="text-slate-300 text-[11px] mt-1 font-medium">
-                  <span className="font-bold text-slate-200">Mix Sends: </span>
+                <p className="text-slate-600 text-[11px] mt-1 font-medium">
+                  <span className="font-bold text-slate-800">Mix Sends: </span>
                   {placedMonitors.map((m, idx) => `OUT ${m.mixNumber ?? idx + 1}: ${m.label} (${m.type === "dual_wedge" ? 'Dual 12" Wedge' : '12" Wedge'})`).join(" • ")}
                 </p>
               )}
             </div>
 
             <div>
-              <div className="font-black text-white uppercase">PA:</div>
-              <p className="text-slate-100">{paNotes}</p>
+              <div className="font-black text-slate-900 uppercase">PA:</div>
+              <p className="text-slate-700">{paNotes}</p>
             </div>
 
-            <div className="text-[11px] text-slate-100 space-y-0.5 pt-1">
+            <div className="text-[11px] text-slate-700 space-y-0.5 pt-1">
               <div>Sound technical contact: {techContactPhone || "________________________"}</div>
               <div>Production contact: {prodContactPhone || "________________________"}</div>
               <div>Email: {contactEmail || "________________________"}</div>
@@ -2419,9 +2422,11 @@ export default function StagePlotDesigner({
           </div>
 
           {/* Footer */}
-          <div className="border-t border-white/10 pt-3 flex items-center justify-between text-[10px] text-slate-300">
-            <span>Generated with <strong className="text-[#4ADE80]">GigLizard</strong></span>
-            <span>1 / 1</span>
+          <div className="border-t border-slate-200 pt-3 flex items-center justify-between text-[11px] text-slate-600">
+            <span>
+              Made with <strong className="text-slate-900">GigLizard</strong> · <span className="font-mono text-emerald-700 font-semibold">www.giglizard.us</span>
+            </span>
+            <span className="font-mono text-slate-500">1 / 1</span>
           </div>
         </div>
       </div>

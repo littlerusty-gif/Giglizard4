@@ -1036,7 +1036,7 @@ export default function Home({
 
           {/* Single H1 in Bold Condensed Uppercase Oswald */}
           <h1 className="font-display uppercase font-bold text-5xl sm:text-6xl md:text-[72px] leading-[1.03] tracking-tight text-white max-w-4xl mx-auto [text-wrap:balance]">
-            The <span className="text-[#4ADE80]">DIY Touring Engine</span> for Independent Bands.
+            The <span className="text-[#4ADE80]">DIY Toolkit</span> for Independent Bands.
           </h1>
 
           {/* Capped 60-65 char body paragraph (17px-18px, 1.6 line-height) */}

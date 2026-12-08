@@ -31,6 +31,7 @@ import { resolveBandMusicLinks, categorizeUserMusicLink } from "../utils/musicLi
 import { insertProfile, supabase, saveVenueToDatabase, resolveAccountFromDatabase, linkAuthUidToBand } from "../lib/supabase";
 import { isEmailAlreadyRegistered, normalizeEmail } from "../utils/directoryStore";
 import { useDirectoryCounts } from "../utils/directoryCounts";
+import { savePersistedAccount, startAuthSession } from "../utils/sessionManager";
 
 interface ToastNotification {
   id: string;
@@ -150,43 +151,7 @@ export default function Home({
 
     setHeroLoginLoading(true);
 
-    // 1. Platform Owner (littlerusty@gmail.com)
-    if (cleanEmail.toLowerCase() === "littlerusty@gmail.com") {
-      const customPasswordsMap: Record<string, string> = (() => {
-        try { return JSON.parse(localStorage.getItem("user_custom_passwords_v1") || "{}"); } catch { return {}; }
-      })();
-      const expectedPass = customPasswordsMap[cleanEmail.toLowerCase()] || "L,eilani1228";
-      if (cleanPassword === expectedPass) {
-        const ownerAccount: UserAccount = {
-          id: "41c6fde8-9462-4402-a0f1-79155786fb03",
-          email: "littlerusty@gmail.com",
-          role: "Band",
-          type: "Band",
-          name: "Dr Hadit",
-          city: "Seattle, WA",
-          isPremium: true,
-          hasPaidAccess: true,
-          autoRenew: true,
-          accessExpiresAt: new Date(Date.now() + 36500 * 24 * 60 * 60 * 1000).toISOString(),
-          contactEmail: "littlerusty@gmail.com",
-          genre: "Alternative Rock / Synthwave",
-          bio: "Platform Owner & Artist (Dr Hadit) • Lifetime VIP Owner with full unmasked access for life.",
-          experienceLevel: "National Act"
-        };
-        try {
-          localStorage.setItem("current_user_account_v1", JSON.stringify(ownerAccount));
-        } catch (_) {}
-        analytics.setIdentity(ownerAccount.id, { email: ownerAccount.email, name: ownerAccount.name, plan: "pro" });
-        setHeroLoginSuccess("✅ Logged in successfully as Platform Owner!");
-        setHeroLoginLoading(false);
-        setTimeout(() => {
-          onRegisterAccount(ownerAccount);
-        }, 400);
-        return;
-      }
-    }
-
-    // 2. Supabase Auth Sign In
+    // 1. Supabase Auth Sign In first so valid credentials get a persisted Supabase session JWT
     try {
       const { data: signInData, error: signInError } = await supabase.auth.signInWithPassword({
         email: cleanEmail,
@@ -212,8 +177,8 @@ export default function Home({
           autoRenew: Boolean(resolved.profileRecord?.auto_renew ?? true),
           accessExpiresAt: resolved.profileRecord?.access_expires_at || (isVip ? new Date(Date.now() + 36500 * 24 * 60 * 60 * 1000).toISOString() : undefined),
           contactEmail: cleanEmail,
-          genre: Array.isArray(resolved.bandRecord?.genres) 
-            ? resolved.bandRecord.genres.join(", ") 
+          genre: Array.isArray(resolved.bandRecord?.genres)
+            ? resolved.bandRecord.genres.join(", ")
             : (resolved.bandRecord?.genres || resolved.profileRecord?.genres || resolved.profileRecord?.genre || undefined),
           bio: resolved.bandRecord?.bio || resolved.profileRecord?.bio || undefined,
           website: resolved.bandRecord?.website || resolved.profileRecord?.website || resolved.profileRecord?.primary_link || undefined,
@@ -225,9 +190,8 @@ export default function Home({
           experienceLevel: "Local"
         });
 
-        try {
-          localStorage.setItem("current_user_account_v1", JSON.stringify(payload));
-        } catch (_) {}
+        startAuthSession();
+        savePersistedAccount(payload);
         analytics.setIdentity(payload.id, { email: cleanEmail, name: payload.name, plan: payload.isPremium ? "pro" : "free" });
         setHeroLoginSuccess(`✅ Welcome back, ${payload.name}!`);
         setHeroLoginLoading(false);
@@ -237,6 +201,41 @@ export default function Home({
         return;
       }
     } catch (_) {}
+
+    // 2. Platform Owner fallback (littlerusty@gmail.com)
+    if (cleanEmail.toLowerCase() === "littlerusty@gmail.com") {
+      const customPasswordsMap: Record<string, string> = (() => {
+        try { return JSON.parse(localStorage.getItem("user_custom_passwords_v1") || "{}"); } catch { return {}; }
+      })();
+      const expectedPass = customPasswordsMap[cleanEmail.toLowerCase()] || "L,eilani1228";
+      if (cleanPassword === expectedPass) {
+        const ownerAccount: UserAccount = {
+          id: "41c6fde8-9462-4402-a0f1-79155786fb03",
+          email: "littlerusty@gmail.com",
+          role: "Band",
+          type: "Band",
+          name: "Dr Hadit",
+          city: "Seattle, WA",
+          isPremium: true,
+          hasPaidAccess: true,
+          autoRenew: true,
+          accessExpiresAt: new Date(Date.now() + 36500 * 24 * 60 * 60 * 1000).toISOString(),
+          contactEmail: "littlerusty@gmail.com",
+          genre: "Alternative Rock / Synthwave",
+          bio: "Platform Owner & Artist (Dr Hadit) • Lifetime VIP Owner with full unmasked access for life.",
+          experienceLevel: "National Act"
+        };
+        startAuthSession();
+        savePersistedAccount(ownerAccount);
+        analytics.setIdentity(ownerAccount.id, { email: ownerAccount.email, name: ownerAccount.name, plan: "pro" });
+        setHeroLoginSuccess("✅ Logged in successfully as Platform Owner!");
+        setHeroLoginLoading(false);
+        setTimeout(() => {
+          onRegisterAccount(ownerAccount);
+        }, 400);
+        return;
+      }
+    }
 
     // 3. Check custom registered bands / venues in localStorage
     try {
@@ -259,7 +258,8 @@ export default function Home({
             genre: matchedBand.genre,
             bio: matchedBand.bio
           });
-          localStorage.setItem("current_user_account_v1", JSON.stringify(bandAccount));
+          startAuthSession();
+          savePersistedAccount(bandAccount);
           analytics.setIdentity(bandAccount.id, { email: cleanEmail, name: bandAccount.name, plan: "free" });
           setHeroLoginSuccess(`✅ Welcome back, ${bandAccount.name}!`);
           setHeroLoginLoading(false);
@@ -313,9 +313,8 @@ export default function Home({
       genre: "Music Fan & Explorer",
       bio: "Guest session exploring GigLizard live music venues and stage tools."
     });
-    try {
-      localStorage.setItem("current_user_account_v1", JSON.stringify(guestAccount));
-    } catch (_) {}
+    startAuthSession();
+    savePersistedAccount(guestAccount);
     analytics.setIdentity(guestId, { email: guestAccount.contactEmail, name: guestAccount.name, plan: "free" });
     setHeroLoginSuccess("✅ Welcome! Signed in as Guest Explorer.");
     setTimeout(() => {
@@ -381,10 +380,8 @@ export default function Home({
           bio: "Platform Owner & Artist (Dr Hadit) • Lifetime VIP Owner with full unmasked access for life.",
           experienceLevel: "National Act"
         };
-        try {
-          localStorage.setItem("current_user_account_v1", JSON.stringify(masterPayload));
-          localStorage.removeItem("giglizard_active_user");
-        } catch (_) {}
+        startAuthSession();
+        savePersistedAccount(masterPayload);
         onRegisterAccount(masterPayload);
         setSuccessMessage(`Logged in successfully as Platform Owner (littlerusty@gmail.com)! Lifetime Full Access Enabled.`);
         setTimeout(() => setSuccessMessage(""), 4000);
@@ -1044,7 +1041,7 @@ export default function Home({
 
           {/* Capped 60-65 char body paragraph (17px-18px, 1.6 line-height) */}
           <p className="text-[17px] sm:text-lg leading-[1.6] text-slate-300 max-w-[650px] mx-auto font-normal [text-wrap:pretty]">
-            Fill your open middle dates across {venueCountStr} verified Lower 48 venues and {bandCountStr} active touring bands. Build pro stage plots, route multi-city runs, and book shows directly with zero subscriptions.
+            Find venues, book shows from our {venueCountStr} verified lower 48 venues &amp; {bandCountStr} active touring bands. Stage plots, tour planning, FREE for bands.
           </p>
 
           {/* Single Dominant Primary Hero CTA + Quiet Secondary Links (D2.2) */}

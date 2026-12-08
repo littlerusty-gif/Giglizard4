@@ -5,6 +5,7 @@ import { sanitizeInputText } from "../utils/antiScrape";
 import { isBandBanned, isPerpetualPassEmail, normalizeUserUnlockFields, DEFAULT_FREE_UNLOCKS } from "../utils/accessControl";
 import { getCachedProfiles, fetchProfiles, insertProfile, supabase, resolveAccountFromDatabase, linkAuthUidToBand, saveBandToDatabase, saveVenueToDatabase } from "../lib/supabase";
 import { recordLiveSignup } from "../utils/analyticsStore";
+import { savePersistedAccount, startAuthSession } from "../utils/sessionManager";
 import { 
   X, Lock, LogIn, Eye, EyeOff, CheckCircle2, 
   AlertCircle, KeyRound, ShieldCheck, UserCheck,
@@ -68,9 +69,8 @@ export default function UserLoginModal({
       genre: "Music Fan & Explorer",
       bio: "Guest session exploring GigLizard live music venues and stage tools."
     });
-    try {
-      localStorage.setItem("current_user_account_v1", JSON.stringify(guestAccount));
-    } catch (_) {}
+    startAuthSession();
+    savePersistedAccount(guestAccount);
     analytics.setIdentity(guestId, { email: guestAccount.contactEmail, name: guestAccount.name, plan: "free" });
     setSuccessMessage("✅ Welcome! Signed in as Guest Explorer.");
     setTimeout(() => {
@@ -279,10 +279,8 @@ export default function UserLoginModal({
               : ((resolved.profileRecord?.experience_level as any) || "Local")
           });
 
-          try {
-            localStorage.setItem("current_user_account_v1", JSON.stringify(payload));
-            localStorage.removeItem("giglizard_active_user");
-          } catch (_) {}
+          startAuthSession();
+          savePersistedAccount(payload);
 
           // HeyCatch: identify returning subscriber/member on sign-in
           analytics.setIdentity(
@@ -321,10 +319,8 @@ export default function UserLoginModal({
           experienceLevel: "National Act"
         };
         linkAuthUidToBand(ownerAccount.id, "littlerusty@gmail.com").catch(() => {});
-        try {
-          localStorage.setItem("current_user_account_v1", JSON.stringify(ownerAccount));
-          localStorage.removeItem("giglizard_active_user");
-        } catch (_) {}
+        startAuthSession();
+        savePersistedAccount(ownerAccount);
         analytics.setIdentity(ownerAccount.id, {
           email: ownerAccount.email,
           name: ownerAccount.name,

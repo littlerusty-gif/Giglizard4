@@ -46,6 +46,18 @@ import BrandMark from "./components/BrandMark";
 import { initGA4, recordLiveVisit } from "./utils/analyticsStore";
 import { isBandBanned, isPerpetualPassEmail, normalizeUserUnlockFields, DEFAULT_FREE_UNLOCKS } from "./utils/accessControl";
 import { insertProfile, supabase, resolveAccountFromDatabase, linkAuthUidToBand } from "./lib/supabase";
+import {
+  ACCOUNT_STORAGE_KEY,
+  SESSION_EXPIRES_AT_KEY,
+  clearAuthSessionStorage,
+  ensureAuthSessionStarted,
+  getRemainingSessionMs,
+  isAuthSessionActive,
+  isAuthSessionExpired,
+  loadPersistedAccount,
+  savePersistedAccount,
+  startAuthSession
+} from "./utils/sessionManager";
 import { 
   syncLocalBandsAndVenuesToSupabase, 
   downloadEmbeddedBandsAndVenuesCSV, 
@@ -199,10 +211,9 @@ export default function GigLizardApp() {
 
   const isStoredAccountOwner = (): boolean => {
     try {
-      const saved = localStorage.getItem("current_user_account_v1");
-      if (!saved) return false;
-      const acc = JSON.parse(saved);
-      return acc?.contactEmail?.trim().toLowerCase() === "littlerusty@gmail.com";
+      const acc = loadPersistedAccount();
+      if (!acc) return false;
+      return (acc.contactEmail || acc.email || "").trim().toLowerCase() === "littlerusty@gmail.com";
     } catch {
       return false;
     }
@@ -318,22 +329,7 @@ export default function GigLizardApp() {
     setShowUserLoginModal(true);
   };
 
-  // 1. Initial state MUST default to null, never mock Dr Hadit data
-  const [currentUser, setCurrentUser] = useState<any | null>(null);
-  const [isAuthLoading, setIsAuthLoading] = useState<boolean>(() => {
-    try {
-      return Object.keys(localStorage).some(k => k.startsWith("sb-") && k.endsWith("-auth-token"));
-    } catch {
-      return false;
-    }
-  });
-
-  // Admin Data Migration / Seed Tool State
-  const [isSyncingSupabase, setIsSyncingSupabase] = useState(false);
-  const [syncStatusProgress, setSyncStatusProgress] = useState<string | null>(null);
-  const [syncToastMessage, setSyncToastMessage] = useState<{ text: string; type: "success" | "error" | "info" } | null>(null);
-
-  // User Accounts State
+  // User Accounts State (restored from storage only if within the 30-minute session window)
   const [currentAccount, setCurrentAccount] = useState<UserAccount | null>(() => {
     // Clear any stale legacy localStorage keys
     try {
@@ -352,17 +348,16 @@ export default function GigLizardApp() {
       }
     } catch (_) {}
 
-    const saved = localStorage.getItem("current_user_account_v1");
-    if (saved) {
-      try { 
-        const parsed: UserAccount = JSON.parse(saved);
-        if (!parsed || !parsed.contactEmail || isBandBanned(parsed?.contactEmail, parsed?.name)) {
-          localStorage.removeItem("current_user_account_v1");
+    const parsed = loadPersistedAccount();
+    if (parsed) {
+      try {
+        if ((!parsed.contactEmail && !parsed.email) || isBandBanned(parsed?.contactEmail, parsed?.name)) {
+          clearAuthSessionStorage();
           return null;
         }
 
-        const isOwner = parsed.contactEmail?.trim().toLowerCase() === "littlerusty@gmail.com" || 
-                        isPerpetualPassEmail(parsed?.contactEmail) || 
+        const isOwner = parsed.contactEmail?.trim().toLowerCase() === "littlerusty@gmail.com" ||
+                        isPerpetualPassEmail(parsed?.contactEmail) ||
                         parsed.name?.trim().toLowerCase() === "littlerusty";
 
         if (isOwner) {
@@ -379,7 +374,7 @@ export default function GigLizardApp() {
             autoRenew: true,
             accessExpiresAt: new Date(Date.now() + 36500 * 24 * 60 * 60 * 1000).toISOString()
           };
-          localStorage.setItem("current_user_account_v1", JSON.stringify(ownerAccount));
+          savePersistedAccount(ownerAccount);
           return ownerAccount;
         }
 
@@ -388,86 +383,171 @@ export default function GigLizardApp() {
           parsed.name = "Dr Hadit";
         }
         const normalizedParsed = normalizeUserUnlockFields(parsed);
-        localStorage.setItem("current_user_account_v1", JSON.stringify(normalizedParsed));
+        savePersistedAccount(normalizedParsed);
 
-        return normalizedParsed; 
+        return normalizedParsed;
       } catch (e) { console.error(e); }
     }
     return null;
   });
 
-  // 2. Resolve the real session on load with database priority
+  // 1. Initial user mirrors any valid unexpired persisted account (never mock data)
+  const [currentUser, setCurrentUser] = useState<any | null>(() => {
+    const restored = loadPersistedAccount();
+    if (!restored || isBandBanned(restored?.contactEmail, restored?.name)) return null;
+    const email = restored.email || restored.contactEmail || "";
+    const isOwner = email.trim().toLowerCase() === "littlerusty@gmail.com" || isPerpetualPassEmail(email);
+    return {
+      id: restored.id || "local-user",
+      email,
+      name: isOwner ? "Dr Hadit" : restored.name,
+      city: restored.city,
+      role: restored.role || restored.type || "Band",
+      free_unlocks: restored.free_unlocks ?? DEFAULT_FREE_UNLOCKS,
+      unlocked_band_ids: restored.unlocked_band_ids ?? [],
+      isVip: Boolean(isOwner || restored.isPremium || restored.hasPaidAccess)
+    };
+  });
+  const [isAuthLoading, setIsAuthLoading] = useState<boolean>(() => {
+    try {
+      if (isAuthSessionExpired()) return false;
+      return Object.keys(localStorage).some(k => k.startsWith("sb-") && k.endsWith("-auth-token"));
+    } catch {
+      return false;
+    }
+  });
+
+  // Admin Data Migration / Seed Tool State
+  const [isSyncingSupabase, setIsSyncingSupabase] = useState(false);
+  const [syncStatusProgress, setSyncStatusProgress] = useState<string | null>(null);
+  const [syncToastMessage, setSyncToastMessage] = useState<{ text: string; type: "success" | "error" | "info" } | null>(null);
+
+  // 2. Resolve the real session on load with database priority & 30-minute session enforcement
   useEffect(() => {
     // Clear any stale legacy keys immediately
     try {
       localStorage.removeItem("giglizard_active_user");
     } catch (_) {}
 
+    const expireSessionNow = async (notifyUser = false) => {
+      clearAuthSessionStorage();
+      setCurrentUser(null);
+      setCurrentAccount(null);
+      analytics.resetIdentity();
+      try {
+        await supabase.auth.signOut();
+      } catch (_) {}
+      if (notifyUser) {
+        setSyncToastMessage({
+          text: "Your 30-minute session expired. Please sign in again.",
+          type: "info"
+        });
+      }
+    };
+
+    const hydrateFromSupabaseSession = async (session: any, isFreshSignIn: boolean) => {
+      // If a recorded 30-minute session already expired before reload, sign out cleanly
+      if (!isFreshSignIn && isAuthSessionExpired()) {
+        await expireSessionNow(false);
+        return;
+      }
+
+      if (isFreshSignIn && !isAuthSessionActive()) {
+        startAuthSession();
+      } else {
+        ensureAuthSessionStarted();
+      }
+
+      // Explicitly link auth.uid() to user_id in public.bands matching official_email
+      await linkAuthUidToBand(session.user.id, session.user.email || "");
+
+      // Check database prioritizing public.bands then public.profiles
+      const resolved = await resolveAccountFromDatabase(session.user.id, session.user.email);
+      const isVip = session.user.email === 'giglizard.us@gmail.com' || isPerpetualPassEmail(session.user.email) || resolved.isOwner;
+
+      const roleType = (resolved.role || "Band") as any;
+      const finalName = resolved.isOwner || session.user.email?.trim().toLowerCase() === "littlerusty@gmail.com"
+        ? "Dr Hadit"
+        : resolved.name;
+
+      const mappedAccount: UserAccount = normalizeUserUnlockFields({
+        id: resolved.bandRecord?.id || resolved.profileRecord?.id || session.user.id,
+        email: session.user.email || "",
+        role: roleType,
+        type: roleType,
+        name: finalName,
+        city: resolved.city,
+        isPremium: Boolean(resolved.profileRecord?.is_premium || resolved.profileRecord?.is_paid || isVip),
+        hasPaidAccess: Boolean(resolved.profileRecord?.is_paid || resolved.profileRecord?.is_premium || isVip),
+        autoRenew: Boolean(resolved.profileRecord?.auto_renew ?? true),
+        accessExpiresAt: resolved.profileRecord?.access_expires_at || (isVip ? new Date(Date.now() + 36500 * 24 * 60 * 60 * 1000).toISOString() : undefined),
+        contactEmail: resolved.bandRecord?.official_email || resolved.profileRecord?.contact_email || resolved.profileRecord?.email || session.user.email || "",
+        genre: Array.isArray(resolved.bandRecord?.genres)
+          ? resolved.bandRecord.genres.join(", ")
+          : (resolved.bandRecord?.genres || resolved.profileRecord?.genres || resolved.profileRecord?.genre || undefined),
+        bio: resolved.bandRecord?.bio || resolved.profileRecord?.bio || undefined,
+        website: resolved.bandRecord?.website || resolved.profileRecord?.website || resolved.profileRecord?.primary_link || undefined,
+        epkUrl: resolved.bandRecord?.epk_url || resolved.profileRecord?.epk_url || undefined,
+        musicUrl: resolved.bandRecord?.music_url || resolved.profileRecord?.music_url || undefined,
+        free_unlocks: typeof resolved.profileRecord?.free_unlocks === "number" ? resolved.profileRecord.free_unlocks : DEFAULT_FREE_UNLOCKS,
+        unlocked_band_ids: Array.isArray(resolved.profileRecord?.unlocked_band_ids) ? resolved.profileRecord.unlocked_band_ids : [],
+        experienceLevel: resolved.bandRecord?.touring_tier
+          ? (resolved.bandRecord.touring_tier.includes("National") ? "National Act" : resolved.bandRecord.touring_tier.includes("Regional") ? "Regional Tour" : "Local")
+          : ((resolved.profileRecord?.experience_level as any) || "Local")
+      });
+
+      const userObj = {
+        ...(resolved.profileRecord || {}),
+        id: session.user.id,
+        email: session.user.email,
+        name: finalName,
+        free_unlocks: mappedAccount.free_unlocks,
+        unlocked_band_ids: mappedAccount.unlocked_band_ids,
+        isVip
+      };
+
+      setCurrentUser(userObj);
+      setCurrentAccount(mappedAccount);
+      savePersistedAccount(mappedAccount);
+
+      // HeyCatch identity: stable user id, email/name/plan in properties
+      analytics.setIdentity(
+        session.user.id,
+        {
+          email: session.user.email || "",
+          name: finalName || session.user.email?.split("@")[0] || "Musician",
+          plan: mappedAccount.hasPaidAccess ? "pro" : "free"
+        },
+        { signup_date: session.user.created_at }
+      );
+    };
+
     const initAuth = async () => {
       try {
+        // Enforce 30-minute session expiry immediately on page load
+        if (isAuthSessionExpired()) {
+          await expireSessionNow(false);
+          return;
+        }
+
         // Get current active session from Supabase
-        const { data: { session }, error } = await supabase.auth.getSession();
-        
+        const { data: { session } } = await supabase.auth.getSession();
+
         if (session?.user) {
-          // Explicitly link auth.uid() to user_id in public.bands matching official_email
-          await linkAuthUidToBand(session.user.id, session.user.email || "");
-
-          // Check database prioritizing public.bands then public.profiles
-          const resolved = await resolveAccountFromDatabase(session.user.id, session.user.email);
-          const isVip = session.user.email === 'giglizard.us@gmail.com' || isPerpetualPassEmail(session.user.email) || resolved.isOwner;
-
-          const roleType = (resolved.role || "Band") as any;
-          const finalName = resolved.isOwner || session.user.email?.trim().toLowerCase() === "littlerusty@gmail.com"
-            ? "Dr Hadit"
-            : resolved.name;
-
-          const mappedAccount: UserAccount = normalizeUserUnlockFields({
-            id: resolved.bandRecord?.id || resolved.profileRecord?.id || session.user.id,
-            email: session.user.email || "",
-            role: roleType,
-            type: roleType,
-            name: finalName,
-            city: resolved.city,
-            isPremium: Boolean(resolved.profileRecord?.is_premium || resolved.profileRecord?.is_paid || isVip),
-            hasPaidAccess: Boolean(resolved.profileRecord?.is_paid || resolved.profileRecord?.is_premium || isVip),
-            autoRenew: Boolean(resolved.profileRecord?.auto_renew ?? true),
-            accessExpiresAt: resolved.profileRecord?.access_expires_at || (isVip ? new Date(Date.now() + 36500 * 24 * 60 * 60 * 1000).toISOString() : undefined),
-            contactEmail: resolved.bandRecord?.official_email || resolved.profileRecord?.contact_email || resolved.profileRecord?.email || session.user.email || "",
-            genre: Array.isArray(resolved.bandRecord?.genres) 
-              ? resolved.bandRecord.genres.join(", ") 
-              : (resolved.bandRecord?.genres || resolved.profileRecord?.genres || resolved.profileRecord?.genre || undefined),
-            bio: resolved.bandRecord?.bio || resolved.profileRecord?.bio || undefined,
-            website: resolved.bandRecord?.website || resolved.profileRecord?.website || resolved.profileRecord?.primary_link || undefined,
-            epkUrl: resolved.bandRecord?.epk_url || resolved.profileRecord?.epk_url || undefined,
-            musicUrl: resolved.bandRecord?.music_url || resolved.profileRecord?.music_url || undefined,
-            free_unlocks: typeof resolved.profileRecord?.free_unlocks === "number" ? resolved.profileRecord.free_unlocks : DEFAULT_FREE_UNLOCKS,
-            unlocked_band_ids: Array.isArray(resolved.profileRecord?.unlocked_band_ids) ? resolved.profileRecord.unlocked_band_ids : [],
-            experienceLevel: resolved.bandRecord?.touring_tier
-              ? (resolved.bandRecord.touring_tier.includes("National") ? "National Act" : resolved.bandRecord.touring_tier.includes("Regional") ? "Regional Tour" : "Local")
-              : ((resolved.profileRecord?.experience_level as any) || "Local")
-          });
-
-          const userObj = {
-            ...(resolved.profileRecord || {}),
-            id: session.user.id,
-            email: session.user.email,
-            name: finalName,
-            free_unlocks: mappedAccount.free_unlocks,
-            unlocked_band_ids: mappedAccount.unlocked_band_ids,
-            isVip
-          };
-
-          setCurrentUser(userObj);
-          setCurrentAccount(mappedAccount);
-          localStorage.setItem("current_user_account_v1", JSON.stringify(mappedAccount));
-          localStorage.removeItem("giglizard_active_user");
+          await hydrateFromSupabaseSession(session, false);
         } else {
-          // No session exists (fresh guest or incognito)
-          setCurrentUser(null);
+          // Preserve a valid unexpired 30-minute local/fallback account session across refreshes
+          const restored = loadPersistedAccount();
+          if (!restored) {
+            setCurrentUser(null);
+            setCurrentAccount(null);
+          }
         }
       } catch (err) {
         console.error("Auth initialization error:", err);
-        setCurrentUser(null);
+        if (!loadPersistedAccount()) {
+          setCurrentUser(null);
+        }
       } finally {
         setIsAuthLoading(false);
       }
@@ -477,78 +557,25 @@ export default function GigLizardApp() {
 
     // Listen for Supabase login / logout events
     const { data: { subscription } } = supabase.auth.onAuthStateChange(async (event, session) => {
-      if (session?.user) {
-        // Explicitly link auth.uid() to user_id in public.bands matching official_email
-        await linkAuthUidToBand(session.user.id, session.user.email || "");
-
-        const resolved = await resolveAccountFromDatabase(session.user.id, session.user.email);
-        const isVip = session.user.email === 'giglizard.us@gmail.com' || isPerpetualPassEmail(session.user.email) || resolved.isOwner;
-
-        const roleType = (resolved.role || "Band") as any;
-        const finalName = resolved.isOwner || session.user.email?.trim().toLowerCase() === "littlerusty@gmail.com"
-          ? "Dr Hadit"
-          : resolved.name;
-
-        const mappedAccount: UserAccount = normalizeUserUnlockFields({
-          id: resolved.bandRecord?.id || resolved.profileRecord?.id || session.user.id,
-          email: session.user.email || "",
-          role: roleType,
-          type: roleType,
-          name: finalName,
-          city: resolved.city,
-          isPremium: Boolean(resolved.profileRecord?.is_premium || resolved.profileRecord?.is_paid || isVip),
-          hasPaidAccess: Boolean(resolved.profileRecord?.is_paid || resolved.profileRecord?.is_premium || isVip),
-          autoRenew: Boolean(resolved.profileRecord?.auto_renew ?? true),
-          accessExpiresAt: resolved.profileRecord?.access_expires_at || (isVip ? new Date(Date.now() + 36500 * 24 * 60 * 60 * 1000).toISOString() : undefined),
-          contactEmail: resolved.bandRecord?.official_email || resolved.profileRecord?.contact_email || resolved.profileRecord?.email || session.user.email || "",
-          genre: Array.isArray(resolved.bandRecord?.genres) 
-            ? resolved.bandRecord.genres.join(", ") 
-            : (resolved.bandRecord?.genres || resolved.profileRecord?.genres || resolved.profileRecord?.genre || undefined),
-          bio: resolved.bandRecord?.bio || resolved.profileRecord?.bio || undefined,
-          website: resolved.bandRecord?.website || resolved.profileRecord?.website || resolved.profileRecord?.primary_link || undefined,
-          epkUrl: resolved.bandRecord?.epk_url || resolved.profileRecord?.epk_url || undefined,
-          musicUrl: resolved.bandRecord?.music_url || resolved.profileRecord?.music_url || undefined,
-          free_unlocks: typeof resolved.profileRecord?.free_unlocks === "number" ? resolved.profileRecord.free_unlocks : DEFAULT_FREE_UNLOCKS,
-          unlocked_band_ids: Array.isArray(resolved.profileRecord?.unlocked_band_ids) ? resolved.profileRecord.unlocked_band_ids : [],
-          experienceLevel: resolved.bandRecord?.touring_tier
-            ? (resolved.bandRecord.touring_tier.includes("National") ? "National Act" : resolved.bandRecord.touring_tier.includes("Regional") ? "Regional Tour" : "Local")
-            : ((resolved.profileRecord?.experience_level as any) || "Local")
-        });
-
-        const userObj = {
-          ...(resolved.profileRecord || {}),
-          id: session.user.id,
-          email: session.user.email,
-          name: finalName,
-          free_unlocks: mappedAccount.free_unlocks,
-          unlocked_band_ids: mappedAccount.unlocked_band_ids,
-          isVip
-        };
-
-        setCurrentUser(userObj);
-        setCurrentAccount(mappedAccount);
-        localStorage.setItem("current_user_account_v1", JSON.stringify(mappedAccount));
-        localStorage.removeItem("giglizard_active_user");
-
-        // HeyCatch identity: stable user id, email/name/plan in properties
-        analytics.setIdentity(
-          session.user.id,
-          {
-            email: session.user.email || "",
-            name: finalName || session.user.email?.split("@")[0] || "Musician",
-            plan: mappedAccount.hasPaidAccess ? "pro" : "free"
-          },
-          { signup_date: session.user.created_at }
-        );
-      } else {
-        // Explicitly wipe state when signed out or unauthenticated
+      if (event === "SIGNED_OUT") {
+        // Explicit sign-out always clears auth state & session timer
         setCurrentUser(null);
         setCurrentAccount(null);
-        localStorage.removeItem("current_user_account_v1");
-        localStorage.removeItem("giglizard_active_user");
-
-        // HeyCatch reset identity on sign-out
+        clearAuthSessionStorage();
         analytics.resetIdentity();
+        return;
+      }
+
+      if (session?.user) {
+        await hydrateFromSupabaseSession(session, event === "SIGNED_IN");
+      } else {
+        // On INITIAL_SESSION with no Supabase session, do NOT wipe an active 30-minute session
+        if (isAuthSessionExpired() || !loadPersistedAccount()) {
+          setCurrentUser(null);
+          setCurrentAccount(null);
+          clearAuthSessionStorage();
+          analytics.resetIdentity();
+        }
       }
     });
 
@@ -556,6 +583,77 @@ export default function GigLizardApp() {
       subscription.unsubscribe();
     };
   }, []);
+
+  // 3. Enforce automatic sign-out once the 30-minute session window elapses (including across tab sleep/multi-tab)
+  useEffect(() => {
+    const isLoggedIn = Boolean(currentAccount?.contactEmail || currentAccount?.email || currentUser?.email);
+    if (!isLoggedIn) return;
+
+    const runExpiryCheck = async (notifyUser = true) => {
+      if (isAuthSessionExpired() || !isAuthSessionActive()) {
+        clearAuthSessionStorage();
+        setCurrentUser(null);
+        setCurrentAccount(null);
+        analytics.resetIdentity();
+        try {
+          await supabase.auth.signOut();
+        } catch (_) {}
+        if (notifyUser) {
+          setSyncToastMessage({
+            text: "Your 30-minute session expired. Please sign in again.",
+            type: "info"
+          });
+        }
+      }
+    };
+
+    // Ensure a 30-minute window is anchored if somehow missing
+    ensureAuthSessionStarted();
+    const remainingMs = getRemainingSessionMs();
+
+    if (remainingMs <= 0) {
+      runExpiryCheck(false);
+      return;
+    }
+
+    const timeoutId = window.setTimeout(() => {
+      runExpiryCheck(true);
+    }, remainingMs + 250);
+
+    const intervalId = window.setInterval(() => {
+      if (isAuthSessionExpired()) {
+        runExpiryCheck(true);
+      }
+    }, 30_000);
+
+    const handleResumeCheck = () => {
+      if (document.visibilityState === "visible" && isAuthSessionExpired()) {
+        runExpiryCheck(true);
+      }
+    };
+
+    const handleStorageSync = (e: StorageEvent) => {
+      if (e.key === SESSION_EXPIRES_AT_KEY || e.key === ACCOUNT_STORAGE_KEY) {
+        if (!e.newValue) {
+          setCurrentUser(null);
+          setCurrentAccount(null);
+          analytics.resetIdentity();
+        }
+      }
+    };
+
+    document.addEventListener("visibilitychange", handleResumeCheck);
+    window.addEventListener("focus", handleResumeCheck);
+    window.addEventListener("storage", handleStorageSync);
+
+    return () => {
+      window.clearTimeout(timeoutId);
+      window.clearInterval(intervalId);
+      document.removeEventListener("visibilitychange", handleResumeCheck);
+      window.removeEventListener("focus", handleResumeCheck);
+      window.removeEventListener("storage", handleStorageSync);
+    };
+  }, [currentAccount?.contactEmail, currentAccount?.email, currentUser?.email]);
 
   const [activeTab, setActiveTabState] = useState<TabType>(getInitialTab);
   const [selectedVsSlug, setSelectedVsSlug] = useState<string | null>(() => {
@@ -1572,7 +1670,8 @@ export default function GigLizardApp() {
       free_unlocks: account.free_unlocks,
       unlocked_band_ids: account.unlocked_band_ids
     });
-    localStorage.setItem("current_user_account_v1", JSON.stringify(account));
+    startAuthSession();
+    savePersistedAccount(account);
     
     // Automatically apply Band Profile values if user is a Band
     if (account.type === "Band") {
@@ -1692,7 +1791,7 @@ export default function GigLizardApp() {
         accessExpiresAt: isPremium ? new Date(now + 30 * 24 * 60 * 60 * 1000).toISOString() : undefined
       };
       setCurrentAccount(updated);
-      localStorage.setItem("current_user_account_v1", JSON.stringify(updated));
+      savePersistedAccount(updated);
     }
   };
 
@@ -1708,7 +1807,7 @@ export default function GigLizardApp() {
           }
         : prev
     );
-    localStorage.setItem("current_user_account_v1", JSON.stringify(normalized));
+    savePersistedAccount(normalized);
     const identId = normalized.id || (normalized.contactEmail ? "usr_" + btoa(normalized.contactEmail.toLowerCase()).replace(/=+$/, "") : "usr_anon");
     if (identId) {
       analytics.setIdentity(
@@ -1729,7 +1828,7 @@ export default function GigLizardApp() {
     analytics.resetIdentity();
     setCurrentUser(null);
     setCurrentAccount(null);
-    localStorage.removeItem("current_user_account_v1");
+    clearAuthSessionStorage();
   };
 
   // Band profile general settings

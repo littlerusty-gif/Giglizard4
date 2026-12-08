@@ -3294,7 +3294,7 @@ const ROUTE_METADATA_MAP: Record<string, RouteMetadata> = {
     description: "Find 650+ music venues and 4,800+ touring bands for free, calculate AI tour routes with Google Maps, and create pro stage plots & riders—free for bands, $9.99 for band & radio contacts.",
     canonical: "https://www.giglizard.us/",
     heading: "Independent Bands: Find Venues, Book Shows - 650+ Venues Across the Lower 48",
-    subhead: "Fill your open middle dates with verified venues and bookable bands — free venue discovery across 650+ Lower 48 stages, 4,800+ active touring acts, AI tour routing, and pro stage plots."
+    subhead: "Find venues, book shows from our 650+ verified lower 48 venues & 4,800+ active touring bands. Stage plots, tour planning, FREE for bands."
   },
   "/pricing": {
     title: "GigLizard Pricing - Free for Bands, $9.99 Band & Radio Contacts",

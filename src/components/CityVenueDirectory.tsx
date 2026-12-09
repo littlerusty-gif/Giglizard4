@@ -2,6 +2,7 @@ import React, { useState, useEffect, useMemo } from "react";
 import { Venue, UserAccount } from "../types";
 import { MUSIC_VENUES } from "../data/venues";
 import { supabase, buildVenueCompositeKey, getCachedDatabaseVenues } from "../lib/supabase";
+import { isVerifiedVenue, normalizeVerifiedVenue } from "../utils/directoryVerification";
 import {
   ProgrammaticVenueRoute,
   buildCanonicalVenuePath,
@@ -83,7 +84,7 @@ export default function CityVenueDirectory({
   const initialLocalMatches = useMemo(() => {
     const stateRe = new RegExp(`,\\s*${stateCode}(?:\\s|,|$)`, "i");
     return MUSIC_VENUES.filter(v => {
-      if ((v as any).isPrivate || (v as any).venueType === "house_show") return false;
+      if (!isVerifiedVenue(v)) return false;
       const matchState = v.state?.toUpperCase() === stateCode || (!v.state && stateRe.test(v.address || ""));
       if (isStateHub) return matchState;
       const matchCity = v.city?.toLowerCase() === city.toLowerCase() || v.address?.toLowerCase().includes(city.toLowerCase());
@@ -143,15 +144,8 @@ export default function CityVenueDirectory({
           console.warn("[CityVenueDirectory] Notice fetching Supabase venues:", e);
         }
 
-        // Also check cached database venues
+        // Also check cached verified database venues
         const cachedDbVenues = getCachedDatabaseVenues();
-
-        // Check local custom venues submitted by users
-        let customList: Venue[] = [];
-        try {
-          const savedCustom = localStorage.getItem("custom_venues_v1");
-          if (savedCustom) customList = JSON.parse(savedCustom);
-        } catch (_) {}
 
         // Helper to check if a venue matches current state (or city+state)
         const stateRe = new RegExp(`,\\s*${stateCode.toUpperCase()}(?:\\s|,|$)`, "i");
@@ -169,38 +163,16 @@ export default function CityVenueDirectory({
           return cityMatches && stateMatches;
         };
 
-        // 2. Query matching local curated venues
+        // 2. Query matching local curated verified venues
         const localMatches = MUSIC_VENUES.filter(v => {
-          if ((v as any).isPrivate || (v as any).venueType === "house_show") return false;
+          if (!isVerifiedVenue(v)) return false;
           return matchesCurrentCity(v.city, v.state, v.address);
         });
 
-        // 3. Collect matching database and custom venues (prioritized at top)
+        // 3. Collect matching verified database venues (prioritized at top)
         const dbAndCustomMatches: VenueRecord[] = [];
 
-        // Add custom venues first
-        for (const cv of customList) {
-          if (matchesCurrentCity(cv.city, cv.state, cv.address)) {
-            dbAndCustomMatches.push({
-              id: cv.id,
-              name: cv.name,
-              city: cv.city || city,
-              state: cv.state || stateCode,
-              address: cv.address || `${city}, ${stateCode}`,
-              booking_email: cv.contactEmail || "booking@giglizard.us",
-              website: cv.website || null,
-              capacity: cv.capacity || 200,
-              genres_accepted: Array.isArray(cv.genres) ? cv.genres : ["Live Music"],
-              age_limit: "21+",
-              hasPA: cv.hasPA !== false,
-              hasLighting: cv.hasLighting !== false,
-              description: cv.description || `Independent live music stage in ${city}, ${stateCode}.`,
-              phone: cv.contactPhone || null
-            });
-          }
-        }
-
-        // Add Supabase database venues
+        // Add verified Supabase database venues only
         const allDbRows = [...supaVenues, ...cachedDbVenues.map(cv => ({
           id: cv.id,
           name: cv.name,
@@ -218,31 +190,47 @@ export default function CityVenueDirectory({
           phone: cv.contactPhone
         }))];
 
-        for (const sv of allDbRows) {
-          if (!sv || !sv.name) continue;
-          if (matchesCurrentCity(sv.city, sv.state, sv.address)) {
+        for (const rawSv of allDbRows) {
+          if (!rawSv || !rawSv.name) continue;
+          const normalized = normalizeVerifiedVenue({
+            id: String(rawSv.id || ""),
+            name: rawSv.name,
+            city: rawSv.city || "",
+            state: rawSv.state || "",
+            address: rawSv.address || "",
+            capacity: Number(rawSv.capacity) || 250,
+            genres: Array.isArray(rawSv.genres_accepted) ? rawSv.genres_accepted : ["Live Music"],
+            contactEmail: rawSv.booking_email || rawSv.email || "",
+            website: rawSv.website || undefined,
+            description: rawSv.description || "",
+            hasPA: rawSv.hasPA !== false,
+            hasLighting: rawSv.hasLighting !== false
+          });
+          if (!isVerifiedVenue(normalized)) continue;
+
+          if (matchesCurrentCity(normalized.city, normalized.state, normalized.address)) {
             let genresList: string[] = ["Rock", "Indie", "Alternative"];
-            if (Array.isArray(sv.genres_accepted) && sv.genres_accepted.length > 0) {
-              genresList = sv.genres_accepted;
-            } else if (typeof sv.genres_accepted === "string") {
-              genresList = sv.genres_accepted.split(",").map((g: string) => g.trim()).filter(Boolean);
+            if (Array.isArray(rawSv.genres_accepted) && rawSv.genres_accepted.length > 0) {
+              genresList = rawSv.genres_accepted;
+            } else if (typeof rawSv.genres_accepted === "string") {
+              genresList = rawSv.genres_accepted.split(",").map((g: string) => g.trim()).filter(Boolean);
             }
 
             dbAndCustomMatches.push({
-              id: sv.id || `v-${Math.random()}`,
-              name: sv.name,
-              city: sv.city || city,
-              state: sv.state || stateCode,
-              address: sv.address || `${city}, ${stateCode}`,
-              booking_email: sv.booking_email || sv.email || "booking@giglizard.us",
-              website: sv.website || null,
-              capacity: Number(sv.capacity) || 250,
+              id: rawSv.id || `v-${Math.random()}`,
+              name: normalized.name,
+              city: normalized.city || city,
+              state: normalized.state || stateCode,
+              address: normalized.address || `${city}, ${stateCode}`,
+              booking_email: normalized.contactEmail || "",
+              website: normalized.website || null,
+              capacity: Number(rawSv.capacity) || 250,
               genres_accepted: genresList,
-              age_limit: sv.age_limit || "21+",
-              hasPA: sv.hasPA !== false,
-              hasLighting: sv.hasLighting !== false,
-              description: sv.description || `Independent live music stage in ${city}, ${stateCode}. Host to touring acts, regional showcases, and DIY concerts.`,
-              phone: sv.phone || null
+              age_limit: rawSv.age_limit || "21+",
+              hasPA: rawSv.hasPA !== false,
+              hasLighting: rawSv.hasLighting !== false,
+              description: rawSv.description || `Independent live music stage in ${city}, ${stateCode}. Host to touring acts, regional showcases, and DIY concerts.`,
+              phone: rawSv.phone && !String(rawSv.phone).includes("555") ? rawSv.phone : null
             });
           }
         }

@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { Venue, UserAccount } from "../types";
 import { MUSIC_VENUES } from "../data/venues";
-import { Search, MapPin, Mail, Phone, Globe, Volume2, Lightbulb, Ticket, Users, AlertTriangle, PlusCircle, Check, Lock, Sparkles, ShieldCheck, ShieldAlert, KeyRound, RefreshCw, Star, MessageSquare, Compass, ArrowRight, X } from "lucide-react";
+import { Search, MapPin, Mail, Phone, Globe, Volume2, Lightbulb, Ticket, Users, AlertTriangle, PlusCircle, Check, Lock, Sparkles, ShieldCheck, ShieldAlert, KeyRound, RefreshCw, Star, MessageSquare, Compass, ArrowRight, X, Navigation } from "lucide-react";
 import ProtectedContact from "./ProtectedContact";
 import SecurityShieldModal from "./SecurityShieldModal";
 import CaptchaChallenge from "./CaptchaChallenge";
@@ -11,9 +11,6 @@ import { getRatingStats } from "../utils/reviewsManager";
 import { sanitizeInputText, escapeRegexSpecial, detectAutomatedBot, checkRapidHarvestingAttempt } from "../utils/antiScrape";
 import { getOwnerVenueEdits, getOwnerDeletedVenueIds, isEmailAlreadyRegistered, normalizeEmail } from "../utils/directoryStore";
 import { 
-  fetchProfiles, 
-  profileToVenue, 
-  getCachedProfiles, 
   insertProfile, 
   fetchAllVenuesFromDatabase, 
   getCachedDatabaseVenues,
@@ -23,6 +20,16 @@ import {
   supabase
 } from "../lib/supabase";
 import { CONTINENTAL_US_STATES } from "../constants/states";
+import { isVerifiedVenue, normalizeVerifiedVenue } from "../utils/directoryVerification";
+import {
+  VENUE_SEARCH_RADIUS_MILES,
+  GeoLocationMatch,
+  calculateDistanceMiles,
+  getVenueCoordinates,
+  resolveLocalLocationCoordinates,
+  resolveLocationCoordinates,
+  getVerifiedCitySuggestions
+} from "../utils/geoRadius";
 import {
   ProgrammaticVenueRoute,
   POPULAR_TOURING_CITIES,
@@ -54,11 +61,22 @@ export default function VenueDirectory({
 }: VenueDirectoryProps) {
   const { venueCountStr, bandCountStr } = useDirectoryCounts();
   const [venues, setVenues] = useState<Venue[]>([]);
+  // Draft filter inputs (controlled by the filter bar before clicking "Search Venues")
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedGenre, setSelectedGenre] = useState("All");
   const [selectedState, setSelectedState] = useState("All");
   const [selectedCapacity, setSelectedCapacity] = useState("All");
   const [selectedRatingFilter, setSelectedRatingFilter] = useState("All");
+
+  // Applied search criteria (committed when clicking "Search Venues" or navigating to a city/genre route)
+  const [appliedSearchTerm, setAppliedSearchTerm] = useState("");
+  const [appliedGenre, setAppliedGenre] = useState("All");
+  const [appliedState, setAppliedState] = useState("All");
+  const [appliedCapacity, setAppliedCapacity] = useState("All");
+  const [appliedRatingFilter, setAppliedRatingFilter] = useState("All");
+  const [appliedLocationCenter, setAppliedLocationCenter] = useState<GeoLocationMatch | null>(null);
+  const [hasExecutedSearch, setHasExecutedSearch] = useState(false);
+  const [isSearchingLocation, setIsSearchingLocation] = useState(false);
   const [showAllVenuesExplicitly, setShowAllVenuesExplicitly] = useState(false);
 
   const [showAddForm, setShowAddForm] = useState(false);
@@ -132,21 +150,25 @@ export default function VenueDirectory({
   // Synchronize filters when programmatic route changes (e.g. /venues/austin-tx, /venues/rock/chicago)
   useEffect(() => {
     if (programmaticRoute) {
-      if (programmaticRoute.city) {
-        setSearchTerm(programmaticRoute.city);
-      } else {
-        setSearchTerm("");
-      }
-      if (programmaticRoute.stateCode) {
-        setSelectedState(programmaticRoute.stateCode);
-      } else {
-        setSelectedState("All");
-      }
-      if (programmaticRoute.genre) {
-        setSelectedGenre(programmaticRoute.genre);
-      } else {
-        setSelectedGenre("All");
-      }
+      const nextCity = programmaticRoute.city || "";
+      const nextState = programmaticRoute.stateCode || "All";
+      const nextGenre = programmaticRoute.genre || "All";
+
+      setSearchTerm(nextCity);
+      setSelectedState(nextState);
+      setSelectedGenre(nextGenre);
+      setSelectedCapacity("All");
+      setSelectedRatingFilter("All");
+
+      setAppliedSearchTerm(nextCity);
+      setAppliedState(nextState);
+      setAppliedGenre(nextGenre);
+      setAppliedCapacity("All");
+      setAppliedRatingFilter("All");
+      setAppliedLocationCenter(
+        nextCity ? resolveLocalLocationCoordinates(nextCity, nextState) : null
+      );
+      setHasExecutedSearch(Boolean(nextCity || nextState !== "All" || nextGenre !== "All"));
     }
   }, [programmaticRoute]);
 
@@ -154,19 +176,23 @@ export default function VenueDirectory({
     let isMounted = true;
 
     const loadVenues = async () => {
-      const saved = localStorage.getItem("custom_venues_v1");
-
-      let customList: Venue[] = [];
-      if (saved) {
-        try {
-          customList = JSON.parse(saved);
-        } catch (e) {
-          console.error(e);
+      // Purge any legacy unverified/test entries from localStorage caches
+      try {
+        const saved = localStorage.getItem("custom_venues_v1");
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed)) {
+            const verifiedCustom = parsed
+              .map(normalizeVerifiedVenue)
+              .filter((v) => isVerifiedVenue(v));
+            if (verifiedCustom.length !== parsed.length) {
+              localStorage.setItem("custom_venues_v1", JSON.stringify(verifiedCustom));
+            }
+          }
         }
-      }
+      } catch (_) {}
 
-      // Query live venues directly from Supabase `venues` table on mount
-      let supabaseVenues: Venue[] = [];
+      // Query ONLY verified live venues from Supabase `venues` table on mount (never unverified user profiles)
       let databaseVenues: Venue[] = getCachedDatabaseVenues();
       try {
         const { data: dbVenues, error: dbError } = await supabase
@@ -175,63 +201,38 @@ export default function VenueDirectory({
           .order("created_at", { ascending: false });
 
         if (!dbError && dbVenues && Array.isArray(dbVenues) && dbVenues.length > 0) {
-          databaseVenues = dbVenues.map((v: any) => ({
-            id: String(v.id || `v-${Date.now()}`),
-            name: v.name || "Music Venue",
-            city: v.city || "Seattle",
-            state: v.state || "WA",
-            address: v.address || `${v.city || "Seattle"}, ${v.state || "WA"}`,
-            genres: Array.isArray(v.genres_accepted) 
-              ? v.genres_accepted 
-              : (typeof v.genres_accepted === "string" ? v.genres_accepted.split(",").map((g: string) => g.trim()).filter(Boolean) : ["Live Music"]),
-            capacity: Number(v.capacity) || 150,
-            contactEmail: v.booking_email || v.email || "booking@giglizard.us",
-            contactPhone: v.phone || "Inquire",
-            description: v.description || `[Capacity: ${v.capacity || 150} guests] Live music stage.`,
-            website: v.website || "www.inquire-booking.com",
-            hasPA: v.hasPA !== false,
-            hasLighting: v.hasLighting !== false
-          }));
+          databaseVenues = dbVenues
+            .map((v: any) =>
+              normalizeVerifiedVenue({
+                id: String(v.id || `v-${Date.now()}`),
+                name: v.name || "Music Venue",
+                city: v.city || "",
+                state: v.state || "",
+                address: v.address || `${v.city || ""}, ${v.state || ""}`.trim(),
+                genres: Array.isArray(v.genres_accepted)
+                  ? v.genres_accepted
+                  : typeof v.genres_accepted === "string"
+                  ? v.genres_accepted.split(",").map((g: string) => g.trim()).filter(Boolean)
+                  : ["Live Music"],
+                capacity: Number(v.capacity) || 150,
+                contactEmail: v.booking_email || v.email || "",
+                contactPhone: v.phone && !String(v.phone).includes("555") ? v.phone : undefined,
+                description: v.description || `[Capacity: ${v.capacity || 150} guests] Verified live music stage.`,
+                website: v.website || undefined,
+                hasPA: v.hasPA !== false,
+                hasLighting: v.hasLighting !== false
+              })
+            )
+            .filter((venue) => isVerifiedVenue(venue));
         } else if (databaseVenues.length === 0) {
           databaseVenues = await fetchAllVenuesFromDatabase();
-        }
-
-        const liveProfiles = await fetchProfiles();
-        if (isMounted) {
-          supabaseVenues = liveProfiles
-            .filter(p => (p.type || p.role) === "Venue")
-            .map(profileToVenue);
         }
       } catch (err) {
         console.warn("Notice querying Supabase venues on mount:", err);
       }
 
-      let userVenueList: Venue[] = [];
-      if (currentAccount && currentAccount.type === "Venue" && currentAccount.name) {
-        const userVenueObj: Venue = {
-          id: `venue-user-${currentAccount.name.toLowerCase().replace(/\s+/g, "-")}`,
-          name: currentAccount.name,
-          capacity: currentAccount.capacity || 150,
-          address: currentAccount.address || "123 Music Ave",
-          city: currentAccount.city || "Seattle, WA",
-          genres: currentAccount.genre ? currentAccount.genre.split(",").map(g => g.trim()).filter(Boolean) : ["Live Music"],
-          contactEmail: currentAccount.contactEmail || "",
-          contactPhone: currentAccount.contactPhone || "Inquire",
-          description: currentAccount.bio || "Live music performance space.",
-          website: currentAccount.website || "www.inquire-booking.com",
-          hasPA: currentAccount.hasPA ?? true,
-          hasLighting: currentAccount.hasLighting ?? true
-        };
-        userVenueList = [userVenueObj];
-      }
-
-      // Merge newly fetched Supabase venues with local bundled venues (MUSIC_VENUES) & custom venues
-      // Deduplicating by composite key `${name}-${city}-${state}` and placing newly submitted/database venues at the top
-      const initialMerged = mergeVenuesWithBundled(
-        databaseVenues,
-        MUSIC_VENUES,
-        [...userVenueList, ...customList, ...supabaseVenues]
-      ).filter(v => !(v as any).isPrivate && (v as any).venueType !== "house_show");
+      // Merge verified Supabase venues with curated verified MUSIC_VENUES only
+      const initialMerged = mergeVenuesWithBundled(databaseVenues, MUSIC_VENUES, []);
 
       const deletedIds = new Set(getOwnerDeletedVenueIds());
       const ownerEdits = getOwnerVenueEdits();
@@ -240,6 +241,9 @@ export default function VenueDirectory({
       const deduplicatedVenues: Venue[] = [];
       for (let v of initialMerged) {
         if (!v || !v.name) continue;
+        v = normalizeVerifiedVenue(v);
+        if (!isVerifiedVenue(v)) continue;
+
         const compositeKey = buildVenueCompositeKey(v.name, v.city, v.state);
         const nameLower = (v.name || "").trim().toLowerCase();
 
@@ -251,6 +255,8 @@ export default function VenueDirectory({
         } else if (nameLower && ownerEdits[nameLower]) {
           v = { ...v, ...ownerEdits[nameLower] };
         }
+        if (!isVerifiedVenue(v)) continue;
+
         if (compositeKey && !seenVenueKeys.has(compositeKey)) {
           seenVenueKeys.add(compositeKey);
           deduplicatedVenues.push(v);
@@ -436,69 +442,192 @@ export default function VenueDirectory({
 
   const genres = ["All", "Grunge", "Punk", "Alternative Rock", "Indie Rock", "Synthwave", "Folk", "Acoustic", "Electronic", "Psychedelic", "Metal", "Jazz"];
 
-  const filteredVenues = venues.filter((venue) => {
-    // 1. Genre filter
-    const matchesGenre = selectedGenre === "All" || venue.genres.includes(selectedGenre);
-    
-    // 2. State filter (All 48 continental states + DC)
-    let matchesState = true;
-    if (selectedState !== "All") {
-      const st = selectedState.toUpperCase();
-      matchesState = (venue.state?.toUpperCase() === st) ||
-        venue.address.toUpperCase().includes(`, ${st}`) ||
-        venue.city.toUpperCase().includes(`, ${st}`) ||
-        venue.id.toLowerCase().startsWith(`${st.toLowerCase()}-`);
+  const citySuggestions = React.useMemo(() => getVerifiedCitySuggestions(venues), [venues]);
+
+  const handleExecuteVenueSearch = async (e?: React.FormEvent) => {
+    if (e) e.preventDefault();
+
+    const trimmedQuery = searchTerm.trim();
+    setAppliedSearchTerm(trimmedQuery);
+    setAppliedState(selectedState);
+    setAppliedGenre(selectedGenre);
+    setAppliedCapacity(selectedCapacity);
+    setAppliedRatingFilter(selectedRatingFilter);
+    setHasExecutedSearch(true);
+    setShowAllVenuesExplicitly(true);
+
+    if (trimmedQuery) {
+      // Check if user typed a known city/location immediately
+      const localMatch = resolveLocalLocationCoordinates(trimmedQuery, selectedState);
+      if (localMatch) {
+        setAppliedLocationCenter(localMatch);
+        return;
+      }
+
+      // Check if user specifically typed a venue name rather than a city/ZIP
+      const lowerQ = trimmedQuery.toLowerCase();
+      const matchesVenueNameDirectly = venues.some((v) =>
+        v.name.toLowerCase().includes(lowerQ)
+      );
+      if (matchesVenueNameDirectly && !/^\d{5}$/.test(trimmedQuery) && !trimmedQuery.includes(",")) {
+        setAppliedLocationCenter(null);
+        return;
+      }
+
+      // Fallback to server geocode for unlisted towns or ZIP codes so 50-mile radius works anywhere
+      setIsSearchingLocation(true);
+      try {
+        const resolved = await resolveLocationCoordinates(trimmedQuery, selectedState);
+        setAppliedLocationCenter(resolved);
+      } finally {
+        setIsSearchingLocation(false);
+      }
+    } else {
+      setAppliedLocationCenter(null);
+    }
+  };
+
+  const handleResetVenueSearch = () => {
+    setSearchTerm("");
+    setSelectedState("All");
+    setSelectedGenre("All");
+    setSelectedCapacity("All");
+    setSelectedRatingFilter("All");
+    setAppliedSearchTerm("");
+    setAppliedState("All");
+    setAppliedGenre("All");
+    setAppliedCapacity("All");
+    setAppliedRatingFilter("All");
+    setAppliedLocationCenter(null);
+    setHasExecutedSearch(false);
+    setShowAllVenuesExplicitly(false);
+  };
+
+  const filteredVenueResults: Array<{ venue: Venue; distanceMiles: number | null }> = React.useMemo(() => {
+    const matchesList: Array<{ venue: Venue; distanceMiles: number | null }> = [];
+
+    for (const venue of venues) {
+      // 1. Genre filter
+      const matchesGenre = appliedGenre === "All" || venue.genres.includes(appliedGenre);
+      if (!matchesGenre) continue;
+
+      // 2. Capacity filter
+      let matchesCapacity = true;
+      if (appliedCapacity === "small") {
+        matchesCapacity = venue.capacity < 150;
+      } else if (appliedCapacity === "medium") {
+        matchesCapacity = venue.capacity >= 150 && venue.capacity <= 300;
+      } else if (appliedCapacity === "large") {
+        matchesCapacity = venue.capacity > 300;
+      }
+      if (!matchesCapacity) continue;
+
+      // 3. Rating filter
+      if (appliedRatingFilter !== "All") {
+        const stats = getRatingStats(venue.id, venue.name, "venue");
+        const minRating = parseFloat(appliedRatingFilter);
+        if (stats.average < minRating) continue;
+      }
+
+      // 4. Location + 50-mile radius OR State / Text filter
+      let distanceMiles: number | null = null;
+
+      if (appliedLocationCenter) {
+        const coords = getVenueCoordinates(venue);
+        if (coords) {
+          distanceMiles = calculateDistanceMiles(
+            appliedLocationCenter.lat,
+            appliedLocationCenter.lng,
+            coords.lat,
+            coords.lng
+          );
+        }
+
+        const withinRadius = distanceMiles !== null && distanceMiles <= VENUE_SEARCH_RADIUS_MILES;
+        const cleanQuery = appliedSearchTerm.trim().toLowerCase();
+        const directNameOrCityMatch =
+          Boolean(cleanQuery) &&
+          (venue.name.toLowerCase().includes(cleanQuery) ||
+            (appliedLocationCenter.city &&
+              venue.city.toLowerCase() === appliedLocationCenter.city.toLowerCase() &&
+              (!appliedLocationCenter.state ||
+                !venue.state ||
+                venue.state.toUpperCase() === appliedLocationCenter.state.toUpperCase())));
+
+        if (!withinRadius && !directNameOrCityMatch) {
+          continue;
+        }
+      } else {
+        // State filter (when not doing a 50-mile radius search across nearby cities/borders)
+        if (appliedState !== "All") {
+          const st = appliedState.toUpperCase();
+          const matchesState =
+            venue.state?.toUpperCase() === st ||
+            venue.address.toUpperCase().includes(`, ${st}`) ||
+            venue.city.toUpperCase().includes(`, ${st}`) ||
+            venue.id.toLowerCase().startsWith(`${st.toLowerCase()}-`);
+          if (!matchesState) continue;
+        }
+
+        // Keyword / venue name search match
+        if (appliedSearchTerm.trim()) {
+          const targetText = `${venue.name} ${venue.city} ${venue.state || ""} ${venue.address} ${venue.genres.join(" ")} ${venue.description} ${venue.contactEmail}`.toLowerCase();
+          const cleanSearch = appliedSearchTerm.toLowerCase().replace(/[,]+/g, " ").trim();
+          const searchTokens = cleanSearch.split(/\s+/).filter(Boolean);
+
+          const matchesSearch = searchTokens.every((token) => {
+            if (token === "ca" || token === "california") {
+              return venue.state?.toLowerCase() === "ca" || targetText.includes("ca") || targetText.includes("california");
+            }
+            if (token === "la") {
+              return venue.city?.toLowerCase() === "los angeles" || venue.state?.toLowerCase() === "la" || targetText.includes("la");
+            }
+            return targetText.includes(token);
+          });
+          if (!matchesSearch) continue;
+        }
+      }
+
+      matchesList.push({ venue, distanceMiles });
     }
 
-    // 3. Search match
-    let matchesSearch = true;
-    if (searchTerm.trim()) {
-      const targetText = `${venue.name} ${venue.city} ${venue.state || ""} ${venue.address} ${venue.genres.join(" ")} ${venue.description} ${venue.contactEmail}`.toLowerCase();
-      const cleanSearch = searchTerm.toLowerCase().replace(/[,]+/g, " ").trim();
-      const searchTokens = cleanSearch.split(/\s+/).filter(Boolean);
-      
-      matchesSearch = searchTokens.every(token => {
-        if (token === "ca" || token === "california") {
-          return venue.state?.toLowerCase() === "ca" || targetText.includes("ca") || targetText.includes("california");
-        }
-        if (token === "la") {
-          return (venue.city?.toLowerCase() === "los angeles") || (venue.state?.toLowerCase() === "la") || targetText.includes("la");
-        }
-        return targetText.includes(token);
+    // Sort closest-first when a 50-mile location radius search is active
+    if (appliedLocationCenter) {
+      matchesList.sort((a, b) => {
+        const da = a.distanceMiles ?? 9999;
+        const db = b.distanceMiles ?? 9999;
+        if (da !== db) return da - db;
+        return a.venue.name.localeCompare(b.venue.name);
       });
     }
 
-    // 4. Capacity filter
-    let matchesCapacity = true;
-    if (selectedCapacity === "small") {
-      matchesCapacity = venue.capacity < 150;
-    } else if (selectedCapacity === "medium") {
-      matchesCapacity = venue.capacity >= 150 && venue.capacity <= 300;
-    } else if (selectedCapacity === "large") {
-      matchesCapacity = venue.capacity > 300;
-    }
+    return matchesList;
+  }, [
+    venues,
+    appliedGenre,
+    appliedCapacity,
+    appliedRatingFilter,
+    appliedLocationCenter,
+    appliedState,
+    appliedSearchTerm,
+    reviewsVersion
+  ]);
 
-    if (!matchesGenre || !matchesState || !matchesSearch || !matchesCapacity) return false;
-
-    // 5. Rating filter
-    if (selectedRatingFilter !== "All") {
-      const stats = getRatingStats(venue.id, venue.name, "venue");
-      const minRating = parseFloat(selectedRatingFilter);
-      if (stats.average < minRating) return false;
-    }
-
-    return true;
-  });
-
-  const isSearchActive = Boolean(
-    searchTerm.trim().length > 0 ||
-    selectedState !== "All" ||
-    selectedGenre !== "All" ||
-    selectedCapacity !== "All" ||
-    selectedRatingFilter !== "All"
+  const filteredVenues = React.useMemo(
+    () => filteredVenueResults.map((r) => r.venue),
+    [filteredVenueResults]
   );
 
-  const shouldShowVenues = isSearchActive || showAllVenuesExplicitly;
+  const isSearchActive = Boolean(
+    hasExecutedSearch &&
+    (appliedSearchTerm.trim().length > 0 ||
+      appliedState !== "All" ||
+      appliedGenre !== "All" ||
+      appliedCapacity !== "All" ||
+      appliedRatingFilter !== "All")
+  );
+
+  const shouldShowVenues = hasExecutedSearch || showAllVenuesExplicitly;
 
   const renderExploreSection = () => (
     <section className="bg-[#11161C] rounded-2xl border border-white/10 p-6 md:p-8 space-y-6" id="programmatic-venue-seo-index">
@@ -1013,14 +1142,18 @@ export default function VenueDirectory({
       )}
 
       {/* Search and Filters Bar */}
-      <div className="bg-[#11161C] rounded-2xl border border-white/10 p-5 space-y-4" id="venue-filter-box">
+      <form
+        onSubmit={handleExecuteVenueSearch}
+        className="bg-[#11161C] rounded-2xl border border-white/10 p-5 space-y-4"
+        id="venue-filter-box"
+      >
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2" id="dir-filter-title-row">
           <h2 className="font-display uppercase text-lg font-bold text-white tracking-tight" id="dir-filter-title">
-            Filter Live Stages
+            Filter Verified Live Stages
           </h2>
           <span className="text-xs text-slate-400 flex items-center gap-1.5 select-none">
             <ShieldCheck className="w-3.5 h-3.5 text-[#4ADE80]" />
-            <span>Anti-Scraping Active · Verified Direct Inboxes</span>
+            <span>Verified Venues Only · 50-Mile Radius Search</span>
           </span>
         </div>
 
@@ -1030,11 +1163,17 @@ export default function VenueDirectory({
             <input
               type="text"
               id="venue-keyword-search"
-              placeholder="Search stage name, city, vibe..."
+              list="verified-venue-cities-list"
+              placeholder="City, ZIP, or stage name (e.g. Bellingham, WA)"
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               className="w-full text-sm pl-9 pr-3 py-2.5 bg-[#0B0E11] border border-white/15 rounded-xl text-white placeholder:text-slate-500 focus:outline-hidden focus:border-[#4ADE80]"
             />
+            <datalist id="verified-venue-cities-list">
+              {citySuggestions.map((cityLabel) => (
+                <option key={cityLabel} value={cityLabel} />
+              ))}
+            </datalist>
           </div>
 
           <div id="state-select-wrap">
@@ -1095,7 +1234,43 @@ export default function VenueDirectory({
             </select>
           </div>
         </div>
-      </div>
+
+        {/* Search Venues Action Row directly under City, State, Genre, Capacity, Rating */}
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2 border-t border-white/[0.08]" id="venue-search-action-row">
+          <div className="flex flex-wrap items-center gap-2.5">
+            <button
+              type="submit"
+              id="btn-search-venues"
+              disabled={isSearchingLocation}
+              className="px-6 py-2.5 rounded-full bg-[#4ADE80] hover:bg-[#5CE68F] text-[#0B0E11] text-sm font-bold transition-colors flex items-center gap-2 cursor-pointer disabled:opacity-60"
+            >
+              {isSearchingLocation ? (
+                <RefreshCw className="w-4 h-4 animate-spin" />
+              ) : (
+                <Search className="w-4 h-4" />
+              )}
+              <span>{isSearchingLocation ? "Searching Stages..." : "Search Venues"}</span>
+            </button>
+
+            {(shouldShowVenues || searchTerm || selectedState !== "All" || selectedGenre !== "All" || selectedCapacity !== "All" || selectedRatingFilter !== "All") && (
+              <button
+                type="button"
+                id="btn-clear-venue-filters"
+                onClick={handleResetVenueSearch}
+                className="px-4 py-2.5 rounded-full bg-white/[0.06] hover:bg-white/[0.12] border border-white/15 text-slate-200 text-xs font-semibold transition-colors flex items-center gap-1.5 cursor-pointer"
+              >
+                <X className="w-3.5 h-3.5 text-slate-400" />
+                <span>Reset</span>
+              </button>
+            )}
+          </div>
+
+          <p className="text-xs text-slate-400 flex items-center gap-1.5">
+            <Navigation className="w-3.5 h-3.5 text-[#4ADE80] shrink-0" />
+            <span>Automatically includes all verified stages within {VENUE_SEARCH_RADIUS_MILES} miles of your selected location.</span>
+          </p>
+        </div>
+      </form>
 
       {/* 1. Default State: Show Explore by City & Genre and Browse All button */}
       {!shouldShowVenues && (
@@ -1103,19 +1278,28 @@ export default function VenueDirectory({
           <div className="bg-[#11161C] border border-white/10 rounded-2xl p-5 md:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="space-y-1">
               <h3 className="font-display uppercase text-xl font-bold text-white tracking-tight">
-                Pick a City Hub or Browse Every Stage
+                Pick a City Hub or Browse Every Verified Stage
               </h3>
               <p className="text-sm text-slate-400 max-w-xl leading-relaxed">
-                Choose a touring city, genre circuit, or state below—or open the full searchable Lower 48 directory.
+                Choose a touring city, genre circuit, or state below—or open the full searchable Lower 48 directory of verified venues.
               </p>
             </div>
             <button
               type="button"
               id="btn-browse-all-stages"
-              onClick={() => setShowAllVenuesExplicitly(true)}
+              onClick={() => {
+                setHasExecutedSearch(false);
+                setAppliedSearchTerm("");
+                setAppliedState("All");
+                setAppliedGenre("All");
+                setAppliedCapacity("All");
+                setAppliedRatingFilter("All");
+                setAppliedLocationCenter(null);
+                setShowAllVenuesExplicitly(true);
+              }}
               className="px-5 py-2.5 rounded-full bg-[#4ADE80] hover:bg-[#5CE68F] text-[#0B0E11] text-sm font-bold transition-colors flex items-center gap-1.5 shrink-0 self-start sm:self-auto cursor-pointer"
             >
-              <span>Browse All {venueCountStr} Stages</span>
+              <span>Browse All {venues.length || venueCountStr} Verified Stages</span>
               <ArrowRight className="w-4 h-4" />
             </button>
           </div>
@@ -1130,26 +1314,21 @@ export default function VenueDirectory({
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-[#11161C] border border-white/10 rounded-2xl p-4 md:px-5 text-xs">
             <div className="flex items-center gap-2.5 flex-wrap">
               <span className="font-mono font-bold text-[#4ADE80] text-sm">
-                {filteredVenues.length} {filteredVenues.length === 1 ? "Stage" : "Stages"} Found
+                {filteredVenueResults.length} Verified {filteredVenueResults.length === 1 ? "Stage" : "Stages"} Found
               </span>
               <span className="text-slate-400">
-                {isSearchActive
-                  ? "matching your search filters"
-                  : "showing all continental USA live music stages"}
+                {appliedLocationCenter
+                  ? `within ${VENUE_SEARCH_RADIUS_MILES} miles of ${appliedLocationCenter.label}`
+                  : isSearchActive
+                  ? "matching your search criteria"
+                  : "showing all verified continental USA live music stages"}
               </span>
             </div>
 
             <button
               type="button"
               id="btn-reset-venue-search"
-              onClick={() => {
-                setSearchTerm("");
-                setSelectedState("All");
-                setSelectedGenre("All");
-                setSelectedCapacity("All");
-                setSelectedRatingFilter("All");
-                setShowAllVenuesExplicitly(false);
-              }}
+              onClick={handleResetVenueSearch}
               className="px-4 py-1.5 rounded-full bg-white/[0.06] hover:bg-white/[0.12] border border-white/15 text-slate-200 font-semibold text-xs flex items-center gap-1.5 transition-colors self-start sm:self-auto cursor-pointer"
             >
               <X className="w-3.5 h-3.5 text-slate-400" />
@@ -1178,7 +1357,7 @@ export default function VenueDirectory({
               <span>(206) 019-9999</span>
             </div>
 
-            {filteredVenues.map((v) => {
+            {filteredVenueResults.map(({ venue: v, distanceMiles }) => {
               const isChosen = selectedVenueId === v.id;
               const stats = getRatingStats(v.id, v.name, "venue");
               const canonicalVenuePath = buildCanonicalVenuePath(v);
@@ -1212,12 +1391,21 @@ export default function VenueDirectory({
                         </h3>
                         <p className="text-xs text-slate-400 flex items-center gap-1 mt-1" id={`venue-loc-${v.id}`}>
                           <MapPin className="w-3.5 h-3.5 text-[#4ADE80] shrink-0" />
-                          <span className="truncate">{v.city} · {v.address}</span>
+                          <span className="truncate">
+                            {v.city}{v.state && !v.city.includes(",") ? `, ${v.state}` : ""} · {v.address}
+                          </span>
                         </p>
                       </div>
-                      <span className="text-xs font-mono font-bold text-[#4ADE80] shrink-0" id={`venue-cap-${v.id}`}>
-                        {v.capacity} Cap
-                      </span>
+                      <div className="flex flex-col items-end gap-1 shrink-0">
+                        <span className="text-xs font-mono font-bold text-[#4ADE80]" id={`venue-cap-${v.id}`}>
+                          {v.capacity} Cap
+                        </span>
+                        {distanceMiles !== null && (
+                          <span className="text-[11px] font-mono text-slate-300 bg-white/[0.06] border border-white/10 px-2 py-0.5 rounded-md">
+                            {distanceMiles < 1 ? "In City" : `${Math.round(distanceMiles)} mi away`}
+                          </span>
+                        )}
+                      </div>
                     </div>
 
                     <div className="flex items-center justify-between bg-[#0B0E11] border border-white/[0.08] px-3 py-2 rounded-xl">

@@ -428,37 +428,22 @@ export function calculateCorridorStops(
       return true;
     });
 
-    const suggestedVenues: TourVenueStop[] = matchedVenues.length > 0
-      ? matchedVenues.slice(0, 6).map(v => ({
-          id: v.id,
-          name: v.name,
-          city: v.city,
-          state: v.state || current.state,
-          country: v.country || (current.state === "BC" ? "CA" : "US"),
-          address: v.address,
-          capacity: v.capacity,
-          genres: v.genres,
-          contactEmail: v.contactEmail,
-          contactPhone: v.contactPhone,
-          hasPA: v.hasPA,
-          hasLighting: v.hasLighting,
-          description: v.description,
-          website: v.website
-        }))
-      : [
-          {
-            name: `${current.city} Live Stage & Hall`,
-            city: current.city,
-            address: `Downtown ${current.city}, ${current.state}`,
-            capacity: 200,
-            genres: ["Indie Rock", "Live Music", "Punk"],
-            contactEmail: `booking@${current.city.toLowerCase().replace(/[^a-z0-9]/g, "")}stage.com`,
-            contactPhone: "Inquire",
-            hasPA: true,
-            hasLighting: true,
-            description: `Centrally located live music venue in ${current.city}.`
-          }
-        ];
+    const suggestedVenues: TourVenueStop[] = matchedVenues.slice(0, 6).map(v => ({
+      id: v.id,
+      name: v.name,
+      city: v.city,
+      state: v.state || current.state,
+      country: v.country || (current.state === "BC" ? "CA" : "US"),
+      address: v.address,
+      capacity: v.capacity,
+      genres: v.genres,
+      contactEmail: v.contactEmail,
+      contactPhone: v.contactPhone,
+      hasPA: v.hasPA,
+      hasLighting: v.hasLighting,
+      description: v.description,
+      website: v.website
+    }));
 
     const lodgingOptions = findLodgingForCity(current.city, current.state);
 

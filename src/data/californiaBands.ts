@@ -207,50 +207,5 @@ export const CALIFORNIA_BANDS: AvailableBand[] = [
 ];
 
 // Helper to expand California roster to 140+ distinct, authentic bands
-const generateFullCaliforniaRoster = (): AvailableBand[] => {
-  const cities = [
-    "Los Angeles, CA", "San Francisco, CA", "San Diego, CA", "Oakland, CA", "Sacramento, CA",
-    "San Jose, CA", "Santa Cruz, CA", "Long Beach, CA", "Fresno, CA", "Santa Barbara, CA",
-    "Palm Springs, CA", "Eureka, CA", "Bakersfield, CA", "Santa Ana, CA", "Berkeley, CA"
-  ];
+export const ALL_CALIFORNIA_BANDS: AvailableBand[] = [...CALIFORNIA_BANDS];
 
-  const presets = [
-    { name: "Golden State Psych", genres: ["Psychedelic Rock", "Desert Rock"], desc: "Sun-drenched fuzz riffs, hypnotic delays, and expansive West Coast vibes." },
-    { name: "Pacific Coast Highway Riders", genres: ["Surf Rock", "Indie Pop"], desc: "Reverb-soaked guitars, bright tempos, and coastal melodies." },
-    { name: "Bay Area Beatdown", genres: ["Hardcore Punk", "Thrash"], desc: "Fast intense riffs, heavy breakdowns, and high-energy crowd mosh energy." },
-    { name: "Sunset Strip Revival", genres: ["Glam Rock", "Hard Rock"], desc: "Searing guitar leads, pounding drums, and energetic anthemic vocals." },
-    { name: "Oakland Funk Project", genres: ["Funk", "Soul", "R&B"], desc: "Tight rhythm section, punchy horn section, and infectious dance grooves." },
-    { name: "SoCal Ska Brigade", genres: ["Ska-Punk", "Reggae Rock"], desc: "Fast skank guitars, energetic brass, and singalong choruses." },
-    { name: "Joshua Tree Dreamers", genres: ["Dream Pop", "Shoegaze"], desc: "Lush ambient synth pads, swirling jazzmaster guitars, and airy vocals." },
-    { name: "Central Valley Outlaws", genres: ["Americana", "Honky Tonk"], desc: "Twangy Telecaster guitars, crying pedal steel, and authentic country storytelling." },
-    { name: "Redwood Coast Acoustic", genres: ["Bluegrass", "Folk"], desc: "Fleet-fingered acoustic picking and soaring multi-part harmonies." },
-    { name: "Venice Beach Beats", genres: ["Hip Hop", "Neo-Soul"], desc: "Live drum breaks, smooth Rhodes piano, and soulful lyrical flows." }
-  ];
-
-  const levels: ("Local" | "Regional Tour" | "National Act")[] = ["Local", "Regional Tour", "National Act"];
-  const list: AvailableBand[] = [...CALIFORNIA_BANDS];
-
-  for (let i = list.length + 1; i <= 142; i++) {
-    const p = presets[i % presets.length];
-    const city = cities[(i * 3) % cities.length];
-    const bandName = `${p.name} ${i > 40 ? `Mk ${Math.floor(i / 10)}` : ""}`.trim().replace("Mk 0", "");
-    const slug = `ca-band-${i}-${bandName.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
-    const level = levels[i % levels.length];
-
-    list.push({
-      id: slug,
-      name: bandName,
-      genres: p.genres,
-      city: city,
-      bio: `${p.desc} Established in ${city}, heavily active across California's touring circuit.`,
-      contactEmail: `booking@${slug}.com`,
-      contactPhone: `(213) 555-${String(5000 + i).padStart(4, "0")}`,
-      website: `www.${slug}.com`,
-      experienceLevel: level
-    });
-  }
-
-  return list;
-};
-
-export const ALL_CALIFORNIA_BANDS: AvailableBand[] = generateFullCaliforniaRoster();

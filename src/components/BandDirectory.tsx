@@ -35,6 +35,7 @@ import { getOwnerBandEdits, getOwnerDeletedBandIds, isEmailAlreadyRegistered, no
 import { fetchProfiles, profileToAvailableBand, insertProfile, fetchBandsFromDatabase, saveBandToDatabase, persistUserUnlocksToSupabase } from "../lib/supabase";
 import { updateAndAlphabetizeGenreDropdown, MASTER_GENRES, matchesMasterGenre } from "../utils/genreDropdown";
 import { CONTINENTAL_US_STATES, parseFreeformCityState, POPULAR_NATIONWIDE_HUBS } from "../constants/states";
+import { isTestOrFakeBand } from "../utils/directoryVerification";
 
 interface BandDirectoryProps {
   onUpdateAvailableBands?: (bands: AvailableBand[]) => void;
@@ -303,8 +304,8 @@ export default function BandDirectory({
           try {
             const parsed = JSON.parse(saved);
             if (Array.isArray(parsed)) {
-              // Filter out any banned bands such as sherie.szubski
-              customList = parsed.filter(b => !isBandBanned(b?.contactEmail, b?.name));
+              // Filter out banned and test/fake bands
+              customList = parsed.filter(b => !isBandBanned(b?.contactEmail, b?.name) && !isTestOrFakeBand(b));
               localStorage.setItem("custom_available_bands_v1", JSON.stringify(customList));
             }
           } catch (e) {
@@ -312,7 +313,7 @@ export default function BandDirectory({
           }
         }
 
-        // Include current logged-in Band account if not already in directory and not banned
+        // Include current logged-in Band account if not already in directory and not banned/test
         let userBandList: AvailableBand[] = [];
         if (currentAccount && currentAccount.type === "Band" && currentAccount.name && !isBandBanned(currentAccount.contactEmail, currentAccount.name)) {
           const userBandObj: AvailableBand = {
@@ -329,14 +330,16 @@ export default function BandDirectory({
             epkUrl: currentAccount.epkUrl,
             musicUrl: currentAccount.musicUrl
           };
-          userBandList = [userBandObj];
+          if (!isTestOrFakeBand(userBandObj)) {
+            userBandList = [userBandObj];
+          }
         }
 
         // Query live registered bands directly from public.bands table
         let dbBands: AvailableBand[] = [];
         try {
           const directBands = await fetchBandsFromDatabase();
-          dbBands = directBands.filter(b => !isBandBanned(b.contactEmail, b.name));
+          dbBands = directBands.filter(b => !isBandBanned(b.contactEmail, b.name) && !isTestOrFakeBand(b));
         } catch (err) {
           console.warn("Could not load direct public.bands:", err);
         }
@@ -347,13 +350,16 @@ export default function BandDirectory({
           const profiles = await fetchProfiles();
           supabaseBands = profiles
             .filter(p => (p.type || p.role) === "Band" && !isBandBanned(p.contact_email || p.email, p.name))
-            .map(profileToAvailableBand);
+            .map(profileToAvailableBand)
+            .filter(b => !isTestOrFakeBand(b));
         } catch (err) {
           console.warn("Could not load Supabase band profiles:", err);
         }
 
-        // Deduplicate prioritizing newly registered/user bands, public.bands, and Supabase records at the top and filtering out banned bands
-        const rawMerged = [...userBandList, ...dbBands, ...supabaseBands, ...customList, ...rawApiBands].filter(b => !isBandBanned(b?.contactEmail, b?.name));
+        // Deduplicate prioritizing newly registered/user bands, public.bands, and Supabase records at the top and filtering out banned/test bands
+        const rawMerged = [...userBandList, ...dbBands, ...supabaseBands, ...customList, ...rawApiBands].filter(
+          b => !isBandBanned(b?.contactEmail, b?.name) && !isTestOrFakeBand(b)
+        );
         const deletedIds = new Set(getOwnerDeletedBandIds());
         const ownerEdits = getOwnerBandEdits();
 

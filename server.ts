@@ -9,6 +9,7 @@ import { createClient } from "@supabase/supabase-js";
 import { INITIAL_AVAILABLE_BANDS, sanitizeBandPhoneNumber } from "./src/data/availableBands";
 import { MUSIC_VENUES } from "./src/data/venues";
 import { resolveBandAgency } from "./src/utils/bookingAgencies";
+import { isTestOrFakeBand, isVerifiedVenue, normalizeVerifiedVenue } from "./src/utils/directoryVerification";
 import {
   parseProgrammaticVenuePath,
   buildCanonicalVenuePath,
@@ -1684,6 +1685,7 @@ let serverDeletedVenueIds: string[] = [];
 function getProcessedBandsList() {
   const allCurrentBands = [...serverRegisteredBands, ...INITIAL_AVAILABLE_BANDS].filter(
     (b) => !isBandBanned(b.contactEmail, b.name) && 
+           !isTestOrFakeBand(b) &&
            !serverDeletedBandIds.includes(b.id?.toLowerCase()) && 
            !serverDeletedBandIds.includes(b.name?.trim().toLowerCase())
   );
@@ -1721,12 +1723,13 @@ function getProcessedBandsList() {
 }
 
 function getProcessedVenuesList() {
-  const allCurrentVenues = [...serverRegisteredVenues, ...MUSIC_VENUES].filter(
-    (v: any) => !serverDeletedVenueIds.includes(v.id?.toLowerCase()) && 
-           !serverDeletedVenueIds.includes(v.name?.trim().toLowerCase()) &&
-           !v.isPrivate &&
-           v.venueType !== "house_show"
-  );
+  const allCurrentVenues = [...serverRegisteredVenues, ...MUSIC_VENUES]
+    .map((v: any) => normalizeVerifiedVenue(v))
+    .filter(
+      (v: any) => !serverDeletedVenueIds.includes(v.id?.toLowerCase()) && 
+             !serverDeletedVenueIds.includes(v.name?.trim().toLowerCase()) &&
+             isVerifiedVenue(v)
+    );
 
   const seen = new Set<string>();
   const result: any[] = [];
@@ -1744,6 +1747,7 @@ function getProcessedVenuesList() {
     if (venueObj.contactPhone && venueObj.contactPhone.includes("555")) {
       delete venueObj.contactPhone;
     }
+    if (!isVerifiedVenue(venueObj)) continue;
     result.push(venueObj);
   }
   return result;
@@ -2414,6 +2418,65 @@ app.post("/api/owner/bands/delete", (req, res) => {
 app.get("/api/venues", (req, res) => {
   const venues = getProcessedVenuesList();
   res.json({ venues });
+});
+
+// Lightweight cached geocoding endpoint for 50-mile venue radius search (towns & ZIP codes)
+const serverGeocodeCache = new Map<string, { lat: number; lng: number; label: string; city?: string; state?: string } | null>();
+app.get("/api/geocode", async (req, res) => {
+  const rawQuery = String(req.query.q || "").trim();
+  if (!rawQuery || rawQuery.length < 2 || rawQuery.length > 120) {
+    return res.status(400).json({ error: "Invalid location query" });
+  }
+
+  const cacheKey = rawQuery.toLowerCase();
+  if (serverGeocodeCache.has(cacheKey)) {
+    const cached = serverGeocodeCache.get(cacheKey);
+    return cached ? res.json(cached) : res.status(404).json({ error: "Location not found" });
+  }
+
+  try {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 4500);
+    const nomUrl = `https://nominatim.openstreetmap.org/search?format=json&limit=1&addressdetails=1&countrycodes=us,ca&q=${encodeURIComponent(rawQuery)}`;
+    const upstream = await fetch(nomUrl, {
+      headers: {
+        "User-Agent": "GigLizardVenueSearch/1.0 (https://www.giglizard.us)",
+        "Accept": "application/json"
+      },
+      signal: controller.signal
+    });
+    clearTimeout(timer);
+
+    if (!upstream.ok) {
+      return res.status(404).json({ error: "Location lookup unavailable" });
+    }
+    const items: any[] = await upstream.json();
+    if (!Array.isArray(items) || items.length === 0) {
+      serverGeocodeCache.set(cacheKey, null);
+      return res.status(404).json({ error: "Location not found" });
+    }
+
+    const hit = items[0];
+    const lat = parseFloat(hit.lat);
+    const lng = parseFloat(hit.lon);
+    if (Number.isNaN(lat) || Number.isNaN(lng)) {
+      serverGeocodeCache.set(cacheKey, null);
+      return res.status(404).json({ error: "Invalid coordinates" });
+    }
+
+    const addr = hit.address || {};
+    const city = addr.city || addr.town || addr.village || addr.municipality || addr.hamlet || "";
+    const stateRaw = addr["ISO3166-2-lvl4"]
+      ? String(addr["ISO3166-2-lvl4"]).split("-")[1] || ""
+      : (addr.state || "");
+    const label = city && stateRaw ? `${city}, ${stateRaw}` : (rawQuery);
+
+    const result = { lat, lng, label, city: city || undefined, state: stateRaw || undefined };
+    serverGeocodeCache.set(cacheKey, result);
+    return res.json(result);
+  } catch (err) {
+    return res.status(404).json({ error: "Location lookup failed" });
+  }
 });
 
 // Community Add Venue endpoint with strict House Show Privacy Shield

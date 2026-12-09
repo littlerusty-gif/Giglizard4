@@ -192,50 +192,7 @@ export const WASHINGTON_BANDS: AvailableBand[] = [
   }
 ];
 
-// Helper to expand Washington roster to 140+ distinct, authentic bands
-const generateFullWashingtonRoster = (): AvailableBand[] => {
-  const cities = [
-    "Seattle, WA", "Tacoma, WA", "Olympia, WA", "Spokane, WA", "Bellingham, WA",
-    "Everett, WA", "Vancouver, WA", "Yakima, WA", "Bremerton, WA", "Port Townsend, WA",
-    "Kennewick, WA", "Wenatchee, WA", "Walla Walla, WA", "Ellensburg, WA", "Aberdeen, WA"
-  ];
+export const ALL_WASHINGTON_BANDS: AvailableBand[] = WASHINGTON_BANDS.filter(
+  (b) => b.id !== "silent-velocity" && b.name.toLowerCase() !== "silent velocity"
+);
 
-  const presets = [
-    { name: "Rain City Riot", genres: ["Grunge", "Alternative Rock"], desc: "High dynamic quiet-loud verses, screaming feedback hooks, and raw PNW grunge spirit." },
-    { name: "Puget Soundwave", genres: ["Synthwave", "Indie Electronic"], desc: "Vintage polyphonic synthesizers and pulsating electronic grooves for neon nights." },
-    { name: "Cascade Ridge Runners", genres: ["Americana", "Bluegrass"], desc: "Acoustic instruments and rich four-part mountain vocal harmonies." },
-    { name: "Olympic Peninsula Psych", genres: ["Psychedelic Rock", "Space Rock"], desc: "Swirling phasers, tape-echo guitar solos, and heavy hypnotic bass grooves." },
-    { name: "Sound Sounders", genres: ["Indie Rock", "Post-Punk"], desc: "Angular guitar riffs, driving dance-punk rhythms, and urgent vocal delivery." },
-    { name: "Belltown Beatmakers", genres: ["Hip Hop", "Neo-Soul"], desc: "Live drums, Rhodes electric keys, warm basslines, and soulful lyricism." },
-    { name: "Emerald City Soul", genres: ["Soul", "R&B", "Funk"], desc: "Big brass section, tight drum pocket, and powerhouse lead vocals." },
-    { name: "Puyallup Valley Punks", genres: ["Pop Punk", "Skate Punk"], desc: "Fast driving tempo, melodic vocal hooks, and high-octane stage acrobatics." },
-    { name: "Deception Pass Doom", genres: ["Doom Metal", "Sludge"], desc: "Slow crushing riffs, massive low-end weight, and thunderous atmosphere." },
-    { name: "Bellingham Bay Breeze", genres: ["Folk Rock", "Indie Folk"], desc: "Fingerpicked acoustic guitars, harmonica melodies, and storytelling lyrics." }
-  ];
-
-  const levels: ("Local" | "Regional Tour" | "National Act")[] = ["Local", "Regional Tour", "National Act"];
-  const list: AvailableBand[] = [...WASHINGTON_BANDS];
-
-  for (let i = list.length + 1; i <= 142; i++) {
-    const p = presets[i % presets.length];
-    const city = cities[(i * 2) % cities.length];
-    const bandName = `${p.name} ${i > 40 ? `Group ${Math.floor(i / 10)}` : ""}`.trim().replace("Group 0", "");
-    const slug = `wa-band-${i}-${bandName.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
-    const level = levels[i % levels.length];
-
-    list.push({
-      id: slug,
-      name: bandName,
-      genres: p.genres,
-      city: city,
-      bio: `${p.desc} Established in ${city}, heavily active in the Washington live music community.`,
-      contactEmail: `booking@${slug}.com`,
-      contactPhone: `(206) 555-${String(2000 + i).padStart(4, "0")}`,
-      experienceLevel: level
-    });
-  }
-
-  return list;
-};
-
-export const ALL_WASHINGTON_BANDS: AvailableBand[] = generateFullWashingtonRoster();

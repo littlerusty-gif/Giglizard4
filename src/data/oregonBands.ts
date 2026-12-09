@@ -511,50 +511,5 @@ export const OREGON_BANDS: AvailableBand[] = [
   }
 ];
 
-// Helper to expand Oregon roster to 140+ distinct, authentic bands
-const generateFullOregonRoster = (): AvailableBand[] => {
-  const towns = [
-    "Portland, OR", "Eugene, OR", "Bend, OR", "Salem, OR", "Corvallis, OR",
-    "Ashland, OR", "Astoria, OR", "Hood River, OR", "Medford, OR", "Newport, OR",
-    "Coos Bay, OR", "Pendleton, OR", "The Dalles, OR", "Sisters, OR", "Klamath Falls, OR"
-  ];
+export const ALL_OREGON_BANDS: AvailableBand[] = [...OREGON_BANDS];
 
-  const bandKeywords = [
-    { name: "Willamette Mist", genres: ["Dream Pop", "Indie Rock"], desc: "Shimmering guitar textures and ethereal female vocals evoking Pacific Northwest morning drizzle." },
-    { name: "Hawthorne Heavy", genres: ["Hard Rock", "Garage Punk"], desc: "High energy fuzz-driven riffs and pounding drums straight out of SE Portland's rock circuit." },
-    { name: "Stumptown Soul Review", genres: ["Soul", "Funk", "R&B"], desc: "Grooving 7-piece rhythm and horns outfit with dynamic vocals and undeniable pocket rhythms." },
-    { name: "Siskiyou Summit", genres: ["Americana", "Folk Rock"], desc: "Acoustic guitars, soaring pedal steel, and multi-part harmonies singing tales of Southern Oregon." },
-    { name: "Cascade Dreamers", genres: ["Shoegaze", "Post-Rock"], desc: "Massive walls of distorted reverb and hypnotic basslines mirroring the mountain skyline." },
-    { name: "Tillamook Surf Co", genres: ["Surf Rock", "Garage Pop"], desc: "Reverb-drenched twang guitars and up-tempo beats for Pacific coastal road trips." },
-    { name: "Rogue River Drifters", genres: ["Bluegrass", "Acoustic"], desc: "Fleet-fingered banjo, mandolin, and upright bass delivering high-energy traditional pickin'." },
-    { name: "Burnside Electric", genres: ["Blues Rock", "Classic Rock"], desc: "Vintage tube amp distortion, screaming guitar solos, and infectious rock and roll energy." },
-    { name: "Timberline Syndicate", genres: ["Heavy Metal", "Thrash"], desc: "Fast aggressive riffs, thunderous double-kick drumming, and searing dual guitar leads." },
-    { name: "Alvord Desert Dunes", genres: ["Stoner Rock", "Desert Rock"], desc: "Heavy psychedelic grooves, low tuned bass fuzz, and spacious desert soundscapes." }
-  ];
-
-  const levels: ("Local" | "Regional Tour" | "National Act")[] = ["Local", "Regional Tour", "National Act"];
-  const list: AvailableBand[] = [...OREGON_BANDS];
-
-  for (let i = list.length + 1; i <= 142; i++) {
-    const kw = bandKeywords[i % bandKeywords.length];
-    const town = towns[(i * 3) % towns.length];
-    const bandName = `${kw.name} ${i > 40 ? `Vol. ${Math.floor(i / 10)}` : ""}`.trim().replace("Vol. 0", "");
-    const uniqueSlug = `or-band-${i}-${bandName.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
-    const level = levels[i % levels.length];
-
-    list.push({
-      id: uniqueSlug,
-      name: `${bandName}`,
-      genres: kw.genres,
-      city: town,
-      bio: `${kw.desc} Active in ${town} and regularly touring the Pacific Northwest venue circuit.`,
-      contactEmail: `booking@${uniqueSlug}.com`,
-      contactPhone: `(503) 555-${String(1000 + i).padStart(4, "0")}`,
-      experienceLevel: level
-    });
-  }
-
-  return list;
-};
-
-export const ALL_OREGON_BANDS: AvailableBand[] = generateFullOregonRoster();

@@ -5,6 +5,7 @@ import { ALL_WASHINGTON_BANDS } from "./washingtonBands";
 import { ALL_COLORADO_BANDS } from "./coloradoBands";
 import { ALL_ARIZONA_BANDS } from "./arizonaBands";
 import { ALL_CALIFORNIA_BANDS } from "./californiaBands";
+import { isTestOrFakeBand } from "../utils/directoryVerification";
 
 const STATIC_BANDS: AvailableBand[] = [
   {
@@ -178,17 +179,6 @@ const STATIC_BANDS: AvailableBand[] = [
     bookingAgencyWebsite: "https://intrepidartists.com"
   },
   {
-    id: "silent-velocity",
-    name: "Silent Velocity",
-    genres: ["Punk", "Alternative Rock", "Grunge"],
-    city: "Seattle, WA",
-    bio: "Pure raw energy inspired by early 90s Pacific Northwest grunge. High contrast quiet-loud verses, screaming feedback hooks, and a relentless physical stage show. Heavy drums and dual vocal lines.",
-    contactEmail: "velocitybooking@northwestdiy.org",
-    contactPhone: "(206) 555-9831",
-    musicUrl: "https://silentvelocity.bandcamp.com",
-    experienceLevel: "Local"
-  },
-  {
     id: "blackwater-holylight-band",
     name: "Blackwater Holylight",
     genres: ["Psychedelic Rock", "Heavy Doom", "Krautrock", "Darkwave"],
@@ -305,26 +295,6 @@ const STATIC_BANDS: AvailableBand[] = [
     bio: "Maya Stoner leads this introspective indie-rock project, weaving fragile vocal textures and heavy, crushing guitar feedback. Deep, powerful songs that resonate in highly intimate chambers.",
     contactEmail: "floatingroom@sadrecords.com",
     contactPhone: "Inquire",
-    experienceLevel: "Regional Tour"
-  },
-  {
-    id: "copper-canyon",
-    name: "Copper Canyon Caravan",
-    genres: ["Folk", "Acoustic", "Americana"],
-    city: "Nashville, TN",
-    bio: "An organic acoustic collective fusing traditional mandolin arrangements, triple-part vocal harmonies, and warm wooden cello tones. Perfect for sit-down theatres and intimate listening room stages.",
-    contactEmail: "management@coppercanyoncaravan.com",
-    contactPhone: "(615) 555-4033",
-    experienceLevel: "National Act"
-  },
-  {
-    id: "neon-vandal",
-    name: "The Neon Vandals",
-    genres: ["Synthwave", "Electronic", "Psychedelic"],
-    city: "Austin, TX",
-    bio: "Late-night analog synthesizer dreamscape rock. Incorporating live electronic drums, keytar leads, and highly cinematic retro rhythms. A highly visually curated stage show with integrated lighting.",
-    contactEmail: "neonvandals@vintageamps.com",
-    contactPhone: "(512) 555-8120",
     experienceLevel: "Regional Tour"
   },
   {
@@ -3041,6 +3011,7 @@ export function sanitizeBandPhoneNumber(phone?: string | null): string {
  */
 export function isAuthenticBand(band: AvailableBand): boolean {
   if (!band || !band.name) return false;
+  if (isTestOrFakeBand(band)) return false;
   const id = (band.id || "").trim();
   const name = band.name.trim().toLowerCase();
 

@@ -1,6 +1,7 @@
 import { TourPlan, TourStop, TourVenueStop, Venue } from "../types";
 import { MUSIC_VENUES } from "../data/venues";
 import { findLodgingForCity } from "./tourLodgingData";
+import { isVerifiedVenue } from "./directoryVerification";
 
 /**
  * Builds dynamic Google Maps URL using exact addresses or cities
@@ -157,14 +158,7 @@ export const generateFallbackPlan = (
   dest: string,
   intermediateDestinations: string[] = []
 ): TourPlan => {
-  const customVenues = (() => {
-    const saved = localStorage.getItem("custom_venues_v1");
-    if (saved) {
-      try { return JSON.parse(saved); } catch (e) { return []; }
-    }
-    return [];
-  })();
-  const allVenues = [...MUSIC_VENUES, ...customVenues];
+  const allVenues = MUSIC_VENUES.filter(isVerifiedVenue);
 
   const findVenuesForCity = (cityName: string, stateName?: string): TourVenueStop[] => {
     const matched = allVenues.filter(v => {
@@ -190,39 +184,22 @@ export const generateFallbackPlan = (
       return true;
     });
 
-    if (matched.length > 0) {
-      return matched.map(v => ({
-        id: v.id,
-        name: v.name,
-        city: v.city,
-        state: v.state || stateName,
-        country: v.country || (stateName === "BC" ? "CA" : "US"),
-        address: v.address,
-        capacity: v.capacity,
-        genres: v.genres,
-        contactEmail: v.contactEmail,
-        contactPhone: v.contactPhone,
-        hasPA: v.hasPA,
-        hasLighting: v.hasLighting,
-        description: v.description,
-        website: v.website
-      }));
-    }
-    return [
-      {
-        name: `${cityName} Music Hall & Stage`,
-        city: cityName,
-        state: stateName,
-        address: `Downtown ${cityName}${stateName ? `, ${stateName}` : ""}`,
-        capacity: 180,
-        genres: ["Live Music", "Indie Rock", "Punk"],
-        contactEmail: `booking@${cityName.toLowerCase().replace(/[^a-z0-9]/g, "")}stage.com`,
-        contactPhone: "Inquire",
-        hasPA: true,
-        hasLighting: true,
-        description: `Vibrant live music stage located in central ${cityName}.`
-      }
-    ];
+    return matched.map(v => ({
+      id: v.id,
+      name: v.name,
+      city: v.city,
+      state: v.state || stateName,
+      country: v.country || (stateName === "BC" ? "CA" : "US"),
+      address: v.address,
+      capacity: v.capacity,
+      genres: v.genres,
+      contactEmail: v.contactEmail,
+      contactPhone: v.contactPhone,
+      hasPA: v.hasPA,
+      hasLighting: v.hasLighting,
+      description: v.description,
+      website: v.website
+    }));
   };
 
   // Build stop list based on user-provided intermediate stops or standard presets
@@ -280,9 +257,9 @@ export const generateFallbackPlan = (
         lodgingOptions: findLodgingForCity("Seattle", "WA"),
         suggestedVenues: findVenuesForCity("Seattle"),
         selectedVenue: {
-          name: "The Subterranean Cellar",
+          name: "Tractor Tavern",
           city: "Seattle",
-          address: "412 Pike St, Seattle, WA 98101",
+          address: "5213 Ballard Ave NW, Seattle, WA 98107",
           loadInTime: "5:30 PM",
           soundcheckTime: "6:45 PM",
           doorsTime: "8:00 PM",

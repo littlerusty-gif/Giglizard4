@@ -2,6 +2,7 @@ import { createClient, SupabaseClient } from "@supabase/supabase-js";
 import { AvailableBand, CollegeRadioStation, Venue } from "../types";
 import { MUSIC_VENUES } from "../data/venues";
 import { SubscriberMember } from "../utils/analyticsStore";
+import { isTestOrFakeBand, isVerifiedVenue, normalizeVerifiedVenue } from "../utils/directoryVerification";
 
 // Production fallback credentials provided by user
 export const FALLBACK_SUPABASE_URL = "https://papzanzgzoghrrgdzvfo.supabase.co";
@@ -741,24 +742,26 @@ export async function fetchBandsFromDatabase(): Promise<AvailableBand[]> {
     }
 
     if (allRows.length > 0) {
-      return allRows.map((b: any) => ({
-        id: b.id || `band-db-${b.name?.toLowerCase().replace(/\s+/g, "-")}`,
-        name: b.name || "Live Artist",
-        city: b.city_state || "Seattle, WA",
-        genres: Array.isArray(b.genres) 
-          ? b.genres 
-          : (b.genres ? String(b.genres).split(",").map(g => g.trim()).filter(Boolean) : ["Alternative Rock"]),
-        bio: b.bio || "Live music artist registered on GigLizard.",
-        contactEmail: b.official_email || "",
-        website: b.website || undefined,
-        experienceLevel: b.touring_tier?.includes("National") 
-          ? "National Act" 
-          : b.touring_tier?.includes("Regional") 
-          ? "Regional Tour" 
-          : "Local",
-        epkUrl: b.epk_url || undefined,
-        musicUrl: b.music_url || undefined
-      }));
+      return allRows
+        .map((b: any) => ({
+          id: b.id || `band-db-${b.name?.toLowerCase().replace(/\s+/g, "-")}`,
+          name: b.name || "Live Artist",
+          city: b.city_state || "Seattle, WA",
+          genres: Array.isArray(b.genres) 
+            ? b.genres 
+            : (b.genres ? String(b.genres).split(",").map(g => g.trim()).filter(Boolean) : ["Alternative Rock"]),
+          bio: b.bio || "Live music artist registered on GigLizard.",
+          contactEmail: b.official_email || "",
+          website: b.website || undefined,
+          experienceLevel: (b.touring_tier?.includes("National") 
+            ? "National Act" 
+            : b.touring_tier?.includes("Regional") 
+            ? "Regional Tour" 
+            : "Local") as "Local" | "Regional Tour" | "National Act",
+          epkUrl: b.epk_url || undefined,
+          musicUrl: b.music_url || undefined
+        }))
+        .filter((band) => !isTestOrFakeBand(band));
     }
     return [];
   } catch (err) {
@@ -980,24 +983,26 @@ export async function fetchVenuesFromDatabaseForCity(cityName: string, stateName
     console.log("Venues returned from Supabase for", cleanCity, data);
 
     if (data && Array.isArray(data)) {
-      return data.map((v: any) => ({
-        id: v.id || `venue-db-${v.name?.toLowerCase().replace(/\s+/g, "-")}`,
-        name: v.name || "Live Venue",
-        city: v.city || cleanCity,
-        state: v.state || stateName || "",
-        country: v.country || (stateName?.toUpperCase() === "BC" ? "CA" : "US"),
-        address: v.address || `${cleanCity}, ${v.state || ""}`.trim(),
-        capacity: Number(v.capacity) || 150,
-        genres: Array.isArray(v.genres_accepted) 
-          ? v.genres_accepted 
-          : (v.genres_accepted ? String(v.genres_accepted).split(",").map(g => g.trim()) : (Array.isArray(v.genres) ? v.genres : ["Live Music"])),
-        contactEmail: v.booking_email || v.official_email || v.email || v.contactEmail || "",
-        contactPhone: v.phone || v.contactPhone || "Inquire",
-        website: v.website || undefined,
-        hasPA: true,
-        hasLighting: true,
-        description: v.description || `Live music venue located in ${cleanCity}.`
-      }));
+      return data
+        .map((v: any) => normalizeVerifiedVenue({
+          id: v.id || `venue-db-${v.name?.toLowerCase().replace(/\s+/g, "-")}`,
+          name: v.name || "Live Venue",
+          city: v.city || cleanCity,
+          state: v.state || stateName || "",
+          country: v.country || (stateName?.toUpperCase() === "BC" ? "CA" : "US"),
+          address: v.address || `${cleanCity}, ${v.state || ""}`.trim(),
+          capacity: Number(v.capacity) || 150,
+          genres: Array.isArray(v.genres_accepted) 
+            ? v.genres_accepted 
+            : (v.genres_accepted ? String(v.genres_accepted).split(",").map(g => g.trim()) : (Array.isArray(v.genres) ? v.genres : ["Live Music"])),
+          contactEmail: v.booking_email || v.official_email || v.email || v.contactEmail || "",
+          contactPhone: v.phone || v.contactPhone || "Inquire",
+          website: v.website || undefined,
+          hasPA: true,
+          hasLighting: true,
+          description: v.description || `Live music venue located in ${cleanCity}.`
+        }))
+        .filter((venue) => isVerifiedVenue(venue));
     }
   } catch (err) {
     console.error("Supabase venue fetch error:", err);
@@ -1337,7 +1342,9 @@ export function getCachedDatabaseVenues(): Venue[] {
     const raw = localStorage.getItem(STORAGE_DATABASE_VENUES_CACHE);
     if (!raw) return [];
     const parsed = JSON.parse(raw);
-    return Array.isArray(parsed) ? parsed : [];
+    return Array.isArray(parsed)
+      ? parsed.map(normalizeVerifiedVenue).filter((v) => isVerifiedVenue(v))
+      : [];
   } catch {
     return [];
   }
@@ -1383,9 +1390,11 @@ export function mergeVenuesWithBundled(
   const seenKeys = new Set<string>();
   const merged: Venue[] = [];
 
-  // 1. Newly submitted and database venues first (at the top of results)
-  for (const v of [...customVenues, ...databaseVenues]) {
-    if (!v || !v.name) continue;
+  // 1. Verified database venues and verified custom venues first
+  for (const rawVenue of [...customVenues, ...databaseVenues]) {
+    if (!rawVenue || !rawVenue.name) continue;
+    const v = normalizeVerifiedVenue(rawVenue);
+    if (!isVerifiedVenue(v)) continue;
     const key = buildVenueCompositeKey(v.name, v.city, v.state);
     if (!seenKeys.has(key)) {
       seenKeys.add(key);
@@ -1393,9 +1402,11 @@ export function mergeVenuesWithBundled(
     }
   }
 
-  // 2. Bundled local venues follow
-  for (const v of bundledVenues) {
-    if (!v || !v.name) continue;
+  // 2. Curated verified bundled venues follow
+  for (const rawVenue of bundledVenues) {
+    if (!rawVenue || !rawVenue.name) continue;
+    const v = normalizeVerifiedVenue(rawVenue);
+    if (!isVerifiedVenue(v)) continue;
     const key = buildVenueCompositeKey(v.name, v.city, v.state);
     if (!seenKeys.has(key)) {
       seenKeys.add(key);
@@ -1508,7 +1519,9 @@ export async function fetchAllVenuesFromDatabase(): Promise<Venue[]> {
     }
 
     if (data && Array.isArray(data) && data.length > 0) {
-      const venues = data.map(supabaseRowToVenue);
+      const venues = data
+        .map((row) => normalizeVerifiedVenue(supabaseRowToVenue(row)))
+        .filter((v) => isVerifiedVenue(v));
       setCachedDatabaseVenues(venues);
       return venues;
     }

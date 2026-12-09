@@ -20,6 +20,9 @@ export interface HeyCatchArticleListItem {
   updated_at?: string;
   hero_image_url?: string;
   featured_image?: string;
+  hero_image_alt?: string;
+  hero_image_caption?: string;
+  author_name?: string;
 }
 
 export interface HeyCatchArticleDetail extends HeyCatchArticleListItem {

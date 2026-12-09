@@ -1492,7 +1492,7 @@ export default function Home({
               <div className="space-y-6">
                 <div className="space-y-2 pb-6 border-b border-white/[0.08]">
                   <p className="text-xs font-semibold uppercase tracking-widest text-[#4ADE80]">
-                    Band &amp; Radio Pass
+                    Band &amp; Radio Contacts
                   </p>
                   <div className="flex items-baseline gap-2">
                     <span className="font-display text-5xl font-bold text-white">$9.99</span>

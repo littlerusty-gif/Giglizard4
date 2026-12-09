@@ -119,12 +119,34 @@ export default function BlogIndex({ onSelectArticle, onNavigateHome }: BlogIndex
         <div className="divide-y divide-white/[0.08] bg-[#11161C] rounded-2xl border border-white/10 overflow-hidden" id="blog-article-list">
           {currentArticles.map((article) => {
             const dateStr = article.published || (article.published_at ? article.published_at.split("T")[0] : "");
+            const thumbSrc = article.hero_image_url || article.featured_image;
             return (
               <article
                 key={article.id || article.slug}
-                className="p-5 sm:p-6 hover:bg-white/[0.03] transition-colors group flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-left"
+                className="p-5 sm:p-6 hover:bg-white/[0.03] transition-colors group flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-left"
               >
-                <div className="space-y-1.5 flex-1 pr-4">
+                {thumbSrc && (
+                  <a
+                    href={`/blog/${article.slug}`}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onSelectArticle(article.slug);
+                      try {
+                        window.history.pushState({ slug: article.slug }, "", `/blog/${article.slug}`);
+                      } catch (_) {}
+                    }}
+                    className="w-full sm:w-32 h-40 sm:h-24 rounded-xl overflow-hidden border border-white/10 shrink-0 bg-[#0B0E11] block"
+                  >
+                    <img
+                      src={thumbSrc}
+                      alt={article.hero_image_alt || article.title}
+                      className="w-full h-full object-cover object-[50%_20%] group-hover:scale-105 transition-transform duration-300"
+                      loading="lazy"
+                    />
+                  </a>
+                )}
+
+                <div className="space-y-1.5 flex-1 pr-2">
                   <a
                     href={`/blog/${article.slug}`}
                     onClick={(e) => {
@@ -139,7 +161,13 @@ export default function BlogIndex({ onSelectArticle, onNavigateHome }: BlogIndex
                     {article.title}
                   </a>
 
-                  <div className="flex items-center gap-2 text-xs text-slate-400 font-medium">
+                  {article.meta_description && (
+                    <p className="text-xs sm:text-sm text-slate-400 line-clamp-2 leading-relaxed">
+                      {article.meta_description}
+                    </p>
+                  )}
+
+                  <div className="flex items-center gap-2 text-xs text-slate-400 font-medium pt-0.5">
                     {dateStr && (
                       <span className="flex items-center gap-1">
                         <Calendar className="w-3.5 h-3.5 text-slate-500" />

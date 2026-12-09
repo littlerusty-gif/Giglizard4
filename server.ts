@@ -4747,6 +4747,25 @@ async function renderHtmlForRoute(rawTemplate: string, reqPath: string, reqQuery
       const isRtl = ["ar", "he", "fa", "ur"].includes(lang);
       html = html.replace(/<html lang=".*?"/s, `<html lang="${blogArticle.language}" ${isRtl ? 'dir="rtl"' : ''}`);
     }
+    html = html.replace(/<meta property="og:type" content=".*?" \/>/s, '<meta property="og:type" content="article" />');
+    const rawBlogHero = blogArticle.hero_image_url || blogArticle.featured_image || "";
+    const absBlogHero = rawBlogHero
+      ? (rawBlogHero.startsWith("http") ? rawBlogHero : `https://www.giglizard.us${rawBlogHero.startsWith("/") ? "" : "/"}${rawBlogHero}`)
+      : "";
+    if (absBlogHero) {
+      const safeAlt = (blogArticle.hero_image_alt || blogArticle.title || "").replace(/"/g, "&quot;");
+      html = html.replace(/<meta property="og:image" content=".*?" \/>/s, `<meta property="og:image" content="${absBlogHero}" />`);
+      html = html.replace(/<meta property="og:image:alt" content=".*?" \/>/s, `<meta property="og:image:alt" content="${safeAlt}" />`);
+      html = html.replace(/<meta name="twitter:image" content=".*?" \/>/s, `<meta name="twitter:image" content="${absBlogHero}" />`);
+      html = html.replace(/<meta name="twitter:image:alt" content=".*?" \/>/s, `<meta name="twitter:image:alt" content="${safeAlt}" />`);
+    }
+    if (blogArticle.published_at || blogArticle.published) {
+      html = html.replace(
+        "</head>",
+        `    <meta property="article:published_time" content="${blogArticle.published_at || blogArticle.published}" />\n    <meta property="article:author" content="${(blogArticle.author_name || "Little Rusty").replace(/"/g, "&quot;")}" />\n  </head>`
+      );
+    }
+
     if (blogArticle.jsonLd) {
       html = html.replace(
         "</head>",
@@ -4770,6 +4789,9 @@ async function renderHtmlForRoute(rawTemplate: string, reqPath: string, reqQuery
     }
     const contentWithToc = `${beforeTocHtml}${tocHtml}${afterTocHtml}`;
     const pubDate = blogArticle.published ? new Date(blogArticle.published).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" }) : "";
+    const heroFigureHtml = rawBlogHero
+      ? `<figure style="margin: 0 0 28px;"><img src="${rawBlogHero}" alt="${(blogArticle.hero_image_alt || blogArticle.title || "").replace(/"/g, "&quot;")}" style="width: 100%; max-height: 460px; object-fit: cover; object-position: 50% 22%; border-radius: 14px;" />${blogArticle.hero_image_caption ? `<figcaption style="font-size: 13px; color: #64748b; margin-top: 8px;">${blogArticle.hero_image_caption}</figcaption>` : ""}</figure>`
+      : "";
 
     let relatedBlogHtml = "";
     try {
@@ -4795,10 +4817,12 @@ async function renderHtmlForRoute(rawTemplate: string, reqPath: string, reqQuery
       </nav>
       <h1 style="font-size: 32px; font-weight: 900; line-height: 1.25; color: #0f172a; margin-bottom: 8px;">${blogArticle.title}</h1>
       <div style="font-size: 13px; color: #64748b; margin-bottom: 24px; display: flex; gap: 12px; align-items: center;">
+        ${blogArticle.author_name ? `<span>By ${blogArticle.author_name}</span><span>•</span>` : ""}
         <span>Published ${pubDate}</span>
         <span>•</span>
         <span>${blogArticle.read_time || 3} min read</span>
       </div>
+      ${heroFigureHtml}
       <div class="blog-prose" style="font-size: 16px; line-height: 1.7; color: #334155;">
         ${contentWithToc}
       </div>

@@ -10,7 +10,7 @@ import {
   injectTocIntoArticle,
   HEYCATCH_API_KEY
 } from "../utils/heycatchBlog";
-import { Calendar, Clock, ArrowLeft, RefreshCw, List, ChevronRight } from "lucide-react";
+import { Calendar, Clock, ArrowLeft, RefreshCw, List, ChevronRight, Share2, Check, User } from "lucide-react";
 
 interface BlogPostProps {
   slug: string;
@@ -24,6 +24,7 @@ export default function BlogPost({ slug, onNavigateBlogIndex, onNavigateHome, on
   const [relatedArticles, setRelatedArticles] = useState<HeyCatchArticleListItem[]>([]);
   const [isLoading, setIsLoading] = useState<boolean>(true);
   const [isNotFound, setIsNotFound] = useState<boolean>(false);
+  const [copiedLink, setCopiedLink] = useState<boolean>(false);
 
   useEffect(() => {
     let isMounted = true;
@@ -61,6 +62,11 @@ export default function BlogPost({ slug, onNavigateBlogIndex, onNavigateHome, on
           }
           canonical.setAttribute("href", articleUrl);
 
+          const rawHero = art.hero_image_url || art.featured_image || "";
+          const absoluteHeroImage = rawHero
+            ? (rawHero.startsWith("http") ? rawHero : `https://www.giglizard.us${rawHero.startsWith("/") ? "" : "/"}${rawHero}`)
+            : "https://www.giglizard.us/giglizard_logo.png";
+
           const ogTitle = document.querySelector('meta[property="og:title"]');
           if (ogTitle) ogTitle.setAttribute("content", articleTitle);
           const ogDesc = document.querySelector('meta[property="og:description"]');
@@ -69,11 +75,19 @@ export default function BlogPost({ slug, onNavigateBlogIndex, onNavigateHome, on
           if (ogUrl) ogUrl.setAttribute("content", articleUrl);
           const ogType = document.querySelector('meta[property="og:type"]');
           if (ogType) ogType.setAttribute("content", "article");
+          const ogImage = document.querySelector('meta[property="og:image"]');
+          if (ogImage) ogImage.setAttribute("content", absoluteHeroImage);
+          const ogImageAlt = document.querySelector('meta[property="og:image:alt"]');
+          if (ogImageAlt) ogImageAlt.setAttribute("content", art.hero_image_alt || art.title);
 
           const twTitle = document.querySelector('meta[name="twitter:title"]');
           if (twTitle) twTitle.setAttribute("content", articleTitle);
           const twDesc = document.querySelector('meta[name="twitter:description"]');
           if (twDesc) twDesc.setAttribute("content", articleDesc);
+          const twImage = document.querySelector('meta[name="twitter:image"]');
+          if (twImage) twImage.setAttribute("content", absoluteHeroImage);
+          const twImageAlt = document.querySelector('meta[name="twitter:image:alt"]');
+          if (twImageAlt) twImageAlt.setAttribute("content", art.hero_image_alt || art.title);
 
           if (art.jsonLd && Object.keys(art.jsonLd).length > 0) {
             const scriptId = "heycatch-article-jsonld";
@@ -85,10 +99,12 @@ export default function BlogPost({ slug, onNavigateBlogIndex, onNavigateHome, on
               document.head.appendChild(scriptTag);
             }
             const structuredData = { ...art.jsonLd };
-            structuredData.url = articleUrl;
-            structuredData.mainEntityOfPage = articleUrl;
-            if (structuredData.publisher && typeof structuredData.publisher === "object") {
-              structuredData.publisher.url = "https://www.giglizard.us";
+            if (!Array.isArray(structuredData["@graph"])) {
+              structuredData.url = articleUrl;
+              structuredData.mainEntityOfPage = articleUrl;
+              if (structuredData.publisher && typeof structuredData.publisher === "object") {
+                structuredData.publisher.url = "https://www.giglizard.us";
+              }
             }
             scriptTag.textContent = JSON.stringify(structuredData).replace(/</g, "\\u003c");
           }
@@ -149,6 +165,20 @@ export default function BlogPost({ slug, onNavigateBlogIndex, onNavigateHome, on
   const dateStr = article.published || (article.published_at ? article.published_at.split("T")[0] : "");
   const isRtl = ["ar", "he", "fa", "ur"].includes(article.language || "");
 
+  const shareUrl = `https://www.giglizard.us/blog/${article.slug}`;
+  const encodedShareUrl = encodeURIComponent(shareUrl);
+  const encodedShareTitle = encodeURIComponent(article.title);
+
+  const handleCopyShareLink = async () => {
+    try {
+      await navigator.clipboard.writeText(shareUrl);
+      setCopiedLink(true);
+      setTimeout(() => setCopiedLink(false), 2400);
+    } catch {
+      setCopiedLink(false);
+    }
+  };
+
   return (
     <article
       className="max-w-3xl mx-auto px-4 sm:px-6 py-12 md:py-16 space-y-8 animate-fade-in text-left"
@@ -179,38 +209,98 @@ export default function BlogPost({ slug, onNavigateBlogIndex, onNavigateHome, on
 
       {/* Article Title & Metadata */}
       <header className="space-y-4 border-b border-white/[0.08] pb-6">
-        <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold uppercase text-white tracking-tight leading-[1.1] [text-wrap:balance]">
+        <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold uppercase text-white tracking-tight leading-[1.08] [text-wrap:balance]">
           {article.title}
         </h1>
 
-        <div className="flex items-center gap-2 text-xs text-slate-400 font-medium pt-1">
-          {dateStr && (
-            <span className="flex items-center gap-1">
-              <Calendar className="w-3.5 h-3.5 text-[#4ADE80]" />
-              <time dateTime={dateStr}>{dateStr}</time>
-            </span>
-          )}
-          {dateStr && article.read_time > 0 && <span aria-hidden="true" className="text-slate-600">·</span>}
-          {article.read_time > 0 && (
-            <span className="flex items-center gap-1">
-              <Clock className="w-3.5 h-3.5 text-[#4ADE80]" />
-              <span>{article.read_time} min read</span>
-            </span>
-          )}
+        {article.meta_description && (
+          <p className="text-[17px] text-slate-300 leading-[1.6] max-w-[650px]">
+            {article.meta_description}
+          </p>
+        )}
+
+        <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
+          <div className="flex flex-wrap items-center gap-2 text-xs text-slate-400 font-medium">
+            {article.author_name && (
+              <>
+                <span className="flex items-center gap-1 text-slate-200 font-semibold">
+                  <User className="w-3.5 h-3.5 text-[#4ADE80]" />
+                  <span>By {article.author_name}</span>
+                </span>
+                <span aria-hidden="true" className="text-slate-600">·</span>
+              </>
+            )}
+            {dateStr && (
+              <span className="flex items-center gap-1">
+                <Calendar className="w-3.5 h-3.5 text-[#4ADE80]" />
+                <time dateTime={dateStr}>{dateStr}</time>
+              </span>
+            )}
+            {dateStr && article.read_time > 0 && <span aria-hidden="true" className="text-slate-600">·</span>}
+            {article.read_time > 0 && (
+              <span className="flex items-center gap-1">
+                <Clock className="w-3.5 h-3.5 text-[#4ADE80]" />
+                <span>{article.read_time} min read</span>
+              </span>
+            )}
+          </div>
+
+          {/* Quick Social Share Bar */}
+          <div className="flex items-center gap-2" aria-label="Share this article">
+            <button
+              type="button"
+              onClick={handleCopyShareLink}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-xs font-semibold text-slate-200 transition-colors cursor-pointer"
+            >
+              {copiedLink ? <Check className="w-3.5 h-3.5 text-[#4ADE80]" /> : <Share2 className="w-3.5 h-3.5 text-[#4ADE80]" />}
+              <span>{copiedLink ? "Link Copied" : "Copy Link"}</span>
+            </button>
+            <a
+              href={`https://twitter.com/intent/tweet?text=${encodedShareTitle}&url=${encodedShareUrl}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="px-3 py-1.5 rounded-full bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-xs font-semibold text-slate-200 transition-colors"
+            >
+              X
+            </a>
+            <a
+              href={`https://www.facebook.com/sharer/sharer.php?u=${encodedShareUrl}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="px-3 py-1.5 rounded-full bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-xs font-semibold text-slate-200 transition-colors"
+            >
+              Facebook
+            </a>
+            <a
+              href={`https://www.reddit.com/submit?url=${encodedShareUrl}&title=${encodedShareTitle}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="px-3 py-1.5 rounded-full bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-xs font-semibold text-slate-200 transition-colors"
+            >
+              Reddit
+            </a>
+          </div>
         </div>
       </header>
 
       {/* Optional Hero Image */}
       {(article.hero_image_url || article.featured_image) && (
-        <div className="rounded-2xl overflow-hidden border border-white/10 max-h-[400px]">
-          <img
-            src={article.hero_image_url || article.featured_image}
-            alt={article.title}
-            className="w-full h-full object-cover"
-            loading="lazy"
-            referrerPolicy="no-referrer"
-          />
-        </div>
+        <figure className="space-y-2.5">
+          <div className="rounded-2xl overflow-hidden border border-white/10 bg-[#11161C] aspect-[16/10] sm:aspect-[16/9]">
+            <img
+              src={article.hero_image_url || article.featured_image}
+              alt={article.hero_image_alt || article.title}
+              className="w-full h-full object-cover object-[50%_22%]"
+              loading="eager"
+              referrerPolicy="no-referrer"
+            />
+          </div>
+          {article.hero_image_caption && (
+            <figcaption className="text-xs text-slate-400 leading-relaxed">
+              {article.hero_image_caption}
+            </figcaption>
+          )}
+        </figure>
       )}
 
       {/* Article Content Container */}

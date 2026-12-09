@@ -14,7 +14,7 @@
     "@capacitor/app": "^8.1.2",
     "@capacitor/core": "^8.5.3",
     "@google-analytics/data": "^7.3.0",
-    "@google/genai": "^2.4.0",
+    "@google/genai": "^3.8.0",
     "@heycatch/sdk": "0.8.5",
     "@paypal/react-paypal-js": "^10.3.0",
     "@supabase/supabase-js": "^2.118.0",

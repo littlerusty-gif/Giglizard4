@@ -1194,11 +1194,108 @@ export function getArticleBySlug(slug: string): TourArticle | undefined {
   return TOUR_ARTICLES.find(a => a.slug === cleanSlug);
 }
 
-export function getRelatedArticles(slugOrId: string, limit: number = 3): TourArticle[] {
-  const current = TOUR_ARTICLES.find(a => a.slug === slugOrId || a.id === slugOrId);
-  if (!current) return TOUR_ARTICLES.slice(0, limit);
-  return TOUR_ARTICLES
-    .filter(a => a.id !== current.id && a.slug !== current.slug)
-    .sort((a, b) => (a.category === current.category ? -1 : 1) - (b.category === current.category ? -1 : 1))
-    .slice(0, limit);
+export function getToolHrefFromTab(tab: string): string {
+  switch (tab) {
+    case "tour":
+      return "/tour";
+    case "plot":
+      return "/tools/stage-plot";
+    case "rider":
+      return "/rider";
+    case "poster":
+      return "/tools/poster-designer";
+    case "venues":
+      return "/venues";
+    case "bands":
+      return "/bands";
+    case "college-radio":
+      return "/college-radio";
+    case "guide":
+      return "/touring-guide";
+    case "articles":
+      return "/articles";
+    case "blog":
+      return "/blog";
+    default:
+      return "/venues";
+  }
+}
+
+/**
+ * Selects related playbooks by shared category cluster, shared keywords,
+ * and deterministic cyclic ordering so every article receives multiple
+ * contextual inbound links (zero orphan or 1-link tail articles).
+ */
+export function getRelatedArticles(slugOrId: string, limit: number = 4): TourArticle[] {
+  const currentIdx = TOUR_ARTICLES.findIndex(a => a.slug === slugOrId || a.id === slugOrId);
+  if (currentIdx === -1) return TOUR_ARTICLES.slice(0, limit);
+
+  const current = TOUR_ARTICLES[currentIdx];
+  const total = TOUR_ARTICLES.length;
+  const currentKeywords = new Set(
+    current.keywords.flatMap(k => k.toLowerCase().split(/\s+/)).filter(w => w.length >= 4)
+  );
+
+  // Rank peers by (1) same category cluster, (2) keyword + relatedTool overlap,
+  // and (3) forward cyclic distance from currentIdx so links distribute evenly
+  // across every article instead of always pointing to indices 0..2.
+  const ranked = TOUR_ARTICLES.map((art, idx) => {
+    if (idx === currentIdx) return null;
+    const sameCategory = art.category === current.category ? 1 : 0;
+    const sameTool = art.relatedTool.tab === current.relatedTool.tab ? 1 : 0;
+    let kwOverlap = 0;
+    for (const kw of art.keywords) {
+      for (const word of kw.toLowerCase().split(/\s+/)) {
+        if (word.length >= 4 && currentKeywords.has(word)) {
+          kwOverlap++;
+          break;
+        }
+      }
+    }
+    const cyclicDistance = (idx - currentIdx + total) % total;
+    return { art, sameCategory, sameTool, kwOverlap, cyclicDistance };
+  }).filter((item): item is NonNullable<typeof item> => item !== null);
+
+  // Guarantee bidirectional cyclic connectivity across the 20-article ring
+  // while filling the primary slots from the same category cluster & keywords.
+  const nextCyclic = TOUR_ARTICLES[(currentIdx + 1) % total];
+  const prevCyclic = TOUR_ARTICLES[(currentIdx - 1 + total) % total];
+  const sameCluster = ranked
+    .filter(r => r.sameCategory === 1)
+    .sort((a, b) => {
+      if (b.kwOverlap !== a.kwOverlap) return b.kwOverlap - a.kwOverlap;
+      return a.cyclicDistance - b.cyclicDistance;
+    })
+    .map(r => r.art);
+
+  const crossCluster = ranked
+    .filter(r => r.sameCategory === 0)
+    .sort((a, b) => {
+      if (b.sameTool !== a.sameTool) return b.sameTool - a.sameTool;
+      if (b.kwOverlap !== a.kwOverlap) return b.kwOverlap - a.kwOverlap;
+      return a.cyclicDistance - b.cyclicDistance;
+    })
+    .map(r => r.art);
+
+  const picked: TourArticle[] = [];
+  const seen = new Set<string>([current.slug]);
+  const add = (art?: TourArticle) => {
+    if (!art || seen.has(art.slug) || picked.length >= limit) return;
+    seen.add(art.slug);
+    picked.push(art);
+  };
+
+  // Fill up to limit - 2 from same category cluster first
+  for (const art of sameCluster) {
+    if (picked.length >= Math.max(1, limit - 2)) break;
+    add(art);
+  }
+  // Ensure every article receives >=2 inbound peer links regardless of cluster size
+  add(nextCyclic);
+  add(prevCyclic);
+  // Fill any remaining slots from same cluster, then best cross-cluster matches
+  for (const art of sameCluster) add(art);
+  for (const art of crossCluster) add(art);
+
+  return picked;
 }

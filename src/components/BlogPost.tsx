@@ -77,9 +77,15 @@ export default function BlogPost({ slug, onNavigateBlogIndex, onNavigateHome, on
           if (ogType) ogType.setAttribute("content", "article");
           const ogImage = document.querySelector('meta[property="og:image"]');
           if (ogImage) ogImage.setAttribute("content", absoluteHeroImage);
+          const ogImageWidth = document.querySelector('meta[property="og:image:width"]');
+          if (ogImageWidth) ogImageWidth.setAttribute("content", "1200");
+          const ogImageHeight = document.querySelector('meta[property="og:image:height"]');
+          if (ogImageHeight) ogImageHeight.setAttribute("content", "630");
           const ogImageAlt = document.querySelector('meta[property="og:image:alt"]');
           if (ogImageAlt) ogImageAlt.setAttribute("content", art.hero_image_alt || art.title);
 
+          const twCard = document.querySelector('meta[name="twitter:card"]');
+          if (twCard) twCard.setAttribute("content", "summary_large_image");
           const twTitle = document.querySelector('meta[name="twitter:title"]');
           if (twTitle) twTitle.setAttribute("content", articleTitle);
           const twDesc = document.querySelector('meta[name="twitter:description"]');
@@ -89,25 +95,44 @@ export default function BlogPost({ slug, onNavigateBlogIndex, onNavigateHome, on
           const twImageAlt = document.querySelector('meta[name="twitter:image:alt"]');
           if (twImageAlt) twImageAlt.setAttribute("content", art.hero_image_alt || art.title);
 
-          if (art.jsonLd && Object.keys(art.jsonLd).length > 0) {
-            const scriptId = "heycatch-article-jsonld";
-            let scriptTag = document.getElementById(scriptId) as HTMLScriptElement | null;
-            if (!scriptTag) {
-              scriptTag = document.createElement("script");
-              scriptTag.id = scriptId;
-              scriptTag.type = "application/ld+json";
-              document.head.appendChild(scriptTag);
-            }
-            const structuredData = { ...art.jsonLd };
-            if (!Array.isArray(structuredData["@graph"])) {
-              structuredData.url = articleUrl;
-              structuredData.mainEntityOfPage = articleUrl;
-              if (structuredData.publisher && typeof structuredData.publisher === "object") {
-                structuredData.publisher.url = "https://www.giglizard.us";
-              }
-            }
-            scriptTag.textContent = JSON.stringify(structuredData).replace(/</g, "\\u003c");
+          const scriptId = "heycatch-article-jsonld";
+          let scriptTag = document.getElementById(scriptId) as HTMLScriptElement | null;
+          if (!scriptTag) {
+            scriptTag = document.createElement("script");
+            scriptTag.id = scriptId;
+            scriptTag.type = "application/ld+json";
+            document.head.appendChild(scriptTag);
           }
+          const structuredData: Record<string, any> =
+            art.jsonLd && Object.keys(art.jsonLd).length > 0
+              ? { ...art.jsonLd }
+              : {
+                  "@context": "https://schema.org",
+                  "@type": "BlogPosting",
+                  headline: art.title,
+                  description: articleDesc,
+                  image: [absoluteHeroImage],
+                  datePublished: art.published_at || art.published,
+                  dateModified: art.updated_at || art.updated || art.published,
+                  author: { "@type": "Person", name: art.author_name || "Little Rusty" },
+                  publisher: {
+                    "@type": "Organization",
+                    name: "GigLizard",
+                    url: "https://www.giglizard.us",
+                    logo: { "@type": "ImageObject", url: "https://www.giglizard.us/giglizard_logo.png" },
+                  },
+                };
+          if (!Array.isArray(structuredData["@graph"])) {
+            structuredData.url = articleUrl;
+            structuredData.mainEntityOfPage = articleUrl;
+            if (!structuredData.image) {
+              structuredData.image = [absoluteHeroImage];
+            }
+            if (structuredData.publisher && typeof structuredData.publisher === "object") {
+              structuredData.publisher.url = "https://www.giglizard.us";
+            }
+          }
+          scriptTag.textContent = JSON.stringify(structuredData).replace(/</g, "\\u003c");
         }
         setIsLoading(false);
       })
@@ -283,21 +308,37 @@ export default function BlogPost({ slug, onNavigateBlogIndex, onNavigateHome, on
         </div>
       </header>
 
-      {/* Optional Hero Image */}
+      {/* Hero Image */}
       {(article.hero_image_url || article.featured_image) && (
         <figure className="space-y-3">
-          <div className="rounded-2xl overflow-hidden border border-white/10 bg-[#11161C] aspect-[4/3] sm:aspect-[16/10]">
+          <div
+            className={`rounded-2xl overflow-hidden border border-white/10 bg-[#0A0F14] ${
+              article.hero_image_position === "50% 38%"
+                ? "aspect-[4/3] sm:aspect-[16/10]"
+                : "aspect-[1200/630]"
+            }`}
+          >
             <img
               src={article.hero_image_url || article.featured_image}
               alt={article.hero_image_alt || article.title}
-              className="w-full h-full object-cover object-[50%_38%]"
+              className="w-full h-full object-cover"
+              style={{ objectPosition: article.hero_image_position || "50% 50%" }}
               loading="eager"
               referrerPolicy="no-referrer"
             />
           </div>
-          {article.hero_image_caption && (
-            <figcaption className="text-sm text-slate-300 leading-relaxed">
-              {article.hero_image_caption}
+          {(article.hero_image_caption || article.tool_cta_href) && (
+            <figcaption className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-sm text-slate-300 leading-relaxed">
+              {article.hero_image_caption && <span>{article.hero_image_caption}</span>}
+              {article.tool_cta_href && article.tool_cta_label && (
+                <a
+                  href={article.tool_cta_href}
+                  className="inline-flex items-center gap-1 text-xs font-semibold text-[#4ADE80] hover:underline shrink-0"
+                >
+                  <span>{article.tool_cta_label}</span>
+                  <ChevronRight className="w-3.5 h-3.5" />
+                </a>
+              )}
             </figcaption>
           )}
         </figure>
@@ -347,50 +388,68 @@ export default function BlogPost({ slug, onNavigateBlogIndex, onNavigateHome, on
       {/* Related Blog Articles */}
       {relatedArticles.length > 0 && (
         <aside
-          aria-label="Related articles"
+          aria-label="Related"
           className="mt-10 p-6 bg-[#11161C] border border-white/10 rounded-2xl space-y-4"
         >
           <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#4ADE80]">Keep Reading</p>
           <h2 className="font-display text-xl font-bold uppercase text-white tracking-tight">
             Related Touring &amp; Booking Articles
           </h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            {relatedArticles.map((rel) => (
-              <a
-                key={rel.slug}
-                href={`/blog/${rel.slug}`}
-                onClick={(e) => {
-                  if (onSelectArticle) {
-                    e.preventDefault();
-                    onSelectArticle(rel.slug);
-                    window.scrollTo({ top: 0, behavior: "instant" });
-                  }
-                }}
-                className="group p-4 bg-[#0B0E11] hover:border-[#4ADE80]/40 rounded-xl border border-white/10 transition-colors flex flex-col justify-between gap-2"
-              >
-                <span className="text-sm font-semibold text-white group-hover:text-[#4ADE80] leading-snug">
-                  {rel.title}
-                </span>
-                <span className="text-xs text-slate-400 flex items-center justify-between">
-                  <span>{rel.read_time || 3} min read</span>
-                  <ChevronRight className="w-3.5 h-3.5 text-[#4ADE80] group-hover:translate-x-0.5 transition-transform" />
-                </span>
-              </a>
-            ))}
-          </div>
+          <ul className="grid grid-cols-1 sm:grid-cols-2 gap-4 list-none p-0 m-0">
+            {relatedArticles.map((rel) => {
+              const relImg = rel.hero_image_url || rel.featured_image;
+              return (
+                <li key={rel.slug} className="m-0 p-0">
+                  <a
+                    href={`/blog/${rel.slug}`}
+                    onClick={(e) => {
+                      if (onSelectArticle) {
+                        e.preventDefault();
+                        onSelectArticle(rel.slug);
+                        window.scrollTo({ top: 0, behavior: "instant" });
+                      }
+                    }}
+                    className="group h-full bg-[#0B0E11] hover:border-[#4ADE80]/40 rounded-xl border border-white/10 overflow-hidden transition-colors flex flex-col justify-between"
+                  >
+                    {relImg && (
+                      <div className="w-full aspect-[1200/630] bg-[#0A0F14] overflow-hidden border-b border-white/[0.08]">
+                        <img
+                          src={relImg}
+                          alt={rel.hero_image_alt || rel.title}
+                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                          style={{ objectPosition: rel.hero_image_position || "50% 50%" }}
+                          loading="lazy"
+                          referrerPolicy="no-referrer"
+                        />
+                      </div>
+                    )}
+                    <div className="p-4 flex flex-col justify-between gap-2 flex-1">
+                      <span className="text-sm font-semibold text-white group-hover:text-[#4ADE80] leading-snug">
+                        {rel.title}
+                      </span>
+                      <span className="text-xs text-slate-400 flex items-center justify-between">
+                        <span>{rel.read_time || 3} min read</span>
+                        <ChevronRight className="w-3.5 h-3.5 text-[#4ADE80] group-hover:translate-x-0.5 transition-transform" />
+                      </span>
+                    </div>
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
         </aside>
       )}
 
       {/* Back to Blog Action */}
       <footer className="pt-8 border-t border-white/[0.08] flex items-center justify-between">
-        <button
-          type="button"
-          onClick={onNavigateBlogIndex}
+        <a
+          href="/blog"
+          onClick={(e) => { e.preventDefault(); onNavigateBlogIndex(); }}
           className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#4ADE80] hover:underline transition-colors cursor-pointer"
         >
           <ArrowLeft className="w-3.5 h-3.5" />
           <span>Back to all articles</span>
-        </button>
+        </a>
 
         <a
           href="/venues"

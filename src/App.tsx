@@ -8,6 +8,7 @@ import StagePlotDesigner, { PRESET_ROCK_4PIECE, PRESET_PROFESSIONAL_LIVE_BAND } 
 import TechRiderBuilder from "./components/TechRiderBuilder";
 import PosterDesigner from "./components/PosterDesigner";
 import BandAdvisor from "./components/BandAdvisor";
+import ElvisChatWidget from "./components/ElvisChatWidget";
 import BandDirectory from "./components/BandDirectory";
 import CollegeRadioDirectory from "./components/CollegeRadioDirectory";
 import TourScheduler from "./components/TourScheduler";
@@ -41,6 +42,7 @@ import { TOUR_ARTICLES, getArticleBySlug } from "./data/tourArticles";
 import { fetchAllHeyCatchArticles, HEYCATCH_API_KEY } from "./utils/heycatchBlog";
 import { WEEKLY_BLOG_POSTS } from "./data/weeklyBlogPosts";
 import Footer from "./components/Footer";
+import { Breadcrumbs, RelatedLinks } from "./components/RelatedLinks";
 import gigLizardLogo from "./assets/images/giglizard_logo_hd.png";
 import BrandMark from "./components/BrandMark";
 import { initGA4, recordLiveVisit } from "./utils/analyticsStore";
@@ -2248,6 +2250,49 @@ export default function GigLizardApp() {
             </div>
 
             <a
+              href="/articles"
+              onClick={(e) => {
+                e.preventDefault();
+                setSelectedArticleSlug(null);
+                setActiveTab("articles");
+              }}
+              id="tab-btn-articles"
+              className={`px-2 lg:px-3 py-2 text-[11px] lg:text-xs font-semibold uppercase tracking-[0.07em] rounded-lg transition-colors whitespace-nowrap shrink-0 ${
+                activeTab === "articles"
+                  ? "text-[#4ADE80] bg-white/[0.06]"
+                  : "text-slate-300 hover:text-white hover:bg-white/[0.04]"
+              }`}
+            >
+              Playbooks
+            </a>
+
+            <a
+              href="/blog"
+              onClick={(e) => { e.preventDefault(); handleNavigateBlogIndex(); }}
+              id="tab-btn-blog"
+              className={`px-2 lg:px-3 py-2 text-[11px] lg:text-xs font-semibold uppercase tracking-[0.07em] rounded-lg transition-colors whitespace-nowrap shrink-0 ${
+                activeTab === "blog"
+                  ? "text-[#4ADE80] bg-white/[0.06]"
+                  : "text-slate-300 hover:text-white hover:bg-white/[0.04]"
+              }`}
+            >
+              Blog
+            </a>
+
+            <a
+              href="/touring-guide"
+              onClick={(e) => { e.preventDefault(); setActiveTab("guide"); }}
+              id="tab-btn-guide"
+              className={`px-2 lg:px-3 py-2 text-[11px] lg:text-xs font-semibold uppercase tracking-[0.07em] rounded-lg transition-colors whitespace-nowrap shrink-0 ${
+                activeTab === "guide"
+                  ? "text-[#4ADE80] bg-white/[0.06]"
+                  : "text-slate-300 hover:text-white hover:bg-white/[0.04]"
+              }`}
+            >
+              Guide
+            </a>
+
+            <a
               href="/pricing"
               onClick={(e) => { e.preventDefault(); setActiveTab("pricing"); }}
               id="tab-btn-pricing"
@@ -2258,19 +2303,6 @@ export default function GigLizardApp() {
               }`}
             >
               Pricing
-            </a>
-
-            <a
-              href="/touring-guide"
-              onClick={(e) => { e.preventDefault(); setActiveTab("guide"); }}
-              id="tab-btn-guide"
-              className={`px-2 lg:px-3 py-2 text-[11px] lg:text-xs font-semibold uppercase tracking-[0.07em] rounded-lg transition-colors whitespace-nowrap shrink-0 ${
-                ["guide", "articles", "blog"].includes(activeTab)
-                  ? "text-[#4ADE80] bg-white/[0.06]"
-                  : "text-slate-300 hover:text-white hover:bg-white/[0.04]"
-              }`}
-            >
-              Guide
             </a>
           </nav>
 
@@ -2743,6 +2775,11 @@ export default function GigLizardApp() {
 
         {activeTab === "venues" && (
           <div className="space-y-6" id="view-venues-wrapper">
+            {!programmaticVenueRoute && (
+              <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 -mb-4">
+                <Breadcrumbs items={[{ label: "Venues Directory", path: "/venues" }]} onSelectTab={setActiveTab} />
+              </div>
+            )}
             <VenueDirectory 
               onSelectVenueForPoster={handleSelectVenueForGig}
               selectedVenueId={selectedVenueId}
@@ -2767,11 +2804,30 @@ export default function GigLizardApp() {
                 }, 100);
               }}
             />
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12">
+              <RelatedLinks
+                currentPath="/venues"
+                onSelectTab={setActiveTab}
+                onSelectArticle={(slug) => {
+                  setSelectedArticleSlug(slug);
+                  setActiveTab("articles", true);
+                }}
+              />
+            </div>
           </div>
         )}
 
         {activeTab === "plot" && (
           <div className="space-y-6" id="view-plot-wrapper">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 -mb-4">
+              <Breadcrumbs
+                items={[
+                  { label: "Free Tools", path: "/features" },
+                  { label: "Stage Plot Maker", path: "/tools/stage-plot" }
+                ]}
+                onSelectTab={setActiveTab}
+              />
+            </div>
             <StagePlotDesigner 
               elements={stageElements}
               onUpdateElements={setStageElements}
@@ -2790,26 +2846,74 @@ export default function GigLizardApp() {
                 } catch (_) {}
               }}
             />
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12">
+              <RelatedLinks
+                currentPath="/tools/stage-plot"
+                onSelectTab={setActiveTab}
+                onSelectArticle={(slug) => {
+                  setSelectedArticleSlug(slug);
+                  setActiveTab("articles", true);
+                }}
+              />
+            </div>
           </div>
         )}
 
         {activeTab === "rider" && (
           <div className="space-y-6" id="view-rider-wrapper">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 -mb-4">
+              <Breadcrumbs
+                items={[
+                  { label: "Free Tools", path: "/features" },
+                  { label: "Tech Rider Builder", path: "/rider" }
+                ]}
+                onSelectTab={setActiveTab}
+              />
+            </div>
             <TechRiderBuilder 
               rider={techRider}
               onUpdateRider={setTechRider}
             />
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12">
+              <RelatedLinks
+                currentPath="/rider"
+                onSelectTab={setActiveTab}
+                onSelectArticle={(slug) => {
+                  setSelectedArticleSlug(slug);
+                  setActiveTab("articles", true);
+                }}
+              />
+            </div>
           </div>
         )}
 
         {activeTab === "poster" && (
           <div className="space-y-6" id="view-poster-wrapper">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 -mb-4">
+              <Breadcrumbs
+                items={[
+                  { label: "Free Tools", path: "/features" },
+                  { label: "Concert Poster Studio", path: "/tools/poster-designer" }
+                ]}
+                onSelectTab={setActiveTab}
+              />
+            </div>
             <PosterDesigner 
               config={posterConfig}
               onChangeConfig={setPosterConfig}
               currentUser={currentUser}
               currentAccount={currentAccount}
             />
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12">
+              <RelatedLinks
+                currentPath="/tools/poster-designer"
+                onSelectTab={setActiveTab}
+                onSelectArticle={(slug) => {
+                  setSelectedArticleSlug(slug);
+                  setActiveTab("articles", true);
+                }}
+              />
+            </div>
           </div>
         )}
 
@@ -2823,6 +2927,9 @@ export default function GigLizardApp() {
 
         {activeTab === "bands" && (
           <div className="space-y-6" id="view-bands-wrapper">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 -mb-4">
+              <Breadcrumbs items={[{ label: "Touring Bands Directory", path: "/bands" }]} onSelectTab={setActiveTab} />
+            </div>
             <BandDirectory 
               currentAccount={currentAccount}
               currentUser={currentUser}
@@ -2838,11 +2945,24 @@ export default function GigLizardApp() {
                 setShowUserLoginModal(true);
               }}
             />
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12">
+              <RelatedLinks
+                currentPath="/bands"
+                onSelectTab={setActiveTab}
+                onSelectArticle={(slug) => {
+                  setSelectedArticleSlug(slug);
+                  setActiveTab("articles", true);
+                }}
+              />
+            </div>
           </div>
         )}
 
         {activeTab === "college-radio" && (
           <div className="space-y-6" id="view-college-radio-wrapper">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 -mb-4">
+              <Breadcrumbs items={[{ label: "College Radio Contacts", path: "/college-radio" }]} onSelectTab={setActiveTab} />
+            </div>
             <CollegeRadioDirectory
               currentAccount={currentAccount}
               currentUser={currentUser}
@@ -2850,11 +2970,30 @@ export default function GigLizardApp() {
               onUpdateAccount={handleUpdateAccount}
               onTriggerEditAccount={() => setShowEditAccountModal(true)}
             />
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12">
+              <RelatedLinks
+                currentPath="/college-radio"
+                onSelectTab={setActiveTab}
+                onSelectArticle={(slug) => {
+                  setSelectedArticleSlug(slug);
+                  setActiveTab("articles", true);
+                }}
+              />
+            </div>
           </div>
         )}
 
         {activeTab === "tour" && (
           <div className="space-y-6" id="view-tour-wrapper">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 -mb-4">
+              <Breadcrumbs
+                items={[
+                  { label: "Free Tools", path: "/features" },
+                  { label: "Tour Planner", path: "/tour" }
+                ]}
+                onSelectTab={setActiveTab}
+              />
+            </div>
             <TourScheduler 
               bandProfile={bandProfile}
               onSelectVenueForPoster={handleSelectVenueForGig}
@@ -2865,6 +3004,16 @@ export default function GigLizardApp() {
                 setShowUserLoginModal(true);
               }}
             />
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12">
+              <RelatedLinks
+                currentPath="/tour"
+                onSelectTab={setActiveTab}
+                onSelectArticle={(slug) => {
+                  setSelectedArticleSlug(slug);
+                  setActiveTab("articles", true);
+                }}
+              />
+            </div>
           </div>
         )}
 
@@ -2991,6 +3140,7 @@ export default function GigLizardApp() {
               <BlogIndex
                 onSelectArticle={handleSelectBlogArticle}
                 onNavigateHome={() => setActiveTab("home")}
+                onSelectTab={setActiveTab}
               />
             )}
           </div>
@@ -3548,6 +3698,33 @@ export default function GigLizardApp() {
           <span className="text-[10px] tracking-tight mt-0.5">Menu</span>
         </button>
       </nav>
+
+      {/* Elvis Virtual Tour Guide & Site Concierge (Minimized in lower right until clicked) */}
+      <ElvisChatWidget
+        activeTab={activeTab}
+        bandProfile={bandProfile}
+        isLoggedIn={Boolean(currentAccount || currentUser)}
+        onNavigateTab={(tab) => {
+          setActiveTab(tab);
+          setIsMobileMenuOpen(false);
+          setIsMobileDirectoriesOpen(false);
+          setIsMobileToolsOpen(false);
+        }}
+        onOpenModal={(modal) => {
+          if (modal === "login") setShowUserLoginModal(true);
+          else if (modal === "register") setShowArtistRegistrationModal(true);
+          else if (modal === "account") {
+            if (currentAccount) setShowEditAccountModal(true);
+            else setShowUserLoginModal(true);
+          }
+        }}
+        onUpdateBandProfile={(updates) => {
+          setBandProfile((prev) => ({
+            ...prev,
+            ...updates,
+          }));
+        }}
+      />
 
       {/* Android Back Button Double-Tap Exit Toast */}
       {showExitToast && (

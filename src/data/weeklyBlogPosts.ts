@@ -17,6 +17,7 @@ export const WEEKLY_BLOG_POSTS: HeyCatchArticleDetail[] = [
     featured_image: "/assets/aistudio/854568820_29171213485815790_337932406144647603_n_4c476a6e.jpg",
     hero_image_alt: "Little Rusty on stage at golden hour in front of a massive packed outdoor music festival crowd",
     hero_image_caption: "Standing in front of a packed festival crowd — proof of what happens when street flyers, shared bills, and real scene synergy compound over time.",
+    hero_image_position: "50% 38%",
     author_name: "Little Rusty",
     content_html: `
 <h2>Key takeaways</h2>
@@ -243,6 +244,12 @@ export const WEEKLY_BLOG_POSTS: HeyCatchArticleDetail[] = [
     updated: "2026-11-19",
     published_at: "2026-11-19T09:00:00.000Z",
     updated_at: "2026-11-19T09:00:00.000Z",
+    hero_image_url: "/assets/founder/little_rusty_soundboard.jpg",
+    featured_image: "/assets/founder/little_rusty_soundboard.jpg",
+    hero_image_alt: "GigLizard founder Little Rusty working a live venue mixing console before a show in the Pacific Northwest",
+    hero_image_caption: "Behind the soundboard before doors open — the small operational habits that separate reliable touring acts from weekend bands.",
+    hero_image_position: "50% 42%",
+    author_name: "Little Rusty",
     content_html: `
 <h2>Key takeaways</h2>
 <ul>
@@ -332,6 +339,9 @@ export const WEEKLY_BLOG_POSTS: HeyCatchArticleDetail[] = [
       headline: "Weekly Field Notes: The Habits That Separate Working Pro Touring Acts from Weekend Bands",
       description:
         "Weekly best practices for touring acts, new bands, and hardworking up-and-coming artists ready to turn regional DIY runs into reliable, bookable pro careers.",
+      image: [
+        "https://www.giglizard.us/assets/founder/little_rusty_soundboard.jpg"
+      ],
       datePublished: "2026-11-19",
       dateModified: "2026-11-19",
       author: {

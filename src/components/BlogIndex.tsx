@@ -5,13 +5,15 @@ import {
   HEYCATCH_API_KEY
 } from "../utils/heycatchBlog";
 import { Clock, Calendar, ArrowRight, BookOpen, RefreshCw } from "lucide-react";
+import { RelatedLinks } from "./RelatedLinks";
 
 interface BlogIndexProps {
   onSelectArticle: (slug: string) => void;
   onNavigateHome: () => void;
+  onSelectTab?: (tab: any, pushToHistory?: boolean) => void;
 }
 
-export default function BlogIndex({ onSelectArticle, onNavigateHome }: BlogIndexProps) {
+export default function BlogIndex({ onSelectArticle, onNavigateHome, onSelectTab }: BlogIndexProps) {
   const [articles, setArticles] = useState<HeyCatchArticleListItem[]>([]);
   const [total, setTotal] = useState<number>(0);
   const [isLoading, setIsLoading] = useState<boolean>(true);
@@ -135,13 +137,15 @@ export default function BlogIndex({ onSelectArticle, onNavigateHome }: BlogIndex
                         window.history.pushState({ slug: article.slug }, "", `/blog/${article.slug}`);
                       } catch (_) {}
                     }}
-                    className="w-full sm:w-32 h-40 sm:h-24 rounded-xl overflow-hidden border border-white/10 shrink-0 bg-[#0B0E11] block"
+                    className="w-full sm:w-44 aspect-[1200/630] rounded-xl overflow-hidden border border-white/10 shrink-0 bg-[#0B0E11] block"
                   >
                     <img
                       src={thumbSrc}
                       alt={article.hero_image_alt || article.title}
-                      className="w-full h-full object-cover object-[50%_35%] group-hover:scale-105 transition-transform duration-300"
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                      style={{ objectPosition: article.hero_image_position || "50% 50%" }}
                       loading="lazy"
+                      referrerPolicy="no-referrer"
                     />
                   </a>
                 )}
@@ -228,6 +232,7 @@ export default function BlogIndex({ onSelectArticle, onNavigateHome }: BlogIndex
           </button>
         </div>
       )}
+      <RelatedLinks currentPath="/blog" onSelectTab={onSelectTab} />
     </div>
   );
 }

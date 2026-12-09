@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { TourArticle, TOUR_ARTICLES } from "../data/tourArticles";
+import { TourArticle, TOUR_ARTICLES, getRelatedArticles, getToolHrefFromTab } from "../data/tourArticles";
 import { FounderAvatar } from "./ProductPreviews";
 import AdSenseBanner from "./AdSenseBanner";
 import {
@@ -52,10 +52,8 @@ export default function TourArticlePage({
   const prevArticle = currentIndex > 0 ? TOUR_ARTICLES[currentIndex - 1] : null;
   const nextArticle = currentIndex < TOUR_ARTICLES.length - 1 ? TOUR_ARTICLES[currentIndex + 1] : null;
 
-  const relatedArticles = TOUR_ARTICLES
-    .filter((a) => a.slug !== article.slug)
-    .sort((a, b) => (a.category === article.category ? -1 : 1) - (b.category === article.category ? -1 : 1))
-    .slice(0, 4);
+  const relatedArticles = getRelatedArticles(article.id, 4);
+  const relatedToolHref = getToolHrefFromTab(article.relatedTool.tab);
 
   const getToolIcon = (tab: string) => {
     switch (tab) {
@@ -198,14 +196,14 @@ export default function TourArticlePage({
             GigLizard's production and touring tools are 100% free—no credit card required.
           </p>
         </div>
-        <button
-          type="button"
-          onClick={() => onSelectTab(article.relatedTool.tab)}
+        <a
+          href={relatedToolHref}
+          onClick={(e) => { e.preventDefault(); onSelectTab(article.relatedTool.tab); }}
           className="px-6 py-3 rounded-full bg-[#4ADE80] hover:bg-[#5CE68F] text-[#0B0E11] font-bold text-xs sm:text-sm transition-colors flex items-center gap-2 shrink-0 cursor-pointer"
         >
           <span>Launch Tool</span>
           <ArrowRight className="w-4 h-4" />
-        </button>
+        </a>
       </div>
 
       {/* Article Body Sections */}
@@ -346,9 +344,9 @@ export default function TourArticlePage({
       {/* Previous & Next Article Navigation */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-6 border-t border-white/[0.08]">
         {prevArticle ? (
-          <button
-            type="button"
-            onClick={() => onSelectArticle(prevArticle.slug)}
+          <a
+            href={`/articles/${prevArticle.slug}`}
+            onClick={(e) => { e.preventDefault(); onSelectArticle(prevArticle.slug); }}
             className="p-5 rounded-2xl border border-white/10 hover:border-[#4ADE80]/40 bg-[#11161C] text-left transition-colors cursor-pointer group flex flex-col justify-between"
           >
             <div className="flex items-center gap-1.5 text-xs font-semibold text-slate-400 group-hover:text-[#4ADE80]">
@@ -358,13 +356,13 @@ export default function TourArticlePage({
             <h5 className="text-sm font-bold text-white mt-1.5 line-clamp-2">
               {prevArticle.title}
             </h5>
-          </button>
+          </a>
         ) : <div />}
 
         {nextArticle ? (
-          <button
-            type="button"
-            onClick={() => onSelectArticle(nextArticle.slug)}
+          <a
+            href={`/articles/${nextArticle.slug}`}
+            onClick={(e) => { e.preventDefault(); onSelectArticle(nextArticle.slug); }}
             className="p-5 rounded-2xl border border-white/10 hover:border-[#4ADE80]/40 bg-[#11161C] text-right transition-colors cursor-pointer group flex flex-col justify-between items-end"
           >
             <div className="flex items-center gap-1.5 text-xs font-semibold text-slate-400 group-hover:text-[#4ADE80]">
@@ -374,7 +372,7 @@ export default function TourArticlePage({
             <h5 className="text-sm font-bold text-white mt-1.5 line-clamp-2">
               {nextArticle.title}
             </h5>
-          </button>
+          </a>
         ) : <div />}
       </div>
     </article>

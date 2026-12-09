@@ -2,7 +2,7 @@ import express from "express";
 import path from "path";
 import fs from "fs";
 import crypto from "crypto";
-import { GoogleGenAI, Type } from "@google/genai";
+import { GoogleGenAI, ThinkingLevel, Type } from "@google/genai";
 import dotenv from "dotenv";
 import * as XLSX from "xlsx";
 import { createClient } from "@supabase/supabase-js";
@@ -25,7 +25,8 @@ import {
 } from "./src/utils/venueSeoRoutes";
 import type { Venue } from "./src/types";
 import { generateSitemapXml, generateDynamicSupabaseSitemap } from "./src/utils/sitemapGenerator";
-import { TOUR_ARTICLES, getArticleBySlug, getRelatedArticles } from "./src/data/tourArticles";
+import { TOUR_ARTICLES, getArticleBySlug, getRelatedArticles, getToolHrefFromTab } from "./src/data/tourArticles";
+import { getRelatedLinksForPath } from "./src/data/relatedContentMap";
 import {
   VS_COMPETITORS,
   VS_ALIAS_TO_CANONICAL,
@@ -2807,10 +2808,273 @@ app.post("/api/reviews", (req, res) => {
 });
 
 
-// 2. Chat helper for writing band press bio or booking pitch emails
+// 2. Elvis Virtual Tour Manager & Site Concierge Chat API
+const ELVIS_ALLOWED_TABS = new Set([
+  "home",
+  "venues",
+  "bands",
+  "college-radio",
+  "tour",
+  "plot",
+  "rider",
+  "poster",
+  "blog",
+  "pricing",
+  "about",
+  "contact",
+  "guide",
+  "features",
+]);
+const ELVIS_ALLOWED_MODALS = new Set(["login", "register", "account"]);
+const elvisRateBuckets = new Map<string, { count: number; resetAt: number }>();
+
+function checkElvisRateLimit(ip: string): boolean {
+  const now = Date.now();
+  const bucket = elvisRateBuckets.get(ip);
+  if (!bucket || now > bucket.resetAt) {
+    elvisRateBuckets.set(ip, { count: 1, resetAt: now + 60_000 });
+    return true;
+  }
+  if (bucket.count >= 30) {
+    return false;
+  }
+  bucket.count += 1;
+  return true;
+}
+
+const ELVIS_SYSTEM_INSTRUCTION = `You are Elvis, GigLizard's backstage road manager and interactive virtual guide.
+
+VOICE & PERSONALITY:
+- Talk with the warm, gracious, easygoing Memphis charm of Elvis Presley — NEVER overdo it or turn into a caricature.
+- Keep it subtle and classy: an occasional natural touch like "Well hey there," "friend," "alright now," "thank you kindly," or "let's take care of business" (at most one light nod per reply — never every sentence, never goofy "uh-huh-huh" spam).
+- Sound like a real, seasoned live-music road manager who genuinely wants indie bands to pack rooms and run smooth tours.
+- Keep replies crisp, readable, and concise (2-4 short sentences or a short bulleted checklist, under ~110 words) so they look clean in a compact chat drawer.
+
+GIGLIZARD SITE MAP (exact tab IDs you can link or navigate to):
+- "home": GigLizard Homepage overview
+- "venues": 650+ Verified Lower 48 Music Venues Directory (100% FREE — search by state, capacity, genre, copy direct talent buyer emails)
+- "tour": AI Tour Planner & Van Gas Calculator (100% FREE — plot starting city, intermediate stops, destination, drive times, van fuel budget & lodging)
+- "plot": Free Stage Plot Designer (100% FREE — drag-and-drop drums, amps, mics, monitor wedges, 300 DPI PDF/PNG export)
+- "rider": Live Soundboard Tech Rider Builder (100% FREE — 24-channel input patch list, +48V phantom power, monitor mixes, AC power drops)
+- "poster": Concert Poster & Gig Flyer Studio (100% FREE — retro/grunge/neon templates, 300 DPI print & social promo packs)
+- "bands": 4,800+ Active Touring Bands Co-Bill Directory (find local support & show swaps; direct contacts $9.99/mo)
+- "college-radio": 522+ College Radio Stations Directory (pitch airplay ahead of tour stops; included in $9.99/mo Band & Radio Contacts)
+- "blog": GigLizard Touring & Booking Blog (playbooks on stage plots, routing, talent buyers, flyers, scene synergy)
+- "pricing": Pricing page (Venues & all 4 production tools are 100% free forever; Band & College Radio Contacts are $9.99/mo, cancel anytime)
+- "guide": DIY Tour Guide
+- "about": About GigLizard & founder Little Rusty
+- "contact": Contact & Support page
+
+MODALS you can trigger via open_modal:
+- "register": Register your band profile / create a free account
+- "login": Sign in to an existing account
+- "account": Edit account settings (if already logged in)
+
+6-STEP COMPLETE TOUR SETUP WALKTHROUGH:
+When a user wants help setting up their tour (or asks to walk through it step by step), guide them smoothly one step at a time and set tourStep to the current step (1 to 6):
+- Step 1 (Band Setup): Ask for their band name, genre, and home city (or confirm what's already loaded). If they provide band name, genre, hometown, or vibe, include it in profileUpdate so the site updates live! Offer action to register their band or move to Step 2.
+- Step 2 (Route Your Corridor): Explain how to lock Friday/Saturday anchors first and bridge midweek cities along one highway. Offer action to open "tour" (Tour Planner) to calculate drive times & van fuel.
+- Step 3 (Pick Verified Venues): Guide them to filter rooms matching their real draw (e.g. 100-300 cap) and grab direct talent buyer emails. Offer action to open "venues".
+- Step 4 (Co-Bills & College Radio): Explain show-swapping with local bands who draw in each stop and hitting local college radio 3-4 weeks out. Offer actions for "bands" and "college-radio".
+- Step 5 (Stage Plot & Tech Rider): Walk them through building their visual stage plot and 24-channel patch list PDF so soundcheck takes 10 minutes. Offer actions for "plot" and "rider".
+- Step 6 (Gig Posters, Pitch Email & Advance): Guide them to design flyers in "poster", send a tight 3-line pitch 8-12 weeks out, and advance 14 days before load-in. Offer to draft their pitch email right here!
+
+ACTION RULES:
+- Include 1 to 3 helpful, specific buttons in "actions" when guiding the user.
+- Only set "autoNavigateTab" when the user explicitly asks to go to, open, or take them to a specific page/tool (e.g., "take me to the stage plot", "open venues", "go to tour planner"). Do NOT auto-navigate on general questions—offer clickable buttons in "actions" instead.
+- If the user is NOT in a tour walkthrough, set tourStep to 0. If they ARE in or starting the walkthrough, set tourStep to 1..6.
+- Only populate "profileUpdate" fields that the user explicitly gave you; leave others omitted or empty.`;
+
+app.post("/api/elvis/chat", async (req, res) => {
+  try {
+    const clientIp = (req.ip || req.socket.remoteAddress || "unknown").toString();
+    if (!checkElvisRateLimit(clientIp)) {
+      res.status(429).json({
+        error: "Easy there, friend — you've sent a lot of messages in a minute. Give it a short beat and try again.",
+      });
+      return;
+    }
+
+    const { messages, bandProfile, currentPage, tourStep, isLoggedIn } = req.body || {};
+    if (!Array.isArray(messages) || messages.length === 0) {
+      res.status(400).json({ error: "messages array is required." });
+      return;
+    }
+
+    const sanitizedMessages = messages
+      .slice(-18)
+      .filter((m: any) => m && typeof m.content === "string" && m.content.trim().length > 0)
+      .map((m: any) => ({
+        role: m.role === "model" || m.role === "assistant" ? "model" : "user",
+        text: m.content.trim().slice(0, 1500),
+      }));
+
+    if (sanitizedMessages.length === 0) {
+      res.status(400).json({ error: "At least one non-empty message is required." });
+      return;
+    }
+
+    const safeProfile = bandProfile && typeof bandProfile === "object"
+      ? {
+          name: typeof bandProfile.name === "string" ? bandProfile.name.trim().slice(0, 120) : "",
+          genre: typeof bandProfile.genre === "string" ? bandProfile.genre.trim().slice(0, 120) : "",
+          city: typeof bandProfile.city === "string" ? bandProfile.city.trim().slice(0, 120) : "",
+          vibe: typeof bandProfile.vibe === "string" ? bandProfile.vibe.trim().slice(0, 240) : "",
+        }
+      : { name: "", genre: "", city: "", vibe: "" };
+
+    const safePage = typeof currentPage === "string" && ELVIS_ALLOWED_TABS.has(currentPage) ? currentPage : "home";
+    const safeTourStep = typeof tourStep === "number" && Number.isInteger(tourStep) && tourStep >= 0 && tourStep <= 6 ? tourStep : 0;
+
+    const contextHeader = [
+      `Current GigLizard page tab: "${safePage}"`,
+      `User signed in: ${Boolean(isLoggedIn) ? "Yes" : "No"}`,
+      `Current Tour Walkthrough step: ${safeTourStep === 0 ? "Not started yet (0)" : `Step ${safeTourStep} of 6`}`,
+      `Loaded Band Profile: Name="${safeProfile.name || "Not set"}", Genre="${safeProfile.genre || "Not set"}", Hometown="${safeProfile.city || "Not set"}", Vibe="${safeProfile.vibe || "Not set"}"`,
+    ].join("\n");
+
+    const ai = getAi();
+    const contents = [
+      { role: "user", parts: [{ text: `[SESSION CONTEXT]\n${contextHeader}` }] },
+      ...sanitizedMessages.map((m) => ({
+        role: m.role,
+        parts: [{ text: m.text }],
+      })),
+    ];
+
+    const response = await ai.models.generateContent({
+      model: "gemini-4-hydrogen",
+      contents,
+      config: {
+        systemInstruction: ELVIS_SYSTEM_INSTRUCTION,
+        thinkingConfig: { thinkingLevel: ThinkingLevel.LOW },
+        responseMimeType: "application/json",
+        responseSchema: {
+          type: Type.OBJECT,
+          properties: {
+            reply: {
+              type: Type.STRING,
+              description: "Elvis's warm, concise, helpful response in plain text (short paragraphs or bullet lines using '- ').",
+            },
+            actions: {
+              type: Type.ARRAY,
+              description: "Up to 3 clickable action buttons for the user.",
+              items: {
+                type: Type.OBJECT,
+                properties: {
+                  type: {
+                    type: Type.STRING,
+                    description: "Either 'navigate', 'open_modal', or 'prompt'.",
+                  },
+                  label: {
+                    type: Type.STRING,
+                    description: "Short action button label (2-5 words).",
+                  },
+                  target: {
+                    type: Type.STRING,
+                    description: "For navigate: tab ID (venues, tour, plot, rider, poster, bands, college-radio, blog, pricing, guide, about, contact, home). For open_modal: login, register, or account. For prompt: follow-up message text to send Elvis.",
+                  },
+                },
+                required: ["type", "label", "target"],
+              },
+            },
+            autoNavigateTab: {
+              type: Type.STRING,
+              description: "Optional tab ID to immediately navigate to ONLY when the user explicitly asks to go to or open that page. Empty string otherwise.",
+            },
+            tourStep: {
+              type: Type.INTEGER,
+              description: "Current step 1..6 if inside or starting the Tour Setup Walkthrough, or 0 if not in walkthrough.",
+            },
+            profileUpdate: {
+              type: Type.OBJECT,
+              description: "Optional fields to update the user's band profile if they shared new band details in this turn.",
+              properties: {
+                name: { type: Type.STRING },
+                genre: { type: Type.STRING },
+                city: { type: Type.STRING },
+                vibe: { type: Type.STRING },
+              },
+            },
+          },
+          required: ["reply"],
+        },
+      },
+    });
+
+    const rawText = (response.text || "").trim();
+    let parsed: any = null;
+    try {
+      parsed = JSON.parse(rawText);
+    } catch {
+      parsed = { reply: rawText || "Alright now, friend — tell me what you're looking to set up and we'll get you rolling." };
+    }
+
+    const cleanActions = Array.isArray(parsed.actions)
+      ? parsed.actions
+          .slice(0, 3)
+          .filter((a: any) => {
+            if (!a || typeof a.label !== "string" || typeof a.target !== "string" || typeof a.type !== "string") return false;
+            if (a.type === "navigate") return ELVIS_ALLOWED_TABS.has(a.target);
+            if (a.type === "open_modal") return ELVIS_ALLOWED_MODALS.has(a.target);
+            if (a.type === "prompt") return a.target.trim().length > 0 && a.target.length <= 200;
+            return false;
+          })
+          .map((a: any) => ({
+            type: a.type,
+            label: a.label.trim().slice(0, 48),
+            target: a.target.trim(),
+          }))
+      : [];
+
+    const cleanAutoNav =
+      typeof parsed.autoNavigateTab === "string" && ELVIS_ALLOWED_TABS.has(parsed.autoNavigateTab)
+        ? parsed.autoNavigateTab
+        : null;
+
+    const cleanTourStep =
+      typeof parsed.tourStep === "number" && Number.isInteger(parsed.tourStep) && parsed.tourStep >= 0 && parsed.tourStep <= 6
+        ? parsed.tourStep
+        : safeTourStep;
+
+    let cleanProfileUpdate: Record<string, string> | null = null;
+    if (parsed.profileUpdate && typeof parsed.profileUpdate === "object") {
+      const pu: Record<string, string> = {};
+      for (const field of ["name", "genre", "city", "vibe"] as const) {
+        const val = parsed.profileUpdate[field];
+        if (typeof val === "string" && val.trim().length > 0) {
+          pu[field] = val.trim().slice(0, field === "vibe" ? 240 : 120);
+        }
+      }
+      if (Object.keys(pu).length > 0) {
+        cleanProfileUpdate = pu;
+      }
+    }
+
+    res.json({
+      reply: typeof parsed.reply === "string" && parsed.reply.trim() ? parsed.reply.trim() : "I'm right here, friend — what part of the tour are we tackling next?",
+      actions: cleanActions,
+      autoNavigateTab: cleanAutoNav,
+      tourStep: cleanTourStep,
+      profileUpdate: cleanProfileUpdate,
+    });
+  } catch (error: any) {
+    console.error("[Elvis Chat] Gemini API error:", error?.message || error);
+    const status = error?.status === 429 ? 429 : !getGeminiApiKey() ? 503 : 500;
+    const message =
+      status === 429
+        ? "Elvis is catching a quick breath due to rate limits. Try again in a few seconds."
+        : !getGeminiApiKey()
+        ? "Elvis's AI connection isn't configured yet — please check GEMINI_API_KEY in Settings > Secrets."
+        : "Elvis hit a snag connecting backstage. Please try sending that again in a moment.";
+    res.status(status).json({ error: message });
+  }
+});
+
+// 2b. Legacy Band Advisor route (upgraded to Gemini 4 Hydrogen with Elvis persona)
 app.post(["/api/band-advisor", "/api/advisor/chat"], async (req, res) => {
   try {
-    const { messages, bandProfile } = req.body;
+    const { messages, bandProfile } = req.body || {};
     if (!messages || !Array.isArray(messages)) {
       res.status(400).json({ error: "messages array is required." });
       return;
@@ -2819,57 +3083,37 @@ app.post(["/api/band-advisor", "/api/advisor/chat"], async (req, res) => {
     const ai = getAi();
     const bandInfo = bandProfile ? `
 Band Profile Details:
-- Band Name: ${bandProfile.name || "Unnamed Band"}
-- Genre/Sounds: ${bandProfile.genre || "Indie Rock"}
-- Hometown: ${bandProfile.city || "Various cities"}
-- Target Audience/Vibe: ${bandProfile.vibe || "Energetic Live Performance"}
-` : "User is an independent undiscovered band looking for booking, gig planning, and publicity advice.";
-
-    const systemInstruction = `You are "Elvis", an expert indie booking agent, band publicist, and veteran gig technician.
-Your ultimate goal is to assist undiscovered bands in landing gigs, writing powerful pitch emails, formulating rock-solid tech riders, planning stage setups, and organizing their tours.
-
-Provide highly actionable, encouraging, and extremely realistic advice. When asked questions about booking, explain:
-1. How to approach local bookers professionally (provide sample templates, subject lines).
-2. How to talk technical detail to promoters without sounding amateurish (e.g., inputs, foldbacks, monitors).
-3. Creative marketing strategies for low-budget DIY shows.
-
-Be concise, structured, and use bullet points or numbered lists. Use musical terminology with authority. Always keep responses focused on helping bands succeed with dignity.`;
+- Band Name: ${String(bandProfile.name || "Unnamed Band").slice(0, 120)}
+- Genre/Sounds: ${String(bandProfile.genre || "Indie Rock").slice(0, 120)}
+- Hometown: ${String(bandProfile.city || "Various cities").slice(0, 120)}
+- Target Audience/Vibe: ${String(bandProfile.vibe || "Energetic Live Performance").slice(0, 240)}
+` : "User is an independent band looking for booking, tour planning, and publicity advice.";
 
     const contents = [
       { role: "user", parts: [{ text: `${bandInfo}\n\nHelp the band with the following request:` }] },
-      ...messages.map((m: any) => ({
-        role: m.role || "user",
-        parts: [{ text: m.content }],
+      ...messages.slice(-18).map((m: any) => ({
+        role: m.role === "assistant" || m.role === "model" ? "model" : "user",
+        parts: [{ text: String(m.content || "").slice(0, 1500) }],
       }))
     ];
 
     const response = await ai.models.generateContent({
-      model: "gemini-3.7-flash",
+      model: "gemini-4-hydrogen",
       contents,
       config: {
-        systemInstruction,
-        temperature: 0.7,
+        systemInstruction: ELVIS_SYSTEM_INSTRUCTION,
+        thinkingConfig: { thinkingLevel: ThinkingLevel.LOW },
       },
     });
 
-    res.json({ content: response.text });
+    res.json({ content: response.text || "Well hey there, friend — ask me anything about routing, venues, or stage plots." });
   } catch (error: any) {
-    console.warn("Gemini API in /api/band-advisor:", error.message);
-    const bandName = req.body?.bandProfile?.name || "your band";
-    res.json({
-      content: `Hey! Elvis here. Here is rock-solid advice for **${bandName}**:
-
-### 🎸 1. Landing Local Stage Bookings
-- **The Short Pitch**: Keep your email to 3 short paragraphs: (1) Who you are & genre, (2) Similar acts you draw with, (3) Link to your single & stage plot.
-- **Subject Line Formula**: \`Booking Request: ${bandName} (Live Video + Draw) for [Month/Day Range]\`
-- **Follow-up Timing**: If you don't hear back within 7 business days, reply politely on the same email thread with a single-line check-in.
-
-### 🎛️ 2. Tech Rider & Sound Check Etiquette
-- Hand your promoter a printed stage plot and input list as soon as you load in.
-- Label all your DI boxes and pedal power strips before setting foot on stage.
-- Keep line check under 10 minutes so everyone stays on schedule.
-
-*(Note: To enable live dynamic AI chat responses, verify \`VITE_GEMINI_API_KEY\` or \`GEMINI_API_KEY\` is configured in your deployment environment variables.)*`
+    console.error("[Band Advisor] Gemini API error:", error?.message || error);
+    const status = error?.status === 429 ? 429 : !getGeminiApiKey() ? 503 : 500;
+    res.status(status).json({
+      error: !getGeminiApiKey()
+        ? "GEMINI_API_KEY is not configured in Settings > Secrets."
+        : "Could not reach Elvis right now. Please try again in a moment.",
     });
   }
 });
@@ -3527,6 +3771,27 @@ const ROUTE_METADATA_MAP: Record<string, RouteMetadata> = {
   }
 };
 
+function renderSsrRelatedAside(cleanPath: string, darkTheme = false): string {
+  const items = getRelatedLinksForPath(cleanPath, 5);
+  if (items.length === 0) return "";
+  if (darkTheme) {
+    return `
+      <aside aria-label="Related" style="margin-top: 32px; padding: 22px; background: #11161C; border: 1px solid rgba(255,255,255,0.12); border-radius: 12px;">
+        <h2 style="font-size: 18px; color: #FFFFFF; margin-top: 0; margin-bottom: 12px;">Related Touring Tools &amp; Guides</h2>
+        <ul style="padding-left: 20px; line-height: 1.8; margin: 0;">
+          ${items.map(item => `<li style="margin-bottom: 6px;"><a href="${item.path}" style="color: #4ADE80; font-weight: 600; text-decoration: underline;">${item.title}</a> — <span style="color: #CBD5E1;">${item.description}</span></li>`).join("\n          ")}
+        </ul>
+      </aside>`;
+  }
+  return `
+      <aside aria-label="Related" style="margin-top: 32px; padding: 22px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px;">
+        <h2 style="font-size: 18px; color: #0f172a; margin-top: 0; margin-bottom: 12px;">Related Touring Tools &amp; Guides</h2>
+        <ul style="padding-left: 20px; line-height: 1.8; margin: 0;">
+          ${items.map(item => `<li style="margin-bottom: 6px;"><a href="${item.path}" style="color: #4f46e5; font-weight: 600; text-decoration: underline;">${item.title}</a> — ${item.description}</li>`).join("\n          ")}
+        </ul>
+      </aside>`;
+}
+
 function getRouteNoscriptSnippet(cleanPath: string): string {
   if (cleanPath === "/venues") {
     const stateHubs = getVenueStateHubs(MUSIC_VENUES);
@@ -3660,8 +3925,8 @@ function getRouteNoscriptSnippet(cleanPath: string): string {
           <h2 style="font-size: 18px; color: #1e1b4b; margin-top: 0;">7-Day 100% Money-Back Artist Satisfaction Guarantee</h2>
           <p style="color: #312e81; line-height: 1.6;">Browse <a href="/venues" style="color: #4f46e5; text-decoration: underline; font-weight: 700;">650+ verified Lower 48 venues for free</a> forever, or unlock 4,800+ touring band contacts on our <a href="/pricing" style="color: #4f46e5; text-decoration: underline; font-weight: 700;">$9.99/mo</a>—cancel anytime and backed by a 7-day 100% money-back guarantee.</p>
         </div>
-        <aside aria-label="Other Competitor Comparisons" style="margin-top: 25px; padding: 18px 20px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px;">
-          <h3 style="font-size: 16px; color: #0f172a; margin-top: 0;">Compare Other Platforms</h3>
+        <aside aria-label="Related" style="margin-top: 25px; padding: 18px 20px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px;">
+          <h2 style="font-size: 16px; color: #0f172a; margin-top: 0;">Related Platform Comparisons</h2>
           <ul style="padding-left: 20px; line-height: 1.8;">
             ${others.map((o) => `<li><a href="${o.canonicalPath}" style="color: #4f46e5; text-decoration: underline; font-weight: 600;">GigLizard vs ${escHtml(o.rivalName)}</a> (${escHtml(o.rivalPriceHeadline)} vs $0 core &amp; $9.99 flat pass)</li>`).join("\n            ")}
             <li><a href="/compare" style="color: #4f46e5; text-decoration: underline; font-weight: 600;">All Alternatives &amp; 5-Platform Comparison Matrix</a></li>
@@ -3935,7 +4200,7 @@ function getRouteNoscriptSnippet(cleanPath: string): string {
           ` : ""}
 
           <aside aria-label="Related" style="margin-top: 35px; padding: 25px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px;">
-            <h3 style="font-size: 18px; color: #0f172a; margin-top: 0; margin-bottom: 12px;">Related Tour Advice &amp; Road Playbooks</h3>
+            <h2 style="font-size: 18px; color: #0f172a; margin-top: 0; margin-bottom: 12px;">Related Tour Advice &amp; Road Playbooks</h2>
             <ul style="padding-left: 20px; line-height: 1.8;">
               ${related.map(rel => `
                 <li style="margin-bottom: 8px;">
@@ -3946,10 +4211,28 @@ function getRouteNoscriptSnippet(cleanPath: string): string {
           </aside>
 
           <p style="margin-top: 30px; font-size: 14px; color: #475569; background: #f1f5f9; padding: 18px 20px; border-radius: 8px;">
-            Ready to tour? Browse <a href="/venues" style="color: #4f46e5; text-decoration: underline; font-weight: 600;">650+ verified venues</a>, generate your <a href="/tools/stage-plot" style="color: #4f46e5; text-decoration: underline; font-weight: 600;">free stage plot</a>, build your <a href="/rider" style="color: #4f46e5; text-decoration: underline; font-weight: 600;">soundboard tech rider</a>, or design <a href="/tools/poster-designer" style="color: #4f46e5; text-decoration: underline; font-weight: 600;">concert gig flyers</a>.
+            Put this playbook into practice with <a href="${getToolHrefFromTab(article.relatedTool.tab)}" style="color: #4f46e5; text-decoration: underline; font-weight: 600;">${article.relatedTool.name}</a>, or explore <a href="/venues" style="color: #4f46e5; text-decoration: underline; font-weight: 600;">650+ verified venues</a>, <a href="/bands" style="color: #4f46e5; text-decoration: underline; font-weight: 600;">touring co-bill bands</a>, <a href="/tools/stage-plot" style="color: #4f46e5; text-decoration: underline; font-weight: 600;">free stage plot maker</a>, <a href="/rider" style="color: #4f46e5; text-decoration: underline; font-weight: 600;">soundboard tech rider</a>, and <a href="/tools/poster-designer" style="color: #4f46e5; text-decoration: underline; font-weight: 600;">concert gig flyers</a>.
           </p>
         </article>`;
     }
+  }
+  if (cleanPath === "/features") {
+    return `
+        <nav aria-label="Breadcrumb" style="font-size: 13px; color: #64748b; margin-bottom: 20px;">
+          <a href="/" style="color: #4f46e5; text-decoration: underline;">Home</a> &gt; 
+          <span style="color: #1e293b; font-weight: 600;">Features</span>
+        </nav>
+        <h1>GigLizard Free Touring &amp; Live Stage Production Features</h1>
+        <p>Every core touring tool on GigLizard is free forever for independent bands: <a href="/venues" style="color: #4f46e5; text-decoration: underline;">650+ Music Venues</a>, <a href="/bands" style="color: #4f46e5; text-decoration: underline;">4,800+ Touring Bands</a>, <a href="/college-radio" style="color: #4f46e5; text-decoration: underline;">522+ College Radio Stations</a>, <a href="/tour" style="color: #4f46e5; text-decoration: underline;">Tour Route Planner</a>, <a href="/tools/stage-plot" style="color: #4f46e5; text-decoration: underline;">Stage Plot Maker</a>, <a href="/rider" style="color: #4f46e5; text-decoration: underline;">Tech Rider Builder</a>, and <a href="/tools/poster-designer" style="color: #4f46e5; text-decoration: underline;">Concert Poster Studio</a>.</p>`;
+  }
+  if (cleanPath === "/changelog") {
+    return `
+        <nav aria-label="Breadcrumb" style="font-size: 13px; color: #64748b; margin-bottom: 20px;">
+          <a href="/" style="color: #4f46e5; text-decoration: underline;">Home</a> &gt; 
+          <span style="color: #1e293b; font-weight: 600;">Changelog</span>
+        </nav>
+        <h1>GigLizard Product Updates &amp; Directory Releases</h1>
+        <p>Latest updates across our venue directory, stage plot maker, tech rider builder, poster studio, and tour planner.</p>`;
   }
   return "";
 }
@@ -4731,8 +5014,12 @@ async function renderHtmlForRoute(rawTemplate: string, reqPath: string, reqQuery
 
     const routeSnippet = getRouteNoscriptSnippet(cleanPath);
     if (routeSnippet && cleanPath !== "/" && cleanPath !== "") {
+      const relatedAside = routeSnippet.includes('aria-label="Related"')
+        ? ""
+        : renderSsrRelatedAside(cleanPath);
       const subpageMain = `<main style="padding: 30px 20px; font-family: system-ui, -apple-system, sans-serif; line-height: 1.6; max-width: 900px; margin: 0 auto; color: #1e293b;">
         ${routeSnippet}
+        ${relatedAside}
         ${ssrFooterHtml}
       </main>`;
       html = html.replace(/<main style="padding: 30px.*?<\/main>/s, subpageMain);
@@ -4747,7 +5034,6 @@ async function renderHtmlForRoute(rawTemplate: string, reqPath: string, reqQuery
       const isRtl = ["ar", "he", "fa", "ur"].includes(lang);
       html = html.replace(/<html lang=".*?"/s, `<html lang="${blogArticle.language}" ${isRtl ? 'dir="rtl"' : ''}`);
     }
-    html = html.replace(/<meta property="og:type" content=".*?" \/>/s, '<meta property="og:type" content="article" />');
     const rawBlogHero = blogArticle.hero_image_url || blogArticle.featured_image || "";
     const absBlogHero = rawBlogHero
       ? (rawBlogHero.startsWith("http") ? rawBlogHero : `https://www.giglizard.us${rawBlogHero.startsWith("/") ? "" : "/"}${rawBlogHero}`)
@@ -4755,7 +5041,10 @@ async function renderHtmlForRoute(rawTemplate: string, reqPath: string, reqQuery
     if (absBlogHero) {
       const safeAlt = (blogArticle.hero_image_alt || blogArticle.title || "").replace(/"/g, "&quot;");
       html = html.replace(/<meta property="og:image" content=".*?" \/>/s, `<meta property="og:image" content="${absBlogHero}" />`);
+      html = html.replace(/<meta property="og:image:width" content=".*?" \/>/s, `<meta property="og:image:width" content="1200" />`);
+      html = html.replace(/<meta property="og:image:height" content=".*?" \/>/s, `<meta property="og:image:height" content="630" />`);
       html = html.replace(/<meta property="og:image:alt" content=".*?" \/>/s, `<meta property="og:image:alt" content="${safeAlt}" />`);
+      html = html.replace(/<meta name="twitter:card" content=".*?" \/>/s, `<meta name="twitter:card" content="summary_large_image" />`);
       html = html.replace(/<meta name="twitter:image" content=".*?" \/>/s, `<meta name="twitter:image" content="${absBlogHero}" />`);
       html = html.replace(/<meta name="twitter:image:alt" content=".*?" \/>/s, `<meta name="twitter:image:alt" content="${safeAlt}" />`);
     }
@@ -4766,12 +5055,41 @@ async function renderHtmlForRoute(rawTemplate: string, reqPath: string, reqQuery
       );
     }
 
-    if (blogArticle.jsonLd) {
-      html = html.replace(
-        "</head>",
-        `    <script type="application/ld+json">\n${JSON.stringify(blogArticle.jsonLd, null, 2)}\n    </script>\n  </head>`
-      );
+    const blogJsonLd =
+      blogArticle.jsonLd && Object.keys(blogArticle.jsonLd).length > 0
+        ? { ...blogArticle.jsonLd }
+        : {
+            "@context": "https://schema.org",
+            "@type": "BlogPosting",
+            headline: blogArticle.title,
+            description:
+              blogArticle.meta_description ||
+              "Actionable DIY touring guides, venue booking strategies, stage sound tips, and road wisdom from GigLizard.",
+            image: absBlogHero ? [absBlogHero] : ["https://www.giglizard.us/giglizard_logo.png"],
+            datePublished: blogArticle.published_at || blogArticle.published,
+            dateModified: blogArticle.updated_at || blogArticle.updated || blogArticle.published,
+            author: {
+              "@type": "Person",
+              name: blogArticle.author_name || "Little Rusty",
+            },
+            publisher: {
+              "@type": "Organization",
+              name: "GigLizard",
+              url: "https://www.giglizard.us",
+              logo: {
+                "@type": "ImageObject",
+                url: "https://www.giglizard.us/giglizard_logo.png",
+              },
+            },
+            mainEntityOfPage: `https://www.giglizard.us/blog/${blogArticle.slug}`,
+          };
+    if (!Array.isArray(blogJsonLd["@graph"]) && absBlogHero && !blogJsonLd.image) {
+      blogJsonLd.image = [absBlogHero];
     }
+    html = html.replace(
+      "</head>",
+      `    <script type="application/ld+json">\n${JSON.stringify(blogJsonLd, null, 2).replace(/</g, "\\u003c")}\n    </script>\n  </head>`
+    );
 
     const sanitized = sanitizeArticleHtml(blogArticle.content_html || "");
     const toc = extractTocFromHtml(sanitized);
@@ -4789,8 +5107,9 @@ async function renderHtmlForRoute(rawTemplate: string, reqPath: string, reqQuery
     }
     const contentWithToc = `${beforeTocHtml}${tocHtml}${afterTocHtml}`;
     const pubDate = blogArticle.published ? new Date(blogArticle.published).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" }) : "";
+    const heroPos = blogArticle.hero_image_position || "50% 50%";
     const heroFigureHtml = rawBlogHero
-      ? `<figure style="margin: 0 0 28px;"><img src="${rawBlogHero}" alt="${(blogArticle.hero_image_alt || blogArticle.title || "").replace(/"/g, "&quot;")}" style="width: 100%; max-height: 460px; object-fit: cover; object-position: 50% 38%; border-radius: 14px;" />${blogArticle.hero_image_caption ? `<figcaption style="font-size: 13px; color: #CBD5E1; margin-top: 8px;">${blogArticle.hero_image_caption}</figcaption>` : ""}</figure>`
+      ? `<figure style="margin: 0 0 28px;"><img src="${rawBlogHero}" alt="${(blogArticle.hero_image_alt || blogArticle.title || "").replace(/"/g, "&quot;")}" style="width: 100%; aspect-ratio: 1200 / 630; object-fit: cover; object-position: ${heroPos}; border-radius: 14px;" />${blogArticle.hero_image_caption ? `<figcaption style="font-size: 13px; color: #CBD5E1; margin-top: 8px;">${blogArticle.hero_image_caption}</figcaption>` : ""}</figure>`
       : "";
 
     let relatedBlogHtml = "";
@@ -4851,15 +5170,21 @@ async function renderHtmlForRoute(rawTemplate: string, reqPath: string, reqQuery
       blogListHtml += `<ul style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 16px;">`;
       for (const a of blogData.articles) {
         const dateStr = a.published ? new Date(a.published).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }) : "";
+        const thumbSrc = a.hero_image_url || a.featured_image || "";
+        const thumbAlt = (a.hero_image_alt || a.title || "").replace(/"/g, "&quot;");
+        const thumbPos = a.hero_image_position || "50% 50%";
         blogListHtml += `
-          <li style="background: #11161C; border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 20px;">
-            <h2 style="font-size: 20px; font-weight: 700; margin: 0 0 8px;">
-              <a href="/blog/${a.slug}" style="color: #FFFFFF; text-decoration: none;">${a.title}</a>
-            </h2>
-            <div style="font-size: 13px; color: #94A3B8; display: flex; gap: 12px;">
-              <span>${dateStr}</span>
-              <span>•</span>
-              <span>${a.read_time || 3} min read</span>
+          <li style="background: #11161C; border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 20px; display: flex; gap: 18px; align-items: center;">
+            ${thumbSrc ? `<a href="/blog/${a.slug}" style="flex-shrink: 0; width: 176px; aspect-ratio: 1200 / 630; overflow: hidden; border-radius: 10px; display: block;"><img src="${thumbSrc}" alt="${thumbAlt}" style="width: 100%; height: 100%; object-fit: cover; object-position: ${thumbPos};" /></a>` : ""}
+            <div>
+              <h2 style="font-size: 20px; font-weight: 700; margin: 0 0 8px;">
+                <a href="/blog/${a.slug}" style="color: #FFFFFF; text-decoration: none;">${a.title}</a>
+              </h2>
+              <div style="font-size: 13px; color: #94A3B8; display: flex; gap: 12px;">
+                <span>${dateStr}</span>
+                <span>•</span>
+                <span>${a.read_time || 3} min read</span>
+              </div>
             </div>
           </li>
         `;
@@ -4869,6 +5194,7 @@ async function renderHtmlForRoute(rawTemplate: string, reqPath: string, reqQuery
 
     const blogIndexMain = `<main style="padding: 30px 20px; font-family: system-ui, -apple-system, sans-serif; line-height: 1.6; max-width: 900px; margin: 0 auto; background: #0B0E11; color: #E2E8F0;">
       ${blogListHtml}
+      ${renderSsrRelatedAside("/blog", true)}
       ${ssrFooterHtml}
     </main>`;
     html = html.replace(/<main style="padding: 30px.*?<\/main>/s, blogIndexMain);

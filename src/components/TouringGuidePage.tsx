@@ -135,22 +135,22 @@ export default function TouringGuidePage({ onSelectTab }: TouringGuidePageProps)
           Search {venueCountStr} independent stages and {bandCountStr} touring acts, map your route, and build stage plots for $0. No credit card required.
         </p>
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-2">
-          <button
-            type="button"
-            onClick={() => onSelectTab("venues")}
+          <a
+            href="/venues"
+            onClick={(e) => { e.preventDefault(); onSelectTab("venues"); }}
             className="px-7 py-3.5 bg-[#4ADE80] hover:bg-[#5CE68F] text-[#0B0E11] text-sm font-bold rounded-full cursor-pointer transition-colors inline-flex items-center gap-2"
           >
             <span>Browse {venueCountStr} Stages (Free)</span>
             <ArrowRight className="w-4 h-4" />
-          </button>
-          <button
-            type="button"
-            onClick={() => onSelectTab("tour")}
+          </a>
+          <a
+            href="/tour"
+            onClick={(e) => { e.preventDefault(); onSelectTab("tour"); }}
             className="text-sm font-semibold text-slate-300 hover:text-[#4ADE80] cursor-pointer transition-colors inline-flex items-center gap-1.5"
           >
             <span>Open Tour Planner ($0)</span>
             <ArrowRight className="w-4 h-4" />
-          </button>
+          </a>
         </div>
       </div>
 

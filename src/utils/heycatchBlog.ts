@@ -6,6 +6,7 @@
 
 import sanitizeHtml from "sanitize-html";
 import { WEEKLY_BLOG_POSTS } from "../data/weeklyBlogPosts";
+import { resolveBlogVisual } from "../data/blogVisuals";
 
 export interface HeyCatchArticleListItem {
   id: string;
@@ -22,6 +23,9 @@ export interface HeyCatchArticleListItem {
   featured_image?: string;
   hero_image_alt?: string;
   hero_image_caption?: string;
+  hero_image_position?: string;
+  tool_cta_label?: string;
+  tool_cta_href?: string;
   author_name?: string;
 }
 
@@ -76,6 +80,37 @@ function isExcludedHeyCatchArticle(article?: Partial<HeyCatchArticleListItem> | 
   );
 }
 
+export function enrichArticleWithVisual<T extends HeyCatchArticleListItem>(article: T): T {
+  const visual = resolveBlogVisual(article);
+  const existingImg = article.hero_image_url || article.featured_image;
+  const heroUrl = existingImg || visual.hero_image_url;
+  const featuredUrl = article.featured_image || existingImg || visual.featured_image;
+
+  const enriched: T = {
+    ...article,
+    hero_image_url: heroUrl,
+    featured_image: featuredUrl,
+    hero_image_alt: article.hero_image_alt || visual.hero_image_alt,
+    hero_image_caption: article.hero_image_caption || visual.hero_image_caption,
+    hero_image_position: article.hero_image_position || visual.hero_image_position || "50% 50%",
+    tool_cta_label: article.tool_cta_label || visual.tool_cta_label,
+    tool_cta_href: article.tool_cta_href || visual.tool_cta_href,
+  };
+
+  if ("jsonLd" in enriched && enriched.jsonLd && typeof enriched.jsonLd === "object") {
+    const absHero = heroUrl.startsWith("http")
+      ? heroUrl
+      : `https://www.giglizard.us${heroUrl.startsWith("/") ? "" : "/"}${heroUrl}`;
+    const ld: Record<string, any> = { ...(enriched.jsonLd as Record<string, any>) };
+    if (!Array.isArray(ld["@graph"]) && !ld.image) {
+      ld.image = [absHero];
+    }
+    (enriched as any).jsonLd = ld;
+  }
+
+  return enriched;
+}
+
 function mergeWeeklyAndRemoteArticles(remoteArticles: HeyCatchArticleListItem[]): HeyCatchArticleListItem[] {
   const seenSlugs = new Set<string>();
   const combined: HeyCatchArticleListItem[] = [];
@@ -84,14 +119,14 @@ function mergeWeeklyAndRemoteArticles(remoteArticles: HeyCatchArticleListItem[])
     if (!seenSlugs.has(post.slug) && !isExcludedHeyCatchArticle(post)) {
       seenSlugs.add(post.slug);
       const { content_html: _html, jsonLd: _jsonLd, content_markdown: _md, ...listItem } = post;
-      combined.push(listItem);
+      combined.push(enrichArticleWithVisual(listItem));
     }
   }
 
   for (const art of remoteArticles) {
     if (art?.slug && !seenSlugs.has(art.slug) && !isExcludedHeyCatchArticle(art)) {
       seenSlugs.add(art.slug);
-      combined.push(art);
+      combined.push(enrichArticleWithVisual(art));
     }
   }
 
@@ -172,7 +207,7 @@ export async function fetchHeyCatchArticleBySlug(slug: string, apiKey: string = 
 
   const localMatch = WEEKLY_BLOG_POSTS.find(p => p.slug === cleanSlug || p.id === cleanSlug);
   if (localMatch) {
-    return isExcludedHeyCatchArticle(localMatch) ? null : localMatch;
+    return isExcludedHeyCatchArticle(localMatch) ? null : enrichArticleWithVisual(localMatch);
   }
 
   const now = Date.now();
@@ -196,9 +231,10 @@ export async function fetchHeyCatchArticleBySlug(slug: string, apiKey: string = 
     }
 
     const data = await res.json();
-    const article: HeyCatchArticleDetail = data.article;
-    if (!article || isExcludedHeyCatchArticle(article)) return null;
+    const rawArticle: HeyCatchArticleDetail = data.article;
+    if (!rawArticle || isExcludedHeyCatchArticle(rawArticle)) return null;
 
+    const article = enrichArticleWithVisual(rawArticle);
     articleCache.set(cleanSlug, { article, timestamp: now });
     return article;
   } catch (err) {
@@ -313,24 +349,49 @@ export function getRelatedBlogArticles(
         .filter(w => w.length >= 3 && !BLOG_STOP_WORDS.has(w))
     );
 
+  const validArticles = allArticles.filter(a => !isExcludedHeyCatchArticle(a));
+  const currentIdx = validArticles.findIndex(a => a.slug === current.slug);
+  const total = validArticles.length;
   const targetTokens = tokenize(`${current.title} ${current.slug}`);
 
-  return allArticles
-    .filter(a => a.slug !== current.slug && !isExcludedHeyCatchArticle(a))
-    .map(art => {
+  const scored = validArticles
+    .map((art, idx) => {
+      if (art.slug === current.slug) return null;
       const tokens = tokenize(`${art.title} ${art.slug}`);
       let overlap = 0;
       tokens.forEach(t => {
         if (targetTokens.has(t)) overlap++;
       });
-      return { art, overlap };
+      const cyclicDistance =
+        currentIdx >= 0 && total > 0 ? (idx - currentIdx + total) % total : idx + 1;
+      return { art, overlap, cyclicDistance };
     })
+    .filter((item): item is NonNullable<typeof item> => item !== null)
     .sort((a, b) => {
       if (b.overlap !== a.overlap) return b.overlap - a.overlap;
-      const da = Date.parse(a.art.published || a.art.published_at || "1970-01-01");
-      const db = Date.parse(b.art.published || b.art.published_at || "1970-01-01");
-      return db - da;
-    })
-    .slice(0, count)
-    .map(item => item.art);
+      return a.cyclicDistance - b.cyclicDistance;
+    });
+
+  const picked: HeyCatchArticleListItem[] = [];
+  const seen = new Set<string>([current.slug]);
+  const add = (art?: HeyCatchArticleListItem) => {
+    if (!art || seen.has(art.slug) || picked.length >= count) return;
+    seen.add(art.slug);
+    picked.push(art);
+  };
+
+  // Pick top topic matches first, leaving 1 slot for immediate cyclic neighbor
+  // so every published blog post is guaranteed inbound links from peer posts.
+  for (const item of scored) {
+    if (picked.length >= Math.max(1, count - 1)) break;
+    add(item.art);
+  }
+  if (currentIdx >= 0 && total > 1) {
+    add(validArticles[(currentIdx + 1) % total]);
+  }
+  for (const item of scored) {
+    add(item.art);
+  }
+
+  return picked;
 }

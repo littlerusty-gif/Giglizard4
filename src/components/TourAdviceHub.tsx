@@ -47,7 +47,7 @@ export default function TourAdviceHub({
 
   return (
     <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-20 space-y-12 animate-fade-in">
-      <Breadcrumbs items={[{ label: "Tour Advice", path: "/articles" }]} />
+      <Breadcrumbs items={[{ label: "Tour Advice", path: "/articles" }]} onSelectTab={onSelectTab} />
 
       {/* Hero Header */}
       <div className="space-y-5 border-b border-white/[0.08] pb-10">
@@ -66,18 +66,34 @@ export default function TourAdviceHub({
         {/* Quiet Direct Tool Links */}
         <div className="pt-2 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-semibold text-slate-300">
           <span className="text-slate-400 uppercase tracking-wider text-[11px]">Free Tools:</span>
-          <button type="button" onClick={() => onSelectTab("tour")} className="hover:text-[#4ADE80] transition-colors cursor-pointer">
-            Tour Planner →
-          </button>
-          <button type="button" onClick={() => onSelectTab("plot")} className="hover:text-[#4ADE80] transition-colors cursor-pointer">
-            Stage Plot Maker →
-          </button>
-          <button type="button" onClick={() => onSelectTab("rider")} className="hover:text-[#4ADE80] transition-colors cursor-pointer">
-            Tech Rider Builder →
-          </button>
-          <button type="button" onClick={() => onSelectTab("poster")} className="hover:text-[#4ADE80] transition-colors cursor-pointer">
-            Poster Studio →
-          </button>
+          <a
+            href="/tour"
+            onClick={(e) => { e.preventDefault(); onSelectTab("tour"); }}
+            className="hover:text-[#4ADE80] transition-colors cursor-pointer"
+          >
+            Tour Planner &rarr;
+          </a>
+          <a
+            href="/tools/stage-plot"
+            onClick={(e) => { e.preventDefault(); onSelectTab("plot"); }}
+            className="hover:text-[#4ADE80] transition-colors cursor-pointer"
+          >
+            Stage Plot Maker &rarr;
+          </a>
+          <a
+            href="/rider"
+            onClick={(e) => { e.preventDefault(); onSelectTab("rider"); }}
+            className="hover:text-[#4ADE80] transition-colors cursor-pointer"
+          >
+            Tech Rider Builder &rarr;
+          </a>
+          <a
+            href="/tools/poster-designer"
+            onClick={(e) => { e.preventDefault(); onSelectTab("poster"); }}
+            className="hover:text-[#4ADE80] transition-colors cursor-pointer"
+          >
+            Poster Studio &rarr;
+          </a>
         </div>
       </div>
 
@@ -117,9 +133,10 @@ export default function TourAdviceHub({
 
       {/* Featured Master Article Hero */}
       {selectedCategory === "All" && !searchQuery && featuredArticle && (
-        <div
-          onClick={() => onSelectArticle(featuredArticle.slug)}
-          className="group rounded-3xl border border-white/10 border-t-2 border-t-[#4ADE80] bg-[#11161C] hover:border-white/20 p-6 sm:p-8 transition-colors cursor-pointer"
+        <a
+          href={`/articles/${featuredArticle.slug}`}
+          onClick={(e) => { e.preventDefault(); onSelectArticle(featuredArticle.slug); }}
+          className="block group rounded-3xl border border-white/10 border-t-2 border-t-[#4ADE80] bg-[#11161C] hover:border-white/20 p-6 sm:p-8 transition-colors cursor-pointer"
         >
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
             <div className="space-y-3 max-w-2xl">
@@ -151,15 +168,16 @@ export default function TourAdviceHub({
               <ArrowRight className="w-4 h-4" />
             </div>
           </div>
-        </div>
+        </a>
       )}
 
       {/* Article Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {filteredArticles.map((article) => (
-          <div
+          <a
             key={article.id}
-            onClick={() => onSelectArticle(article.slug)}
+            href={`/articles/${article.slug}`}
+            onClick={(e) => { e.preventDefault(); onSelectArticle(article.slug); }}
             className="group rounded-2xl border border-white/10 hover:border-[#4ADE80]/40 bg-[#11161C] p-6 transition-colors cursor-pointer flex flex-col justify-between space-y-4"
           >
             <div className="space-y-3">
@@ -198,7 +216,7 @@ export default function TourAdviceHub({
                 <ArrowRight className="w-3.5 h-3.5" />
               </span>
             </div>
-          </div>
+          </a>
         ))}
       </div>
 
@@ -235,49 +253,49 @@ export default function TourAdviceHub({
         </div>
 
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-          <button
-            type="button"
-            onClick={() => onSelectTab("tour")}
-            className="p-4 rounded-2xl bg-[#0B0E11] hover:border-[#4ADE80]/40 border border-white/10 text-left transition-colors cursor-pointer"
+          <a
+            href="/tour"
+            onClick={(e) => { e.preventDefault(); onSelectTab("tour"); }}
+            className="block p-4 rounded-2xl bg-[#0B0E11] hover:border-[#4ADE80]/40 border border-white/10 text-left transition-colors cursor-pointer"
           >
             <Compass className="w-4 h-4 text-[#4ADE80] mb-2" />
             <div className="text-sm font-semibold text-white">Tour Planner</div>
             <div className="text-xs text-slate-400 mt-0.5">Route &amp; van gas</div>
-          </button>
+          </a>
 
-          <button
-            type="button"
-            onClick={() => onSelectTab("plot")}
-            className="p-4 rounded-2xl bg-[#0B0E11] hover:border-[#4ADE80]/40 border border-white/10 text-left transition-colors cursor-pointer"
+          <a
+            href="/tools/stage-plot"
+            onClick={(e) => { e.preventDefault(); onSelectTab("plot"); }}
+            className="block p-4 rounded-2xl bg-[#0B0E11] hover:border-[#4ADE80]/40 border border-white/10 text-left transition-colors cursor-pointer"
           >
             <Sparkles className="w-4 h-4 text-[#4ADE80] mb-2" />
             <div className="text-sm font-semibold text-white">Stage Plot</div>
             <div className="text-xs text-slate-400 mt-0.5">Vector gear map</div>
-          </button>
+          </a>
 
-          <button
-            type="button"
-            onClick={() => onSelectTab("rider")}
-            className="p-4 rounded-2xl bg-[#0B0E11] hover:border-[#4ADE80]/40 border border-white/10 text-left transition-colors cursor-pointer"
+          <a
+            href="/rider"
+            onClick={(e) => { e.preventDefault(); onSelectTab("rider"); }}
+            className="block p-4 rounded-2xl bg-[#0B0E11] hover:border-[#4ADE80]/40 border border-white/10 text-left transition-colors cursor-pointer"
           >
             <FileText className="w-4 h-4 text-[#4ADE80] mb-2" />
             <div className="text-sm font-semibold text-white">Tech Rider</div>
             <div className="text-xs text-slate-400 mt-0.5">24-ch patch list</div>
-          </button>
+          </a>
 
-          <button
-            type="button"
-            onClick={() => onSelectTab("poster")}
-            className="p-4 rounded-2xl bg-[#0B0E11] hover:border-[#4ADE80]/40 border border-white/10 text-left transition-colors cursor-pointer"
+          <a
+            href="/tools/poster-designer"
+            onClick={(e) => { e.preventDefault(); onSelectTab("poster"); }}
+            className="block p-4 rounded-2xl bg-[#0B0E11] hover:border-[#4ADE80]/40 border border-white/10 text-left transition-colors cursor-pointer"
           >
             <Palette className="w-4 h-4 text-[#4ADE80] mb-2" />
             <div className="text-sm font-semibold text-white">Poster Studio</div>
             <div className="text-xs text-slate-400 mt-0.5">300 DPI flyers</div>
-          </button>
+          </a>
         </div>
       </div>
 
-      <RelatedLinks currentPath="/articles" onSelectTab={onSelectTab} />
+      <RelatedLinks currentPath="/articles" onSelectTab={onSelectTab} onSelectArticle={onSelectArticle} />
     </div>
   );
 }

@@ -599,7 +599,7 @@ export default function ElvisChatWidget({
                     <span className="w-1.5 h-1.5 rounded-full bg-[#4ADE80] animate-bounce [animation-delay:150ms]" />
                     <span className="w-1.5 h-1.5 rounded-full bg-[#4ADE80] animate-bounce [animation-delay:300ms]" />
                   </span>
-                  <span>Elvis is typing...</span>
+                  <span>Elvis is slipping on his blue suede shoes to walk you through it.</span>
                 </div>
               </div>
             )}

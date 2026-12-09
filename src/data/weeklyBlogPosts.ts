@@ -2,6 +2,199 @@ import type { HeyCatchArticleDetail } from "../utils/heycatchBlog";
 
 export const WEEKLY_BLOG_POSTS: HeyCatchArticleDetail[] = [
   {
+    id: "gl-weekly-2026-12-09-elvis",
+    slug: "meet-elvis-giglizard-virtual-tour-guide",
+    title: "Meet Elvis: GigLizard's Backstage Tour Guide Who Walks Your Band Through Booking an Entire Tour",
+    meta_description:
+      "Routing a DIY tour without an agent? Meet Elvis—GigLizard's built-in backstage tour guide who helps bands navigate tools, lock venues, prep stage plots, and plan an entire tour step by step.",
+    read_time: 7,
+    language: "en",
+    published: "2026-12-09",
+    updated: "2026-12-09",
+    published_at: "2026-12-09T11:20:00.000Z",
+    updated_at: "2026-12-09T11:20:00.000Z",
+    hero_image_url: "/assets/blog/giglizard-elvis-tour-guide.jpg",
+    featured_image: "/assets/blog/giglizard-elvis-tour-guide.jpg",
+    hero_image_alt:
+      "Elvis, GigLizard's virtual backstage tour guide, leaning over a glowing USA highway tour map and stage plot laptop backstage at a live music club",
+    hero_image_caption:
+      "Meet Elvis — GigLizard's built-in backstage tour guide sitting quietly in the lower-right corner whenever your band is ready to route a run, find rooms, or prep soundcheck.",
+    hero_image_position: "50% 25%",
+    tool_cta_label: "Open Free Tour Planner",
+    tool_cta_href: "/tour",
+    author_name: "Little Rusty",
+    content_html: `
+<h2>Key takeaways</h2>
+<ul>
+  <li><strong>A real backstage road manager built into the site:</strong> Click <strong>Ask Elvis</strong> in the lower-right corner of GigLizard anytime you want help navigating tools, configuring your band setup, or mapping an entire tour from scratch.</li>
+  <li><strong>6-step guided tour setup:</strong> Elvis walks your band one step at a time—from band profile and highway corridor routing to verified rooms, co-bill partners, college radio outreach, stage plots, riders, posters, and booking emails.</li>
+  <li><strong>Hands-on, not just talk:</strong> Elvis saves your band details live, launches the exact GigLizard tool you need with one click, and stays neatly minimized whenever you don't need him.</li>
+  <li><strong>Zero paywall to plan your tour:</strong> All of GigLizard's core directories and production tools—650+ verified venues, Tour Planner, Stage Plot Designer, Tech Rider Builder, and Poster Studio—are 100% free.</li>
+</ul>
+
+<p>Booking your own tour without an agent usually means juggling nine browser tabs, three spreadsheets, a half-finished stage plot, and a creeping fear that you forgot to advance soundcheck in Spokane.</p>
+
+<p>That is why we built <strong>Elvis</strong> right into GigLizard.</p>
+
+<p>Look down in the lower-right corner of any page on <a href="/">GigLizard.us</a> and you will see him waiting quietly—minimized until you tap <strong>Ask Elvis</strong>. He has the warm, easygoing Memphis hospitality of a seasoned backstage road manager who wants independent bands to pack rooms, avoid overnight van disasters, and look pro at 5:00 PM load-in.</p>
+
+<h2 id="everything-elvis-can-help-your-band-with">Everything Elvis Can Help Your Band With</h2>
+
+<p>Elvis is wired directly into the GigLizard workspace, so he does far more than answer generic touring questions. Here is everything he can take off your plate:</p>
+
+<ul>
+  <li><strong>Walk your band through a complete 6-step tour setup:</strong> Whether you are booking your first 4-day regional run or stitching together a 2-week interstate swing, Elvis guides you sequentially from anchor dates to day-of-show advance.</li>
+  <li><strong>Save your band details right into your toolkit:</strong> Tell Elvis your band name, genre, hometown, and live vibe in plain English—he updates your loaded GigLizard band profile automatically so your tools stay pre-filled.</li>
+  <li><strong>Navigate the site and open tools for you:</strong> Ask him to pull up the <a href="/venues">650+ Verified Venues Directory</a>, <a href="/tour">Tour Planner &amp; Van Gas Calculator</a>, <a href="/tools/stage-plot">Stage Plot Designer</a>, <a href="/rider">Tech Rider Builder</a>, <a href="/tools/poster-designer">Poster Studio</a>, <a href="/bands">Active Touring Bands Directory</a>, or <a href="/college-radio">College Radio Contacts</a>—he drops one-tap buttons straight into the chat or takes you right there.</li>
+  <li><strong>Keep your routing corridor realistic:</strong> Elvis helps you bookend Friday and Saturday anchors first, cap daily van drives around 4–5 hours, and estimate realistic highway fuel costs so gas doesn't wipe out your merch jar.</li>
+  <li><strong>Match rooms to your real crowd draw:</strong> Instead of cold-emailing 800-cap theaters too early, Elvis points you to verified 100–300 capacity rooms and shows you how to pair up with local bands for two-way co-bill show swaps.</li>
+  <li><strong>Dial in soundcheck and promotion:</strong> He walks you through exporting a 300 DPI stage plot and 24-channel patch list, designing 11x17 print posters and vertical social flyers, pitching college radio 3–4 weeks out, and writing a crisp 3-line talent buyer email that actually gets answered.</li>
+  <li><strong>Stay out of your way until you want him:</strong> Elvis always starts minimized in the corner so he never blocks your venue search, route map, or stage canvas.</li>
+</ul>
+
+<h2 id="live-walkthrough-routing-a-tour-with-elvis">Watch Elvis in Action: Routing a 5-Day Tour Step by Step</h2>
+
+<p>To show how naturally a session flows, here is a real-world mock walkthrough of <strong>The Velvet Static</strong>—a fictional 4-piece alt-rock band out of Bellingham, WA—using Elvis to build a 5-day Pacific Northwest-to-Boise run from scratch.</p>
+
+<div class="elvis-chat-demo">
+  <div class="elvis-chat-header">
+    <span class="elvis-chat-title">Elvis · GigLizard Backstage Road Manager</span>
+    <span class="elvis-chat-badge">Live 6-Step Tour Walkthrough</span>
+  </div>
+  <div class="elvis-chat-body">
+
+    <div class="elvis-msg-elvis">
+      <span class="elvis-msg-sender">Elvis</span>
+      <p>Well hey there, friend. I'm Elvis, your backstage road manager here on GigLizard. I can show you around the site, help set up your tools, or walk you through planning your entire tour step by step.</p>
+    </div>
+
+    <div class="elvis-msg-user">
+      <span class="elvis-msg-sender">The Velvet Static</span>
+      <p>Hey Elvis! We want to book a 5-day run out of Bellingham next month, hitting Seattle, Portland, and Boise. Can you walk us through setting the whole thing up?</p>
+    </div>
+
+    <div class="elvis-typing-note">Elvis is slipping on his blue suede shoes to walk you through it.</div>
+
+    <div class="elvis-step-divider">Step 1 of 6 · Band Setup</div>
+
+    <div class="elvis-msg-elvis">
+      <span class="elvis-msg-sender">Elvis</span>
+      <p>Alright now, I love the sound of a Northwest-to-Boise loop. Ambition is a dream with a V8 engine—let's make sure the van runs just as smooth.</p>
+      <p>First up is Step 1: tell me your band name, your genre, and what your live set feels like so I can save it right into your GigLizard toolkit.</p>
+      <div class="elvis-action-row">
+        <a href="/tour" class="elvis-action-chip">Open Tour Planner</a>
+      </div>
+    </div>
+
+    <div class="elvis-msg-user">
+      <span class="elvis-msg-sender">The Velvet Static</span>
+      <p>We're The Velvet Static, 4-piece fuzzy alt-rock / post-grunge out of Bellingham, WA. High-energy club set, usually draw 40–60 at home.</p>
+    </div>
+
+    <div class="elvis-step-divider">Step 2 of 6 · Route Your Corridor</div>
+
+    <div class="elvis-msg-elvis">
+      <span class="elvis-msg-sender">Elvis</span>
+      <p>Got The Velvet Static saved to your profile. Now for Step 2: lock your Friday and Saturday anchor dates first—say <strong>Seattle on Friday</strong> and <strong>Portland on Saturday</strong>—then swing east through <strong>Eugene or Bend on Sunday</strong>, hit <strong>Boise on Monday</strong>, and route home through <strong>Spokane on Tuesday</strong>.</p>
+      <p>That keeps every van leg right around 3 to 5 hours so nobody's white-knuckling a 2 AM highway drive. Pop open the Tour Planner to check exact mileage and van gas costs.</p>
+      <div class="elvis-action-row">
+        <a href="/tour" class="elvis-action-chip">Calculate Route &amp; Gas</a>
+      </div>
+    </div>
+
+    <div class="elvis-msg-user">
+      <span class="elvis-msg-sender">The Velvet Static</span>
+      <p>Smart—Spokane on the way back cuts the drive in half. Where do we find rooms that actually fit a 40–60 draw?</p>
+    </div>
+
+    <div class="elvis-step-divider">Step 3 of 6 · Pick Verified Venues</div>
+
+    <div class="elvis-msg-elvis">
+      <span class="elvis-msg-sender">Elvis</span>
+      <p>Good thinking—truth is like the sun; you can shut it out for a time, but it ain't goin' away. A packed 120-cap room beats a half-empty 500-cap hall every night of the week.</p>
+      <p>Jump into the free Venues Directory, filter by <strong>WA, OR, and ID</strong> with <strong>100–250 capacity</strong> and rock/indie rooms, and grab the direct talent buyer emails for 3 target clubs per city.</p>
+      <div class="elvis-action-row">
+        <a href="/venues" class="elvis-action-chip">Search 650+ Free Venues</a>
+      </div>
+    </div>
+
+    <div class="elvis-msg-user">
+      <span class="elvis-msg-sender">The Velvet Static</span>
+      <p>Awesome, we grabbed 3 rooms in each stop. We don't have a built-in crowd in Boise or Spokane yet—how do we avoid playing to the bartender?</p>
+    </div>
+
+    <div class="elvis-step-divider">Step 4 of 6 · Co-Bills &amp; College Radio</div>
+
+    <div class="elvis-msg-elvis">
+      <span class="elvis-msg-sender">Elvis</span>
+      <p>That's Step 4 right there: never walk into a midweek out-of-town room solo. Search the Touring Bands Directory for active rock bands in Boise and Spokane and offer a straight show swap—they bring their hometown draw on your date, and you put them on your next packed Bellingham bill.</p>
+      <p>While you're at it, send your best track to college radio music directors along that corridor 3 to 4 weeks before you roll in so local listeners already know your name.</p>
+      <div class="elvis-action-row">
+        <a href="/bands" class="elvis-action-chip">Find Co-Bill Bands</a>
+        <a href="/college-radio" class="elvis-action-chip">College Radio Contacts</a>
+      </div>
+    </div>
+
+    <div class="elvis-msg-user">
+      <span class="elvis-msg-sender">The Velvet Static</span>
+      <p>Deal. What do we need ready before we send out the venue emails?</p>
+    </div>
+
+    <div class="elvis-step-divider">Step 5 of 6 · Stage Plot &amp; Tech Rider</div>
+
+    <div class="elvis-msg-elvis">
+      <span class="elvis-msg-sender">Elvis</span>
+      <p>Time for Taking Care of Business on the production side. Spend ten minutes in our free Stage Plot Designer mapping your 4-piece kit, amps, and vocal wedges, then pair it with a clean 1-page Tech Rider input list.</p>
+      <p>Values are like fingerprints—nobody's are the same, but you leave 'em all over everything you do. Handing a venue sound tech a crisp 300 DPI PDF puts you in the top 5% of bands they work with all month.</p>
+      <div class="elvis-action-row">
+        <a href="/tools/stage-plot" class="elvis-action-chip">Build Free Stage Plot</a>
+        <a href="/rider" class="elvis-action-chip">Build Tech Rider</a>
+      </div>
+    </div>
+
+    <div class="elvis-msg-user">
+      <span class="elvis-msg-sender">The Velvet Static</span>
+      <p>Done and exported! What's our final move before we start hitting send?</p>
+    </div>
+
+    <div class="elvis-step-divider">Step 6 of 6 · Gig Posters, Pitch Email &amp; Advance</div>
+
+    <div class="elvis-msg-elvis">
+      <span class="elvis-msg-sender">Elvis</span>
+      <p>Final step—a little less conversation, a little more action! Keep your booking email to 3 crisp lines: your routing dates, one direct streaming link, and the local Boise or Spokane co-bill you already lined up.</p>
+      <p>Once holds confirm, whip up your 11x17 print posters and vertical social flyers in the Poster Studio, and send your stage plot advance 14 days before doors. Want me to draft that 3-line pitch email for you right now?</p>
+      <div class="elvis-action-row">
+        <a href="/tools/poster-designer" class="elvis-action-chip">Open Poster Studio</a>
+      </div>
+    </div>
+
+    <div class="elvis-msg-user">
+      <span class="elvis-msg-sender">The Velvet Static</span>
+      <p>You just saved us a full week of guesswork. Thank you, Elvis!</p>
+    </div>
+
+    <div class="elvis-msg-elvis">
+      <span class="elvis-msg-sender">Elvis</span>
+      <p>Well thank you, thank you very much. Go pack those rooms and give 'em a night worth remembering—I'm right down here in the corner whenever you need to advance the next stop.</p>
+    </div>
+
+  </div>
+</div>
+
+<h2 id="how-to-try-elvis-right-now">How to Try Elvis With Your Band Right Now (Free)</h2>
+
+<p>You don't need a paid membership or a booking agency to put Elvis to work for your next weekend run or full regional tour:</p>
+
+<ol>
+  <li><strong>Tap "Ask Elvis" in the bottom-right corner</strong> of any page on GigLizard.</li>
+  <li><strong>Tell him what you're working on</strong>—try typing <em>"Walk me through setting up a tour step by step"</em>, <em>"Take me to the Stage Plot Maker"</em>, or <em>"Help me find indie rooms in Texas."</em></li>
+  <li><strong>Use his one-click action buttons</strong> to jump straight into the <a href="/venues">Venues Directory</a>, <a href="/tour">Tour Planner</a>, <a href="/tools/stage-plot">Stage Plot Designer</a>, <a href="/rider">Tech Rider Builder</a>, or <a href="/tools/poster-designer">Poster Studio</a> while keeping your whole walkthrough right beside you.</li>
+</ol>
+
+<p>Know a bandmate or DIY artist trying to piece together their next run of shows? Share this post with them—Elvis is backstage, laced up, and ready to help them get on the road.</p>
+`,
+  },
+  {
     id: "gl-weekly-2026-12-09",
     slug: "growing-your-following-with-synnergy",
     title: "Growing Your Following With Synnergy",

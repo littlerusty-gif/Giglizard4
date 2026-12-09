@@ -207,11 +207,24 @@ const SYNNERGY_FESTIVAL_PHOTO: BlogVisualAsset = {
   hero_image_position: "50% 38%",
 };
 
+const ELVIS_TOUR_GUIDE_PHOTO: BlogVisualAsset = {
+  hero_image_url: "/assets/blog/giglizard-elvis-tour-guide.jpg",
+  featured_image: "/assets/blog/giglizard-elvis-tour-guide.jpg",
+  hero_image_alt:
+    "Elvis, GigLizard's virtual backstage tour guide, smiling over a glowing USA highway tour map and stage plot laptop backstage at a live music club",
+  hero_image_caption:
+    "Meet Elvis — GigLizard's built-in backstage tour guide sitting quietly in the lower-right corner whenever your band is ready to route a run, find rooms, or prep soundcheck.",
+  hero_image_position: "50% 25%",
+  tool_cta_label: "Open Free Tour Planner",
+  tool_cta_href: "/tour",
+};
+
 /**
- * Exact slug -> visual mapping covering all 35 active GigLizard blog posts.
+ * Exact slug -> visual mapping covering all active GigLizard blog posts.
  */
 export const BLOG_VISUALS_BY_SLUG: Record<string, BlogVisualAsset> = {
   // Local Founder Dispatches
+  "meet-elvis-giglizard-virtual-tour-guide": ELVIS_TOUR_GUIDE_PHOTO,
   "growing-your-following-with-synnergy": SYNNERGY_FESTIVAL_PHOTO,
   "going-pro-on-the-road-best-practices-for-touring-and-up-and-coming-acts": FOUNDER_SOUNDBOARD_PHOTO,
 

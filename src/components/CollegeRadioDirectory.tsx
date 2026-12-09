@@ -945,7 +945,7 @@ export default function CollegeRadioDirectory({
                     )}
 
                     {!cleanEmail && !safeSubmissionUrl && !safeWebsiteUrl && !cleanPhone && (
-                      <p className="text-xs text-slate-500 italic px-1">
+                      <p className="text-xs text-slate-400 italic px-1">
                         Station profile verified; contact info currently updating.
                       </p>
                     )}

@@ -198,14 +198,14 @@ export function TechRiderScreenshot({ className = "" }: { className?: string }) 
           <span className="col-span-2 font-sans font-semibold text-white">Kick Drum</span>
           <span className="col-span-1">Beta 52</span>
           <span className="col-span-1 text-slate-400">Short</span>
-          <span className="col-span-1 text-right text-slate-500">OFF</span>
+          <span className="col-span-1 text-right text-slate-400">OFF</span>
         </div>
         <div className="grid grid-cols-6 text-slate-300 py-0.5 items-center px-1">
           <span className="col-span-1 text-blue-400 font-bold">02</span>
           <span className="col-span-2 font-sans font-semibold text-white">Snare Top</span>
           <span className="col-span-1">SM57</span>
           <span className="col-span-1 text-slate-400">Short</span>
-          <span className="col-span-1 text-right text-slate-500">OFF</span>
+          <span className="col-span-1 text-right text-slate-400">OFF</span>
         </div>
         <div className="grid grid-cols-6 text-slate-300 py-0.5 items-center bg-slate-900/60 px-1 rounded">
           <span className="col-span-1 text-blue-400 font-bold">03</span>
@@ -219,7 +219,7 @@ export function TechRiderScreenshot({ className = "" }: { className?: string }) 
           <span className="col-span-2 font-sans font-semibold text-white">Lead Vocal</span>
           <span className="col-span-1">SM58</span>
           <span className="col-span-1 text-slate-400">Tall</span>
-          <span className="col-span-1 text-right text-slate-500">OFF</span>
+          <span className="col-span-1 text-right text-slate-400">OFF</span>
         </div>
       </div>
 

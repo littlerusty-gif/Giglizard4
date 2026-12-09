@@ -86,8 +86,8 @@ export const RatingStars: React.FC<RatingStarsProps> = ({
       {showNumber && (
         <span 
           onClick={onClickReviewBadge}
-          className={`text-xs font-black text-slate-800 flex items-center gap-1 ${
-            onClickReviewBadge ? "cursor-pointer hover:text-indigo-600 transition-colors" : ""
+          className={`text-xs font-bold text-slate-100 flex items-center gap-1 tabular-nums ${
+            onClickReviewBadge ? "cursor-pointer hover:text-[#4ADE80] transition-colors" : ""
           }`}
         >
           <span>{rating.toFixed(1)}</span>
@@ -100,7 +100,7 @@ export const RatingStars: React.FC<RatingStarsProps> = ({
       )}
 
       {interactive && hoverRating !== null && (
-        <span className="text-[11px] font-bold text-amber-600 ml-1.5 animate-in fade-in duration-100">
+        <span className="text-[11px] font-bold text-amber-300 ml-1.5 animate-in fade-in duration-100">
           {starDescriptions[hoverRating]}
         </span>
       )}

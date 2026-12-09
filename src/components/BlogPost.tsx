@@ -285,18 +285,18 @@ export default function BlogPost({ slug, onNavigateBlogIndex, onNavigateHome, on
 
       {/* Optional Hero Image */}
       {(article.hero_image_url || article.featured_image) && (
-        <figure className="space-y-2.5">
-          <div className="rounded-2xl overflow-hidden border border-white/10 bg-[#11161C] aspect-[16/10] sm:aspect-[16/9]">
+        <figure className="space-y-3">
+          <div className="rounded-2xl overflow-hidden border border-white/10 bg-[#11161C] aspect-[4/3] sm:aspect-[16/10]">
             <img
               src={article.hero_image_url || article.featured_image}
               alt={article.hero_image_alt || article.title}
-              className="w-full h-full object-cover object-[50%_22%]"
+              className="w-full h-full object-cover object-[50%_38%]"
               loading="eager"
               referrerPolicy="no-referrer"
             />
           </div>
           {article.hero_image_caption && (
-            <figcaption className="text-xs text-slate-400 leading-relaxed">
+            <figcaption className="text-sm text-slate-300 leading-relaxed">
               {article.hero_image_caption}
             </figcaption>
           )}
@@ -304,10 +304,10 @@ export default function BlogPost({ slug, onNavigateBlogIndex, onNavigateHome, on
       )}
 
       {/* Article Content Container */}
-      <div className="blog-prose space-y-6 text-slate-300 leading-[1.7] text-[16px] [&_h2]:font-display [&_h2]:uppercase [&_h2]:text-2xl [&_h2]:font-bold [&_h2]:text-white [&_h2]:pt-4 [&_h3]:text-lg [&_h3]:font-bold [&_h3]:text-white [&_strong]:text-white [&_a]:text-[#4ADE80] [&_a]:underline [&_ul]:list-disc [&_ul]:pl-6 [&_ol]:list-decimal [&_ol]:pl-6 [&_blockquote]:border-l-2 [&_blockquote]:border-[#4ADE80] [&_blockquote]:pl-4 [&_blockquote]:text-slate-200 [&_table]:w-full [&_th]:bg-[#11161C] [&_th]:text-white [&_th]:p-3 [&_td]:border-t [&_td]:border-white/10 [&_td]:p-3">
+      <div className="blog-prose space-y-6">
         {beforeTocHtml && (
           <div
-            className="prose-takeaways"
+            className="prose-takeaways p-6 sm:p-7 rounded-2xl bg-[#11161C] border border-white/10"
             dangerouslySetInnerHTML={{ __html: beforeTocHtml }}
           />
         )}
@@ -316,19 +316,19 @@ export default function BlogPost({ slug, onNavigateBlogIndex, onNavigateHome, on
         {toc.length > 0 && (
           <nav
             aria-label="Table of contents"
-            className="my-6 p-5 sm:p-6 bg-[#11161C] border border-white/10 rounded-2xl space-y-3"
+            className="my-8 p-5 sm:p-6 bg-[#11161C] border border-white/10 rounded-2xl space-y-3"
             id="table-of-contents"
           >
-            <h2 className="text-xs font-semibold uppercase tracking-[0.16em] text-[#4ADE80] flex items-center gap-2 m-0 border-none p-0">
+            <h2 className="!font-sans !text-xs font-semibold uppercase tracking-[0.16em] !text-[#4ADE80] flex items-center gap-2 !m-0 !border-none !p-0">
               <List className="w-4 h-4" />
               <span>Table of contents</span>
             </h2>
-            <ol className="space-y-2 list-decimal list-inside text-sm text-slate-300 m-0 p-0">
+            <ol className="space-y-2 list-decimal list-inside text-sm text-slate-200 !m-0 !p-0">
               {toc.map((item) => (
-                <li key={item.id} className="leading-snug">
+                <li key={item.id} className="leading-snug !mb-0">
                   <a
                     href={`#${item.id}`}
-                    className="text-slate-200 hover:text-[#4ADE80] hover:underline font-medium transition-colors no-underline"
+                    className="!text-slate-100 hover:!text-[#4ADE80] hover:underline font-medium transition-colors !no-underline"
                   >
                     {item.text}
                   </a>
@@ -339,7 +339,7 @@ export default function BlogPost({ slug, onNavigateBlogIndex, onNavigateHome, on
         )}
 
         <div
-          className="prose-body space-y-6"
+          className="prose-body space-y-2"
           dangerouslySetInnerHTML={{ __html: afterTocHtml }}
         />
       </div>

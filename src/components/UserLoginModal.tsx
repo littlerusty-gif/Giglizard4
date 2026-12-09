@@ -1035,7 +1035,7 @@ export default function UserLoginModal({
                   Forgot Password?
                 </button>
               ) : (
-                <span className="text-[10px] text-slate-500">Min 4 characters</span>
+                <span className="text-[10px] text-slate-400">Min 4 characters</span>
               )}
             </div>
             <div className="relative">
@@ -1053,7 +1053,7 @@ export default function UserLoginModal({
               <button
                 type="button"
                 onClick={() => setShowPassword(!showPassword)}
-                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-500 hover:text-slate-300 p-1 cursor-pointer"
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-200 p-1 cursor-pointer"
                 tabIndex={-1}
               >
                 {showPassword ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5 text-slate-400" />}
@@ -1197,7 +1197,7 @@ export default function UserLoginModal({
                 <div className="w-full border-t border-white/10" />
               </div>
               <div className="relative flex justify-center text-[10px] uppercase font-bold tracking-wider">
-                <span className="bg-[#11161C] px-2 text-slate-500">or explore freely</span>
+                <span className="bg-[#11161C] px-2 text-slate-400">or explore freely</span>
               </div>
             </div>
 

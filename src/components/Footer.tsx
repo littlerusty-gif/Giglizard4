@@ -159,7 +159,7 @@ export default function Footer({
                 title="Leave or view reviews on GigLizard's Trustpilot profile"
               >
                 <span>Review us on Trustpilot</span>
-                <ExternalLink className="w-3 h-3 text-slate-500" />
+                <ExternalLink className="w-3 h-3 text-slate-400" />
               </a>
             </div>
           </div>
@@ -234,7 +234,7 @@ export default function Footer({
 
               {/* Popular Tour Cities & Genres (SEO Internal Crawl Discovery) */}
               <div className="pt-4 border-t border-white/[0.06]">
-                <h4 className="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-3">
+                <h4 className="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-3">
                   Popular Tour Circuits
                 </h4>
                 <div className="flex flex-wrap gap-x-3 gap-y-1.5 text-xs text-slate-400">
@@ -349,7 +349,7 @@ export default function Footer({
               </div>
 
               <div className="pt-4 border-t border-white/[0.06]">
-                <h4 className="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-3">
+                <h4 className="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-3">
                   Platform Comparisons
                 </h4>
                 <ul className="space-y-2 text-xs">
@@ -500,7 +500,7 @@ export default function Footer({
               </div>
 
               <div className="pt-4 border-t border-white/[0.06]">
-                <h4 className="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-3">
+                <h4 className="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-3">
                   Trust &amp; Legal
                 </h4>
                 <div className="flex flex-wrap gap-x-4 gap-y-2 text-xs text-slate-400">
@@ -583,7 +583,7 @@ export default function Footer({
           </div>
 
           {/* Bottom Copyright & Crawler Files Bar */}
-          <div className="pt-8 border-t border-white/[0.08] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+          <div className="pt-8 border-t border-white/[0.08] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
             <p id="footer-copyright">
               © 2026 GigLizard. All rights reserved.
             </p>

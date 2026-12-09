@@ -694,19 +694,19 @@ Parking Details: Pull-through trailer parking spaces available on ground level.`
                 <AlertCircle className="w-5 h-5 text-amber-300" />
               </div>
               <div className="space-y-1">
-                <div className="text-xs sm:text-sm font-black text-amber-950 flex items-center gap-2 flex-wrap">
+                <div className="text-xs sm:text-sm font-bold text-amber-200 flex items-center gap-2 flex-wrap">
                   <span>Iframe Checkout Fallback</span>
-                  <span className="text-[10px] font-black uppercase px-2 py-0.5 rounded-full bg-amber-200 text-amber-300 font-bold">
+                  <span className="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/30 text-amber-200">
                     {currentProviderName} Live Query
                   </span>
                 </div>
-                <p className="text-xs text-amber-300 leading-relaxed font-medium">
+                <p className="text-xs text-slate-200 leading-relaxed font-medium">
                   If the booking partner blocks embedded checkout on your device, tap{" "}
                   <a
                     href={currentProviderUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-0.5 font-black text-amber-950 underline decoration-amber-500 hover:text-black cursor-pointer"
+                    className="inline-flex items-center gap-0.5 font-bold text-amber-300 underline decoration-amber-400 hover:text-white cursor-pointer"
                   >
                     <span>[Open Provider in New Window ↗]</span>
                   </a>

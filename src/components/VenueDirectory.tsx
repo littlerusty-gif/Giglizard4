@@ -596,7 +596,7 @@ export default function VenueDirectory({
                     <span className="font-bold text-white group-hover:text-[#4ADE80] transition-colors">
                       {g.genre} in {g.city}
                     </span>
-                    <span className="text-[10px] font-mono text-slate-500">{g.state}</span>
+                    <span className="text-[10px] font-mono text-slate-400">{g.state}</span>
                   </div>
                   <p className="text-[11px] text-slate-400 mt-1 leading-snug">
                     Verified {g.metaSummary}
@@ -908,7 +908,7 @@ export default function VenueDirectory({
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
-                <label className="block text-slate-300 font-semibold mb-1.5">Vibe / Genres <span className="text-slate-500 font-normal">(Comma separated)</span></label>
+                <label className="block text-slate-300 font-semibold mb-1.5">Vibe / Genres <span className="text-slate-400 font-normal">(Comma separated)</span></label>
                 <input
                   type="text"
                   placeholder="E.g., Alternative Rock, Folk, Acoustic"

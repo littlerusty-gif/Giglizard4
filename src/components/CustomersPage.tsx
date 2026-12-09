@@ -205,7 +205,7 @@ export const CustomersPage: React.FC<CustomersPageProps> = ({
                     <Music2 className="w-3 h-3 text-[#4ADE80]" />
                     <span>{study.genre}</span>
                     <span className="text-slate-600">·</span>
-                    <MapPin className="w-3 h-3 text-slate-500" />
+                    <MapPin className="w-3 h-3 text-slate-400" />
                     <span>{study.hometown}</span>
                   </div>
                 </div>
@@ -256,19 +256,19 @@ export const CustomersPage: React.FC<CustomersPageProps> = ({
             {/* Metrics Footer */}
             <div className="pt-4 border-t border-white/[0.08] grid grid-cols-2 gap-3 text-xs">
               <div className="bg-[#0B0E11] p-3 rounded-xl border border-white/[0.08]">
-                <div className="text-[10px] text-slate-500 uppercase tracking-wider font-semibold">Outcome</div>
+                <div className="text-[10px] text-slate-400 uppercase tracking-wider font-semibold">Outcome</div>
                 <div className="text-sm font-bold text-[#4ADE80] mt-0.5">{study.metrics.datesBooked}</div>
               </div>
               <div className="bg-[#0B0E11] p-3 rounded-xl border border-white/[0.08]">
-                <div className="text-[10px] text-slate-500 uppercase tracking-wider font-semibold">Efficiency</div>
+                <div className="text-[10px] text-slate-400 uppercase tracking-wider font-semibold">Efficiency</div>
                 <div className="text-sm font-bold text-white mt-0.5">{study.metrics.timeSpent}</div>
               </div>
               <div className="bg-[#0B0E11] p-3 rounded-xl border border-white/[0.08]">
-                <div className="text-[10px] text-slate-500 uppercase tracking-wider font-semibold">Distance</div>
+                <div className="text-[10px] text-slate-400 uppercase tracking-wider font-semibold">Distance</div>
                 <div className="text-sm font-bold text-slate-200 mt-0.5">{study.metrics.milesRouted}</div>
               </div>
               <div className="bg-[#0B0E11] p-3 rounded-xl border border-white/[0.08]">
-                <div className="text-[10px] text-slate-500 uppercase tracking-wider font-semibold">Cost</div>
+                <div className="text-[10px] text-slate-400 uppercase tracking-wider font-semibold">Cost</div>
                 <div className="text-sm font-bold text-white mt-0.5">{study.metrics.totalSavings}</div>
               </div>
             </div>

@@ -2156,7 +2156,7 @@ export default function GigLizardApp() {
                 }`}
               >
                 <div className="w-80 rounded-2xl bg-[#11161C] p-2 shadow-2xl border border-white/10 text-left space-y-1 relative z-[101]">
-                  <div className="px-3 py-1.5 text-[10px] font-bold uppercase tracking-widest text-slate-500 border-b border-white/[0.07] mb-1 flex items-center justify-between">
+                  <div className="px-3 py-1.5 text-[10px] font-bold uppercase tracking-widest text-slate-400 border-b border-white/[0.07] mb-1 flex items-center justify-between">
                     <span>Free Touring Suite</span>
                     <span className="text-[#4ADE80]">100% Free</span>
                   </div>
@@ -2366,7 +2366,7 @@ export default function GigLizardApp() {
             <div className="flex-1 overflow-y-auto overscroll-contain px-4 pt-4 pb-8 space-y-6">
               {/* Primary Directories & Plans */}
               <section aria-label="Core Navigation">
-                <p className="text-[11px] font-bold uppercase tracking-widest text-slate-500 px-1.5 mb-2.5">
+                <p className="text-[11px] font-bold uppercase tracking-widest text-slate-400 px-1.5 mb-2.5">
                   Explore
                 </p>
                 <div className="space-y-2">
@@ -2456,7 +2456,7 @@ export default function GigLizardApp() {
 
               {/* Free Tour Tools */}
               <section aria-label="Tour Tools">
-                <p className="text-[11px] font-bold uppercase tracking-widest text-slate-500 px-1.5 mb-2.5">
+                <p className="text-[11px] font-bold uppercase tracking-widest text-slate-400 px-1.5 mb-2.5">
                   Free Tour Tools
                 </p>
                 <div className="grid grid-cols-2 gap-2">
@@ -2513,7 +2513,7 @@ export default function GigLizardApp() {
 
               {/* Resources */}
               <section aria-label="More Resources">
-                <p className="text-[11px] font-bold uppercase tracking-widest text-slate-500 px-1.5 mb-2.5">
+                <p className="text-[11px] font-bold uppercase tracking-widest text-slate-400 px-1.5 mb-2.5">
                   Resources
                 </p>
                 <div className="grid grid-cols-2 gap-2">
@@ -3246,7 +3246,7 @@ export default function GigLizardApp() {
             <div className="w-10 h-1 rounded-full bg-white/15 mx-auto mb-1" aria-hidden="true" />
             <div className="flex items-center justify-between px-1">
               <div>
-                <p className="text-[11px] font-bold uppercase tracking-widest text-slate-500">Directories</p>
+                <p className="text-[11px] font-bold uppercase tracking-widest text-slate-400">Directories</p>
                 <p className="text-sm font-bold text-white">Choose a Booking &amp; Promo Directory</p>
               </div>
               <button

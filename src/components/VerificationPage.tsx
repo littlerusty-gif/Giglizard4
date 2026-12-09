@@ -83,7 +83,7 @@ export default function VerificationPage({ onSelectTab }: VerificationPageProps)
             <RefreshCw className="w-3.5 h-3.5 text-[#4ADE80]" />
             <span>Re-Verified Weekly</span>
           </p>
-          <p className="text-xs text-slate-500">Rolling human audit cadence</p>
+          <p className="text-xs text-slate-400">Rolling human audit cadence</p>
         </div>
 
         <div className="bg-[#11161C] rounded-2xl p-6 border border-white/10 border-t-2 border-t-[#4ADE80] space-y-1.5 text-center">
@@ -92,7 +92,7 @@ export default function VerificationPage({ onSelectTab }: VerificationPageProps)
             <Clock className="w-3.5 h-3.5 text-[#4ADE80]" />
             <span>Moderation Queue</span>
           </p>
-          <p className="text-xs text-slate-500">Bounced email turnaround</p>
+          <p className="text-xs text-slate-400">Bounced email turnaround</p>
         </div>
 
         <div className="bg-[#11161C] rounded-2xl p-6 border border-white/10 border-t-2 border-t-[#4ADE80] space-y-1.5 text-center">
@@ -101,7 +101,7 @@ export default function VerificationPage({ onSelectTab }: VerificationPageProps)
             <CheckCircle2 className="w-3.5 h-3.5 text-[#4ADE80]" />
             <span>Human Checked</span>
           </p>
-          <p className="text-xs text-slate-500">Zero blind bot scraping</p>
+          <p className="text-xs text-slate-400">Zero blind bot scraping</p>
         </div>
 
         <div className="bg-[#11161C] rounded-2xl p-6 border border-white/10 border-t-2 border-t-[#4ADE80] space-y-1.5 text-center">
@@ -110,7 +110,7 @@ export default function VerificationPage({ onSelectTab }: VerificationPageProps)
             <Building2 className="w-3.5 h-3.5 text-[#4ADE80]" />
             <span>Stages Verified</span>
           </p>
-          <p className="text-xs text-slate-500">Plus {bandCountStr} active bands</p>
+          <p className="text-xs text-slate-400">Plus {bandCountStr} active bands</p>
         </div>
       </div>
 
@@ -204,7 +204,7 @@ export default function VerificationPage({ onSelectTab }: VerificationPageProps)
                     <Calendar className="w-3.5 h-3.5 text-[#4ADE80]" />
                     <span>{item.verifiedDate}</span>
                   </p>
-                  <p className="text-slate-500">Audited by {item.moderator}</p>
+                  <p className="text-slate-400">Audited by {item.moderator}</p>
                 </div>
               </div>
 

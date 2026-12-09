@@ -13,10 +13,10 @@ export const WEEKLY_BLOG_POSTS: HeyCatchArticleDetail[] = [
     updated: "2026-12-09",
     published_at: "2026-12-09T10:00:00.000Z",
     updated_at: "2026-12-09T10:00:00.000Z",
-    hero_image_url: "/assets/founder/little_rusty_live_mic.jpg",
-    featured_image: "/assets/founder/little_rusty_live_mic.jpg",
-    hero_image_alt: "Little Rusty gripping a live stage microphone under club lights during a Pacific Northwest rock show",
-    hero_image_caption: "Under club lights in the Pacific Northwest — where street flyers, shared stages, and real scene synergy turn local gigs into unstoppable movements.",
+    hero_image_url: "/assets/aistudio/854568820_29171213485815790_337932406144647603_n_4c476a6e.jpg",
+    featured_image: "/assets/aistudio/854568820_29171213485815790_337932406144647603_n_4c476a6e.jpg",
+    hero_image_alt: "Little Rusty on stage at golden hour in front of a massive packed outdoor music festival crowd",
+    hero_image_caption: "Standing in front of a packed festival crowd — proof of what happens when street flyers, shared bills, and real scene synergy compound over time.",
     author_name: "Little Rusty",
     content_html: `
 <h2>Key takeaways</h2>
@@ -155,7 +155,7 @@ export const WEEKLY_BLOG_POSTS: HeyCatchArticleDetail[] = [
           description:
             "How bands grow real crowds through scene synergy—from 500 street flyers & Bellingham–Seattle show swaps to Soundgarden, Alice in Chains, 2Pac, and Snoop Dogg.",
           image: [
-            "https://www.giglizard.us/assets/founder/little_rusty_live_mic.jpg"
+            "https://www.giglizard.us/assets/aistudio/854568820_29171213485815790_337932406144647603_n_4c476a6e.jpg"
           ],
           datePublished: "2026-12-09T10:00:00.000Z",
           dateModified: "2026-12-09T10:00:00.000Z",

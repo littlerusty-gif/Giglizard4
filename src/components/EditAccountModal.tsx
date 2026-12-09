@@ -705,7 +705,7 @@ export default function EditAccountModal({
                     <Sparkles className="w-3.5 h-3.5 text-indigo-400" />
                     Public Directory Listing Details
                   </span>
-                  <span className="text-[10px] text-slate-500">Updates live in directory</span>
+                  <span className="text-[10px] text-slate-400">Updates live in directory</span>
                 </div>
 
                 {/* Name & City */}
@@ -1151,7 +1151,7 @@ export default function EditAccountModal({
                       {activeAccess ? "✓ Unmasked" : "🔒 Masked (--****)"}
                     </span>
                   </div>
-                  <p className="text-[10.5px] text-slate-500">
+                  <p className="text-[10.5px] text-slate-400">
                     {activeAccess ? "Direct mailto: links unlocked." : "Requires $9.99/mo subscription."}
                   </p>
                 </div>
@@ -1165,7 +1165,7 @@ export default function EditAccountModal({
                       {activeAccess ? "✓ Unlocked" : "🔒 Protected"}
                     </span>
                   </div>
-                  <p className="text-[10.5px] text-slate-500">
+                  <p className="text-[10.5px] text-slate-400">
                     {activeAccess ? "Band audio & press kits accessible." : "Protected for active subscribers."}
                   </p>
                 </div>
@@ -1177,7 +1177,7 @@ export default function EditAccountModal({
                       ✓ Active & Searchable
                     </span>
                   </div>
-                  <p className="text-[10.5px] text-slate-500">
+                  <p className="text-[10.5px] text-slate-400">
                     Your {currentAccount.type} page is published and live.
                   </p>
                 </div>
@@ -1189,7 +1189,7 @@ export default function EditAccountModal({
                       ✓ 100% Free
                     </span>
                   </div>
-                  <p className="text-[10.5px] text-slate-500">
+                  <p className="text-[10.5px] text-slate-400">
                     Free access to 650+ music stages nationwide (Lower 48).
                   </p>
                 </div>
@@ -1234,7 +1234,7 @@ export default function EditAccountModal({
                     <Key className="w-3.5 h-3.5 text-indigo-400" />
                     Account Security & Password
                   </span>
-                  <span className="text-[10px] text-slate-500">Min. 4 characters</span>
+                  <span className="text-[10px] text-slate-400">Min. 4 characters</span>
                 </div>
 
                 <div className="space-y-3">

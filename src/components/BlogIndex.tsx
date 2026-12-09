@@ -140,7 +140,7 @@ export default function BlogIndex({ onSelectArticle, onNavigateHome }: BlogIndex
                     <img
                       src={thumbSrc}
                       alt={article.hero_image_alt || article.title}
-                      className="w-full h-full object-cover object-[50%_20%] group-hover:scale-105 transition-transform duration-300"
+                      className="w-full h-full object-cover object-[50%_35%] group-hover:scale-105 transition-transform duration-300"
                       loading="lazy"
                     />
                   </a>
@@ -162,7 +162,7 @@ export default function BlogIndex({ onSelectArticle, onNavigateHome }: BlogIndex
                   </a>
 
                   {article.meta_description && (
-                    <p className="text-xs sm:text-sm text-slate-400 line-clamp-2 leading-relaxed">
+                    <p className="text-xs sm:text-sm text-slate-300 line-clamp-2 leading-relaxed">
                       {article.meta_description}
                     </p>
                   )}
@@ -170,14 +170,14 @@ export default function BlogIndex({ onSelectArticle, onNavigateHome }: BlogIndex
                   <div className="flex items-center gap-2 text-xs text-slate-400 font-medium pt-0.5">
                     {dateStr && (
                       <span className="flex items-center gap-1">
-                        <Calendar className="w-3.5 h-3.5 text-slate-500" />
+                        <Calendar className="w-3.5 h-3.5 text-slate-400" />
                         <time dateTime={dateStr}>{dateStr}</time>
                       </span>
                     )}
                     {dateStr && article.read_time > 0 && <span aria-hidden="true" className="text-slate-600">·</span>}
                     {article.read_time > 0 && (
                       <span className="flex items-center gap-1">
-                        <Clock className="w-3.5 h-3.5 text-slate-500" />
+                        <Clock className="w-3.5 h-3.5 text-slate-400" />
                         <span>{article.read_time} min read</span>
                       </span>
                     )}

@@ -65,7 +65,7 @@ export default function TourAdviceHub({
 
         {/* Quiet Direct Tool Links */}
         <div className="pt-2 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-semibold text-slate-300">
-          <span className="text-slate-500 uppercase tracking-wider text-[11px]">Free Tools:</span>
+          <span className="text-slate-400 uppercase tracking-wider text-[11px]">Free Tools:</span>
           <button type="button" onClick={() => onSelectTab("tour")} className="hover:text-[#4ADE80] transition-colors cursor-pointer">
             Tour Planner →
           </button>
@@ -182,7 +182,7 @@ export default function TourAdviceHub({
               </p>
 
               <div className="pt-3 border-t border-white/[0.07] space-y-1">
-                <span className="text-[10px] font-semibold text-slate-500 uppercase tracking-wider">
+                <span className="text-[10px] font-semibold text-slate-400 uppercase tracking-wider">
                   Core Takeaway
                 </span>
                 <p className="text-xs text-slate-300 line-clamp-1">
@@ -204,7 +204,7 @@ export default function TourAdviceHub({
 
       {filteredArticles.length === 0 && (
         <div className="text-center py-12 rounded-2xl border border-white/10 bg-[#11161C] p-8 space-y-3">
-          <HelpCircle className="w-8 h-8 text-slate-500 mx-auto" />
+          <HelpCircle className="w-8 h-8 text-slate-400 mx-auto" />
           <h3 className="font-display text-lg font-bold uppercase text-white">No articles found matching "{searchQuery}"</h3>
           <p className="text-xs text-slate-400">Try adjusting your search terms or selecting 'All' categories.</p>
           <button

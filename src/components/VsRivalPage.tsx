@@ -144,7 +144,7 @@ export default function VsRivalPage({
               <span className="font-bold uppercase tracking-wider text-slate-300">
                 {competitor.rivalName}
               </span>
-              <span className="font-mono text-slate-500">Rival Benchmark</span>
+              <span className="font-mono text-slate-400">Rival Benchmark</span>
             </div>
             <p className="font-display text-3xl font-bold text-rose-400 tabular-nums">
               {competitor.rivalPriceHeadline}

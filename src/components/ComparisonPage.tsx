@@ -54,7 +54,7 @@ export default function ComparisonPage({
               className="px-3.5 py-2 rounded-xl text-xs font-semibold transition-colors flex items-center gap-2 bg-[#11161C] border border-white/10 text-slate-300 hover:border-[#4ADE80]/50 hover:text-white"
             >
               <span>{rival.shortLabel}</span>
-              <span className="text-[11px] font-mono text-slate-500">
+              <span className="text-[11px] font-mono text-slate-400">
                 {rival.rivalPriceHeadline}
               </span>
             </a>
@@ -225,20 +225,20 @@ export default function ComparisonPage({
                     GigLizard
                   </th>
                   <th className="py-4 px-5 text-white font-bold w-48">
-                    Prism.fm <span className="block text-[10px] text-slate-500 font-normal normal-case">Enterprise Venues</span>
+                    Prism.fm <span className="block text-[10px] text-slate-400 font-normal normal-case">Enterprise Venues</span>
                   </th>
                   <th className="py-4 px-5 text-white font-bold w-48">
-                    Gigwell <span className="block text-[10px] text-slate-500 font-normal normal-case">Agency Workflow</span>
+                    Gigwell <span className="block text-[10px] text-slate-400 font-normal normal-case">Agency Workflow</span>
                   </th>
                   <th className="py-4 px-5 text-white font-bold w-48">
-                    Muzeek <span className="block text-[10px] text-slate-500 font-normal normal-case">Paperwork &amp; Settlements</span>
+                    Muzeek <span className="block text-[10px] text-slate-400 font-normal normal-case">Paperwork &amp; Settlements</span>
                   </th>
                   <th className="py-4 px-5 text-white font-bold w-48">
-                    Sonicbids <span className="block text-[10px] text-slate-500 font-normal normal-case">Closest DIY Rival</span>
+                    Sonicbids <span className="block text-[10px] text-slate-400 font-normal normal-case">Closest DIY Rival</span>
                   </th>
                   {showStatusQuoSpreadsheet && (
                     <th className="py-4 px-5 text-slate-300 font-bold w-44">
-                      Spreadsheets <span className="block text-[10px] text-slate-500 font-normal normal-case">Status Quo</span>
+                      Spreadsheets <span className="block text-[10px] text-slate-400 font-normal normal-case">Status Quo</span>
                     </th>
                   )}
                 </tr>
@@ -319,7 +319,7 @@ export default function ComparisonPage({
                     <td className="py-3.5 px-5 text-slate-400">{row.muzeek}</td>
                     <td className="py-3.5 px-5 text-slate-300">{row.sonic}</td>
                     {showStatusQuoSpreadsheet && (
-                      <td className="py-3.5 px-5 text-slate-500 italic">{row.sheet}</td>
+                      <td className="py-3.5 px-5 text-slate-400 italic">{row.sheet}</td>
                     )}
                   </tr>
                 ))}
@@ -537,7 +537,7 @@ export default function ComparisonPage({
           <div className="bg-[#0B0E11] rounded-xl border border-white/10 p-5 space-y-2">
             <span className="text-xs font-semibold text-slate-400">Prism.fm (Enterprise)</span>
             <p className="font-display text-4xl font-bold text-slate-300 tabular-nums">$1,000+</p>
-            <p className="text-xs text-slate-500">Sales-gated demo for venue staff only.</p>
+            <p className="text-xs text-slate-400">Sales-gated demo for venue staff only.</p>
           </div>
         </div>
       </section>

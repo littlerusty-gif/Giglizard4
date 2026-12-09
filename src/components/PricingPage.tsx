@@ -381,7 +381,7 @@ export default function PricingPage({
                   {rival.name}
                 </span>
                 <p className="font-display text-2xl font-bold text-rose-400 tabular-nums">
-                  {rival.price} <span className="text-[11px] font-sans font-normal text-slate-500">{rival.unit}</span>
+                  {rival.price} <span className="text-[11px] font-sans font-normal text-slate-400">{rival.unit}</span>
                 </p>
                 <p className="text-slate-400 leading-relaxed">{rival.note}</p>
               </div>

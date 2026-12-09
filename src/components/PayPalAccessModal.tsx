@@ -356,7 +356,7 @@ export default function PayPalAccessModal({
         {isLoggedIn ? (
           <div className="p-3 bg-[#0B0E11] border border-white/10 rounded-xl flex items-center justify-between text-xs">
             <div className="flex items-center gap-2 text-slate-300">
-              <span className="text-[10px] font-semibold uppercase tracking-wider text-slate-500">Account:</span>
+              <span className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">Account:</span>
               <span className="font-mono text-[#4ADE80] font-semibold">{currentAccount?.contactEmail}</span>
             </div>
             <span className="text-[10px] text-[#4ADE80] font-semibold uppercase">Signed In</span>
@@ -392,7 +392,7 @@ export default function PayPalAccessModal({
               <span className="font-semibold text-white">
                 {isCollegeRadio ? "College Radio Contacts ($9.99/mo)" : "Band & Radio Contacts ($9.99/mo)"}
               </span>
-              <span className={`font-mono font-bold ${promoApplied ? "line-through text-slate-500" : "text-white"}`}>$9.99 USD</span>
+              <span className={`font-mono font-bold ${promoApplied ? "line-through text-slate-400" : "text-white"}`}>$9.99 USD</span>
             </div>
 
             {promoApplied && (

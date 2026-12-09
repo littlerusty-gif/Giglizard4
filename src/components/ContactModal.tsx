@@ -324,7 +324,7 @@ export default function ContactModal({
             {/* Subject */}
             <div className="space-y-1">
               <label className="block text-xs font-semibold text-slate-300">
-                Subject <span className="text-slate-500 font-normal">(optional)</span>
+                Subject <span className="text-slate-400 font-normal">(optional)</span>
               </label>
               <input
                 type="text"
@@ -341,7 +341,7 @@ export default function ContactModal({
                 <label className="block text-xs font-semibold text-slate-300">
                   Message <span className="text-rose-400">*</span>
                 </label>
-                <span className="text-[10px] text-slate-500 font-mono">
+                <span className="text-[10px] text-slate-400 font-mono">
                   {message.length} chars
                 </span>
               </div>

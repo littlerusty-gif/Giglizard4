@@ -1105,7 +1105,7 @@ export default function BandDirectory({
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
-                <label className="block text-slate-300 font-semibold mb-1.5">Genres <span className="text-slate-500 font-normal">(Comma separated)</span></label>
+                <label className="block text-slate-300 font-semibold mb-1.5">Genres <span className="text-slate-400 font-normal">(Comma separated)</span></label>
                 <input
                   type="text"
                   placeholder="E.g., Grunge, Punk, Alternative Rock"
@@ -1130,7 +1130,7 @@ export default function BandDirectory({
             </div>
 
             <div>
-              <label className="block text-slate-300 font-semibold mb-1.5">Band Bio <span className="text-slate-500 font-normal">(Vibe, instrumentation, and draw)</span></label>
+              <label className="block text-slate-300 font-semibold mb-1.5">Band Bio <span className="text-slate-400 font-normal">(Vibe, instrumentation, and draw)</span></label>
               <textarea
                 placeholder="Describe your instrumentation, general crowd vibe, and performance specifications..."
                 value={formData.bio}
@@ -1611,7 +1611,7 @@ export default function BandDirectory({
                     <div className="space-y-2">
                       <div className="flex items-center justify-between gap-2">
                         <span className="text-xs text-slate-400 flex items-center gap-1.5">
-                          <Mail className="w-3.5 h-3.5 text-slate-500" />
+                          <Mail className="w-3.5 h-3.5 text-slate-400" />
                           {agencyInfo ? "Agency Email" : "Booking Email"}
                         </span>
                         <button
@@ -1645,7 +1645,7 @@ export default function BandDirectory({
 
                       <div className="flex items-center justify-between gap-2">
                         <span className="text-xs text-slate-400 flex items-center gap-1.5">
-                          <Headphones className="w-3.5 h-3.5 text-slate-500" />
+                          <Headphones className="w-3.5 h-3.5 text-slate-400" />
                           Listen / EPK
                         </span>
                         <button
@@ -1753,7 +1753,7 @@ export default function BandDirectory({
               {Math.min(currentPage * itemsPerPage, filteredBands.length)}
             </span>{" "}
             of <span className="font-bold text-white">{filteredBands.length}</span> bands{" "}
-            <span className="text-slate-500">({bands.length} total registered)</span>
+            <span className="text-slate-400">({bands.length} total registered)</span>
           </p>
 
           <div className="flex items-center gap-1.5" id="pagination-buttons">

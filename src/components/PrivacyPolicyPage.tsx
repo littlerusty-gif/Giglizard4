@@ -23,7 +23,7 @@ export default function PrivacyPolicyPage({ onSelectTab }: PrivacyPolicyPageProp
         <p className="text-[16px] text-slate-300 leading-[1.6] max-w-[650px]">
           GigLizard is built by touring musicians for independent artists and venue operators. We are committed to transparency, data protection, and clear cookie disclosures.
         </p>
-        <p className="text-xs text-slate-500 font-mono">
+        <p className="text-xs text-slate-400 font-mono">
           Last updated: November 3, 2026 · Effective Date: January 1, 2026
         </p>
       </header>
@@ -171,7 +171,7 @@ export default function PrivacyPolicyPage({ onSelectTab }: PrivacyPolicyPageProp
           <div className="p-4 rounded-xl bg-[#0B0E11] border border-white/10 text-xs space-y-1">
             <p className="font-semibold text-white">GigLizard Data Privacy Team</p>
             <p className="text-slate-300">Email: <a href="mailto:giglizard.us@gmail.com" className="text-[#4ADE80] hover:underline font-semibold">giglizard.us@gmail.com</a></p>
-            <p className="text-slate-500">Portland, Oregon · Built by Little Rusty</p>
+            <p className="text-slate-400">Portland, Oregon · Built by Little Rusty</p>
           </div>
         </section>
       </article>

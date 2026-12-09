@@ -2307,7 +2307,7 @@ export default function Home({
 
                     <div>
                       <label className="block text-slate-300 font-semibold text-xs mb-1.5">
-                        EPK or Music Link <span className="text-slate-500 font-normal">(Bandcamp, Spotify, or EPK)</span>
+                        EPK or Music Link <span className="text-slate-400 font-normal">(Bandcamp, Spotify, or EPK)</span>
                       </label>
                       <input
                         type="url"
@@ -2378,22 +2378,22 @@ export default function Home({
 
             <div className="bg-[#0B0E11] p-4 rounded-xl border border-white/10 space-y-2.5 text-xs">
               <div className="flex justify-between items-center text-slate-300 pb-2 border-b border-white/[0.07]">
-                <span className="text-slate-500 font-semibold">Entity</span>
+                <span className="text-slate-400 font-semibold">Entity</span>
                 <span className="font-bold text-white">{registeredSuccessAccount.name} ({registeredSuccessAccount.city})</span>
               </div>
               <div className="flex justify-between items-center text-slate-300 pb-2 border-b border-white/[0.07]">
-                <span className="text-slate-500 font-semibold">Account Tier</span>
+                <span className="text-slate-400 font-semibold">Account Tier</span>
                 <span className="font-bold text-[#4ADE80]">Free Account Active</span>
               </div>
               <div className="flex justify-between items-center text-slate-300">
-                <span className="text-slate-500 font-semibold">Booking Email</span>
+                <span className="text-slate-400 font-semibold">Booking Email</span>
                 <span className="font-mono text-white font-semibold">{registeredSuccessAccount.contactEmail}</span>
               </div>
               {registeredSuccessAccount.type === "Band" && (() => {
                 const musicInfo = resolveBandMusicLinks(registeredSuccessAccount);
                 return (
                   <div className="flex justify-between items-center text-slate-300 pt-2 border-t border-white/[0.07]">
-                    <span className="text-slate-500 font-semibold">Music / EPK</span>
+                    <span className="text-slate-400 font-semibold">Music / EPK</span>
                     {musicInfo.hasMusic && musicInfo.listenUrl ? (
                       <a
                         href={musicInfo.listenUrl}
@@ -2416,7 +2416,7 @@ export default function Home({
                         <span>View EPK</span>
                       </a>
                     ) : (
-                      <span className="text-slate-500 italic">Not listed</span>
+                      <span className="text-slate-400 italic">Not listed</span>
                     )}
                   </div>
                 );

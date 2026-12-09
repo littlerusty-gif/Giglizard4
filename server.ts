@@ -4779,10 +4779,10 @@ async function renderHtmlForRoute(rawTemplate: string, reqPath: string, reqQuery
     let tocHtml = "";
     if (toc.length >= 2) {
       tocHtml = `
-        <nav aria-label="Table of contents" style="margin: 24px 0; padding: 20px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px;">
-          <h2 style="font-size: 16px; font-weight: 700; color: #0f172a; margin-top: 0; margin-bottom: 12px;">Table of contents</h2>
+        <nav aria-label="Table of contents" style="margin: 24px 0; padding: 20px; background: #11161C; border: 1px solid rgba(255,255,255,0.12); border-radius: 12px;">
+          <h2 style="font-size: 14px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: #4ADE80; margin-top: 0; margin-bottom: 12px;">Table of contents</h2>
           <ul style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px;">
-            ${toc.map(item => `<li><a href="#${item.id}" style="color: #4f46e5; text-decoration: underline; font-size: 14px;">${item.text}</a></li>`).join("")}
+            ${toc.map(item => `<li><a href="#${item.id}" style="color: #E2E8F0; text-decoration: underline; font-size: 14px;">${item.text}</a></li>`).join("")}
           </ul>
         </nav>
       `;
@@ -4790,7 +4790,7 @@ async function renderHtmlForRoute(rawTemplate: string, reqPath: string, reqQuery
     const contentWithToc = `${beforeTocHtml}${tocHtml}${afterTocHtml}`;
     const pubDate = blogArticle.published ? new Date(blogArticle.published).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" }) : "";
     const heroFigureHtml = rawBlogHero
-      ? `<figure style="margin: 0 0 28px;"><img src="${rawBlogHero}" alt="${(blogArticle.hero_image_alt || blogArticle.title || "").replace(/"/g, "&quot;")}" style="width: 100%; max-height: 460px; object-fit: cover; object-position: 50% 22%; border-radius: 14px;" />${blogArticle.hero_image_caption ? `<figcaption style="font-size: 13px; color: #64748b; margin-top: 8px;">${blogArticle.hero_image_caption}</figcaption>` : ""}</figure>`
+      ? `<figure style="margin: 0 0 28px;"><img src="${rawBlogHero}" alt="${(blogArticle.hero_image_alt || blogArticle.title || "").replace(/"/g, "&quot;")}" style="width: 100%; max-height: 460px; object-fit: cover; object-position: 50% 38%; border-radius: 14px;" />${blogArticle.hero_image_caption ? `<figcaption style="font-size: 13px; color: #CBD5E1; margin-top: 8px;">${blogArticle.hero_image_caption}</figcaption>` : ""}</figure>`
       : "";
 
     let relatedBlogHtml = "";
@@ -4799,31 +4799,31 @@ async function renderHtmlForRoute(rawTemplate: string, reqPath: string, reqQuery
       const relatedPosts = getRelatedBlogArticles(blogArticle, allBlogData.articles || [], 4);
       if (relatedPosts.length > 0) {
         relatedBlogHtml = `
-          <aside aria-label="Related" style="margin-top: 35px; padding: 22px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px;">
-            <h2 style="font-size: 18px; color: #0f172a; margin-top: 0; margin-bottom: 12px;">Related Touring &amp; Booking Articles</h2>
+          <aside aria-label="Related" style="margin-top: 35px; padding: 22px; background: #11161C; border: 1px solid rgba(255,255,255,0.12); border-radius: 12px;">
+            <h2 style="font-size: 18px; color: #FFFFFF; margin-top: 0; margin-bottom: 12px;">Related Touring &amp; Booking Articles</h2>
             <ul style="padding-left: 20px; line-height: 1.8; margin: 0;">
-              ${relatedPosts.map(rel => `<li><a href="/blog/${rel.slug}" style="color: #4f46e5; font-weight: 600; text-decoration: underline;">${rel.title}</a> (${rel.read_time || 3} min read)</li>`).join("\n              ")}
+              ${relatedPosts.map(rel => `<li><a href="/blog/${rel.slug}" style="color: #4ADE80; font-weight: 600; text-decoration: underline;">${rel.title}</a> <span style="color: #94A3B8;">(${rel.read_time || 3} min read)</span></li>`).join("\n              ")}
             </ul>
           </aside>
         `;
       }
     } catch (_) {}
 
-    const blogPostMain = `<main style="padding: 30px 20px; font-family: system-ui, -apple-system, sans-serif; line-height: 1.6; max-width: 800px; margin: 0 auto; color: #1e293b;">
-      <nav aria-label="Breadcrumb" style="font-size: 13px; color: #64748b; margin-bottom: 20px;">
-        <a href="/" style="color: #4f46e5; text-decoration: underline;">Home</a> &gt; 
-        <a href="/blog" style="color: #4f46e5; text-decoration: underline;">Blog</a> &gt; 
-        <span style="color: #1e293b; font-weight: 600;">${blogArticle.title}</span>
+    const blogPostMain = `<main style="padding: 30px 20px; font-family: system-ui, -apple-system, sans-serif; line-height: 1.7; max-width: 800px; margin: 0 auto; background: #0B0E11; color: #E2E8F0;">
+      <nav aria-label="Breadcrumb" style="font-size: 13px; color: #94A3B8; margin-bottom: 20px;">
+        <a href="/" style="color: #4ADE80; text-decoration: underline;">Home</a> &gt; 
+        <a href="/blog" style="color: #4ADE80; text-decoration: underline;">Blog</a> &gt; 
+        <span style="color: #F8FAFC; font-weight: 600;">${blogArticle.title}</span>
       </nav>
-      <h1 style="font-size: 32px; font-weight: 900; line-height: 1.25; color: #0f172a; margin-bottom: 8px;">${blogArticle.title}</h1>
-      <div style="font-size: 13px; color: #64748b; margin-bottom: 24px; display: flex; gap: 12px; align-items: center;">
-        ${blogArticle.author_name ? `<span>By ${blogArticle.author_name}</span><span>•</span>` : ""}
+      <h1 style="font-size: 36px; font-weight: 900; line-height: 1.15; color: #FFFFFF; margin-bottom: 10px;">${blogArticle.title}</h1>
+      <div style="font-size: 13px; color: #94A3B8; margin-bottom: 24px; display: flex; gap: 12px; align-items: center;">
+        ${blogArticle.author_name ? `<span style="color: #E2E8F0; font-weight: 600;">By ${blogArticle.author_name}</span><span>•</span>` : ""}
         <span>Published ${pubDate}</span>
         <span>•</span>
         <span>${blogArticle.read_time || 3} min read</span>
       </div>
       ${heroFigureHtml}
-      <div class="blog-prose" style="font-size: 16px; line-height: 1.7; color: #334155;">
+      <div class="blog-prose" style="font-size: 17px; line-height: 1.75; color: #E2E8F0;">
         ${contentWithToc}
       </div>
       ${relatedBlogHtml}
@@ -4833,17 +4833,17 @@ async function renderHtmlForRoute(rawTemplate: string, reqPath: string, reqQuery
   } else if (cleanPath === "/blog") {
     const blogData = await fetchAllHeyCatchArticles();
     let blogListHtml = `
-      <nav aria-label="Breadcrumb" style="font-size: 13px; color: #64748b; margin-bottom: 20px;">
-        <a href="/" style="color: #4f46e5; text-decoration: underline;">Home</a> &gt; 
-        <span style="color: #1e293b; font-weight: 600;">Blog</span>
+      <nav aria-label="Breadcrumb" style="font-size: 13px; color: #94A3B8; margin-bottom: 20px;">
+        <a href="/" style="color: #4ADE80; text-decoration: underline;">Home</a> &gt; 
+        <span style="color: #F8FAFC; font-weight: 600;">Blog</span>
       </nav>
-      <h1 style="font-size: 32px; font-weight: 800; color: #0f172a; margin-bottom: 8px;">GigLizard Blog</h1>
-      <p style="font-size: 16px; color: #64748b; margin-bottom: 24px;">Touring strategies, venue insights &amp; road wisdom.</p>
+      <h1 style="font-size: 34px; font-weight: 800; color: #FFFFFF; margin-bottom: 8px;">GigLizard Blog</h1>
+      <p style="font-size: 16px; color: #CBD5E1; margin-bottom: 24px;">Touring strategies, venue insights &amp; road wisdom.</p>
     `;
     if (!blogData.articles || blogData.articles.length === 0) {
       blogListHtml += `
-        <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 40px; text-align: center; color: #64748b;">
-          <p style="font-size: 18px; font-weight: 600; color: #334155;">No articles yet</p>
+        <div style="background: #11161C; border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 40px; text-align: center; color: #94A3B8;">
+          <p style="font-size: 18px; font-weight: 600; color: #FFFFFF;">No articles yet</p>
           <p style="font-size: 14px; margin-top: 8px;">Articles are published periodically. Check back soon for independent touring insights.</p>
         </div>
       `;
@@ -4852,11 +4852,11 @@ async function renderHtmlForRoute(rawTemplate: string, reqPath: string, reqQuery
       for (const a of blogData.articles) {
         const dateStr = a.published ? new Date(a.published).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }) : "";
         blogListHtml += `
-          <li style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 20px;">
+          <li style="background: #11161C; border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 20px;">
             <h2 style="font-size: 20px; font-weight: 700; margin: 0 0 8px;">
-              <a href="/blog/${a.slug}" style="color: #0f172a; text-decoration: none;">${a.title}</a>
+              <a href="/blog/${a.slug}" style="color: #FFFFFF; text-decoration: none;">${a.title}</a>
             </h2>
-            <div style="font-size: 13px; color: #64748b; display: flex; gap: 12px;">
+            <div style="font-size: 13px; color: #94A3B8; display: flex; gap: 12px;">
               <span>${dateStr}</span>
               <span>•</span>
               <span>${a.read_time || 3} min read</span>
@@ -4867,7 +4867,7 @@ async function renderHtmlForRoute(rawTemplate: string, reqPath: string, reqQuery
       blogListHtml += `</ul>`;
     }
 
-    const blogIndexMain = `<main style="padding: 30px 20px; font-family: system-ui, -apple-system, sans-serif; line-height: 1.6; max-width: 900px; margin: 0 auto; color: #1e293b;">
+    const blogIndexMain = `<main style="padding: 30px 20px; font-family: system-ui, -apple-system, sans-serif; line-height: 1.6; max-width: 900px; margin: 0 auto; background: #0B0E11; color: #E2E8F0;">
       ${blogListHtml}
       ${ssrFooterHtml}
     </main>`;
